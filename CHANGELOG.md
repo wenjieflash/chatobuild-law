@@ -2,6 +2,27 @@
 
 > 版本 0.x：**未承诺兼容（no compatibility guarantee）**。接口可能在次版本变更。
 
+## [0.9.0] - 2026-12-14
+
+### 新增
+
+**跨块判定能力（M2 真实战场）**：law 第一次判自己之外的块。
+
+- 对 6 个块运行 `check-block.mjs`：**只有 2 个符合块的宪法定义**（law 自己 + release），
+  其余 5 个缺 `skill/skill.yaml` / `cordis.patch.yml`（engine 还缺 `package.json`）
+- 详见 `docs/FINDINGS-20261214-cross-block.md`
+
+### 修复
+
+- `check-block.mjs` 在目标块缺 `package.json` 时**崩栈（ENOENT）**。
+  判据崩溃比判定失败更坏——它看起来像"没跑过"而不是"不合格"。
+  已改为 fail-closed：四件套缺任一即报 `FAIL 前置 … 不是块：缺 X / Y`，退出码 1。
+
+### 提出（未裁决）
+
+块的定义是否适用于"被代码调用的库类块"（judge / map）——需按
+`constitution.v1.yaml#amendment` 由所有者裁决。本文只提交反例与论证，不自行修宪。
+
 ## [未发布]
 
 ### 新增：模块候选入法（K8）—— blocks.modules.yaml 由 map 生成
@@ -41,6 +62,27 @@ converge / engine / intent 均标 weak。
 
 判读规则写入 `statutes/open-source.statute.yaml#grading`：
 **三类分数必须分开报，不得合并成单一总分。**
+
+## [0.9.0] - 2026-12-14
+
+### 新增
+
+**跨块判定能力（M2 真实战场）**：law 第一次判自己之外的块。
+
+- 对 6 个块运行 `check-block.mjs`：**只有 2 个符合块的宪法定义**（law 自己 + release），
+  其余 5 个缺 `skill/skill.yaml` / `cordis.patch.yml`（engine 还缺 `package.json`）
+- 详见 `docs/FINDINGS-20261214-cross-block.md`
+
+### 修复
+
+- `check-block.mjs` 在目标块缺 `package.json` 时**崩栈（ENOENT）**。
+  判据崩溃比判定失败更坏——它看起来像"没跑过"而不是"不合格"。
+  已改为 fail-closed：四件套缺任一即报 `FAIL 前置 … 不是块：缺 X / Y`，退出码 1。
+
+### 提出（未裁决）
+
+块的定义是否适用于"被代码调用的库类块"（judge / map）——需按
+`constitution.v1.yaml#amendment` 由所有者裁决。本文只提交反例与论证，不自行修宪。
 
 ## [未发布]
 

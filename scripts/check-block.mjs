@@ -33,6 +33,25 @@ const t = (name, fn) => {
 };
 const assert = (c, m) => { if (!c) throw new Error(m); };
 
+// 前置：被判对象必须先是"块"。缺件要报 FAIL 并说清缺什么，**不能崩**。
+// 这条是 2026-12-14 判 chatobuild-engine 时暴露的：它没有 package.json，
+// 于是本脚本 ENOENT 崩栈——判据崩溃比判定失败更坏，因为它看起来"没跑过"。
+const REQUIRED = ["PROJECT.yaml", "package.json", "skill/skill.yaml", "cordis.patch.yml"];
+const missing = REQUIRED.filter((f) => !existsSync(join(ROOT, f)));
+if (missing.length) {
+  const w = Math.max(...REQUIRED.map((f) => f.length));
+  for (const f of REQUIRED) {
+    const okf = !missing.includes(f);
+    console.log(`${okf ? "PASS" : "FAIL"}  PRE  ${f.padEnd(w)}  ${okf ? "存在" : "缺失"}`);
+  }
+  console.log("");
+  console.log(`FAIL  前置  ${ROOT} 不是块：缺 ${missing.join(" / ")}`);
+  console.log("理由：块的「身份」由 PROJECT.yaml + package.json + skill/skill.yaml 三处表达，");
+  console.log("      cordis.patch.yml 声明其安装补丁；四者缺一，它就是目录而不是块。");
+  console.log("注意：本门只产证据，不产批准（OS0）。");
+  process.exit(1);
+}
+
 const project = parseYaml(read("PROJECT.yaml"));
 const pkg = JSON.parse(read("package.json"));
 const skill = parseYaml(read("skill/skill.yaml"));
