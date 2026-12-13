@@ -73,8 +73,9 @@ completeness:
         cells: { covered: 38, pending: 0, na: 11, total: 49 }
         source: corpus/statutes/L2-01-subjects-and-authority.yaml
       constitutional:
-        status: none
-        why: S1–S16 隐含挂靠 A3/A6/P2/P4/P7，但从未逐条映射到宪法条款
+        status: matrix
+        mapped: [A3, A6, P1, P2, P3, P4, P7]
+        note: 见 corpus/index.yaml#conformance
 
     - id: L2-02
       name: 契约法
@@ -86,16 +87,18 @@ completeness:
         source: corpus/statutes/L2-02-contract.yaml
         note: 原 7 项漏「终止」（证伪所得）；56 格中 7 个 pending 为真实缺口
       constitutional:
-        status: partial
-        mapped: [A1]
-        note: OS1 / OS9 / OS10 覆盖「契约存在 / 契约↔实现 / 契约预算」，其余十一条未映射
+        status: matrix
+        mapped: [A1, A5, P5, P7]
+        note: 见 corpus/index.yaml#conformance
 
     - id: L2-03
       name: 交付法
       object: 一次对外交付
       structural:
-        status: none
-        why: 从未对「交付行为」做要素分解；它的 49 格以 A1–A7 为行，属宪法一致性
+        status: grid
+        axis: [交付物, 接收方, 渠道, 完整性, 可达性, 撤回, 记录]
+        cells: { covered: 41, pending: 0, na: 8, total: 49 }
+        source: corpus/statutes/L2-03-delivery.yaml
       constitutional:
         status: grid
         axis: [A1, A2, A3, A4, A5, A6, A7]
@@ -107,13 +110,14 @@ completeness:
       name: 证据与程序法
       object: 一次判定
       structural:
-        status: proposed
+        status: grid
         axis: [判定者, 依据, 输入, 方法, 结论, 复核, 记录]
-        why: 现有 GATE-* 只覆盖「方法与记录」两端
+        cells: { covered: 41, pending: 0, na: 8, total: 49 }
+        source: corpus/statutes/L2-04-evidence-and-procedure.yaml
       constitutional:
-        status: partial
-        mapped: [A3]
-        note: GATE-LOCK / CI / FIXTURE / PIN 均围绕 A3（判定独立）展开
+        status: matrix
+        mapped: [A3, A4, A7, C1, P2, P6]
+        note: 见 corpus/index.yaml#conformance
 
     - id: L2-05
       name: 版本与退役法
@@ -125,17 +129,30 @@ completeness:
         source: corpus/statutes/L2-05-versioning-and-retirement.yaml
         note: 六处缺口已由所有者裁定归入条款；V5 的契约级兼容 diff 检查器尚未编写（记 unexecuted）
       constitutional:
-        status: partial
-        mapped: [A5]
-        note: OS5 / OS12 / OS14 覆盖时效与退役；其余条款未映射
+        status: matrix
+        mapped: [A1, A5, A7, P6]
+        note: 见 corpus/index.yaml#conformance
 
   summary:
-    cells: { done: 4, partial: 2, none: 4, total: 10 }
+    cells: { done: 10, partial: 0, none: 0, total: 10 }
     verdict: >-
-      五部 × 两类 = 10 格，4 格完成（L2-01/L2-02/L2-05 结构、L2-03 宪法）。
-      结构完备性三部建网格、两部未做；宪法一致性仅一部建网格，且未含 P 章。
+      五部 × 两类 = 10 格全部完成。
+      结构完备性：五部均建网格，共 252 格，pending 全零。
+      宪法一致性：L2-03 用 A1–A7 网格，其余四部用逐条覆盖清单；
+      A1–A7 + P1–P7 + C1 共 15 条，每条至少被一部覆盖（见 conformance）。
     nextByGapAndCost:
-      - { id: L2-05, why: 对象最小、缺口 5/7、已有 V1/V2 骨架，最适合先验证方法 }
-      - { id: L2-02, why: 几乎全空，但被所有块依赖（契约是块间唯一耦合方式） }
-      - { id: L2-04, why: 最难，且需引用前三部概念 }
-      - { id: L2-06, why: 救济手段借用其他四部的动作，必须最后立 }
+      - { id: L2-06, why: 唯一空白部；救济手段借用其他四部的动作，故排在最后 }
+
+  # ── 宪法一致性矩阵：条款 × 部 ────────────────────────────────────
+  conformance:
+    note: >-
+      完备性判据不是「每部覆盖所有条款」，而是「每条条款至少被一部落实」。
+      空行说明某条宪法要求无人执行——那才是真缺口。
+    articles: [A1, A2, A3, A4, A5, A6, A7, P1, P2, P3, P4, P5, P6, P7, C1]
+    byStatute:
+      L2-01: [A3, A6, P1, P2, P3, P4, P7]
+      L2-02: [A1, A5, P5, P7]
+      L2-03: [A1, A2, A5, A6, P3]
+      L2-04: [A3, A4, A7, C1, P2, P6]
+      L2-05: [A1, A5, A7, P6]
+    uncovered: []

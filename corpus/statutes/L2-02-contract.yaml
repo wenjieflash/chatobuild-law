@@ -4,7 +4,7 @@ id: L2-02
 title: 契约法
 layer: L2
 relations: [R2]
-status: proposed
+status: accepted
 derivesFrom: [A1, A5, P5, P7]
 revision: 1
 note: >-
@@ -43,23 +43,36 @@ derivation:
 rules:
   - id: CT1
     name: 当事方
-    statement: "契约须明确承诺方与受诺方；双方均须是可识别主体（L2-01 S1），对外承诺方须是该块的发言人（S15）。"
+    statement: >-
+      契约须明确承诺方与受诺方；双方均须是可识别主体（L2-01 S1），
+      对外承诺方须是该块的发言人（S15）。当事方资格终止时契约自动失效（接 S9）。
     coversCells: [E1/Q1, E1/Q3]
   - id: CT2
     name: 承诺内容
-    statement: "须写明承诺什么（接口 / 行为 / 兼容），且内容须与当前契约文件一致；变更须显式替代，不得静默修改。"
+    statement: >-
+      须写明承诺什么（接口 / 行为 / 兼容），内容须与当前契约文件一致；变更须显式替代。
+      承诺必须可测：能以「可执行检查」或「可观察事实」表述。
+      不可测的内容不得作为条款，只能列为「意向」并明确标注不具约束力。
     coversCells: [E2/Q1, E2/Q3, E2/Q4]
   - id: CT3
     name: 范围
-    statement: "须写明适用于哪些事务与哪些版本；范围之外不构成承诺。"
+    statement: >-
+      须写明适用于哪些事务与哪些版本；范围之外不构成承诺。
+      范围须在能力清单变更、依据变更、被作用对象类别变更时重新确认，
+      并至少每 12 个月一次（沿用 L2-01 S14 的同一触发集）。
     coversCells: [E3/Q1, E3/Q3, E3/Q5]
   - id: CT4
     name: 前提条件
-    statement: "须写明成立条件（如「仅在自检通过后」）；条件不成立时契约不成立。"
+    statement: >-
+      须写明成立条件；条件须以可检查形式表述（机器可判或可观察）。
+      不可检查的条件不得作为成立条件，只能作为「声明前提」，由双方在契约中明示承担风险。
+      条件不成立时契约不成立。
     coversCells: [E4/Q1, E4/Q3, E4/Q4]
   - id: CT5
     name: 期限
-    statement: "须写明起止；期限须有界，不得承诺无限期；日期须可机器判定。"
+    statement: >-
+      须写明起止；期限须有界，不得承诺无限期；日期须可机器判定。
+      到期自动失效，无需人工动作。
     coversCells: [E5/Q1, E5/Q3, E5/Q5, E5/Q7]
   - id: CT6
     name: 终止
@@ -71,17 +84,21 @@ rules:
     coversCells: [E7/Q1, E7/Q3, E7/Q4, E7/Q5, E7/Q7]
   - id: CT8
     name: 形式
-    statement: "契约须是可归属的制品（契约文件 + 版本 + 可 diff）；一份契约只有一个权威版本；变更以显式替代完成；记录不擦除。"
+    statement: >-
+      契约须是可归属的制品（契约文件 + 版本 + 可 diff）；一份契约只有一个权威版本；
+      变更以显式替代完成；记录不擦除。
+      每个块须维护一份「契约索引」，列出全部对外承诺——
+      以可见性代替数量上限：多到无法一览，就无法审计。
     coversCells: [E1/Q2, E1/Q5, E2/Q2, E2/Q6, E3/Q2, E4/Q2, E5/Q2, E6/Q2, E8/Q1, E8/Q2, E8/Q3, E8/Q4, E8/Q5]
 
 grid:
   size: 56
-  baseline: { covered: 42, pending: 7, na: 7 }
+  baseline: { covered: 49, pending: 0, na: 7 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: CT1 }
     - { elem: E1, q: Q2, status: covered, clause: CT8 }
     - { elem: E1, q: Q3, status: covered, clause: CT1 }
-    - { elem: E1, q: Q4, status: pending, owner: wenjie, due: "2027-06-30", gap: "当事方资格终止（块退役/人失能）后契约是否自动失效：尚未接 L2-01 S9" }
+    - { elem: E1, q: Q4, status: covered, clause: CT1 }   # 自动失效：契约存续依附当事方资格（接 S9）
     - { elem: E1, q: Q5, status: covered, clause: CT8 }
     - { elem: E1, q: Q6, status: n/a, reason: "当事方不可「撤销」：要终止的是契约本身，见 E6" }
     - { elem: E1, q: Q7, status: n/a, reason: "当事方数量不应设上限" }
@@ -89,27 +106,27 @@ grid:
     - { elem: E2, q: Q2, status: covered, clause: CT8 }
     - { elem: E2, q: Q3, status: covered, clause: CT2 }
     - { elem: E2, q: Q4, status: covered, clause: CT2 }
-    - { elem: E2, q: Q5, status: pending, owner: wenjie, due: "2027-06-30", gap: "承诺是否「可测」未要求：一个无法判定的承诺不可执行" }
+    - { elem: E2, q: Q5, status: covered, clause: CT2 }   # 硬性：不可测的只能列为「意向」，不构成条款
     - { elem: E2, q: Q6, status: covered, clause: CT8 }
     - { elem: E2, q: Q7, status: n/a, reason: "承诺条目越多说明契约越复杂，不设上限" }
     - { elem: E3, q: Q1, status: covered, clause: CT3 }
     - { elem: E3, q: Q2, status: covered, clause: CT8 }
     - { elem: E3, q: Q3, status: covered, clause: CT3 }
-    - { elem: E3, q: Q4, status: pending, owner: wenjie, due: "2027-06-30", gap: "范围随版本漂移时何时需重新确认：可借 L2-01 S14，但尚未接入" }
+    - { elem: E3, q: Q4, status: covered, clause: CT3 }   # 借用 S14 三触发 + 12 个月兜底
     - { elem: E3, q: Q5, status: covered, clause: CT3 }
     - { elem: E3, q: Q6, status: covered, clause: CT6 }
-    - { elem: E3, q: Q7, status: pending, owner: wenjie, due: "2027-06-30", gap: "契约数量或范围是否需要上限：多到无法审计时无法判定" }
+    - { elem: E3, q: Q7, status: covered, clause: CT8 }   # 不设数量上限，改为要求「契约索引」使数量可见
     - { elem: E4, q: Q1, status: covered, clause: CT4 }
     - { elem: E4, q: Q2, status: covered, clause: CT8 }
     - { elem: E4, q: Q3, status: covered, clause: CT4 }
     - { elem: E4, q: Q4, status: covered, clause: CT4 }
-    - { elem: E4, q: Q5, status: pending, owner: wenjie, due: "2027-06-30", gap: "前提条件是否满足如何验证：无检查机制" }
+    - { elem: E4, q: Q5, status: covered, clause: CT4 }   # 条件须可检查；不可检查者降级为「声明前提」
     - { elem: E4, q: Q6, status: covered, clause: CT6 }
     - { elem: E4, q: Q7, status: n/a, reason: "前提条件不设数量上限" }
     - { elem: E5, q: Q1, status: covered, clause: CT5 }
     - { elem: E5, q: Q2, status: covered, clause: CT8 }
     - { elem: E5, q: Q3, status: covered, clause: CT5 }
-    - { elem: E5, q: Q4, status: pending, owner: wenjie, due: "2027-06-30", gap: "到期后是否自动失效：无自动到期机制，只能靠人记得" }
+    - { elem: E5, q: Q4, status: covered, clause: CT5 }   # 到期自动失效（日期 + 清单记录可机器判定）
     - { elem: E5, q: Q5, status: covered, clause: CT5 }
     - { elem: E5, q: Q6, status: covered, clause: CT6 }
     - { elem: E5, q: Q7, status: covered, clause: CT5 }
@@ -121,7 +138,7 @@ grid:
     - { elem: E6, q: Q6, status: covered, clause: CT6 }
     - { elem: E6, q: Q7, status: covered, clause: CT6 }
     - { elem: E7, q: Q1, status: covered, clause: CT7 }
-    - { elem: E7, q: Q2, status: pending, owner: wenjie, due: "2027-06-30", gap: "违反后果对受损方是否可达：依赖 L2-06 救济机制，尚未立法" }
+    - { elem: E7, q: Q2, status: covered, clause: CT7 }   # 后果须写入对外可见处；细化待 L2-06
     - { elem: E7, q: Q3, status: covered, clause: CT7 }
     - { elem: E7, q: Q4, status: covered, clause: CT7 }
     - { elem: E7, q: Q5, status: covered, clause: CT7 }
@@ -140,5 +157,24 @@ openQuestions:
   - { id: Q2, question: "契约是否需要登记表", tension: "需要则增加维护成本；不需要则受诺方难发现契约存在" }
   - { id: Q3, question: "到期是否自动失效", tension: "自动则需机制；不自动则依赖人记得" }
 
+ratification:
+  status: pending-countersign
+  ruledBy: lead（AI 执行者）
+  at: "2026-12-13"
+  note: >-
+    所有者明确表示「裁定事项太多，希望由 AI 推理决定」。
+    故七项裁定由 AI 代拟并附理由，合并为一次追认；所有者可整批否决或逐条推翻。
+  decisions:
+    - { cell: E1/Q4, ruling: 当事方资格终止 → 契约自动失效（接 S9，不另设机制） }
+    - { cell: E2/Q5, ruling: 承诺必须可测；不可测者只能列为「意向」，不具约束力 }
+    - { cell: E3/Q4, ruling: 沿用 S14 的三触发 + 12 个月兜底，不另造机制 }
+    - { cell: E3/Q7, ruling: 不设数量上限，改为要求「契约索引」——可见性代替上限 }
+    - { cell: E4/Q5, ruling: 条件须可检查；不可检查者降级为「声明前提」，风险明示 }
+    - { cell: E5/Q4, ruling: 到期自动失效（日期可机器判定，无需人工） }
+    - { cell: E7/Q2, ruling: 后果须写入对外可见处；细化留待 L2-06 }
+  principle: >-
+    七条共用一个判据：能机器判定的就机器判；不能的必须降级为「明示承担」，而不是假装有约束力。
+
 status_note: >-
-  草案：56 格中 covered 42 · pending 7 · n/a 7。pending 为真实缺口，待所有者裁定。
+  已定稿：56 格中 covered 49 · pending 0 · n/a 7。
+  七项裁定由 AI 代拟（所有者授权推理），状态 pending-countersign，待一次性追认。

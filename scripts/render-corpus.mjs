@@ -96,6 +96,24 @@ if (corpus.completeness?.statutes?.length) {
   for (const n of C.summary.nextByGapAndCost ?? []) L.push(`1. **${n.id}** — ${n.why}`);
   L.push("");
 }
+
+// ── 宪法一致性矩阵：条款 × 部 ─────────────────────────────────────────
+if (corpus.completeness?.conformance) {
+  const cf = corpus.completeness.conformance;
+  const statutes = Object.keys(cf.byStatute);
+  L.push("### 宪法一致性：条款 × 部", "");
+  L.push(`> ${cf.note.replace(/\n\s*/g, " ")}`, "");
+  L.push("| 条款 | " + statutes.join(" | ") + " | 覆盖数 |");
+  L.push("|---|" + "---|".repeat(statutes.length) + "---|");
+  for (const a of cf.articles) {
+    const marks = statutes.map((id) => ((cf.byStatute[id] ?? []).includes(a) ? "✓" : "·"));
+    const n = marks.filter((m) => m === "✓").length;
+    L.push(`| \`${a}\` | ${marks.join(" | ")} | ${n || "**0**"} |`);
+  }
+  L.push("");
+  const unc = cf.uncovered ?? [];
+  L.push(unc.length ? `**无人覆盖：${unc.join(", ")}**` : "**每条宪法要求至少被一部覆盖。**", "");
+}
 L.push("## 现在该做什么（按立法视角，不按维护视角）", "");
 L.push("1. **补宪法「权力与授权」章**（提案 `AMEND-001`）——它决定后面所有「谁有权」的问题");
 L.push("2. **立「主体与授权法」与「责任与救济法」**——两部空白，且被其他所有部依赖");
