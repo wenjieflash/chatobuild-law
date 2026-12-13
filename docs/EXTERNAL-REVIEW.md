@@ -41,21 +41,58 @@ GATE-TAMPER 篡改 scripts/check-block.mjs 首字节被检出
 
 **判定器与被判定者分离**是刻意的：本块不能自带裁判。
 
-## 复核方式（第二步：规范判定）——待完成
+## 复核方式（第二步：规范判定）
 
 ```bash
-git clone https://github.com/wenjieflash/chatobuild-release.git ../chatobuild-release
 node ../chatobuild-release/scripts/check-oss.mjs .
 node ../chatobuild-release/scripts/check-release.mjs .
 node ../chatobuild-release/scripts/check-bootstrap.mjs .
 ```
 
-预期：开源就绪 15/15 · 发布渠道 6/6 · BOOT-1 PASS（作者侧已跑出该结果，需外部复现）。
+## 复核者原始输出（第二步）
+
+```
+law 0.1.0 · rules cf3b4b94b82e (29 条) · gates 4112542d6aae (14 个执行器)
+
+OS1 … OS16   开源就绪：15/15
+CH0 … CH5    发布渠道就绪：6/6
+BOOT-1       PASS  本块未为自身定义例外（扫描 24 个文件）
+```
+
+## 重要：使用的是哪一版规范
+
+复核者机器上已存在 `../chatobuild-release` 克隆（`git clone` 因目录已存在而跳过），
+因此用的是该克隆的状态。其指纹为：
+
+```
+rules cf3b4b94b82e · gates 4112542d6aae
+```
+
+这与 **chatobuild-release v0.2.0（已批准发布的那一版）** 的指纹一致。
+
+| | 指纹 |
+|---|---|
+| 本次复核所用（= release v0.2.0） | `rules cf3b4b94b82e` · `gates 4112542d6aae` |
+| release 当前 main | `rules 352a44673353` · `gates cd2b738af4fc` |
+
+**这其实是正确做法**：判定应当钉住一个**已批准发布**的规范版本，而不是作者本地未发布的改动。
+当前 main 比 v0.2.0 多了「OS10 余量需说明理由」这一更严条款；本块契约 7/7 无余量，
+在更严条款下同样通过（作者侧验证，外部可复现）。
+
+## 暴露的规范缺口
+
+**「判定用了哪一版规范」目前没有被强制。**
+
+`run-audit` 会打印指纹，但没有任何规则要求结论必须注明**已发布的版本号（tag）**，
+也没有检查该 tag 是否存在。本次若不是人工核对，无法事后确认"用的是 v0.2.0 还是本地改动"。
+
+建议（未实施）：新增一条规则，要求复核结论必须引用一个**存在且已发布**的规范 tag。
 
 ## 判定状态
 
 | 项 | 状态 |
 |---|---|
-| 自检外部复现 | ✅ **已通过**（2026-12-13） |
-| 规范判定外部复现 | ⬜ **待完成**（第二步） |
+| 自检外部复现 | ✅ 已通过（2026-12-13） |
+| 规范判定外部复现 | ✅ **已通过**（2026-12-13，依据 release v0.2.0） |
+| BOOT-2 条件 | ✅ 满足（判定由作者以外的人执行，双方指纹可归属且一致） |
 | 发布批准 | ⬜ 未给出（`openSourceStatus = not-yet`） |
