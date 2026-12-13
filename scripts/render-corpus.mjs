@@ -57,6 +57,45 @@ for (const id of ["L1", "L2", "L3"]) {
 L.push("");
 L.push(`**判定**：${s.verdict}`, "");
 
+
+// ── 统一完备性矩阵（两类完备性 × 五部法）──────────────────────────────
+if (corpus.completeness?.statutes?.length) {
+  const C = corpus.completeness;
+  const MK = { grid: "✅ 网格", partial: "⚠️ 部分", none: "❌ 未做", proposed: "📝 仅提要素轴" };
+  L.push("## 完备性矩阵（两类 × 五部）", "");
+  L.push("> **结构完备性**问「对象的要素是否都被规制」；**宪法一致性**问「宪法条款是否都被落实」。", "");
+  L.push("| 部 | 对象 | 结构完备性 | 宪法一致性 |");
+  L.push("|---|---|---|---|");
+  for (const st of C.statutes) {
+    const sDesc = `${MK[st.structural.status] ?? st.structural.status}` +
+      (st.structural.cells ? ` ${st.structural.cells.covered}/${st.structural.cells.total}` : "");
+    const cDesc = `${MK[st.constitutional.status] ?? st.constitutional.status}` +
+      (st.constitutional.cells ? ` ${st.constitutional.cells.covered}/${st.constitutional.cells.total}` : "") +
+      (st.constitutional.mapped ? ` 挂 ${st.constitutional.mapped.join(",")}` : "");
+    L.push(`| \`${st.id}\` ${st.name} | ${st.object} | ${sDesc} | ${cDesc} |`);
+  }
+  L.push("");
+  L.push(`**汇总**：${C.summary.cells.total} 格中完成 ${C.summary.cells.done} · 部分 ${C.summary.cells.partial} · 未做 ${C.summary.cells.none}`, "");
+  L.push(`> ${C.summary.verdict.replace(/\n\s*/g, " ")}`, "");
+
+  L.push("### 结构完备性：要素级现状", "");
+  L.push("| 部 | 要素轴 | 逐要素状态 |");
+  L.push("|---|---|---|");
+  for (const st of C.statutes) {
+    const axis = (st.structural.axis ?? []).join(" / ") || "—";
+    let detail = MK[st.structural.status] ?? st.structural.status;
+    if (st.structural.elements) {
+      detail = st.structural.elements.map((e) => `${e.name}:${MK[e.status] ? MK[e.status].replace(/^[^ ]+ /, "") : e.status}`).join(" · ");
+    } else if (st.structural.cells) {
+      detail = `${MK[st.structural.status]} ${JSON.stringify(st.structural.cells)}`;
+    }
+    L.push(`| \`${st.id}\` | ${axis} | ${detail} |`);
+  }
+  L.push("");
+  L.push("### 建议顺序（按缺口与成本）", "");
+  for (const n of C.summary.nextByGapAndCost ?? []) L.push(`1. **${n.id}** — ${n.why}`);
+  L.push("");
+}
 L.push("## 现在该做什么（按立法视角，不按维护视角）", "");
 L.push("1. **补宪法「权力与授权」章**（提案 `AMEND-001`）——它决定后面所有「谁有权」的问题");
 L.push("2. **立「主体与授权法」与「责任与救济法」**——两部空白，且被其他所有部依赖");

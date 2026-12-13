@@ -53,3 +53,92 @@ summary:
   L2: { present: 3, partial: 2, missing: 1 }
   L3: { unanchored: 2, missing: 2 }
   verdict: 宪法四部齐全；六部基本法三部完整（交付/主体授权/版本退役）、两部部分（契约/证据程序）、一部空白（责任与救济）
+
+# ── 统一完备性矩阵：两类完备性 × 五部法 ──────────────────────────────
+# 结构完备性 = 对象的「所有要素」是否都被规制（要素 × 7 提问 = 网格）
+# 宪法一致性 = 宪法「每一条」是否都被落实（A/P 条款 × 覆盖）
+completeness:
+  note: >-
+    两类完备性回答不同问题，缺任一类都会留下「以为全了、其实空着」的盲区。
+    本表是当前事实，不是目标；空格即缺口。
+  statuses: { grid: 已建网格, partial: 部分覆盖, none: 未做, proposed: 仅提出要素轴 }
+
+  statutes:
+    - id: L2-01
+      name: 主体与授权法
+      object: 一次授权行为
+      structural:
+        status: grid
+        axis: [主体, 授予行为, 依据, 范围, 效期, 效力, 形式]
+        cells: { covered: 38, pending: 0, na: 11, total: 49 }
+        source: corpus/statutes/L2-01-subjects-and-authority.yaml
+      constitutional:
+        status: none
+        why: S1–S16 隐含挂靠 A3/A6/P2/P4/P7，但从未逐条映射到宪法条款
+
+    - id: L2-02
+      name: 契约法
+      object: 一份块间承诺
+      structural:
+        status: proposed
+        axis: [当事方, 承诺内容, 范围, 前提条件, 期限, 违约后果, 形式]
+        why: 现有 D1–D7 是「分解律」（管怎么切块），不是「契约律」（管块间承诺什么）
+      constitutional:
+        status: partial
+        mapped: [A1]
+        note: OS1 / OS9 / OS10 覆盖「契约存在 / 契约↔实现 / 契约预算」，其余十一条未映射
+
+    - id: L2-03
+      name: 交付法
+      object: 一次对外交付
+      structural:
+        status: none
+        why: 从未对「交付行为」做要素分解；它的 49 格以 A1–A7 为行，属宪法一致性
+      constitutional:
+        status: grid
+        axis: [A1, A2, A3, A4, A5, A6, A7]
+        cells: { covered: 22, pending: 0, na: 27, total: 49 }
+        source: grid.yaml
+        note: P 章（权力与授权）七条未纳入本网格
+
+    - id: L2-04
+      name: 证据与程序法
+      object: 一次判定
+      structural:
+        status: proposed
+        axis: [判定者, 依据, 输入, 方法, 结论, 复核, 记录]
+        why: 现有 GATE-* 只覆盖「方法与记录」两端
+      constitutional:
+        status: partial
+        mapped: [A3]
+        note: GATE-LOCK / CI / FIXTURE / PIN 均围绕 A3（判定独立）展开
+
+    - id: L2-05
+      name: 版本与退役法
+      object: 一次版本发布与退役
+      structural:
+        status: partial
+        axis: [版本标识, 内容, 兼容承诺, 生效, 退役, 通知, 记录]
+        elements:
+          - { name: 版本标识, status: partial, rule: V1 }
+          - { name: 内容, status: none }
+          - { name: 兼容承诺, status: partial, rule: OS5 }
+          - { name: 生效, status: none }
+          - { name: 退役, status: partial, rule: OS14 }
+          - { name: 通知, status: partial, rule: V2 }
+          - { name: 记录, status: partial, rule: "manifest + lawIdentity" }
+      constitutional:
+        status: partial
+        mapped: [A5]
+        note: OS5 / OS12 / OS14 覆盖时效与退役；其余条款未映射
+
+  summary:
+    cells: { done: 2, partial: 4, none: 4, total: 10 }
+    verdict: >-
+      五部 × 两类 = 10 格，只有 2 格真正完成（L2-01 结构、L2-03 宪法）。
+      结构完备性仅一部建了网格；宪法一致性仅一部建了网格，且未含 P 章。
+    nextByGapAndCost:
+      - { id: L2-05, why: 对象最小、缺口 5/7、已有 V1/V2 骨架，最适合先验证方法 }
+      - { id: L2-02, why: 几乎全空，但被所有块依赖（契约是块间唯一耦合方式） }
+      - { id: L2-04, why: 最难，且需引用前三部概念 }
+      - { id: L2-06, why: 救济手段借用其他四部的动作，必须最后立 }
