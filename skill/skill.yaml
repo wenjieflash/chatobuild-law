@@ -1,6 +1,6 @@
 # DSH skill distribution metadata（与 PROJECT.yaml / package.json 必须一致）
 id: chatobuild-constitution
-version: 0.2.0
+version: 0.3.0
 name: Chatobuild Constitution
 description: vibe coding 宪法：7 条必要条件 + 检验律。判定一条规则是否挂靠宪法、审查项目是否声明法条、判断该不该修宪。
 author: wenjie
