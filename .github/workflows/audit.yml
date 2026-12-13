@@ -26,3 +26,6 @@ jobs:
 
       - name: 法典骨架视图与源一致
         run: node scripts/render-corpus.mjs --check
+
+      - name: 法条草案网格完整性
+        run: node scripts/check-statute-grid.mjs

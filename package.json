@@ -34,9 +34,10 @@
   "license": "MIT",
   "scripts": {
     "check": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test",
-    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test && node scripts/render-corpus.mjs --check",
+    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test && node scripts/render-corpus.mjs --check && node scripts/check-statute-grid.mjs",
     "gates:lock": "node scripts/make-gates-lock.mjs",
     "gates:check": "node scripts/check-gates.mjs --tamper-test",
-    "corpus": "node scripts/render-corpus.mjs"
+    "corpus": "node scripts/render-corpus.mjs",
+    "statute:grid": "node scripts/check-statute-grid.mjs"
   }
 }

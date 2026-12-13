@@ -7,101 +7,146 @@ relations: [R1, R4]
 status: proposed
 proposer: lead（AI 执行者）
 dependsOn: [P1, P2, P3, P4, P6, P7]
+revision: 2
 note: >-
-  本法只定义「谁、能做什么、怎么取得与失去能力」。
-  「做错了怎么办」属 L2-06 责任与救济法，不在此处重复。
+  第一版用「枚举失效方式」写成，被判定为枚举而非演绎，作废重写。
+  本版走网格：7 个构成要素 × 7 个违反性提问 = 49 格，每格必须处置。
 
 derivation:
-  method: 枚举「主体与授权系统」的失效方式，逐条设条款；不列理想清单
-  note: >-
-    条目顺序按「授权生命周期」走：识别主体 → 定能力 → 授予 → 委托 → 转委托 → 行使 →
-    冲突 → 撤销 → 终止。走完一圈，每种失效方式必须落到某条。
-
-failureModes:
-  - { id: A1, mode: 主体缺失或不可识别, consequence: 不知向谁授权、向谁追责 }
-  - { id: A2, mode: 主体能力不清,       consequence: 越界或过度限制 }
-  - { id: A3, mode: 授权来源不明,       consequence: 无法证明权力正当 }
-  - { id: A4, mode: 授权范围不明,       consequence: 越权无法判定 }
-  - { id: A5, mode: 授给不该授的主体,   consequence: 块获得批准权、AI 获得否决权 }
-  - { id: A6, mode: 委托未成立,         consequence: 受托方无权却不承担（与 P7 冲突） }
-  - { id: A7, mode: 多重授权冲突,       consequence: 同一事务两个人说了算 }
-  - { id: A8, mode: 授权无限扩散,       consequence: 转授权链条断裂、来源不可追 }
-  - { id: A9, mode: 撤销失效或溯及不明, consequence: 撤销后旧决定效力不清 }
-  - { id: A10, mode: 代理与本人混淆,    consequence: 分不清哪句是人说的、哪句是 AI 说的 }
-  - { id: A11, mode: 利益冲突未申报,    consequence: 名义不同但实质自签 }
-  - { id: A12, mode: 主体资格终止无规则, consequence: 块退役后其授权悬空 }
+  method: 网格遍历（与宪法 derivationProcedure 一致），不是枚举
+  object: 一个授权行为 = 一个主体，凭借某种依据，对某对象，作出某决定，并留痕
+  groups:
+    - { id: G1, asks: 它发生了吗, elements: [E1, E2] }
+    - { id: G2, asks: 它到哪为止, elements: [E3, E4, E5] }
+    - { id: G3, asks: 别人能依赖它吗, elements: [E6, E7] }
+  elements:
+    - { id: E1, name: 主体, asks: 谁给、谁受 }
+    - { id: E2, name: 授予行为, asks: 给的动作本身 }
+    - { id: E3, name: 依据, asks: 凭什么 }
+    - { id: E4, name: 范围, asks: 管什么 }
+    - { id: E5, name: 效期, asks: 多久 }
+    - { id: E6, name: 效力, asks: 约束谁（对内/对外） }
+    - { id: E7, name: 形式, asks: 怎么证 }
+  crossChecks:
+    - name: 数字证书字段
+      mapping: subject+issuer=E1 · signature=E2 · policies=E3 · keyUsage/basicConstraints=E4 · validity=E5 · relyingParty=E6 · 证书本身=E7
+    - name: 法律行为成立/生效要件
+      mapping: 当事人=E1 · 意思表示=E2 · 标的=E4 · 行为能力/不违法=E3 · 形式=E7（效期与效力为本领域特有增补）
+  rejectedCandidates:
+    - { item: 撤销/变更, reason: 撤销本身是一次新的授权行为，须自足于 7 要素 }
+    - { item: 附加条件, reason: 属 E4 范围（事务 + 条件共同界定能力边界） }
+    - { item: 可转授性, reason: 属 E4；证书亦置于 basicConstraints }
+    - { item: 违约责任, reason: 属 L2-06 责任与救济法 }
+    - { item: 解释权归属, reason: 属 L2-04 程序法 / 宪法 P5 }
+  falsifiable: 只要能举出一个真实的授权失效，不属于这 7 要素中的任何一项，则要素划分不完备，全部网格作废
 
 clauses:
   - id: S1
     name: 主体分类
-    statement: >-
-      主体只有两类：原始主体（人）与派生主体（块）。AI 执行者不是主体，是工具。
-      派生主体的能力全部来自人授予；原始主体是人，其能力来自宪法（P1）。
-    covers: [A1]
+    statement: "主体只有两类：原始主体（人）与派生主体（块）。AI 执行者不是主体，是工具。派生主体的能力全部来自人授予。"
+    coversCells: [E1/Q1]
   - id: S2
-    name: 能力上限
-    statement: >-
-      块只能行使「被授予且已接受」的能力，且不得行使批准、否决、立法三类能力。
-      这三类只能由人行使（P4）。
-    covers: [A2, A5]
+    name: 能力上限与依据
+    statement: "块只能行使「被授予且已接受」的能力，且不得行使批准、否决、立法三类。授权的依据必须指向宪法条款或人的授予记录。"
+    coversCells: [E1/Q1, E3/Q1]
   - id: S3
-    name: 授权的成立要件
-    statement: >-
-      授权成立须同时具备：授予人有权、范围明确、期限明确、有记录。
-      缺一项即不成立；不成立的授权所支持的决定无效。
-    covers: [A3, A4]
+    name: 授予须明示且可追溯
+    statement: "授权不得由行为推定；默示授予须留下可追溯记录。无表示的授权不成立——「我记得他说过」不构成授权。"
+    coversCells: [E2/Q1, E2/Q5, E7/Q1, E7/Q5]
   - id: S4
     name: 委托的双向性
-    statement: >-
-      块间委托须「一方指定 + 受托方接受」同时成立；未接受即未成立，
-      不得据未成立的委托作出对外决定（否则违反 P7：后果无处归属）。
-    covers: [A6]
+    statement: "块间委托须「一方指定 + 受托方接受」同时成立；未接受即未成立，不得据未成立的委托作出对外决定（呼应 P7）。"
+    coversCells: [E1/Q4]
   - id: S5
-    name: 转委托
-    statement: 默认禁止。确需转委托时必须显式、最多一层、且链条可追溯至原始主体；链条断裂即整条授权失效。
-    covers: [A8]
+    name: 转委托有界
+    statement: "默认禁止转委托；确需时须显式、最多一层、且链条可追溯至原始主体；链条断裂即整条授权失效。"
+    coversCells: [E2/Q7, E4/Q7]
   - id: S6
-    name: 撤销的效力
-    statement: >-
-      撤销即时生效、不溯及既往；已作出的决定继续有效，
-      除非该决定本身违法或超出当时授权范围。
-    covers: [A9]
+    name: 撤销
+    statement: "撤销即时生效、不溯及既往，除非该决定本身违法；撤销本身是一次新的授予行为，须满足本法的全部要件。"
+    coversCells: [E2/Q4, E2/Q6, E5/Q6]
   - id: S7
     name: 代理标识
-    statement: >-
-      AI 代行的一切产出必须标明代行；人签署的批准必须可归属到具体的人（不是角色、不是「系统」）。
-    covers: [A10]
+    statement: "AI 代行的一切产出必须标明代行；以块名义对外作出的承诺，必须可归属到具体的人（不是角色、不是「系统」）。"
+    coversCells: [E1/Q5, E6/Q5]
   - id: S8
     name: 实质利益冲突
-    statement: >-
-      名义主体不同但利益主体同一（同一所有者、同一执行者）时，视为自签风险；
-      该情形下的对外决定必须由利益之外的第三方复核方可成立（落实 P2）。
-    covers: [A11]
+    statement: "名义主体不同但利益主体同一（同一所有者、同一执行者）时，视为自签风险；该情形下的对外决定须由利益之外的第三方复核方可成立（落实 P2）。"
+    coversCells: [E1/Q3]
   - id: S9
     name: 资格终止
-    statement: 块退役或授权人失能时，其授权自动失效；在途决定须显式转移给新主体，未转移即作废。
-    covers: [A12]
+    statement: "块退役或授权人失能时，其授权自动失效；在途决定须显式转移给新主体，未转移即作废。"
+    coversCells: [E1/Q4, E1/Q6]
+  - id: S10
+    name: 授权记录
+    statement: "授权记录须有唯一权威版本，且对受权方与第三方可达；多处记录冲突时，以权威版本为准，其余视为副本。"
+    coversCells: [E1/Q2, E1/Q3, E1/Q5, E3/Q2, E3/Q5, E5/Q2, E7/Q2, E7/Q3, E7/Q4]
+  - id: S11
+    name: 有效期
+    statement: "授权必须写明期限；未写期限的授权自作出之日起一年后失效，须显式续期。"
+    coversCells: [E5/Q1, E5/Q4, E5/Q5, E5/Q7, E6/Q4]
+  - id: S12
+    name: 效力与范围
+    statement: "授权须同时写明：管哪些事务、在什么条件下、对內还是对外。对外效力的决定适用 P2/P4（不得自签、不得由 AI 批准）。"
+    coversCells: [E4/Q1, E4/Q2, E4/Q3, E4/Q5, E6/Q1]
 
-relationToHigherLaw:
-  - { clause: S2, basis: "P4 代行者边界" }
-  - { clause: S4, basis: "P7 后果归属" }
-  - { clause: S8, basis: "P2 禁止自签" }
+grid:
+  size: 49
+  baseline: { covered: 34, pending: 4, na: 11 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: S1 }
+    - { elem: E1, q: Q2, status: covered, clause: S10 }
+    - { elem: E1, q: Q3, status: covered, clauses: [S10, S8] }  # 记录唯一 + 实质利益冲突
+    - { elem: E1, q: Q4, status: covered, clause: S9 }
+    - { elem: E1, q: Q5, status: covered, clause: S10 }
+    - { elem: E1, q: Q6, status: covered, clause: S9 }
+    - { elem: E1, q: Q7, status: n/a, reason: "主体数量不应设上限：多了说明该分层，而非该限制" }
+    - { elem: E2, q: Q1, status: covered, clauses: [S3, S4] }   # 授予须明示 + 受托方须接受
+    - { elem: E2, q: Q2, status: n/a, reason: "授予是一次事件，无「可达」语义；其记录的可达见 E1/Q2、E7/Q2" }
+    - { elem: E2, q: Q3, status: covered, clause: S10 }
+    - { elem: E2, q: Q4, status: covered, clause: S6 }
+    - { elem: E2, q: Q5, status: covered, clause: S3 }
+    - { elem: E2, q: Q6, status: covered, clause: S6 }
+    - { elem: E2, q: Q7, status: covered, clause: S5 }
+    - { elem: E3, q: Q1, status: covered, clause: S2 }
+    - { elem: E3, q: Q2, status: covered, clause: S10 }
+    - { elem: E3, q: Q3, status: n/a, reason: "一条授权只有一个依据；多依据并存时按宪法 P5 位阶裁定，非本要素的「唯一」问题" }
+    - { elem: E3, q: Q4, status: pending, owner: wenjie, due: "2027-03-31", gap: "依据所指条款被废止/修改时，依赖它的授权是否自动失效——传播机制未定义" }
+    - { elem: E3, q: Q5, status: covered, clause: S10 }
+    - { elem: E3, q: Q6, status: n/a, reason: "依据不可「撤销」，只能通过修宪或修法改变" }
+    - { elem: E3, q: Q7, status: n/a, reason: "依据不设数量上限" }
+    - { elem: E4, q: Q1, status: covered, clause: S12 }
+    - { elem: E4, q: Q2, status: covered, clause: S12 }
+    - { elem: E4, q: Q3, status: covered, clause: S12 }
+    - { elem: E4, q: Q4, status: pending, owner: wenjie, due: "2027-03-31", gap: "范围随事务演化，何时需要重新确认——过期机制未定义" }
+    - { elem: E4, q: Q5, status: covered, clause: S12 }
+    - { elem: E4, q: Q6, status: n/a, reason: "范围的「可逆」等于撤销授权，已由 E2/Q6 承担" }
+    - { elem: E4, q: Q7, status: covered, clause: S5 }
+    - { elem: E5, q: Q1, status: covered, clause: S11 }
+    - { elem: E5, q: Q2, status: covered, clause: S10 }
+    - { elem: E5, q: Q3, status: n/a, reason: "同一授权只有一个效期；多效期须拆成多个授权" }
+    - { elem: E5, q: Q4, status: covered, clause: S11 }
+    - { elem: E5, q: Q5, status: covered, clause: S11 }
+    - { elem: E5, q: Q6, status: covered, clause: S6 }
+    - { elem: E5, q: Q7, status: covered, clause: S11 }
+    - { elem: E6, q: Q1, status: covered, clause: S12 }
+    - { elem: E6, q: Q2, status: n/a, reason: "效力是「对谁有约束」，不涉及记录可达性" }
+    - { elem: E6, q: Q3, status: pending, owner: wenjie, due: "2027-03-31", gap: "同一块对外发言的唯一性未定义：谁能代表块对外承诺" }
+    - { elem: E6, q: Q4, status: covered, clause: S11 }
+    - { elem: E6, q: Q5, status: covered, clause: S7 }
+    - { elem: E6, q: Q6, status: pending, owner: wenjie, due: "2027-03-31", gap: "对外承诺的撤回机制未定义：已发布的兼容承诺能否收回、如何收回" }
+    - { elem: E6, q: Q7, status: n/a, reason: "对外效力不设数量上限" }
+    - { elem: E7, q: Q1, status: covered, clause: S3 }
+    - { elem: E7, q: Q2, status: covered, clause: S10 }
+    - { elem: E7, q: Q3, status: covered, clause: S10 }
+    - { elem: E7, q: Q4, status: covered, clause: S10 }
+    - { elem: E7, q: Q5, status: covered, clause: S3 }
+    - { elem: E7, q: Q6, status: n/a, reason: "记录的形成不适用「可逆」：错记应追加更正记录，而非擦除" }
+    - { elem: E7, q: Q7, status: n/a, reason: "记录不设数量上限：删记录比留记录更危险" }
 
 openQuestions:
-  - id: Q1
-    question: 块的能力应「声明式」（块清单里写明）还是「契约推导式」（从契约自动推出）？
-    tension: 声明式可判但会漂移；推导式一致但要求契约完备。
-  - id: Q2
-    question: 转委托是否一律允许一层，还是必须逐个批准？
-    tension: 允许一层省事但增加追溯成本；逐个批准安全但会阻塞。
-  - id: Q3
-    question: 「实质利益冲突」的判定标准取哪一条——同一 owner、同一执行者、还是同一出资方？
-    tension: 取同一 owner 最严但会误伤合作；取同一执行者只防 AI，防不住人。
+  - { id: Q1, question: 块的能力应声明式还是契约推导式, tension: 声明可判但会漂移；推导一致但要求契约完备 }
+  - { id: Q2, question: 转委托允许一层还是逐个批准, tension: 允许省事但增加追溯成本；逐个安全但会阻塞 }
+  - { id: Q3, question: 实质利益冲突判定取同一 owner / 同一执行者 / 同一出资方, tension: owner 最严会误伤；执行者只防 AI }
 
-falsifiable:
-  - 若出现一种真实的主体/授权失效，不属 A1–A12 任何一类 → 枚举不完备
-  - 若 S8 在实践中从未触发 → 说明我把自签风险估高了
-  - 若 S5 与 S2 在实际判定中总是并用 → 说明该合并
-
-status_note: >-
-  提案不等于法律。须由所有者裁定后，方可写入 corpus/statutes/ 并挂靠宪法。
+status_note: 提案不等于法律。须由所有者裁定后方可挂靠宪法生效。
