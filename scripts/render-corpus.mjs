@@ -7,18 +7,12 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse as parseYaml } from "/Users/zuowenjie/Projects/chatobuild-release/scripts/lib/yaml-lite.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "docs", "CORPUS.md");
 const CHECK = process.argv.includes("--check");
 
-let parse;
-try {
-  ({ parse } = await import("./lib/yaml-lite.mjs"));
-} catch {
-  parse = parseYaml;
-}
+import { parse } from "./lib/yaml-lite.mjs";
 
 const corpus = parse(readFileSync(join(ROOT, "corpus/index.yaml"), "utf8"));
 const MARK = { present: "✅ 已有", partial: "⚠️ 部分", missing: "❌ 空白", unanchored: "⚠️ 未挂靠" };

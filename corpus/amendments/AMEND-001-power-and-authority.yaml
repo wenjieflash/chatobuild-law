@@ -2,7 +2,7 @@ apiVersion: chatobuild-law/v1
 kind: AmendmentProposal
 id: AMEND-001
 title: 宪法增加「权力与授权」章
-status: proposed          # 提案不等于法律；须按 constitution#amendment 程序由所有者批准
+status: ratified          # 2026-12-13 由所有者批准（选项 A：P1–P7 整体入宪）
 proposer: lead（AI 执行者）
 target: constitution.v1.yaml → 新增 L1-P3「权力与授权」
 
@@ -21,6 +21,17 @@ whyArticlesInsufficient: >-
 affectedStatutes:
   - { id: release.open-source#OS0, action: 上移为宪法条款，法条改为引用 }
   - { id: release.bootstrap#BOOT-2, action: 上移为宪法条款，法条改为引用 }
+
+ratification:
+  decidedBy: wenjie（所有者）
+  at: "2026-12-13"
+  decision: 批准 P1–P7 整体入宪（而非仅 P1–P4，也未走「等实际冲突再补」）
+  basis: >-
+    P5/P6/P7 各有一条真实案例：map.rules 与 A1 的潜在冲突（双重权威）、
+    外部复核结论分歧时的取舍依据（终局）、宪法 v0.3.0 在 GATE-PIN 缺陷下被打 tag（有权无责）。
+  changesToProposal: >-
+    在原提案 P1–P4 基础上增补 P5 法源位阶、P6 决定可复核、P7 后果归属；
+    并明确 P2 与 A3 的分工（工序分离 vs 主体分离），二者不可互相替代。
 
 proposedArticles:
   - id: P1

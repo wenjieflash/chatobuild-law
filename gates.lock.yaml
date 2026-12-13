@@ -9,4 +9,4 @@ entries:
   - { path: scripts/lib/law-version.mjs, sha256: 169572fedc105de743f40b03616c85e7f2416d82516ce9a82bdc48399a65cac6 }
   - { path: scripts/lib/yaml-lite.mjs, sha256: 0df1b50e5f1f37c231b9cf0fa4209df72328b2b36e04a55832a6dd5a15c5c7c2 }
   - { path: scripts/make-gates-lock.mjs, sha256: 71f89f9d88263ed1930cbe61add0a9578603bdb3bfa9f2becc32871bba9b1fcc }
-  - { path: scripts/render-corpus.mjs, sha256: 39021a5940b01914536a5b47ff7ce09b51372ad94b2f962df4f212e903a119cc }
+  - { path: scripts/render-corpus.mjs, sha256: 59fcf2eb957612885ac913092adad780fe3ff7ed319d9535f075a5d8fafc9db4 }

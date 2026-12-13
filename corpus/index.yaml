@@ -25,7 +25,7 @@ layers:
     parts:
       - { id: L1-P1, name: 目的与适用范围, status: present, source: "constitution.v1.yaml#purpose" }
       - { id: L1-P2, name: 不变量 A1–A7 + 检验律 C1, status: present, source: "constitution.v1.yaml#articles,metaCheck" }
-      - { id: L1-P3, name: 权力与授权, status: missing, why: "谁有权立法/判定/发布/否决；现散落于 OS0 与 BOOT-2，属分层错误", proposal: amendments/AMEND-001-power-and-authority.yaml }
+      - { id: L1-P3, name: 权力与授权（P1–P7）, status: present, source: "constitution.v1.yaml#powerAndAuthority", note: "2026-12-13 由 AMEND-001 批准入宪" }
       - { id: L1-P4, name: 修宪程序, status: present, source: "constitution.v1.yaml#amendment" }
 
   - id: L2
@@ -49,7 +49,7 @@ layers:
       - { id: L3-04, name: 生成与产物形态, block: chatobuild-engine, status: missing, why: "engine 尚未成块" }
 
 summary:
-  L1: { present: 3, missing: 1 }
+  L1: { present: 4, missing: 0 }
   L2: { present: 1, partial: 3, missing: 2 }
   L3: { unanchored: 2, missing: 2 }
-  verdict: 六部基本法中三部空白、三部部分、一部完整；宪法缺「权力与授权」章
+  verdict: 宪法四部齐全（含权力与授权）；六部基本法中两部空白、三部部分、一部完整
