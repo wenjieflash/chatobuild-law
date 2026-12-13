@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chatobuild.dev/schema/block-manifest.v1.json",
+  "title": "Chatobuild Block Manifest v1",
+  "description": "所有积木块共用的清单格式。一个块必须声明：它是谁、治理谁、独立怎么跑、能被谁消费、何时可开源。",
+  "type": "object",
+  "required": ["apiVersion", "kind", "id", "version", "layer", "scope", "owner", "license", "maturity", "openSourceStatus", "provides", "requires", "standalone"],
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": { "const": "chatobuild/block/v1" },
+    "kind": { "const": "Block" },
+    "id": { "type": "string", "pattern": "^chatobuild-[a-z0-9-]+$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "layer": { "type": "string", "description": "L1-法规 / L2A-形态 / L2B-生命周期 / L2C-领域规则 / L3-能力" },
+    "scope": { "type": "string", "description": "适用范围：any-project 表示不绑定单个项目" },
+    "owner": { "type": "string" },
+    "license": { "type": "string" },
+    "maturity": { "type": "string", "enum": ["L0-runnable-locally", "L1-independently-installable", "L2-host-adapter-ready", "L3-external-users"] },
+    "openSourceStatus": { "type": "string", "enum": ["not-yet", "ready", "published"] },
+    "provides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "contract", "kind"],
+        "properties": {
+          "id": { "type": "string" },
+          "contract": { "type": "string", "description": "契约文件路径：本块对外承诺的格式" },
+          "kind": { "type": "string", "enum": ["law", "schema", "protocol", "cli", "profile"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "requires": {
+      "type": "array",
+      "description": "依赖的其它块。硬约束：必须单向，不得成环；法规层必须为空。",
+      "items": { "type": "string" }
+    },
+    "hostAdapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "properties": {
+          "id": { "type": "string", "description": "宿主 id；dsh 为首先支持的宿主" },
+          "path": { "type": "string" },
+          "status": { "type": "string", "enum": ["planned", "alpha", "stable"] }
+        }
+      }
+    },
+    "standalone": {
+      "type": "object",
+      "required": ["entry", "note"],
+      "description": "独立运行入口：不装任何其他块也能跑",
+      "properties": {
+        "entry": { "type": "string" },
+        "commands": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string" }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "properties": {
+        "direction": { "type": "string", "enum": ["outbound-only", "inbound-only", "bidirectional"] },
+        "consumes": { "type": "array", "items": { "type": "string" } },
+        "consumedBy": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

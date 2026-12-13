@@ -1,0 +1,38 @@
+apiVersion: chatobuild/block/v1
+kind: Block
+id: chatobuild-constitution
+version: 0.1.0
+layer: L1-法规
+scope: any-project
+owner: wenjie
+license: Apache-2.0
+maturity: L0-runnable-locally
+openSourceStatus: not-yet
+purpose: >-
+  vibe coding 的宪法：7 条必要条件 + 1 条检验律 + 修宪程序。
+  它治理「人 + AI 协作做软件」这件事本身，因此治理对象包含所有块（含 converge、map、engine）。
+provides:
+  - id: constitution.v1
+    contract: constitution.v1.yaml
+    kind: law
+  - id: block-manifest.v1
+    contract: schema/block-manifest.schema.json
+    kind: schema
+    note: 所有块共用的清单格式；放这里是因为「一个块必须声明什么」本身就是法律
+  - id: statute-manifest.v1
+    contract: schema/statute.schema.json
+    kind: schema
+requires: []
+  # 宪法不依赖任何块。这是硬约束：法律不能依赖被治对象的实现。
+hostAdapters:
+  - { id: dsh, path: skill/SKILL.md, status: planned }
+  - { id: cli, path: bin/cons-law.mjs, status: planned }
+  - { id: ci, path: adapters/ci, status: planned }
+standalone:
+  entry: bin/cons-law.mjs
+  commands: [check, cite, verify]
+  note: 不需要任何其他块即可运行；对任意项目目录做只读审查。
+integration:
+  direction: outbound-only
+  consumes: []
+  consumedBy: [converge, map, handoff, engine]
