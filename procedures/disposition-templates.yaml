@@ -1,0 +1,68 @@
+# 处置模板库（disposition templates）
+#
+# 为什么需要：每次遇到违规都现编格式，是"治理慢"的最主要原因。
+# 本文件把已知情形固化成模板：选形状，不重新设计。
+#
+# 使用方式：遇到问题时先找模板；找不到就先新增一个模板（而不是随手写一份登记）。
+# 每个模板必须声明：适用情形 / 必填字段 / 期限要求 / 存续期禁令 / 关闭条件。
+apiVersion: chatobuild/disposition-templates/v1
+kind: DispositionTemplates
+version: 1
+
+templates:
+  - id: DT-EXCEPTION
+    name: 权威真空例外
+    when: 某 scope 内没有 current（老版已作废、新版未冻结）
+    requiredFields: [scope, kindOfVacuum, since, effectiveBasis, basisKind, owner, expiresAt, exitPlan, exitCriteria, forbiddenWhileOpen]
+    deadline: 必须有 expiresAt，且不得超过 12 个月
+    forbiddenWhileOpen:
+      - 不得以未冻结版本为名义声称已冻结
+      - 不得在其上继续叠加新提案
+    closedWhen: 该 scope 出现唯一 current
+    instanceExample: engine/authority-exception.yaml
+    checker: chatobuild-map/scripts/check-artifacts.mjs（unique.001b / 001c）
+
+  - id: DT-PARKED
+    name: 搁置未接线产物
+    when: 已完成、有测试、但没有任何引用（做完未接线）
+    requiredFields: [file, block, lastCommit, commits, status, wave]
+    deadline: 无（搁置是合法终态之一，但必须写明搁置理由）
+    forbiddenWhileOpen:
+      - 不得被当作已可用能力对外宣称
+    closedWhen: 接线后 status 改为 wire，或有替代者后改为 archive
+    instanceExample: engine/compiler/dispositions.yaml
+    checker: engine/compiler/check_dispositions.py
+
+  - id: DT-DISPLACEMENT
+    name: 职责寄居登记
+    when: 某职责的合法归宿未建成，暂时寄居在别的块
+    requiredFields: [item, currentHome, rightfulOwner, reason, contract, contractNote, selfOnlyGates, gateNote, owner, due, exitPlan]
+    deadline: 必须有 due
+    forbiddenWhileOpen:
+      - 寄居物的门禁不得外溢为通用判定
+      - 不得为寄居物补契约（补契约等于把它变成能力）
+    closedWhen: 迁移到 rightfulOwner 后标 closed
+    instanceExample: chatobuild-map/spec/model.json 的 displacements
+    checker: chatobuild-map/scripts/check.mjs（H1 / H2）
+
+  - id: DT-UNVERIFIED
+    name: 未验证
+    when: 有内容但无法判定（缺判据、缺环境、缺人复核）
+    requiredFields: [scope, reason, whoWillVerify, byWhen]
+    deadline: 必须有 byWhen
+    forbiddenWhileOpen:
+      - 不得作为"已通过"的依据
+    closedWhen: 完成验证，状态改为 current 或 superseded
+    instanceExample: engine 的 193 份机械登记文档（status: unverified）
+    checker: chatobuild-map/scripts/check-docs.mjs
+
+rules:
+  - id: DT-R1
+    statement: 任何处置必须套用一个模板；没有合适模板时先新增模板，再处置。
+    why: 否则每次处置都会引入一种新格式，登记体系必然腐化成散文。
+  - id: DT-R2
+    statement: 有期限的模板（EXCEPTION / DISPLACEMENT / UNVERIFIED）过期未续，判定器必须报错。
+    why: 无期限的例外会永久滞留。
+  - id: DT-R3
+    statement: 模板只能新增，不能改写已有模板的必填字段；要改则新增版本（DT-X-v2）。
+    why: 改写会让历史实例突然不合规。

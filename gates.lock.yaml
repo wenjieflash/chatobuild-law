@@ -5,6 +5,7 @@ note: 门脚本的 sha256 清单。改动任何门后运行 npm run gates:lock �
 entries:
   - { path: scripts/check-block.mjs, sha256: 0cdb808eb976a3cc9eba9bb7713e0850b5118096867962aa355b8a1ef867b1e8 }
   - { path: scripts/check-decomposition.mjs, sha256: 701c733162af5e4a0bdeebcf814692d42954a04480b808268971085dd7ad1012 }
+  - { path: scripts/check-disposition-templates.mjs, sha256: 02338e44e1b398a629073b6c007b944818f8877f98ea00c5f9a478363398098e }
   - { path: scripts/check-gates.mjs, sha256: 6aa7ea5150e799b1349beca85492a7f939f37bc81c186b33ef8013109796ecb8 }
   - { path: scripts/check-grid.mjs, sha256: 1bae8467582e50c8bd0f550178307a89b4aea084e9cd6724220edcd95a4054f6 }
   - { path: scripts/check-local-paths.mjs, sha256: e4a14be3c383ba2817bd9d86bddab25325a563aeea91a3576e9c8aad687eb4d7 }
