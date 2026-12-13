@@ -1,14 +1,19 @@
 apiVersion: chatobuild/block/v1
 kind: Block
 id: chatobuild-constitution
-version: 0.1.1
+version: 0.2.0
 layer: L1-法规
 scope: any-project
 owner: wenjie
 license: MIT
 maturity: L1-independently-installable
 openSourceStatus: not-yet
+depsPolicy: zero-dependency（无第三方依赖，无供应链面）
+eol: []                   # A5：显式声明无废弃版本
+contractBudget: 10         # A1：对外契约数量预算
 environment:              # A2：已验证 / 未验证必须同时声明，不假装跨平台
+  lastVerified: "2026-12-13"
+  validDays: 180
   verified: ["macOS 26 (darwin) · Node 25.9.0"]
   unverified: ["Linux", "Windows", "Node < 22", "任何非本机 shell 环境"]
 purpose: >-

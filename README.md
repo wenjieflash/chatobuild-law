@@ -9,8 +9,7 @@ vibe coding 的宪法，做成一个可安装的块：**7 条必要条件 + 1 �
 
 ```bash
 git clone <this-repo> && cd chatobuild-constitution
-npm run check      # 块自检：清单一致性 + 分解律（14 项）
-npm run oss        # 开源就绪门：7 条宪法条件逐条判定
+npm run check      # 块自检：清单一致性 + 分解律 + 门锁（共 16 项）
 ```
 
 不需要安装任何依赖（零外部依赖，Node ≥ 22）。
@@ -39,8 +38,14 @@ npm run oss        # 开源就绪门：7 条宪法条件逐条判定
 ## 环境与兼容
 
 - 已验证：macOS 26 · Node 25.9.0
-- 未验证：Linux / Windows / Node < 22
+- 未验证：Linux / Windows / Node < 22 / 任何非本机 shell 环境
 - 版本 0.x：**未承诺兼容**
+
+## 卸载
+
+```bash
+rm -rf node_modules dist
+```
 
 ## 许可
 
