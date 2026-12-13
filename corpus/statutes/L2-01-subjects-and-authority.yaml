@@ -4,10 +4,10 @@ id: L2-01
 title: 主体与授权法
 layer: L2
 relations: [R1, R4]
-status: proposed
+status: accepted
 proposer: lead（AI 执行者）
 dependsOn: [P1, P2, P3, P4, P6, P7]
-revision: 3
+revision: 4
 note: >-
   第一版用「枚举失效方式」写成，被判定为枚举而非演绎，作废重写。
   本版走网格：7 个构成要素 × 7 个违反性提问 = 49 格，每格必须处置。
@@ -114,9 +114,54 @@ clauses:
     statement: "授权须同时写明：管哪些事务、在什么条件下、对內还是对外。对外效力的决定适用 P2/P4（不得自签、不得由 AI 批准）。"
     coversCells: [E4/Q1, E4/Q2, E4/Q3, E4/Q5, E6/Q1]
 
+  - id: S13
+    name: 依据失效的传播
+    statement: >-
+      依据须写为可解析引用（法条 id#条款 id）。依据被废止或修改时，依赖它的授权自动失效，
+      无需另行撤销——派生规范没有独立生命。失效不溯及既往：已作出的决定继续有效，
+      除非当时已越权。行使授权前须校验依据仍现行；依赖关系按 P5 位阶传递计算。
+    coversCells: [E3/Q4]
+    derivation: >-
+      授权是派生规范，效力来自依据；依据消失即无立足点。
+      但「法律上失效」不等于「事实上停用」——故须在行使时校验（claim-time check），
+      而非定期重验：授权行使是离散事件，定期重验抓不住两次重验之间的滥用。
+  - id: S14
+    name: 范围的重确认
+    statement: >-
+      下列任一发生时须重新确认范围：① 能力清单变更 ② 依据变更 ③ 被作用对象类别变更。
+      此外每 12 个月至少重确认一次（兜底期）。未重确认期间，若块行使了超出原范围的权力，
+      该决定无效并须报告。
+    coversCells: [E4/Q4]
+    derivation: >-
+      范围过期的本质不是时间，而是语义漂移（新类别出现、旧类别消失、边界移动）。
+      故触发点应是变化本身，时间只作兜底。
+      末句是全条的牙齿：罚的是实际越界，不是流程仪式。
+  - id: S15
+    name: 对外发言的唯一性
+    statement: >-
+      每个已发布的块必须指定唯一的对外发言主体，且必须是人；其余人可作代理但须显式、可撤销。
+      块自动产生的对外声明（清单、tag、发布记录）必须可归属到该发言人。
+      发言人缺位时对外发言暂停，直至指定新发言人。
+    coversCells: [E6/Q3]
+    derivation: >-
+      块是派生主体，不能自己说话；对外发言产生对外效力，按 P4/P2 只能由人持有。
+      若多人可代表块，承诺会互相冲突——冲突的承诺对第三方是灾难（后果无处归属）。
+      只在 published 时强制：否则每个实验块都要指派人，违反 A4 注意力预算。
+  - id: S16
+    name: 承诺的撤回
+    statement: >-
+      对外承诺只能通过显式撤回声明终止。撤回声明须含四要素：被撤回内容（引用版本/条目）、
+      原因、替代方案或用户应做什么、生效日期，由发言人签署。
+      沉默或停止维护不构成撤回——视为承诺继续有效，直至显式 EOL。
+    coversCells: [E6/Q6]
+    derivation: >-
+      承诺一旦被第三方依赖，不能单方面消失（P7 + A5）；但错误承诺也必须能摆脱。
+      故问题不是「能否收回」，而是「收回的形式要件」。
+      末句把「失联」与「撤回」分开：静默消失不是自然状态，是违约。
+
 grid:
   size: 49
-  baseline: { covered: 34, pending: 4, na: 11 }
+  baseline: { covered: 38, pending: 0, na: 11 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: S1 }
     - { elem: E1, q: Q2, status: covered, clause: S10 }
@@ -135,14 +180,14 @@ grid:
     - { elem: E3, q: Q1, status: covered, clause: S2 }
     - { elem: E3, q: Q2, status: covered, clause: S10 }
     - { elem: E3, q: Q3, status: n/a, reason: "一条授权只有一个依据；多依据并存时按宪法 P5 位阶裁定，非本要素的「唯一」问题" }
-    - { elem: E3, q: Q4, status: pending, owner: wenjie, due: "2027-03-31", gap: "依据所指条款被废止/修改时，依赖它的授权是否自动失效——传播机制未定义" }
+    - { elem: E3, q: Q4, status: covered, clause: S13 }
     - { elem: E3, q: Q5, status: covered, clause: S10 }
     - { elem: E3, q: Q6, status: n/a, reason: "依据不可「撤销」，只能通过修宪或修法改变" }
     - { elem: E3, q: Q7, status: n/a, reason: "依据不设数量上限" }
     - { elem: E4, q: Q1, status: covered, clause: S12 }
     - { elem: E4, q: Q2, status: covered, clause: S12 }
     - { elem: E4, q: Q3, status: covered, clause: S12 }
-    - { elem: E4, q: Q4, status: pending, owner: wenjie, due: "2027-03-31", gap: "范围随事务演化，何时需要重新确认——过期机制未定义" }
+    - { elem: E4, q: Q4, status: covered, clause: S14 }
     - { elem: E4, q: Q5, status: covered, clause: S12 }
     - { elem: E4, q: Q6, status: n/a, reason: "范围的「可逆」等于撤销授权，已由 E2/Q6 承担" }
     - { elem: E4, q: Q7, status: covered, clause: S5 }
@@ -155,10 +200,10 @@ grid:
     - { elem: E5, q: Q7, status: covered, clause: S11 }
     - { elem: E6, q: Q1, status: covered, clause: S12 }
     - { elem: E6, q: Q2, status: n/a, reason: "效力是「对谁有约束」，不涉及记录可达性" }
-    - { elem: E6, q: Q3, status: pending, owner: wenjie, due: "2027-03-31", gap: "同一块对外发言的唯一性未定义：谁能代表块对外承诺" }
+    - { elem: E6, q: Q3, status: covered, clause: S15 }
     - { elem: E6, q: Q4, status: covered, clause: S11 }
     - { elem: E6, q: Q5, status: covered, clause: S7 }
-    - { elem: E6, q: Q6, status: pending, owner: wenjie, due: "2027-03-31", gap: "对外承诺的撤回机制未定义：已发布的兼容承诺能否收回、如何收回" }
+    - { elem: E6, q: Q6, status: covered, clause: S16 }
     - { elem: E6, q: Q7, status: n/a, reason: "对外效力不设数量上限" }
     - { elem: E7, q: Q1, status: covered, clause: S3 }
     - { elem: E7, q: Q2, status: covered, clause: S10 }
@@ -173,4 +218,6 @@ openQuestions:
   - { id: Q2, question: 转委托允许一层还是逐个批准, tension: 允许省事但增加追溯成本；逐个安全但会阻塞 }
   - { id: Q3, question: 实质利益冲突判定取同一 owner / 同一执行者 / 同一出资方, tension: owner 最严会误伤；执行者只防 AI }
 
-status_note: 提案不等于法律。须由所有者裁定后方可挂靠宪法生效。
+status_note: >-
+  2026-12-13 所有者裁定通过（四项默认：传播自动 / 兜底 12 个月 / 仅 published 强制发言人 / 静默不构撤回）。
+  49 格 pending 归零，状态 accepted。

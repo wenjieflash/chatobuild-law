@@ -8,6 +8,7 @@ owner: wenjie
 license: MIT
 maturity: L1-independently-installable
 openSourceStatus: published  # 2026-12-13 经外部复核（两步）后由所有者批准
+spokesperson: wenjie        # S15：已发布块的唯一对外发言主体（必须是人）
 capabilities: []           # 法规块不持权限能力（不判定、不发布）
 authorizations: []         # 故无授权记录
 depsPolicy: zero-dependency（无第三方依赖，无供应链面）

@@ -40,7 +40,7 @@
 
 | 部 | 名称 | 关系 | 状态 | 现有条款 |
 |---|---|---|---|---|
-| `L2-01` | 主体与授权法 | R1 R4 | 📝 已出草案 | corpus/statutes/L2-01-subjects-and-authority.yaml |
+| `L2-01` | 主体与授权法 | R1 R4 | ✅ 已有 | corpus/statutes/L2-01-subjects-and-authority.yaml |
 | `L2-02` | 契约法 | R2 | ⚠️ 部分 | pluginization.decomposition, release.open-source#OS1/OS9/OS10 |
 | `L2-03` | 交付法 | R3 | ✅ 已有 | release.open-source, release.channels, release.bootstrap, release.gates |
 | `L2-04` | 证据与程序法 | R6 | ⚠️ 部分 | release.gates#GATE-*, converge.work-item |
@@ -63,10 +63,10 @@
 | 层 | 已有 | 部分 | 空白 / 未挂靠 |
 |---|---|---|---|
 | L1 | 4 | 0 | 0 |
-| L2 | 1 | 3 | 1 |
+| L2 | 2 | 3 | 1 |
 | L3 | 0 | 0 | 4 |
 
-**判定**：宪法四部齐全；六部基本法一部完整、三部部分、一部已出草案待裁定、一部空白
+**判定**：宪法四部齐全；六部基本法两部完整、三部部分、一部空白（责任与救济法）
 
 ## 现在该做什么（按立法视角，不按维护视角）
 

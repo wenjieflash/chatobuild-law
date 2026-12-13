@@ -32,7 +32,7 @@ layers:
     name: 基本法
     governs: 块与块、人与块、块与外部之间的关系；与具体块无关
     parts:
-      - { id: L2-01, name: 主体与授权法, relations: [R1, R4], status: proposed, proposal: "corpus/statutes/L2-01-subjects-and-authority.yaml", note: "九条草案 S1–S9 + 12 种失效方式，待所有者裁定" }
+      - { id: L2-01, name: 主体与授权法, relations: [R1, R4], status: present, source: "corpus/statutes/L2-01-subjects-and-authority.yaml", note: "S1–S16 · 49 格 pending 归零 · 2026-12-13 所有者裁定通过" }
       - { id: L2-02, name: 契约法, relations: [R2], status: partial, existing: ["pluginization.decomposition", "release.open-source#OS1/OS9/OS10"] }
       - { id: L2-03, name: 交付法, relations: [R3], status: present, existing: ["release.open-source", "release.channels", "release.bootstrap", "release.gates"] }
       - { id: L2-04, name: 证据与程序法, relations: [R6], status: partial, existing: ["release.gates#GATE-*", "converge.work-item"] }
@@ -50,6 +50,6 @@ layers:
 
 summary:
   L1: { present: 4, missing: 0 }
-  L2: { present: 1, partial: 3, missing: 1, proposed: 1 }
+  L2: { present: 2, partial: 3, missing: 1 }
   L3: { unanchored: 2, missing: 2 }
-  verdict: 宪法四部齐全；六部基本法一部完整、三部部分、一部已出草案待裁定、一部空白
+  verdict: 宪法四部齐全；六部基本法两部完整、三部部分、一部空白（责任与救济法）
