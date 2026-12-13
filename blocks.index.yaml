@@ -11,7 +11,8 @@ blocks:
     status: exists
     mutual: { root: true, note: "根块：无前置可消耗；它定义块模型与分解律，其余块的互益性都相对它度量" }
   - id: chatobuild-converge
-    driver: verification
+    driver: "domain:converge"      # 需求治理域；块合规判定由 chatobuild-judge 提供，不重叠
+    driverNote: 原标 verification 与判定器重叠；按 D3 的新类型它属领域实例
     mutual:
       consumes:
         - { block: chatobuild-law, artifact: "corpus/statutes/L2-04-evidence-and-procedure.yaml", kind: 法条 }
@@ -24,7 +25,8 @@ blocks:
     path: "~/Projects/chatobuild-converge"
     status: exists
   - id: chatobuild-engine
-    driver: capability
+    driver: unresolved             # 待测绘：41 个顶层目录跨 6 类变更源，无法归入单一驱动
+    driverNote: 见 knownIssue KI-005；拆分方案待做
     mutual:
       consumes: [{ block: chatobuild-law, artifact: "PROJECT.yaml 块清单 schema", kind: schema }]
       improves: []
@@ -39,7 +41,7 @@ blocks:
       consumes:
         - { block: chatobuild-law, artifact: "statutes/decomposition.statute.yaml（D1–D7 块定义）", kind: 法条 }
         - { block: chatobuild-law, artifact: "schema/block-manifest.schema.json", kind: schema }
-        - { block: chatobuild-release, artifact: "scripts/check-oss.mjs 等 17 门", kind: 判定器 }
+        - { block: chatobuild-judge, artifact: "scripts/check-*.mjs（17 门）", kind: 判定器 }
       improves:
         - block: chatobuild-law
           artifact: blocks.index.yaml
@@ -64,6 +66,22 @@ blocks:
       weakReason: >-
         解决独立痛点（长会话结论可带证据交接），但不替换任何存量块的产物。
         按 D8，它不构成互益——立它时用的是「缺口最大」标准。
+  - id: chatobuild-judge
+    driver: verification
+    path: "~/Projects/chatobuild-judge"
+    status: local
+    splits: { from: chatobuild-release, basis: "判定与交付不总是一起变更（D2 反证见该块 PROJECT.yaml#splits）" }
+    mutual:
+      consumes:
+        - { block: chatobuild-law, artifact: "statutes/*.statute.yaml（OS/CH/S/V/RM/JD 等全部法条）", kind: 法条 }
+        - { block: chatobuild-law, artifact: "PROJECT.yaml 块清单 schema", kind: schema }
+      improves:
+        - block: chatobuild-release
+          artifact: scripts/check-*.mjs（17 门）
+          change: 从发布块移出，成为独立判定块
+          why: >-
+            移出后 release 只做交付，判定不再随发布工具变化；
+            也使「判定者」有了明确身份——此前无法回答「谁判的」，只能说「发布块判的」。
   - id: chatobuild-release
     driver: release
     path: "~/Projects/chatobuild-release"

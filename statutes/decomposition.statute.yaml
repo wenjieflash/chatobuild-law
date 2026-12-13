@@ -14,11 +14,14 @@ derivation: >-
 
 drivers:
   closedSet: true
-  note: 每个驱动名必须来自本表；新增驱动名等于修法条，需举证。
+  note: >-
+    每个驱动名必须来自本表；新增驱动名等于修法条，需举证。
+    本表登记的只是「横向类型」（变更从哪来）。业务域用 domain:<id> 表示，
+    是同一类型的不同实例，不扩展本表——否则每个业务域都要修法。
   items:
     - { id: law,          question: 我们的规范/价值观变了,   example: 修宪不必改任何实现 }
     - { id: verification, question: 判定方法论变了,          example: 换一种取证方式，产物不用重做 }
-    - { id: capability,   question: 目标技术栈/产物形态变了,  example: 换前端框架，门禁规则不变 }
+    - { id: platform,     question: 通用机制/技术栈变了,      example: 换运行时或编译器实现，业务域与判定规则不变 }
     - { id: inventory,    question: 项目集合/存量变了,        example: 加一个项目，不需要改门禁 }
     - { id: continuity,   question: 宿主/会话机制变了,        example: 换 harness，产物与门禁不动 }
     - { id: intent,       question: 人表达意图的方式变了,      example: 换 PRD 模板，生成器不动 }
@@ -34,7 +37,16 @@ rules:
     covers: [A7]
     testable: 两两比对时若找不到「一变另一不必变」的真实情形，则必须合并。
   - id: D3
-    statement: 驱动名是闭集；新增驱动名须举证「一个真实发生且现有 6 个都无法吸收的变化」。
+    statement: >-
+      驱动名是闭集。闭集由两类构成：
+      （a）**横向类型**——law / verification / platform / inventory / intent / continuity / release，
+           它们描述「变更从哪来」，与做什么业务无关；
+      （b）**领域实例**——domain:<id>，每个业务域一个实例（如 domain:map）。
+      新增横向类型须举证「一个真实发生且现有类型都无法吸收的变化」；
+      新增领域实例不需要举证，因为它不扩展类型集，只是同一类型的另一个实例。
+    domainNote: >-
+      为什么必须有领域这一类：没有它，「做某个业务」的变化无处可去，
+      只能塞进 capability，于是 capability 变成汇（engine 即此）。
     covers: [A7]
     testable: 闭集外出现 driver → 拒绝，除非同一提交附带举证记录。
   - id: D4
@@ -42,9 +54,19 @@ rules:
     covers: [A4]
     testable: 出现与此六类平级的"独立块" → 违规（应下沉为块内产物）。
   - id: D5
-    statement: 新增一块必须说明它替代或合并了什么；净增块数不得为正，直到块数低于驱动力数。
+    statement: >-
+      新增一块必须说明它替代或合并了什么；净增块数不得为正，直到块数低于驱动力数。
+      **拆分既有块不计入净增**：拆分不是新增，而是把混装的内容按变更源重排。
+      拆分须在块清单声明 splits: <原块 id>，并给出「它们总是一起变更吗」的反证（D2）。
     covers: [A7]
-    testable: 新增块且无 supersedes/merges 声明 → 拒绝。
+    testable: >-
+      新增块且无 supersedes/merges 声明 → 拒绝；
+      声明 splits 但缺 D2 反证（一段真实发生的「一变另一不必变」情形）→ 拒绝。
+    rationale: >-
+      D5 的本意是防止为小事造块，不是禁止拆开混装。
+      实测：engine 的 41 个顶层目录跨了 6 类变更源；若 D5 禁止拆分，
+      低聚合的结构会被永久锁死——那是把防滥用规则用成了防改进规则。
+
   - id: D6
     statement: 若两块连续两个发布周期总是同时变更，强制合并（分离判据的对称面）。
     covers: [A7]

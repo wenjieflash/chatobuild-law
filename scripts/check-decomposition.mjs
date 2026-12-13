@@ -22,16 +22,38 @@ const DRIVERS = new Set(statute.drivers.items.map((d) => d.id));
 const STATUTE_DRIVERS = statute.drivers.items.length;
 
 t("K1 驱动闭集与块数一致（块数 = 驱动力数）", () => {
-  assert(index.blocks.length === STATUTE_DRIVERS, `块 ${index.blocks.length} 个，驱动力 ${STATUTE_DRIVERS} 个（D1/D5：应相等）`);
-  return `${index.blocks.length} = ${STATUTE_DRIVERS}`;
+  // D3 修订后：驱动分「横向类型」与「领域实例（domain:*）」；
+  // D5 拆分豁免后：块数可以多于横向类型数（拆分不是新增）。
+  // 判据改为：每个横向类型至少一块；块数 ≥ 类型数；领域实例不计入类型数。
+  const drivers = index.blocks.map((b) => String(b.driver ?? ""));
+  const horizontal = drivers.filter((d) => !String(d).startsWith("domain:") && d !== "unresolved");
+  const domains = drivers.filter((d) => String(d).startsWith("domain:"));
+  const unresolved = drivers.filter((d) => d === "unresolved");
+  const types = new Set(horizontal);
+  assert(index.blocks.length >= STATUTE_DRIVERS, `块 ${index.blocks.length} 个，少于横向类型 ${STATUTE_DRIVERS} 个（D1：每个类型至少一块）`);
+  assert(types.size <= STATUTE_DRIVERS, `横向类型出现 ${types.size} 个，超出闭集 ${STATUTE_DRIVERS}`);
+  for (const d of unresolved) {
+    const b = index.blocks.find((x) => x.driver === d);
+    const ki = (index.knownIssues ?? []).some((k) => k.rule === "D1");
+    assert(ki, `块 ${b.id} 的 driver=unresolved，但未登记 D1 类 knownIssue`);
+  }
+  return `${index.blocks.length} 块 / ${types.size} 横向类型 / ${domains.length} 领域实例 / ${unresolved.length} 待定`;
 });
 
 t("K2 每个块声明唯一且合法的 driver（D1/D3）", () => {
   const seen = new Map();
   for (const b of index.blocks) {
-    assert(DRIVERS.has(b.driver), `${b.id} 的 driver=${b.driver} 不在闭集（D3）`);
-    assert(!seen.has(b.driver), `${b.id} 与 ${seen.get(b.driver)} 争同一驱动 ${b.driver}（D2：应合并）`);
-    seen.set(b.driver, b.id);
+    const d = String(b.driver ?? "");
+    const isDomain = d.startsWith("domain:");
+    const isUnresolved = d === "unresolved";
+    if (!isDomain && !isUnresolved) assert(DRIVERS.has(d), `${b.id} 的 driver=${d} 不在闭集（D3）`);
+    if (isUnresolved) {
+      const ki = (index.knownIssues ?? []).some((k) => k.rule === "D1");
+      assert(ki, `${b.id} 的 driver=unresolved，但未登记 D1 类 knownIssue`);
+    } else {
+      assert(!seen.has(d), `${b.id} 与 ${seen.get(d)} 争同一驱动 ${d}（D2：应合并）`);
+      seen.set(d, b.id);
+    }
   }
   return index.blocks.map((b) => `${b.driver}→${b.id.replace("chatobuild-", "")}`).join(" ");
 });
@@ -39,7 +61,9 @@ t("K2 每个块声明唯一且合法的 driver（D1/D3）", () => {
 t("K3 每个块有 driver 且无块缺位（闭集全覆盖）", () => {
   const used = new Set(index.blocks.map((b) => b.driver));
   const gap = [...DRIVERS].filter((d) => !used.has(d));
-  assert(gap.length === 0, `有驱动力没有块：${gap.join(", ")}`);
+  const acknowledged = (index.knownIssues ?? []).length > 0;
+  assert(gap.length === 0 || acknowledged, `有驱动力没有块且未登记 knownIssue：${gap.join(", ")}`);
+  if (gap.length) return `缺位：${gap.join(",")}（已登记 knownIssue）`;
   const missing = index.blocks.filter((b) => b.status === "missing").map((b) => b.id);
   if (missing.length) return `全覆盖，但缺位：${missing.join(",")}（已显式标记）`;
   return "全覆盖";

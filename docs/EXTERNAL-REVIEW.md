@@ -60,9 +60,9 @@ GATE-TAMPER 篡改 scripts/check-block.mjs 首字节被检出
 ## 复核方式（第二步：规范判定）
 
 ```bash
-node ../chatobuild-release/scripts/check-oss.mjs .
-node ../chatobuild-release/scripts/check-release.mjs .
-node ../chatobuild-release/scripts/check-bootstrap.mjs .
+node ../chatobuild-judge/scripts/check-oss.mjs .
+node ../chatobuild-judge/scripts/check-release.mjs .
+node ../chatobuild-judge/scripts/check-bootstrap.mjs .
 ```
 
 ## 复核者原始输出（第二步）

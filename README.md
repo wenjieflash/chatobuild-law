@@ -72,9 +72,9 @@ npm run audit
 
 # 2) 用已发布的规范判定本块（判定器在 release 块）
 git clone https://github.com/wenjieflash/chatobuild-release.git ../chatobuild-release
-node ../chatobuild-release/scripts/check-oss.mjs .
-node ../chatobuild-release/scripts/check-release.mjs .
-node ../chatobuild-release/scripts/check-bootstrap.mjs .
+node ../chatobuild-judge/scripts/check-oss.mjs .
+node ../chatobuild-judge/scripts/check-release.mjs .
+node ../chatobuild-judge/scripts/check-bootstrap.mjs .
 ```
 
 两步都绿，才算「外部复核通过」。按 BOOT-2，发布批准仍需人明确声明。

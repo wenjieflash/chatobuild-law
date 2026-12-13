@@ -179,5 +179,5 @@ unexecuted: []      # V5 的契约级兼容 diff 检查器已由 release 块实�
 
 status_note: >-
   已定稿：49 格中 covered 42 · pending 0 · n/a 7。
-  V5 的契约级 diff 检查器已实现（release/scripts/check-compat.mjs）：
+  V5 的契约级 diff 检查器已实现（chatobuild-judge/scripts/check-compat.mjs）：
   比较上一个 tag 与 HEAD 的 provides id / exports 键 / schema 顶层字段，有删除即要求宣告。
