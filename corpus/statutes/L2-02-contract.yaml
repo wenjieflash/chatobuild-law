@@ -3,6 +3,7 @@ kind: Statute
 id: L2-02
 title: 契约法
 layer: L2
+kindOfLaw: relational
 relations: [R2]
 status: accepted
 derivesFrom: [A1, A5, P5, P7]
@@ -86,7 +87,7 @@ rules:
     name: 形式
     statement: >-
       契约须是可归属的制品（契约文件 + 版本 + 可 diff）；一份契约只有一个权威版本；
-      变更以显式替代完成；记录不擦除。
+      变更以显式替代完成；记录通则见 L2-07。
       每个块须维护一份「契约索引」，列出全部对外承诺——
       以可见性代替数量上限：多到无法一览，就无法审计。
     coversCells: [E1/Q2, E1/Q5, E2/Q2, E2/Q6, E3/Q2, E4/Q2, E5/Q2, E6/Q2, E8/Q1, E8/Q2, E8/Q3, E8/Q4, E8/Q5]

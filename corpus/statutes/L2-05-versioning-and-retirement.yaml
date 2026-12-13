@@ -3,6 +3,7 @@ kind: Statute
 id: L2-05
 title: 版本与退役法
 layer: L2
+kindOfLaw: relational
 relations: [R5]
 status: accepted
 derivesFrom: [A5, P6, P7]
@@ -100,7 +101,7 @@ rules:
     coversCells: [E6/Q1, E6/Q2, E6/Q4, E6/Q5, E6/Q7]
   - id: V9
     name: 记录与可归属
-    statement: "每版必须有可归属的清单（含三指纹与逐文件 sha256），可被外部独立复算；清单一版一份，为权威版本。"
+    statement: "每版必须有可归属的清单（含三指纹与逐文件 sha256），可被外部独立复算（通则见 L2-07）；清单一版一份，为权威版本。"
     coversCells: [E1/Q2, E2/Q5, E7/Q1, E7/Q2, E7/Q3, E7/Q4, E7/Q5]
 
 grid:

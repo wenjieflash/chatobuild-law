@@ -3,6 +3,7 @@ kind: StatuteProposal
 id: L2-01
 title: 主体与授权法
 layer: L2
+kindOfLaw: relational
 relations: [R1, R4]
 status: accepted
 proposer: lead（AI 执行者）
@@ -103,7 +104,7 @@ clauses:
     coversCells: [E1/Q4, E1/Q6]
   - id: S10
     name: 授权记录
-    statement: "授权记录须有唯一权威版本，且对受权方与第三方可达；多处记录冲突时，以权威版本为准，其余视为副本。"
+    statement: "授权记录适用 L2-07 的通则（唯一权威版本、可达、副本标注、冲突以权威为准）。"
     coversCells: [E1/Q2, E1/Q3, E1/Q5, E3/Q2, E3/Q5, E5/Q2, E7/Q2, E7/Q3, E7/Q4]
   - id: S11
     name: 有效期

@@ -1,0 +1,131 @@
+apiVersion: chatobuild-law/v1
+kind: Statute
+id: L2-07
+title: 记录与留痕法
+layer: L2
+kindOfLaw: thematic
+relations: [R1, R2, R3, R5, R6]
+status: proposed
+derivesFrom: [A1, A5, P7]
+revision: 1
+note: >-
+  第一部「主题法」：它不针对某一种关系，而是横跨全部关系与领域。
+  立它的依据不是想象，是重复：建立本法的实测证据是——
+  「记录/留痕」主题在 8 部法条里出现 24 条，其中「记录不擦除」被逐字写了 4 遍。
+  同一规则被迫在每部重写一遍，说明它不属于任何单一关系。
+
+derivation:
+  method: 三路径交叉（功能性问句 / 记录管理通行标准 / 证伪）
+  object: 一次留痕（一条记录从产生到处置）
+  paths:
+    - { id: A, name: 功能性问句, note: '读者必须能回答：记了什么/谁记的/何时/有没有被改/以哪份为准/我怎么取/多久后没有' }
+    - { id: B, name: 通行标准, mapping: 'ISO 15489 记录管理四性（真实/完整/可靠/可用）+ 审计日志惯例（who-when-what-outcome + 防篡改 + 保留期 + 访问控制）' }
+    - { id: C, name: 证伪, result: '「发现机制」不计入（属 L2-04）；「通知」不计入（属 L2-05）；「存储介质」归属可读取' }
+  elements:
+    - { id: E1, name: 记录对象, asks: "记什么：覆盖哪些事件与事实" }
+    - { id: E2, name: 归属, asks: "这条记录是谁做的、关于谁" }
+    - { id: E3, name: 时序, asks: "何时发生、先后可判" }
+    - { id: E4, name: 完整性, asks: "是否被篡改、如何校验" }
+    - { id: E5, name: 唯一性, asks: "同一事是否有唯一权威记录" }
+    - { id: E6, name: 可读取, asks: "谁能看、如何取、能否复算" }
+    - { id: E7, name: 处置, asks: "保留多久、写错了怎么办" }
+  crossReferences:
+    - { element: 记录的发现, to: 'L2-04 JD8', reason: 属判据覆盖，不属记录本身 }
+    - { element: 对外通知, to: 'L2-05 V8', reason: 通知是主动告知，记录是被动可查 }
+    - { element: 责任与救济, to: 'L2-06', reason: 本法只管留痕，不管后果 }
+  falsifiable: 只要能举出一个真实的留痕情形，不落在这 7 要素任何一项上，则轴不完备
+
+rules:
+  - id: RC1
+    name: 记录对象
+    statement: "每条记录须覆盖「谁做了什么、何时、结果如何、依据什么」；只记与决定有关的事实，不为穷尽而记。"
+    coversCells: [E1/Q1]
+  - id: RC2
+    name: 归属
+    statement: "每条记录须可归属到唯一主体（人或有授权的块）；归属主体变更须留痕。"
+    coversCells: [E2/Q1, E2/Q3]
+  - id: RC3
+    name: 时序
+    statement: "记录须带可信时间戳，同一事件链内先后可判；时钟来源须声明，且可校验。"
+    coversCells: [E3/Q1, E3/Q3, E3/Q4, E3/Q5]
+  - id: RC4
+    name: 完整性
+    statement: "记录须可校验未被篡改（哈希或链式），校验方式须公开、可被外部复算。"
+    coversCells: [E1/Q5, E4/Q1, E4/Q2, E4/Q3, E4/Q5]
+  - id: RC5
+    name: 唯一性
+    statement: "同一事只有一份权威记录；副本与权威冲突时以权威为准，副本须标注；变更不改权威版本，只追加。"
+    coversCells: [E1/Q3, E5/Q1, E5/Q3, E5/Q4, E5/Q5]
+  - id: RC6
+    name: 可读取
+    statement: "记录须对受其影响的方可达，并可被外部独立复算；访问范围按最小必要；取不到的网络位置等同于不存在。"
+    coversCells: [E1/Q2, E2/Q2, E2/Q5, E3/Q2, E5/Q2, E6/Q1, E6/Q2, E6/Q3, E6/Q4, E6/Q5, E6/Q7]
+  - id: RC7
+    name: 处置
+    statement: "记录不擦除，错误以追加更正处理；保留期须声明且有界；到期删除须留下删除记录。"
+    coversCells: [E7/Q1, E7/Q2, E7/Q3, E7/Q4, E7/Q5, E7/Q7]
+  - id: RC8
+    name: 变更留痕
+    statement: "任何对既有状态、方法、结论、归属的变更，须留下可归属的变更记录（谁、何时、为什么、从什么到什么）。"
+    coversCells: [E1/Q4, E2/Q4, E4/Q4]
+
+grid:
+  size: 49
+  baseline: { covered: 37, pending: 1, na: 11 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: RC1 }
+    - { elem: E1, q: Q2, status: covered, clause: RC6 }
+    - { elem: E1, q: Q3, status: covered, clause: RC5 }
+    - { elem: E1, q: Q4, status: covered, clause: RC8 }
+    - { elem: E1, q: Q5, status: covered, clause: RC4 }
+    - { elem: E1, q: Q6, status: n/a, reason: "记录不「撤销」：错误以追加更正处理，见 E7/Q6" }
+    - { elem: E1, q: Q7, status: pending, owner: wenjie, due: "2027-06-30", gap: "记录范围是否有界如何判定：记少了抓不住、记多了是噪音，尚无客观判据" }
+    - { elem: E2, q: Q1, status: covered, clause: RC2 }
+    - { elem: E2, q: Q2, status: covered, clause: RC6 }
+    - { elem: E2, q: Q3, status: covered, clause: RC2 }
+    - { elem: E2, q: Q4, status: covered, clause: RC8 }
+    - { elem: E2, q: Q5, status: covered, clause: RC6 }
+    - { elem: E2, q: Q6, status: n/a, reason: "归属若有误按更正处理（E7），归属本身不「撤销」" }
+    - { elem: E2, q: Q7, status: n/a, reason: "归属主体数量不设上限" }
+    - { elem: E3, q: Q1, status: covered, clause: RC3 }
+    - { elem: E3, q: Q2, status: covered, clause: RC6 }
+    - { elem: E3, q: Q3, status: covered, clause: RC3 }
+    - { elem: E3, q: Q4, status: covered, clause: RC3 }
+    - { elem: E3, q: Q5, status: covered, clause: RC3 }
+    - { elem: E3, q: Q6, status: n/a, reason: "时间不可逆：已发生的事件顺序无法回退，只能追加更正（E7/Q6）" }
+    - { elem: E3, q: Q7, status: n/a, reason: "时序记录随事件增长，不设上限" }
+    - { elem: E4, q: Q1, status: covered, clause: RC4 }
+    - { elem: E4, q: Q2, status: covered, clause: RC4 }
+    - { elem: E4, q: Q3, status: covered, clause: RC4 }
+    - { elem: E4, q: Q4, status: covered, clause: RC8 }
+    - { elem: E4, q: Q5, status: covered, clause: RC4 }
+    - { elem: E4, q: Q6, status: n/a, reason: "篡改不可逆，只能检出，不能恢复原状" }
+    - { elem: E4, q: Q7, status: n/a, reason: "校验范围随记录增长，不设上限" }
+    - { elem: E5, q: Q1, status: covered, clause: RC5 }
+    - { elem: E5, q: Q2, status: covered, clause: RC6 }
+    - { elem: E5, q: Q3, status: covered, clause: RC5 }
+    - { elem: E5, q: Q4, status: covered, clause: RC5 }
+    - { elem: E5, q: Q5, status: covered, clause: RC5 }
+    - { elem: E5, q: Q6, status: n/a, reason: "副本可删，权威记录不可撤销" }
+    - { elem: E5, q: Q7, status: n/a, reason: "同一事的记录份数由 RC5 约束，不另设上限" }
+    - { elem: E6, q: Q1, status: covered, clause: RC6 }
+    - { elem: E6, q: Q2, status: covered, clause: RC6 }
+    - { elem: E6, q: Q3, status: covered, clause: RC6 }
+    - { elem: E6, q: Q4, status: covered, clause: RC6 }
+    - { elem: E6, q: Q5, status: covered, clause: RC6 }
+    - { elem: E6, q: Q6, status: n/a, reason: "读取权限可调整，属变更留痕（RC8）" }
+    - { elem: E6, q: Q7, status: covered, clause: RC6 }
+    - { elem: E7, q: Q1, status: covered, clause: RC7 }
+    - { elem: E7, q: Q2, status: covered, clause: RC7 }
+    - { elem: E7, q: Q3, status: covered, clause: RC7 }
+    - { elem: E7, q: Q4, status: covered, clause: RC7 }
+    - { elem: E7, q: Q5, status: covered, clause: RC7 }
+    - { elem: E7, q: Q6, status: n/a, reason: "到期删除不可逆，故须先留删除记录" }
+    - { elem: E7, q: Q7, status: covered, clause: RC7 }
+
+openQuestions:
+  - { id: Q1, question: "记录范围是否有客观上界", tension: "记少了抓不住，记多了是噪音（A4）" }
+
+status_note: >-
+  草案：49 格 covered 37 · pending 1 · n/a 11。
+  下一步：把 8 部里重复的通用记录条款改为引用本法（单一来源原则）。

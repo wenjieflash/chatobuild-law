@@ -38,6 +38,7 @@ layers:
       - { id: L2-04, name: 证据与程序法, relations: [R6], status: present, source: "corpus/statutes/L2-04-evidence-and-procedure.yaml", note: "49 格（41/0/8）· JD1–JD7" }
       - { id: L2-05, name: 版本与退役法, relations: [R5], status: present, source: "corpus/statutes/L2-05-versioning-and-retirement.yaml", note: "V1 版本递增规则；OS5/OS12/OS14 交叉引用自 OS 律" }
       - { id: L2-06, name: 责任与救济法, relations: [R1], status: present, source: "corpus/statutes/L2-06-liability-and-remedy.yaml", note: "49 格（40/1/8）· 救济手段由系统能力倒推" }
+      - { id: L2-07, name: 记录与留痕法, relations: [R1,R2,R3,R5,R6], kindOfLaw: thematic, status: present, source: "corpus/statutes/L2-07-records.yaml", note: "主题法（横跨全部关系）：49 格（37/1/11）" }
 
   - id: L3
     name: 领域规章
@@ -50,7 +51,7 @@ layers:
 
 summary:
   L1: { present: 4, missing: 0 }
-  L2: { present: 6, partial: 0, missing: 0 }
+  L2: { present: 7, partial: 0, missing: 0 }
   L3: { unanchored: 2, missing: 2 }
   verdict: 宪法四部齐全；六部基本法三部完整（交付/主体授权/版本退役）、两部部分（契约/证据程序）、一部空白（责任与救济）
 
@@ -147,11 +148,25 @@ completeness:
         mapped: [A6, A7, P2, P7]
         note: 见 corpus/index.yaml#conformance
 
+    - id: L2-07
+      name: 记录与留痕法
+      object: 一次留痕（一条记录从产生到处置）
+      structural:
+        status: grid
+        axis: [记录对象, 归属, 时序, 完整性, 唯一性, 可读取, 处置]
+        cells: { covered: 37, pending: 1, na: 11, total: 49 }
+        source: corpus/statutes/L2-07-records.yaml
+        note: 主题法；1 个 pending 为「记录范围是否有客观上界」
+      constitutional:
+        status: matrix
+        mapped: [A1, A5, P7]
+        note: 见 corpus/index.yaml#conformance
+
   summary:
-    cells: { done: 11, partial: 1, none: 0, total: 12 }
+    cells: { done: 13, partial: 1, none: 0, total: 14 }
     verdict: >-
-      六部 × 两类 = 12 格：11 完成、1 部分（L2-06 结构，1 个 pending 为损害可验性）。
-      结构完备性：六部均建网格，共 301 格，仅 L2-06 有 1 个 pending。
+      七部 × 两类 = 14 格：13 完成、1 部分（L2-06 结构 1 个 pending；L2-07 亦有 1 个 pending）。
+      结构完备性：七部均建网格，共 350 格，L2-06 与 L2-07 各 1 个 pending。
       宪法一致性：L2-03 用 A1–A7 网格，其余五部用逐条覆盖清单；
       A1–A7 + P1–P7 + C1 共 15 条，每条至少被一部覆盖（见 conformance）。
     nextByGapAndCost:
@@ -170,4 +185,5 @@ completeness:
       L2-04: [A3, A4, A7, C1, P2, P6]
       L2-05: [A1, A5, A7, P6]
       L2-06: [A6, A7, P2, P7]
+      L2-07: [A1, A5, P7]
     uncovered: []

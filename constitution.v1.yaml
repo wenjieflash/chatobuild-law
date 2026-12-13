@@ -2,7 +2,7 @@ apiVersion: chatobuild-law/v1
 kind: Constitution
 id: vibe-coding-constitution
 version: 1
-revision: "0.2.0"
+revision: "0.3.0"
 status: ratified
 scope: any-project
 owner: wenjie
@@ -162,6 +162,18 @@ derivationProcedure:
     规范不得以"条款→规则"翻译的方式扩展；任何新增规则必须挂到具体格子，
     且对应的格子之前必须是 n/a 或 pending。留白的格子即下一次"被指出才发现"的漏。
   ratchet: pending 数只降不升（见 grid.yaml#baseline）
+  singleSource:
+    statement: >-
+      同一规则只在一处规定，其他处引用。跨部重复规定的条文，须收敛到一处并把其余改为引用。
+    why: >-
+      实测证据：「记录不擦除」曾被逐字写入 4 部法条；「记录/留痕」主题共出现在 8 部、24 条里。
+      重复立法不是啰嗦，是**改一处忘一处**的必然来源——两份规定必然分叉。
+    testable: >-
+      跨部子句包含度检测：两条来自不同法条文件的子句，若较短一方的字符二元组有 ≥90% 被较长一方包含，
+      且两者都不含引用标记，即判为重复规定。
+    note: >-
+      为什么按「包含度」而不是关键词：引用也会提到同一个词（提及 vs 声明，已踩过三次）。
+      关键词数增长不代表重复增加，只代表引用增多。
 
 # ── 修宪程序（宪法对自身施加 A7）──────────────────────────────────────
 amendment:
