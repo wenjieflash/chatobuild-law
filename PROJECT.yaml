@@ -38,7 +38,7 @@ publish:                   # CH1–CH4：渠道声明。未定就说未定，不
   primary: { id: github-wenjieflash, url: "git@github.com:wenjieflash/chatobuild-law.git", role: primary, status: planned, verified: false }
   mirrors: []
   installCommand: "git clone <url> && cd <dir> && npm run check"
-  unverifiedChannels: ["github-wenjieflash：远端仓库尚未创建（ls-remote 报 Repository not found）"]
+  unverifiedChannels: ["github-wenjieflash：改名后尚未做外部复核（改名前为 chatobuild-constitution）"]
 distribution:                # 与 DSH「一切即插件」对齐：块 = 发布/治理单位，插件 = 运行时单位
   packageName: "@chatobuild/dsh-law"
   packageJson: package.json
