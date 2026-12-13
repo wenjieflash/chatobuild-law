@@ -27,6 +27,11 @@ provides:
     kind: schema
 requires: []
   # 宪法不依赖任何块。这是硬约束：法律不能依赖被治对象的实现。
+publish:                   # CH1–CH4：渠道声明。未定就说未定，不编造地址
+  primary: { id: local-git, url: null, role: primary, status: planned }
+  mirrors: []
+  installCommand: "git clone <url> && cd <dir> && npm run check"
+  unverifiedChannels: ["所有渠道：尚未建立远端，安装指令中的 <url> 未解析"]
 distribution:                # 与 DSH「一切即插件」对齐：块 = 发布/治理单位，插件 = 运行时单位
   packageName: "@chatobuild/dsh-constitution"
   packageJson: package.json

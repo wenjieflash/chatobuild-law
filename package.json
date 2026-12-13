@@ -7,19 +7,19 @@
     ".": "./index.js"
   },
   "files": [
-    "index.js",
-    "skill",
-    "constitution.v1.yaml",
-    "statutes",
-    "statutes.index.yaml",
-    "blocks.index.yaml",
-    "schema",
-    "scripts",
     "BLOCK.md",
-    "README.md",
     "CHANGELOG.md",
     "LICENSE",
-    "PROJECT.yaml"
+    "PROJECT.yaml",
+    "README.md",
+    "blocks.index.yaml",
+    "constitution.v1.yaml",
+    "index.js",
+    "schema",
+    "scripts",
+    "skill",
+    "statutes",
+    "statutes.index.yaml"
   ],
   "dsh": {
     "bundle": {
@@ -30,6 +30,7 @@
   "license": "MIT",
   "scripts": {
     "check": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs",
-    "oss": "node scripts/check-oss.mjs"
+    "oss": "node scripts/check-oss.mjs",
+    "release": "node scripts/check-release.mjs"
   }
 }

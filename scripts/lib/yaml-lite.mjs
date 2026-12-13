@@ -8,17 +8,25 @@
 export function parse(text) {
   const lines = text.split("\n").map((l) => l.replace(/\s+$/, "")).filter((l) => l && !l.trimStart().startsWith("#"));
   let i = 0;
-  const unquote = (s) => {
-    s = s.trim();
+  // 标量类型化：null / true / false / number；引号内一律保持字符串
+  const scalar = (raw) => {
+    const s = raw.trim();
     if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) return s.slice(1, -1);
-    return s.replace(/\s+#.*$/, "").trim();
+    const bare = s.replace(/\s+#.*$/, "").trim();
+    if (bare === "" || bare === "~" || bare === "null" || bare === "Null" || bare === "NULL") return null;
+    if (bare === "true" || bare === "True" || bare === "TRUE") return true;
+    if (bare === "false" || bare === "False" || bare === "FALSE") return false;
+    if (/^-?\d+$/.test(bare)) return Number(bare);
+    if (/^-?\d+\.\d+$/.test(bare)) return Number(bare);
+    return bare;
   };
+  const unquote = (s) => scalar(s);
   // 递归解析 flow 结构：{k: v, k2: [a, b]} / [a, {b: c}] / 标量
   const parseFlow = (src) => {
     let i = 0;
     const skipSep = () => { while (i < src.length && /[\s,]/.test(src[i])) i++; };
     const quoted = (q) => { i++; let out = ""; while (i < src.length && src[i] !== q) out += src[i++]; i++; return out; };
-    const bare = () => { let out = ""; while (i < src.length && !/[,\]}]/.test(src[i])) out += src[i++]; return out.trim(); };
+    const bare = () => { let out = ""; while (i < src.length && !/[,\]}]/.test(src[i])) out += src[i++]; return scalar(out); };
     const arr = () => { i++; const out = []; skipSep(); if (src[i] === "]") { i++; return out; } while (i < src.length) { out.push(value()); skipSep(); if (src[i] === "]") { i++; break; } if (src[i] === ",") i++; } return out; };
     const obj = () => { i++; const out = {}; skipSep(); if (src[i] === "}") { i++; return out; } while (i < src.length) { skipSep(); let k = ""; while (i < src.length && !/[:}]/.test(src[i])) k += src[i++]; k = k.trim().replace(/^["']|["']$/g, ""); if (src[i] === ":") i++; out[k] = value(); skipSep(); if (src[i] === "}") { i++; break; } if (src[i] === ",") i++; } return out; };
     const value = () => {

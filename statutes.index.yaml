@@ -10,6 +10,11 @@ statutes:
     status: pending-review
     covers: [A1, A4, A7]
     note: 本块自带法条（D1–D7）
+  - id: release.channels
+    location: statutes/release-channels.statute.yaml
+    status: pending-review
+    covers: [A1, A2, A3, A5, A7]
+    note: 本块自带法条（CH0–CH5），管交付渠道；与 release.open-source 互补
   - id: release.open-source
     location: statutes/open-source.statute.yaml
     status: pending-review

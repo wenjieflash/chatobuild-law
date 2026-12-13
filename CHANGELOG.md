@@ -9,6 +9,8 @@
 - 宪法本体：目的 + 推导记录 + 7 条必要条件（A1 外化 / A2 未知优先 / A3 判定独立 / A4 注意力预算 / A5 时效 / A6 减速带 / A7 有界与终止）+ 检验律 C1 不可静默 + 修宪程序 + 可证伪元规则
 - 法条：`pluginization.decomposition`（分解律 D1–D7）
 - 法条：`release.open-source`（开源就绪律 OS0–OS7）
+- 法条：`release.channels`（发布渠道律 CH0–CH5）+ `schema/release.manifest.v1`：平台无关发布单元
+- 门：`npm run release`（发布渠道门，可对任意块运行）
 - 块清单 / 法条 / 归属三份 schema
 - 块自检 `npm run check`（B1–B8 + K1–K6）
 - 开源就绪门 `npm run oss`（OS1–OS7，通用：可对任意块目录运行）
