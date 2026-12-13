@@ -4,55 +4,144 @@ id: L2-05
 title: 版本与退役法
 layer: L2
 relations: [R5]
-status: accepted
-derivesFrom: [A5, P6]
+status: proposed
+derivesFrom: [A5, P6, P7]
+revision: 2
 note: >-
-  本法现由两部分构成：一部分规则早已散落在交付法（OS 律）里，本文件以交叉引用登记；
-  另一部分是新增的 V1，补上「什么变更必须发新版本」这一缺口。
+  第一版只有 V1/V2（从「反复问要不要发版」归纳而来）。本版补上结构完备性：
+  7 个构成要素 × 7 个违反性提问 = 49 格，逐格处置。
+
+derivation:
+  method: 三路径交叉（功能性问句 / 标准对照 / 证伪），再走网格
+  object: 一次版本发布与终止
+  paths:
+    - { id: A, name: 功能性问句, note: 外部使用者必须能回答 7 个问题（哪一版/含什么/会不会破坏我/何时可用/支持到何时/怎么知道变了/是不是同一份） }
+    - { id: B, name: 标准对照, mapping: 'SemVer→标识+兼容 · CHANGELOG→内容+通知 · npm deprecate/publish time→终止+生效 · SLSA integrity→记录' }
+    - { id: C, name: 证伪, result: '找到一处：撤回 ≠ 退役，原「退役」要素改为「终止（退役/撤回）」' }
+  elements:
+    - { id: E1, name: 版本标识, asks: 这是哪一版 }
+    - { id: E2, name: 内容, asks: 这版含什么 }
+    - { id: E3, name: 兼容承诺, asks: 会不会破坏使用者 }
+    - { id: E4, name: "生效（含判定前置）", asks: 什么时候能用；生效前须先通过外部复核 }
+    - { id: E5, name: 终止, asks: 退役或撤回：支持到何时、之后怎么办 }
+    - { id: E6, name: 通知, asks: 使用者怎么知道它变了 }
+    - { id: E7, name: 记录, asks: 拿到的是不是作者发的那份 }
+  crossReferences:
+    - { element: 发布者, to: 'L2-01 S15 发言人', reason: 属主体，不重复设要素 }
+    - { element: 渠道, to: 'L2-03 CH0–CH5', reason: 属交付法，版本法只要求清单与渠道一致 }
+  absorbedCandidates:
+    - { item: 安全漏洞响应, reason: "= 通知 + 撤回，已覆盖" }
+    - { item: 许可变更, reason: "= 内容 + 通知，已覆盖" }
+    - { item: 迁移指引, reason: "属终止（须指向继任者），OS14 已有" }
+    - { item: 兼容性如何被证明, reason: "属 L2-04 证据与程序法" }
+  gridFindings:
+    - >-
+      网格检出 V2（外部复核）在 7 要素里无落点，属死条款。
+      修正方式不是硬塞一格，而是澄清要素语义：**生效 = 通过判定前置之后才可用**，
+      故 V2 归入「生效」的前置条件（E4/Q1），与 V6（生效时刻）共同覆盖。
+  falsifiable: 只要能举出一个真实的版本发布/终止情形，不落在这 7 要素任何一项上，则轴不完备、网格作废
 
 currentRules:
-  - { id: OS5,  location: "statutes/open-source.statute.yaml", covers: "兼容承诺与变更记录" }
-  - { id: OS12, location: "statutes/open-source.statute.yaml", covers: "环境矩阵时效" }
-  - { id: OS14, location: "statutes/open-source.statute.yaml", covers: "EOL 必须指向继任者" }
-
-whyV1:
-  problem: >-
-    「什么变更需要发新版本」此前没有任何规则。结果是每次改完都要靠人临时判断，
-    已重复发生三次（改名、法条迁移、文档更新）。
-  consequence: >-
-    代价不是慢，而是不一致：同样的变更有时发版、有时不发，
-    主干与发布态的关系无法预测，外部无法判断自己拿到的是哪一版。
+  - { id: OS5,  location: statutes/open-source.statute.yaml, covers: 兼容承诺与变更记录（部分被 V4/V5 吸收） }
+  - { id: OS12, location: statutes/open-source.statute.yaml, covers: 环境矩阵时效（属生效前置） }
+  - { id: OS14, location: statutes/open-source.statute.yaml, covers: EOL 指向继任者（被 V7 并入） }
 
 rules:
   - id: V1
     name: 版本递增规则
-    statement: >-
-      以本块的三个指纹（law / rules / gates）为准：
-      任一指纹发生变化 → 必须发新版本，且变更类型按是否破坏兼容选择 minor 或 patch；
-      三指纹全不变（文档、复核记录、注释等）→ 可不发版，但主干处于未发布状态时，
-      CHANGELOG 顶部必须显式标注「未发布」。
-    covers: [R5, A5]
-    testable: >-
-      计算当前三指纹与最近一次发布清单所记录的三指纹：
-      一致 → 通过；不一致且 CHANGELOG 无「未发布」标注 → 拒。
-    derivation: >-
-      判据必须是机器可比的。指纹恰好是「规范的可见变化」的机器表达，
-      所以「要不要发版」等价于「指纹变没变」，无需人判断。
-    consequenceOfNoRule: 同样的变更有时发版有时不发，主干与发布态关系不可预测。
+    statement: "以三指纹（law / rules / gates）是否变化为准：任一变必须发版；全不变可不发版，但主干未发布时 CHANGELOG 须标注「未发布」。"
+    coversCells: [E1/Q7]
   - id: V2
     name: 外部复核触发规则
-    statement: >-
-      已发布的版本必须有对应版本号的外部复核记录。
-      若该版本为纯文档变更（三指纹均未变），可在 CHANGELOG 该版本条目下显式声明
-      「doc-only，免复核」以免除；未声明即视为需要复核。
-    covers: [R5, A3]
-    testable: >-
-      openSourceStatus 为 published 时，docs/EXTERNAL-REVIEW.md 须含该版本号的复核段；
-      否则 CHANGELOG 中该版本的条目须含「doc-only」。两者皆无即拒。
-    derivation: >-
-      V1 管「何时必须发版」，V2 管「发版之后谁来判定」。两者同构：
-      都以可观测的痕迹为准，而不是靠人记得。
-      豁免规则写成「须显式声明」，因为自证可以被记录，但不可以被默认。
-    whyNow: >-
-      真实发生：v0.4.2 / v0.6.2 / v0.4.3 / v0.6.3 连续四个版本只有 CI 与作者验证，
-      没有外部复核，且没有任何机制提示这件事——缺口是隐形的。
+    statement: "已发布版本须有该版本号的复核记录；纯文档版本可在 CHANGELOG 该版本条目下以独占一行 `doc-only: true` 免除；未声明即视为需要复核。"
+    coversCells: [E4/Q1]
+  - id: V3
+    name: 版本标识不可变
+    statement: "版本标识必须是一个不可变指针（tag），与语义版本一致；同一标识不得指向不同内容；语义版本按兼容性变化选择 major/minor/patch。"
+    coversCells: [E1/Q1, E1/Q3, E1/Q5]
+  - id: V4
+    name: 版本内容
+    statement: "每版必须有一份变更说明，讲清「变了什么、为什么、影响谁」；不得只罗列提交；说明须对使用者可达，且一版只有一份权威说明。"
+    coversCells: [E2/Q1, E2/Q2, E2/Q3]
+  - id: V5
+    name: 兼容承诺
+    statement: "每版必须声明它对哪些既有契约保持兼容、支持多久；未声明的视为不承诺；承诺不得无限期（须有有界期限）；承诺的变更只能通过终止条款进行。"
+    coversCells: [E3/Q1, E3/Q2, E3/Q3, E3/Q4, E3/Q7]
+  - id: V6
+    name: 生效时刻
+    statement: "生效时刻即 tag 推送时刻；在此之前不得对外宣称该版可用；同一版本只有一个生效时刻，且可机器验证。"
+    coversCells: [E4/Q1, E4/Q2, E4/Q3, E4/Q5]
+  - id: V7
+    name: 终止：退役与撤回
+    statement: "终止分两种：退役（按计划不再支持，须指向继任者并给过渡期）与撤回（因缺陷立即作废，须说明原因与替代）。被终止的版本不得再被推荐；终止状态须可机器检查。"
+    coversCells: [E1/Q4, E3/Q6, E4/Q6, E5/Q1, E5/Q2, E5/Q3, E5/Q4, E5/Q5, E5/Q7]
+  - id: V8
+    name: 通知
+    statement: "变更须主动告知使用者（变更说明 + 复核记录），不得仅靠沉默；通知须有单一权威渠道，且随版本更新，不得过期不更。"
+    coversCells: [E6/Q1, E6/Q2, E6/Q4]
+  - id: V9
+    name: 记录与可归属
+    statement: "每版必须有可归属的清单（含三指纹与逐文件 sha256），可被外部独立复算；清单一版一份，为权威版本。"
+    coversCells: [E1/Q2, E2/Q5, E7/Q1, E7/Q2, E7/Q3, E7/Q4, E7/Q5]
+
+grid:
+  size: 49
+  baseline: { covered: 36, pending: 6, na: 7 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: V3 }
+    - { elem: E1, q: Q2, status: covered, clause: V9 }
+    - { elem: E1, q: Q3, status: covered, clause: V3 }
+    - { elem: E1, q: Q4, status: covered, clause: V7 }
+    - { elem: E1, q: Q5, status: covered, clause: V3 }
+    - { elem: E1, q: Q6, status: n/a, reason: "版本标识不可「撤销」：要作废的是这个版本，见 E5/Q6" }
+    - { elem: E1, q: Q7, status: covered, clause: V1 }
+    - { elem: E2, q: Q1, status: covered, clause: V4 }
+    - { elem: E2, q: Q2, status: covered, clause: V4 }
+    - { elem: E2, q: Q3, status: covered, clause: V4 }
+    - { elem: E2, q: Q4, status: pending, owner: wenjie, due: "2027-06-30", gap: "变更说明与制品是否一致无机制：说明可能漏记或过期" }
+    - { elem: E2, q: Q5, status: covered, clause: V9 }
+    - { elem: E2, q: Q6, status: n/a, reason: "说明不能「撤回」，只能追加更正并留痕" }
+    - { elem: E2, q: Q7, status: n/a, reason: "变更条目越多说明改动越大，不应设上限" }
+    - { elem: E3, q: Q1, status: covered, clause: V5 }
+    - { elem: E3, q: Q2, status: covered, clause: V5 }
+    - { elem: E3, q: Q3, status: covered, clause: V5 }
+    - { elem: E3, q: Q4, status: covered, clause: V5 }
+    - { elem: E3, q: Q5, status: pending, owner: wenjie, due: "2027-06-30", gap: "兼容承诺如何被验证未定义：没有兼容性测试或回放要求" }
+    - { elem: E3, q: Q6, status: covered, clause: V7 }
+    - { elem: E3, q: Q7, status: covered, clause: V5 }
+    - { elem: E4, q: Q1, status: covered, clauses: [V6, V2] }   # 生效须先通过复核
+    - { elem: E4, q: Q2, status: covered, clause: V6 }
+    - { elem: E4, q: Q3, status: covered, clause: V6 }
+    - { elem: E4, q: Q4, status: pending, owner: wenjie, due: "2027-06-30", gap: "预发布（pre-release）语义未定义：生效前的版本能否被引用" }
+    - { elem: E4, q: Q5, status: covered, clause: V6 }
+    - { elem: E4, q: Q6, status: covered, clause: V7 }
+    - { elem: E4, q: Q7, status: n/a, reason: "生效时刻是一个点，无数量概念" }
+    - { elem: E5, q: Q1, status: covered, clause: V7 }
+    - { elem: E5, q: Q2, status: covered, clause: V7 }
+    - { elem: E5, q: Q3, status: covered, clause: V7 }
+    - { elem: E5, q: Q4, status: covered, clause: V7 }
+    - { elem: E5, q: Q5, status: covered, clause: V7 }
+    - { elem: E5, q: Q6, status: pending, owner: wenjie, due: "2027-06-30", gap: "撤回/退役能否恢复未定义：误撤回后如何补救" }
+    - { elem: E5, q: Q7, status: covered, clause: V7 }
+    - { elem: E6, q: Q1, status: covered, clause: V8 }
+    - { elem: E6, q: Q2, status: covered, clause: V8 }
+    - { elem: E6, q: Q3, status: covered, clause: V8 }
+    - { elem: E6, q: Q4, status: covered, clause: V8 }
+    - { elem: E6, q: Q5, status: pending, owner: wenjie, due: "2027-06-30", gap: "「用户已被告知」无法验证：没有送达或确认机制" }
+    - { elem: E6, q: Q6, status: n/a, reason: "通知不可撤回，只能追加更正" }
+    - { elem: E6, q: Q7, status: pending, owner: wenjie, due: "2027-06-30", gap: "通知频率是否需要上限未定：防噪音 vs 防漏报" }
+    - { elem: E7, q: Q1, status: covered, clause: V9 }
+    - { elem: E7, q: Q2, status: covered, clause: V9 }
+    - { elem: E7, q: Q3, status: covered, clause: V9 }
+    - { elem: E7, q: Q4, status: covered, clause: V9 }
+    - { elem: E7, q: Q5, status: covered, clause: V9 }
+    - { elem: E7, q: Q6, status: n/a, reason: "记录不擦除，只追加" }
+    - { elem: E7, q: Q7, status: n/a, reason: "记录增长是必要的，不设上限" }
+
+openQuestions:
+  - { id: Q1, question: "谁来判定「兼容」是否被破坏", tension: "机器可判需兼容性测试；人判则依赖承诺者的诚信" }
+  - { id: Q2, question: "撤回后是否允许恢复", tension: "允许则需说明恢复条件；不允许则误撤回无救济" }
+  - { id: Q3, question: "通知的送达是否需要确认机制", tension: "需要则增加使用成本；不需要则「已告知」永远无法验证" }
+
+status_note: >-
+  草案：49 格中 covered 36 · pending 6 · n/a 7。pending 为真实缺口，待所有者裁定。

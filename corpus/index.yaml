@@ -117,26 +117,21 @@ completeness:
       name: 版本与退役法
       object: 一次版本发布与退役
       structural:
-        status: partial
-        axis: [版本标识, 内容, 兼容承诺, 生效, 退役, 通知, 记录]
-        elements:
-          - { name: 版本标识, status: partial, rule: V1 }
-          - { name: 内容, status: none }
-          - { name: 兼容承诺, status: partial, rule: OS5 }
-          - { name: 生效, status: none }
-          - { name: 退役, status: partial, rule: OS14 }
-          - { name: 通知, status: partial, rule: V2 }
-          - { name: 记录, status: partial, rule: "manifest + lawIdentity" }
+        status: grid
+        axis: [版本标识, 内容, 兼容承诺, "生效（含判定前置）", "终止（退役/撤回）", 通知, 记录]
+        cells: { covered: 36, pending: 6, na: 7, total: 49 }
+        source: corpus/statutes/L2-05-versioning-and-retirement.yaml
+        note: 6 个 pending 为真实缺口（内容与制品一致、兼容如何验证、预发布语义、终止可否恢复、通知送达、通知数量上限）
       constitutional:
         status: partial
         mapped: [A5]
         note: OS5 / OS12 / OS14 覆盖时效与退役；其余条款未映射
 
   summary:
-    cells: { done: 2, partial: 4, none: 4, total: 10 }
+    cells: { done: 3, partial: 3, none: 4, total: 10 }
     verdict: >-
-      五部 × 两类 = 10 格，只有 2 格真正完成（L2-01 结构、L2-03 宪法）。
-      结构完备性仅一部建了网格；宪法一致性仅一部建了网格，且未含 P 章。
+      五部 × 两类 = 10 格，3 格完成（L2-01 结构、L2-03 宪法、L2-05 结构）。
+      结构完备性两部建网格、三部未做；宪法一致性仅一部建网格，且未含 P 章。
     nextByGapAndCost:
       - { id: L2-05, why: 对象最小、缺口 5/7、已有 V1/V2 骨架，最适合先验证方法 }
       - { id: L2-02, why: 几乎全空，但被所有块依赖（契约是块间唯一耦合方式） }

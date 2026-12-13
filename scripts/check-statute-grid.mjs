@@ -27,7 +27,7 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith(".yaml"))) {
   checked++;
   const elems = (d.derivation?.elements ?? []).map((e) => e.id);
   const qs = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7"];
-  const clauseIds = new Set((d.clauses ?? []).map((c) => c.id));
+  const clauseIds = new Set((d.clauses ?? d.rules ?? []).map((c) => c.id));
   const expected = elems.length * qs.length;
   const seen = new Set();
   const counts = { covered: 0, pending: 0, "n/a": 0 };
