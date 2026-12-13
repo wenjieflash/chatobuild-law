@@ -125,3 +125,19 @@ rules cf3b4b94b82e · gates 4112542d6aae
 | 版本 | `v0.3.0` |
 
 历史：批准前 `openSourceStatus` 为 `not-yet`，作者（AI）未自行填写该字段。
+
+## v0.6.0 复核（2026-12-13）
+
+**方式**：外部执行者从公开仓库**重新 clone**（非作者工作目录），跑自检 + 由 release 块判定。
+
+| 步 | 命令 | 结果 |
+|---|---|---|
+| 1 | `npm run audit` | 8/8 · 6/6 · GATE-LOCK 11 · CORPUS · STATUTE-GRID 49/49（covered 38 · pending 0）· LOCAL-PATH 40 文件 · GRID 49/49 |
+| 2 | `check-oss .`（在 release 块执行） | 开源就绪 **16/16** |
+| 3 | `check-release .` | 发布渠道 **6/6** |
+| 4 | `check-authority .` | 主体与授权 **4/4** · 发言人 wenjie · v0.6.0 0/180 天 |
+
+**指纹**：`law 0.2.0 · rules 2f3216f0cce2 (38 条) · gates 79d0c0c8d052 (11 个执行器)`
+**HEAD**：`5d93e7c`（v0.6.0 发布清单）
+
+判定：外部复核通过。发布批准沿用 2026-12-13 所有者决定。
