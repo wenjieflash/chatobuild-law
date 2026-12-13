@@ -2,11 +2,11 @@
   "apiVersion": "chatobuild-law/v1",
   "kind": "ReleaseManifest",
   "block": "chatobuild-law",
-  "version": "0.7.0",
-  "tag": "v0.7.0",
+  "version": "0.7.1",
+  "tag": "v0.7.1",
   "tarball": {
-    "name": "dsh-law-0.7.0.tar.gz",
-    "sha256": "2ebf09e713282f240e08fe0ec4eb22593d0b75c8fda1d8b65ccf24fd4fa60a92"
+    "name": "dsh-law-0.7.1.tar.gz",
+    "sha256": "ca8151316d9e0a5f96125f1ab541ed23212f3de8b0aeb6c1fba5536db59c0f83"
   },
   "files": [
     {
@@ -27,7 +27,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "36f4bdba5464da17231fb9c1cf18a138fa24159fd878a4e151f79affe08c3b23"
+      "sha256": "e6a8c0fcc355ee0b355329df4533d2b1728a164a33f5159e71809f902c422bed"
     },
     {
       "path": "constitution.v1.yaml",
@@ -75,7 +75,7 @@
     },
     {
       "path": "docs/EXTERNAL-REVIEW.md",
-      "sha256": "253fe60127a0fa287b0bb5244c43701485da2880eeebede2113d7d0fb643d440"
+      "sha256": "31fbd00b709d91e674d69371b2abd2e608c1a807c8378dee1ac01c35193dbb5e"
     },
     {
       "path": "docs/STAGE-open-source-spec.md",
@@ -83,7 +83,7 @@
     },
     {
       "path": "gates.lock.yaml",
-      "sha256": "d1299cf5ef5ea7a3d7bcb9902b361a583bfcf53759780a39bb5cc763e065a77b"
+      "sha256": "81a26eb53d97467f7c152fc18da8486402eb1268004cb706113278d914b34ea9"
     },
     {
       "path": "grid.yaml",
@@ -99,11 +99,11 @@
     },
     {
       "path": "package.json",
-      "sha256": "6fd9e9c5deb643954285bae12c7c53b25229606b5bad5443e3195efae6cf30b1"
+      "sha256": "5c6fc66e51790dec132efe76b8608a53748bdbdfb980ee6d1fd76741f7dc5ce5"
     },
     {
       "path": "PROJECT.yaml",
-      "sha256": "6f6a4a456dff3f07bb098fb3a8c910449f6f07da414de2124d5dea84bbbef35f"
+      "sha256": "6c5c680f541ccd496185e6cf3650a7af2475abb87a54829728a7e97bb9e1ce53"
     },
     {
       "path": "README.md",
@@ -111,7 +111,7 @@
     },
     {
       "path": "release.manifest.json",
-      "sha256": "b6a5bf0c3cf3dd243a7765957936afcc29cc0a9033f48cae77978add35b37b2a"
+      "sha256": "2da363676850bcc12dce956ae5beb7f543a02dd8f4434f0897063c40048075b2"
     },
     {
       "path": "schema/block-manifest.schema.json",
@@ -147,7 +147,7 @@
     },
     {
       "path": "scripts/lib/law-version.mjs",
-      "sha256": "84f4530d03163d5e69e21eccd8e3d6cb07fa8dd44039f08c5fbc0259f37f683b"
+      "sha256": "229d1b3cc748bae3868549c83ce81388eb53c6ff55c953897b4295ebdfea0beb"
     },
     {
       "path": "scripts/lib/yaml-lite.mjs",
@@ -171,7 +171,7 @@
     },
     {
       "path": "skill/skill.yaml",
-      "sha256": "2122812db73ce158a593f21ba8ad90a5e0b2abeaa0d5b6a477506224f024434d"
+      "sha256": "1e1e2e780b862c32d8a09adc996e3aea407cf628a24bc8199dccd74ddbc901e2"
     },
     {
       "path": "stages/open-source-spec.yaml",
@@ -207,17 +207,17 @@
       "id": "github-wenjieflash",
       "role": "primary",
       "url": "git@github.com:wenjieflash/chatobuild-law.git",
-      "tag": "v0.7.0",
-      "tarballSha256": "2ebf09e713282f240e08fe0ec4eb22593d0b75c8fda1d8b65ccf24fd4fa60a92",
+      "tag": "v0.7.1",
+      "tarballSha256": "ca8151316d9e0a5f96125f1ab541ed23212f3de8b0aeb6c1fba5536db59c0f83",
       "verified": false
     }
   ],
   "crossChannelCompare": "local-done",
   "lawIdentity": {
     "law": "0.2.0",
-    "rules": "444de423a9dc",
-    "gates": "5fbaf9ccc22a",
-    "ruleCount": 38,
+    "rules": "c8e5a23cf4d0",
+    "gates": "758513df1989",
+    "ruleCount": 92,
     "executorCount": 11
   }
 }
