@@ -1,7 +1,7 @@
 apiVersion: chatobuild/block/v1
 kind: Block
-id: chatobuild-constitution
-version: 0.4.0
+id: chatobuild-law
+version: 0.5.0
 layer: L1-法规
 scope: any-project
 owner: wenjie
@@ -35,12 +35,12 @@ provides:
 requires: []
   # 宪法不依赖任何块。这是硬约束：法律不能依赖被治对象的实现。
 publish:                   # CH1–CH4：渠道声明。未定就说未定，不编造地址
-  primary: { id: github-wenjieflash, url: "git@github.com:wenjieflash/chatobuild-constitution.git", role: primary, status: planned, verified: false }
+  primary: { id: github-wenjieflash, url: "git@github.com:wenjieflash/chatobuild-law.git", role: primary, status: planned, verified: false }
   mirrors: []
   installCommand: "git clone <url> && cd <dir> && npm run check"
   unverifiedChannels: ["github-wenjieflash：远端仓库尚未创建（ls-remote 报 Repository not found）"]
 distribution:                # 与 DSH「一切即插件」对齐：块 = 发布/治理单位，插件 = 运行时单位
-  packageName: "@chatobuild/dsh-constitution"
+  packageName: "@chatobuild/dsh-law"
   packageJson: package.json
   cordisPatch: cordis.patch.yml
   skillManifest: skill/skill.yaml

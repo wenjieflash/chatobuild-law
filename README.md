@@ -1,4 +1,4 @@
-# chatobuild-constitution
+# chatobuild-law
 
 vibe coding 的宪法，做成一个可安装的块：**7 条必要条件 + 1 条检验律 + 修宪程序**。
 
@@ -8,7 +8,7 @@ vibe coding 的宪法，做成一个可安装的块：**7 条必要条件 + 1 �
 ## 快速开始
 
 ```bash
-git clone <this-repo> && cd chatobuild-constitution
+git clone <this-repo> && cd chatobuild-law
 npm run check      # 块自检：清单一致性 + 分解律 + 门锁（共 16 项）
 ```
 
@@ -49,7 +49,7 @@ npm run check      # 块自检：清单一致性 + 分解律 + 门锁（共 16 �
 
 ```bash
 # 1) 本块自检（清单一致性 / 分解律 / 门锁）
-cd chatobuild-constitution
+cd chatobuild-law
 npm run audit
 
 # 2) 用已发布的规范判定本块（判定器在 release 块）

@@ -12,10 +12,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const name = "chatobuild-constitution";
+export const name = "chatobuild-law";
 export const inject = ["skills"];
 
-const PROVIDER = "chatobuild-constitution";
+const PROVIDER = "chatobuild-law";
 const BUNDLED_SKILL_RANK = 650;
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/u;
 

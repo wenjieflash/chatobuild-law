@@ -1,4 +1,4 @@
-# chatobuild-constitution · 块契约
+# chatobuild-law · 块契约
 
 > 一个**积木块**：能独立跑、能被宿主装、能单独开源。
 > 形态对齐 DSH 的「一切即插件」：**块是发布/治理单位，插件是运行时单位**。
@@ -29,7 +29,7 @@ vibe coding 的宪法：**7 条必要条件 + 1 条检验律 + 修宪程序**。
 ```bash
 # 作为 DSH 插件（首要宿主）
 cd ~/.dsh && # 把本目录链接或复制为一个插件包
-# cordis 补丁会 insert: @chatobuild/dsh-constitution
+# cordis 补丁会 insert: @chatobuild/dsh-law
 ```
 
 安装后它提供：
@@ -87,7 +87,7 @@ PASS  K1 驱动闭集与块数一致
 ## 7. 与其它块
 
 ```
-        chatobuild-constitution  (L1 法规 · 治理所有块 · 只读)
+        chatobuild-law  (L1 法规 · 治理所有块 · 只读)
                     ▲ read-only
    ┌────────────┬───┴────────┬─────────────┐
 converge      map        handoff        engine        release

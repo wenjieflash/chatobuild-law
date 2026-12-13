@@ -1,5 +1,5 @@
 ---
-name: chatobuild-constitution
+name: chatobuild-law
 description: vibe coding 宪法（7 条必要条件 + 检验律）。当需要「立新规 / 改法条 / 判断一条规则是否合法 / 审查某项目是否声明并遵守法条 / 判断该不该修宪」时使用。不执行法律，只提供法条与判定依据。
 ---
 

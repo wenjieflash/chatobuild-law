@@ -5,9 +5,9 @@ version: 1
 statute: pluginization.decomposition
 
 blocks:
-  - id: chatobuild-constitution
+  - id: chatobuild-law
     driver: law
-    path: "~/Projects/chatobuild-constitution"
+    path: "~/Projects/chatobuild-law"
     status: exists
   - id: chatobuild-converge
     driver: verification
