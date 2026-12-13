@@ -44,7 +44,7 @@
 | `L2-02` | 契约法 | R2 | ⚠️ 部分 | pluginization.decomposition, release.open-source#OS1/OS9/OS10 |
 | `L2-03` | 交付法 | R3 | ✅ 已有 | release.open-source, release.channels, release.bootstrap, release.gates |
 | `L2-04` | 证据与程序法 | R6 | ⚠️ 部分 | release.gates#GATE-*, converge.work-item |
-| `L2-05` | 版本与退役法 | R5 | ⚠️ 部分 | release.open-source#OS5/OS12/OS14 |
+| `L2-05` | 版本与退役法 | R5 | ✅ 已有 | corpus/statutes/L2-05-versioning-and-retirement.yaml |
 | `L2-06` | 责任与救济法 | R1 | ❌ 空白 | 错判、误发布、回滚、追责均无条款；仅 OS15（卸载）沾边 |
 
 ### L3 · 领域规章
@@ -63,10 +63,10 @@
 | 层 | 已有 | 部分 | 空白 / 未挂靠 |
 |---|---|---|---|
 | L1 | 4 | 0 | 0 |
-| L2 | 2 | 3 | 1 |
+| L2 | 3 | 2 | 1 |
 | L3 | 0 | 0 | 4 |
 
-**判定**：宪法四部齐全；六部基本法两部完整、三部部分、一部空白（责任与救济法）
+**判定**：宪法四部齐全；六部基本法三部完整（交付/主体授权/版本退役）、两部部分（契约/证据程序）、一部空白（责任与救济）
 
 ## 现在该做什么（按立法视角，不按维护视角）
 

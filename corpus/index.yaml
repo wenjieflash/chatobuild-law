@@ -36,7 +36,7 @@ layers:
       - { id: L2-02, name: 契约法, relations: [R2], status: partial, existing: ["pluginization.decomposition", "release.open-source#OS1/OS9/OS10"] }
       - { id: L2-03, name: 交付法, relations: [R3], status: present, existing: ["release.open-source", "release.channels", "release.bootstrap", "release.gates"] }
       - { id: L2-04, name: 证据与程序法, relations: [R6], status: partial, existing: ["release.gates#GATE-*", "converge.work-item"] }
-      - { id: L2-05, name: 版本与退役法, relations: [R5], status: partial, existing: ["release.open-source#OS5/OS12/OS14"] }
+      - { id: L2-05, name: 版本与退役法, relations: [R5], status: present, source: "corpus/statutes/L2-05-versioning-and-retirement.yaml", note: "V1 版本递增规则；OS5/OS12/OS14 交叉引用自 OS 律" }
       - { id: L2-06, name: 责任与救济法, relations: [R1], status: missing, why: "错判、误发布、回滚、追责均无条款；仅 OS15（卸载）沾边" }
 
   - id: L3
@@ -50,6 +50,6 @@ layers:
 
 summary:
   L1: { present: 4, missing: 0 }
-  L2: { present: 2, partial: 3, missing: 1 }
+  L2: { present: 3, partial: 2, missing: 1 }
   L3: { unanchored: 2, missing: 2 }
-  verdict: 宪法四部齐全；六部基本法两部完整、三部部分、一部空白（责任与救济法）
+  verdict: 宪法四部齐全；六部基本法三部完整（交付/主体授权/版本退役）、两部部分（契约/证据程序）、一部空白（责任与救济）

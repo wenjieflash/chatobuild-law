@@ -1,0 +1,41 @@
+apiVersion: chatobuild-law/v1
+kind: Statute
+id: L2-05
+title: 版本与退役法
+layer: L2
+relations: [R5]
+status: accepted
+derivesFrom: [A5, P6]
+note: >-
+  本法现由两部分构成：一部分规则早已散落在交付法（OS 律）里，本文件以交叉引用登记；
+  另一部分是新增的 V1，补上「什么变更必须发新版本」这一缺口。
+
+currentRules:
+  - { id: OS5,  location: "statutes/open-source.statute.yaml", covers: "兼容承诺与变更记录" }
+  - { id: OS12, location: "statutes/open-source.statute.yaml", covers: "环境矩阵时效" }
+  - { id: OS14, location: "statutes/open-source.statute.yaml", covers: "EOL 必须指向继任者" }
+
+whyV1:
+  problem: >-
+    「什么变更需要发新版本」此前没有任何规则。结果是每次改完都要靠人临时判断，
+    已重复发生三次（改名、法条迁移、文档更新）。
+  consequence: >-
+    代价不是慢，而是不一致：同样的变更有时发版、有时不发，
+    主干与发布态的关系无法预测，外部无法判断自己拿到的是哪一版。
+
+rules:
+  - id: V1
+    name: 版本递增规则
+    statement: >-
+      以本块的三个指纹（law / rules / gates）为准：
+      任一指纹发生变化 → 必须发新版本，且变更类型按是否破坏兼容选择 minor 或 patch；
+      三指纹全不变（文档、复核记录、注释等）→ 可不发版，但主干处于未发布状态时，
+      CHANGELOG 顶部必须显式标注「未发布」。
+    covers: [R5, A5]
+    testable: >-
+      计算当前三指纹与最近一次发布清单所记录的三指纹：
+      一致 → 通过；不一致且 CHANGELOG 无「未发布」标注 → 拒。
+    derivation: >-
+      判据必须是机器可比的。指纹恰好是「规范的可见变化」的机器表达，
+      所以「要不要发版」等价于「指纹变没变」，无需人判断。
+    consequenceOfNoRule: 同样的变更有时发版有时不发，主干与发布态关系不可预测。

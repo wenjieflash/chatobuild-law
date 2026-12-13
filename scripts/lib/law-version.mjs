@@ -27,9 +27,9 @@ function walk(dir, out = []) {
   return out;
 }
 
-export function lawIdentity() {
-  const constitution = parseYaml(readFileSync(join(ROOT, "constitution.v1.yaml"), "utf8"));
-  const statuteFiles = readdirSync(join(ROOT, "statutes")).filter((f) => f.endsWith(".yaml")).sort();
+export function lawIdentity(at = ROOT) {
+  const constitution = parseYaml(readFileSync(join(at, "constitution.v1.yaml"), "utf8"));
+  const statuteFiles = readdirSync(join(at, "statutes")).filter((f) => f.endsWith(".yaml")).sort();
   const ruleLines = [];
   for (const f of statuteFiles) {
     const st = parseYaml(readFileSync(join(ROOT, "statutes", f), "utf8"));
@@ -41,9 +41,9 @@ export function lawIdentity() {
   // 把块 id 作为锚一起哈希，避免不同块指纹碰撞
   let blockAnchor = "unknown";
   try {
-    blockAnchor = String(parseYaml(readFileSync(join(ROOT, "PROJECT.yaml"), "utf8")).id ?? "unknown");
+    blockAnchor = String(parseYaml(readFileSync(join(at, "PROJECT.yaml"), "utf8")).id ?? "unknown");
   } catch { /* 无清单则用 unknown */ }
-  const executorFiles = walk(join(ROOT, "scripts")).sort();
+  const executorFiles = walk(join(at, "scripts")).sort();
   const executorSource = executorFiles.map((f) => readFileSync(f, "utf8")).join("\n");
   return {
     law: String(constitution.revision ?? "unknown"),
