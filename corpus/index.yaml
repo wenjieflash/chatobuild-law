@@ -1,0 +1,55 @@
+apiVersion: chatobuild-law/v1
+kind: LegalCorpus
+version: 1
+status: draft-skeleton
+note: >-
+  法典骨架：由「主体关系 × 阶段」演绎得出，不由现存块倒推。
+  骨架可演绎，条文必须由真实使用长出——开源规范的 7→22 条已经验证过这一点。
+
+derivation:
+  subjects: [人（所有者）, 人（外部使用者）, AI 执行者, 块（软件实体）]
+  relations:
+    - { id: R1, between: 人 ↔ 块,      asks: 谁有权决定、出错谁负责 }
+    - { id: R2, between: 块 ↔ 块,      asks: 契约、依赖方向、兼容、替代 }
+    - { id: R3, between: 块 ↔ 外部使用者, asks: 承诺什么、支持多久、如何撤回 }
+    - { id: R4, between: 人 ↔ AI 执行者, asks: 委托边界，谁不能替谁决定 }
+    - { id: R5, between: 块 ↔ 时间,     asks: 版本、兼容、退役 }
+    - { id: R6, between: 块 ↔ 证据,     asks: 什么算证据、能否复现 }
+  phases: [立法, 生产, 判定, 交付, 维护, 退役]
+  rule: 关系 × 阶段 = 需要规制的场景；场景归入哪一部法，由关系决定，与现存块无关。
+
+layers:
+  - id: L1
+    name: 宪法
+    governs: 所有主体与所有块；与具体块无关
+    parts:
+      - { id: L1-P1, name: 目的与适用范围, status: present, source: "constitution.v1.yaml#purpose" }
+      - { id: L1-P2, name: 不变量 A1–A7 + 检验律 C1, status: present, source: "constitution.v1.yaml#articles,metaCheck" }
+      - { id: L1-P3, name: 权力与授权, status: missing, why: "谁有权立法/判定/发布/否决；现散落于 OS0 与 BOOT-2，属分层错误", proposal: amendments/AMEND-001-power-and-authority.yaml }
+      - { id: L1-P4, name: 修宪程序, status: present, source: "constitution.v1.yaml#amendment" }
+
+  - id: L2
+    name: 基本法
+    governs: 块与块、人与块、块与外部之间的关系；与具体块无关
+    parts:
+      - { id: L2-01, name: 主体与授权法, relations: [R1, R4], status: missing, why: "块算不算主体、AI 的地位、责任归谁——全部未写" }
+      - { id: L2-02, name: 契约法, relations: [R2], status: partial, existing: ["pluginization.decomposition", "release.open-source#OS1/OS9/OS10"] }
+      - { id: L2-03, name: 交付法, relations: [R3], status: present, existing: ["release.open-source", "release.channels", "release.bootstrap", "release.gates"] }
+      - { id: L2-04, name: 证据与程序法, relations: [R6], status: partial, existing: ["release.gates#GATE-*", "converge.work-item"] }
+      - { id: L2-05, name: 版本与退役法, relations: [R5], status: partial, existing: ["release.open-source#OS5/OS12/OS14"] }
+      - { id: L2-06, name: 责任与救济法, relations: [R1], status: missing, why: "错判、误发布、回滚、追责均无条款；仅 OS15（卸载）沾边" }
+
+  - id: L3
+    name: 领域规章
+    governs: 某个块的内部做法；随块演进
+    parts:
+      - { id: L3-01, name: 编排与交付编排, block: chatobuild-converge, status: unanchored, existing: ["converge.governance", "converge.work-item", "converge.spec-artifact"] }
+      - { id: L3-02, name: 空间与文件布局, block: chatobuild-map, status: unanchored, existing: ["map.rules", "map.failure-modes"] }
+      - { id: L3-03, name: 需求与文档, block: chatobuild-intent, status: missing, why: "intent 块缺位，9 个技能无家" }
+      - { id: L3-04, name: 生成与产物形态, block: chatobuild-engine, status: missing, why: "engine 尚未成块" }
+
+summary:
+  L1: { present: 3, missing: 1 }
+  L2: { present: 1, partial: 3, missing: 2 }
+  L3: { unanchored: 2, missing: 2 }
+  verdict: 六部基本法中三部空白、三部部分、一部完整；宪法缺「权力与授权」章

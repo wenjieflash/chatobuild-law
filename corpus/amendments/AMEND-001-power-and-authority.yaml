@@ -1,0 +1,47 @@
+apiVersion: chatobuild-law/v1
+kind: AmendmentProposal
+id: AMEND-001
+title: 宪法增加「权力与授权」章
+status: proposed          # 提案不等于法律；须按 constitution#amendment 程序由所有者批准
+proposer: lead（AI 执行者）
+target: constitution.v1.yaml → 新增 L1-P3「权力与授权」
+
+counterexample: >-
+  真实发生：发布宪法块时，「谁有权批准发布」找不到任何宪法条款，
+  只能援引 release 块的两处法条（OS0「门不产批准」、BOOT-2「作者不自签」）。
+  后果：授权来源藏在发布规范里，而发布规范本身是被治对象之一——
+  这正是我们反复批评的「法律住在被治对象内部」，只不过发生在权力条款上。
+
+whyArticlesInsufficient: >-
+  A1–A7 全部是「系统必要条件」，回答「不满足会怎样失效」；
+  没有一条回答「谁有权做某类决定」。这是两类不同的规范：
+  不变量约束状态，授权约束主体。用不变量表达授权，会把主体关系压成技术检查，
+  从而丢失「可撤销」「可追溯」「不可代签」这些只能在宪法层表达的约束。
+
+affectedStatutes:
+  - { id: release.open-source#OS0, action: 上移为宪法条款，法条改为引用 }
+  - { id: release.bootstrap#BOOT-2, action: 上移为宪法条款，法条改为引用 }
+
+proposedArticles:
+  - id: P1
+    name: 授权来源
+    statement: 任何改变系统状态的决定，其权力必须有明确来源：由人授予，或由宪法明定。无来源的决定不成立。
+  - id: P2
+    name: 禁止自签
+    statement: 任何人或块不得对自身作出具有对外效力的判定；判定者必须与被判者分离。
+  - id: P3
+    name: 授权可撤销
+    statement: 授权必须可撤销、可追溯、可限定范围；不得存在默认永久授权。
+  - id: P4
+    name: 代行者边界
+    statement: AI 执行者可提出、可执行、可举证，但不得代替人作出批准或否决。
+
+migration:
+  - 宪法新增 L1-P3，版本修订号 +1（不新增 A 条款，避免与不变量混淆）
+  - OS0 与 BOOT-2 保留文本但改为「依据 P2/P4」，不再自行定义授权
+  - corpus/index.yaml 中 L1-P3 状态由 missing 改为 present
+  - 需重跑两条链：release 与 constitution 的 audit；外部复核可沿用到新版本
+
+openQuestions:
+  - 授权是否可分「执行授权」与「批准授权」两类？（当前只区分了批准）
+  - 块之间的委托（如 release 判 convergence）是否需被授权方显式接受？

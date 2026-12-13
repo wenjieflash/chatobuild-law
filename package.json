@@ -14,6 +14,8 @@
     "README.md",
     "blocks.index.yaml",
     "constitution.v1.yaml",
+    "corpus",
+    "docs",
     "gates.lock.yaml",
     "index.js",
     "release.manifest.json",
@@ -32,8 +34,9 @@
   "license": "MIT",
   "scripts": {
     "check": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test",
-    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test",
+    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test && node scripts/render-corpus.mjs --check",
     "gates:lock": "node scripts/make-gates-lock.mjs",
-    "gates:check": "node scripts/check-gates.mjs --tamper-test"
+    "gates:check": "node scripts/check-gates.mjs --tamper-test",
+    "corpus": "node scripts/render-corpus.mjs"
   }
 }
