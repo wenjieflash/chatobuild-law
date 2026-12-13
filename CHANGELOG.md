@@ -4,6 +4,18 @@
 
 ## [未发布]
 
+### 新增：模块候选入法（K8）—— blocks.modules.yaml 由 map 生成
+
+`chatobuild-map` 的模块级盘点（Module 概念）已在 engine 落地：41 个顶层目录 →
+8 个可独立变化的模块（机制 2 · 判定 1 · 交付 1 · 业务域 4）。
+生成物写入本块 `blocks.modules.yaml`，K8 校验其内部一致性
+（id 唯一、driver 合法、目录不被两个模块认领、必须有生成标记防手改）。
+
+这是 D8 说的「产物替换」第一次真实发生：**模块边界从猜变成可查**。
+
+已知债：本文件与各项目 PROJECT.yaml 的跨仓一致性目前无门校验
+（与 lawContractRevision、内嵌分级表同类）。
+
 ### 新增：D8 互益性准入（2+1 > 3）+ K7 检查
 
 新增一块必须声明 `mutual.consumes` / `mutual.improves`；
@@ -31,6 +43,18 @@ converge / engine / intent 均标 weak。
 **三类分数必须分开报，不得合并成单一总分。**
 
 ## [未发布]
+
+### 新增：模块候选入法（K8）—— blocks.modules.yaml 由 map 生成
+
+`chatobuild-map` 的模块级盘点（Module 概念）已在 engine 落地：41 个顶层目录 →
+8 个可独立变化的模块（机制 2 · 判定 1 · 交付 1 · 业务域 4）。
+生成物写入本块 `blocks.modules.yaml`，K8 校验其内部一致性
+（id 唯一、driver 合法、目录不被两个模块认领、必须有生成标记防手改）。
+
+这是 D8 说的「产物替换」第一次真实发生：**模块边界从猜变成可查**。
+
+已知债：本文件与各项目 PROJECT.yaml 的跨仓一致性目前无门校验
+（与 lawContractRevision、内嵌分级表同类）。
 
 ### 新增：D8 互益性准入（2+1 > 3）+ K7 检查
 

@@ -3,7 +3,7 @@
  * 分解律自检：把「块 = 独立变更驱动力」变成机械判定。
  * 零依赖、只读。存量问题若已登记 knownIssue（有 owner + due），视为已承认；未登记即违规。
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "./lib/yaml-lite.mjs";
@@ -114,6 +114,34 @@ t("K7 新块须声明互益性（D8）", () => {
   const weak = index.blocks.filter((b) => b.mutual?.weak === true).length;
   const strong = index.blocks.filter((b) => (b.mutual?.improves ?? []).length > 0).length;
   return `根 ${root} · 有产物替换 ${strong} · 显式 weak ${weak}`;
+});
+
+t("K8 模块候选（由 map 生成）内部一致", () => {
+  // blocks.modules.yaml 由 chatobuild-map/scripts/emit-blocks.mjs 生成，禁止手改。
+  // 只校验内部一致性；与各项目 PROJECT.yaml 的跨仓一致属已知债（无门校验）。
+  if (!existsSync("blocks.modules.yaml")) return "无模块候选文件（map 尚未生成）";
+  const raw = read("blocks.modules.yaml");
+  assert(/由 chatobuild-map\/scripts\/emit-blocks\.mjs 生成/.test(raw), "缺生成标记：疑似手改");
+  const m = parseYaml(raw);
+  const rows = m.blocks ?? [];
+  assert(rows.length > 0, "模块候选为空：生成器可能失效");
+  const ids = new Set();
+  const driverOk = new Set(["law", "verification", "platform", "inventory", "intent", "continuity", "release"]);
+  const dirOwner = new Map();
+  for (const r of rows) {
+    assert(!ids.has(r.id), `模块 id 重复：${r.id}`);
+    ids.add(r.id);
+    const d = String(r.driver ?? "");
+    assert(driverOk.has(d) || /^domain:[a-z][a-z0-9-]*$/.test(d), `${r.id} 的 driver 不合法：${d}`);
+    for (const dir of String(r.dirs ?? "").split(",").filter(Boolean)) {
+      const key = `${r.project}/${dir}`;
+      assert(!dirOwner.has(key), `目录被两个模块认领：${key}（${dirOwner.get(key)} 与 ${r.id}）`);
+      dirOwner.set(key, r.id);
+    }
+  }
+  const byDriver = {};
+  for (const r of rows) byDriver[r.driver] = (byDriver[r.driver] ?? 0) + 1;
+  return `${rows.length} 个模块候选 · ${Object.entries(byDriver).map(([k, v]) => k + ":" + v).join(" ")}`;
 });
 
 const w = Math.max(...[...oks, ...fails].map(([n]) => n.length));
