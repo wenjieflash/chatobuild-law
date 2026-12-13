@@ -158,8 +158,10 @@ openQuestions:
   - { id: Q3, question: "到期是否自动失效", tension: "自动则需机制；不自动则依赖人记得" }
 
 ratification:
-  status: pending-countersign
+  status: countersigned
   ruledBy: lead（AI 执行者）
+  countersignedBy: wenjie（所有者）
+  countersignedAt: "2026-12-13"
   at: "2026-12-13"
   note: >-
     所有者明确表示「裁定事项太多，希望由 AI 推理决定」。

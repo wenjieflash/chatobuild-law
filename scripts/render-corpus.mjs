@@ -62,7 +62,7 @@ L.push(`**判定**：${s.verdict}`, "");
 if (corpus.completeness?.statutes?.length) {
   const C = corpus.completeness;
   const MK = { grid: "✅ 网格", partial: "⚠️ 部分", none: "❌ 未做", proposed: "📝 仅提要素轴" };
-  L.push("## 完备性矩阵（两类 × 五部）", "");
+  L.push(`## 完备性矩阵（两类 × ${C.statutes.length} 部）`, "");
   L.push("> **结构完备性**问「对象的要素是否都被规制」；**宪法一致性**问「宪法条款是否都被落实」。", "");
   L.push("| 部 | 对象 | 结构完备性 | 宪法一致性 |");
   L.push("|---|---|---|---|");

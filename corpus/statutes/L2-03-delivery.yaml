@@ -117,7 +117,9 @@ grid:
     - { elem: E7, q: Q7, status: n/a, reason: "记录随交付次数增长，不设上限" }
 
 ratification:
-  status: pending-countersign
+  status: countersigned
   ruledBy: lead（AI 执行者）
+  countersignedBy: wenjie（所有者）
+  countersignedAt: "2026-12-13"
   at: "2026-12-13"
-  note: 所有者授权 AI 推理决定，合并为一次追认。
+  note: 所有者授权 AI 推理决定；2026-12-13 一次性追认通过，未逐条推翻。

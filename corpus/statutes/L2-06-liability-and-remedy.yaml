@@ -1,0 +1,130 @@
+apiVersion: chatobuild-law/v1
+kind: Statute
+id: L2-06
+title: 责任与救济法
+layer: L2
+relations: [R1]
+status: proposed
+derivesFrom: [A6, A7, P2, P7]
+revision: 1
+note: >-
+  六部基本法的最后一部。此前为空白的根因不是没想到，而是**本体系没有惩罚机制**：
+  「追责」只能是记录、降级、回滚、阻断——所以救济手段必须先由系统的可执行能力倒推，
+  而不是从「应当赔偿」这类不可执行的表述出发。
+
+derivation:
+  method: 先由系统能力倒推救济手段集合，再走三路径与网格
+  object: 一次损害事件及其救济
+  remedyDerivation: >-
+    系统能对状态做的动作只有三类：写记录、改状态（版本/发布状态）、拒绝动作（门禁）。
+    由此导出救济的完备集合 = { 追溯, 降级, 回滚, 阻断 }。
+    这不是枚举出来的四类，而是「系统只有三种能力，所以只能有四类救济」。
+  paths:
+    - { id: A, name: 功能性问句, note: 受影响方必须能问：发生了什么/为什么/谁负责/怎么修/修到哪/多久内能追/凭什么相信处理过 }
+    - { id: B, name: 侵权法要件, mapping: '损害→E1 · 因果关系→E2 · 归责主体→E3 · 救济方式→E4 · 责任范围→E5 · 诉讼时效→E6 · 举证→E7' }
+    - { id: C, name: 证伪, result: '「发现机制」不列为要素：发现是认识问题，不是损害事件的构成；但它确实是缺口，记入 knownGaps' }
+  elements:
+    - { id: E1, name: 损害, asks: "发生了什么、影响谁" }
+    - { id: E2, name: 因果, asks: "为什么发生" }
+    - { id: E3, name: 责任主体, asks: "谁承担、按什么原则归责" }
+    - { id: E4, name: 补救手段, asks: "怎么修（追溯/降级/回滚/阻断）" }
+    - { id: E5, name: 救济范围, asks: "修到什么程度" }
+    - { id: E6, name: 时效, asks: "多久内可追" }
+    - { id: E7, name: 形式, asks: "如何证明与留痕" }
+  knownGaps:
+    - >-
+      损害发现机制未定义：当前依赖人偶然发现（如所有者读输出时注意到），
+      没有例行扫描或第三方报告通道。这不属 L2-06 的构成要素，但是本体系最大的盲区。
+  falsifiable: 只要能举出一个真实的损害与救济情形，不落在这 7 要素任何一项上，则轴不完备
+
+rules:
+  - id: RM1
+    name: 损害记录
+    statement: "损害须被记录：发生了什么、影响了谁、严重度如何、当前是否已修；一次损害一条记录，状态须随处理更新。"
+    coversCells: [E1/Q1, E1/Q3, E1/Q4]
+  - id: RM2
+    name: 因果
+    statement: "须给出因果链并标注证据基础；一次损害可有多因但须指明主因；新证据出现时须重审，不得沿用旧结论。"
+    coversCells: [E2/Q1, E2/Q3, E2/Q4, E2/Q5, E2/Q6]
+  - id: RM3
+    name: 责任主体与归责
+    statement: "须明确责任主体并说明归责原则，默认按 P7（决定者承担后果，被授权不转移后果）；主责唯一；责任可被复核推翻；当事方资格终止时不消灭既有责任。"
+    coversCells: [E3/Q1, E3/Q3, E3/Q4, E3/Q6]
+  - id: RM4
+    name: 补救手段
+    statement: "补救手段取自系统实际可执行的四类动作：追溯（留痕）、降级（状态下调）、回滚（回到前一状态）、阻断（暂停判定或发布权）。须选定并执行，执行结果须可验证；回滚与阻断可解除，追溯不可撤回。"
+    coversCells: [E4/Q1, E4/Q2, E4/Q3, E4/Q4, E4/Q5, E4/Q6]
+  - id: RM5
+    name: 救济范围与比例
+    statement: "须写明补救到什么程度算完成；范围不得超过损害（比例原则）；范围外的事项不构成救济义务。"
+    coversCells: [E4/Q7, E5/Q1, E5/Q3, E5/Q4, E5/Q5, E5/Q7]
+  - id: RM6
+    name: 时效
+    statement: "时效自发现或应当发现之日起算，须有明确期限；超期即不再受理；起算点须可机器判定。"
+    coversCells: [E6/Q1, E6/Q3, E6/Q4, E6/Q5, E6/Q7]
+  - id: RM7
+    name: 形式与记录
+    statement: "救济全过程须留可归属记录（损害、因果、责任主体、手段、范围、时效起算与截止）；记录不擦除，可被外部复算。"
+    coversCells: [E1/Q2, E2/Q2, E3/Q2, E3/Q5, E5/Q2, E6/Q2, E7/Q1, E7/Q2, E7/Q3, E7/Q4, E7/Q5]
+
+grid:
+  size: 49
+  baseline: { covered: 40, pending: 1, na: 8 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: RM1 }
+    - { elem: E1, q: Q2, status: covered, clause: RM7 }
+    - { elem: E1, q: Q3, status: covered, clause: RM1 }
+    - { elem: E1, q: Q4, status: covered, clause: RM1 }
+    - { elem: E1, q: Q5, status: pending, owner: wenjie, due: "2027-06-30", gap: "损害的可验性：如何证明损害确实发生（无第三方反馈渠道，只能靠受影响方主动报告）" }
+    - { elem: E1, q: Q6, status: n/a, reason: "损害不可「撤销」：能补救的是后果，不是已发生的事实" }
+    - { elem: E1, q: Q7, status: n/a, reason: "损害记录只增，不设上限" }
+    - { elem: E2, q: Q1, status: covered, clause: RM2 }
+    - { elem: E2, q: Q2, status: covered, clause: RM7 }
+    - { elem: E2, q: Q3, status: covered, clause: RM2 }
+    - { elem: E2, q: Q4, status: covered, clause: RM2 }
+    - { elem: E2, q: Q5, status: covered, clause: RM2 }
+    - { elem: E2, q: Q6, status: covered, clause: RM2 }
+    - { elem: E2, q: Q7, status: n/a, reason: "因果链长度不设上限" }
+    - { elem: E3, q: Q1, status: covered, clause: RM3 }
+    - { elem: E3, q: Q2, status: covered, clause: RM7 }
+    - { elem: E3, q: Q3, status: covered, clause: RM3 }
+    - { elem: E3, q: Q4, status: covered, clause: RM3 }
+    - { elem: E3, q: Q5, status: covered, clause: RM7 }
+    - { elem: E3, q: Q6, status: covered, clause: RM3 }
+    - { elem: E3, q: Q7, status: n/a, reason: "责任份额不设上限" }
+    - { elem: E4, q: Q1, status: covered, clause: RM4 }
+    - { elem: E4, q: Q2, status: covered, clause: RM4 }
+    - { elem: E4, q: Q3, status: covered, clause: RM4 }
+    - { elem: E4, q: Q4, status: covered, clause: RM4 }
+    - { elem: E4, q: Q5, status: covered, clause: RM4 }
+    - { elem: E4, q: Q6, status: covered, clause: RM4 }
+    - { elem: E4, q: Q7, status: covered, clause: RM5 }
+    - { elem: E5, q: Q1, status: covered, clause: RM5 }
+    - { elem: E5, q: Q2, status: covered, clause: RM7 }
+    - { elem: E5, q: Q3, status: covered, clause: RM5 }
+    - { elem: E5, q: Q4, status: covered, clause: RM5 }
+    - { elem: E5, q: Q5, status: covered, clause: RM5 }
+    - { elem: E5, q: Q6, status: n/a, reason: "范围不可「撤销」：范围是本次救济的边界，不由撤销变更" }
+    - { elem: E5, q: Q7, status: covered, clause: RM5 }
+    - { elem: E6, q: Q1, status: covered, clause: RM6 }
+    - { elem: E6, q: Q2, status: covered, clause: RM7 }
+    - { elem: E6, q: Q3, status: covered, clause: RM6 }
+    - { elem: E6, q: Q4, status: covered, clause: RM6 }
+    - { elem: E6, q: Q5, status: covered, clause: RM6 }
+    - { elem: E6, q: Q6, status: n/a, reason: "时效不可逆：过期即不再受理" }
+    - { elem: E6, q: Q7, status: covered, clause: RM6 }
+    - { elem: E7, q: Q1, status: covered, clause: RM7 }
+    - { elem: E7, q: Q2, status: covered, clause: RM7 }
+    - { elem: E7, q: Q3, status: covered, clause: RM7 }
+    - { elem: E7, q: Q4, status: covered, clause: RM7 }
+    - { elem: E7, q: Q5, status: covered, clause: RM7 }
+    - { elem: E7, q: Q6, status: n/a, reason: "记录不擦除，只追加" }
+    - { elem: E7, q: Q7, status: n/a, reason: "记录随事件增长，不设上限" }
+
+openQuestions:
+  - { id: Q1, question: "损害发现是否应设例行扫描", tension: "设则需持续成本；不设则损害靠偶然发现" }
+  - { id: Q2, question: "阻断权的行使是否需人批准", tension: "需则慢；不需则机器可自行停摆" }
+
+status_note: >-
+  草案：49 格中 covered 40 · pending 1 · n/a 8。
+  pending 一处（损害可验性）为真实缺口；knownGaps 另有发现机制缺失，二者都不假装解决。
