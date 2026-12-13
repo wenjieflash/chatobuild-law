@@ -20,7 +20,10 @@ rules:
     covers: [A1]
     testable: 发布产物能从只有 git 与 sha256 工具的环境完整重建；manifest 中不出现平台专属字段。
   - id: CH1
-    statement: 必须声明渠道清单，至少一个外部可直接访问的地址；且安装指令与渠道无关（换平台不改命令）。
+    statement: >-
+      渠道分两类：**对外渠道**必须匿名可达（A1 外化）；**私有暂存**只证明远端存在，
+      须在清单声明 visibility: private，且**不得计入对外渠道数**。
+      对外渠道须至少一个，且安装指令与渠道无关；且安装指令与渠道无关（换平台不改命令）。
     covers: [A1]
     testable: PROJECT.yaml 有 publish.primary.url；install 指令文本中不出现具体平台域名。
   - id: CH2
