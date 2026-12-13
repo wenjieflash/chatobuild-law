@@ -2,11 +2,11 @@
   "apiVersion": "chatobuild-law/v1",
   "kind": "ReleaseManifest",
   "block": "chatobuild-law",
-  "version": "0.6.1",
-  "tag": "v0.6.1",
+  "version": "0.6.2",
+  "tag": "v0.6.2",
   "tarball": {
-    "name": "dsh-law-0.6.1.tar.gz",
-    "sha256": "6cfeb08f13de72d7710f86f398d6b2a63f71518063dd9245304a7a7e9004422f"
+    "name": "dsh-law-0.6.2.tar.gz",
+    "sha256": "37030994e8176c95b607b1e038fc7b6e0e1edb4a7bde443eaf8e02d1c2d7f7b9"
   },
   "files": [
     {
@@ -27,7 +27,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "5de3717a3c89db7e89e3528412abe1d1e4eed9365fcb26ce56e6723710c08477"
+      "sha256": "d1d18a8aaf4a5bc07fdf432e119b98bfd4e53f5a19bb2fb4922d739c23cc32a3"
     },
     {
       "path": "constitution.v1.yaml",
@@ -43,19 +43,23 @@
     },
     {
       "path": "corpus/index.yaml",
-      "sha256": "ed7ceacb205326a5fb9976b7ce18622fd6c5cf3c77330394a4e6a845dc978a8b"
+      "sha256": "f048fbebed782723b59fe486045655c92811df3955efe89cc03ee453ae7c36c1"
     },
     {
       "path": "corpus/statutes/L2-01-subjects-and-authority.yaml",
       "sha256": "2744d1f411a0b1f3acd630c4480153012b1263e93d01a223847369a770dcbe2d"
     },
     {
+      "path": "corpus/statutes/L2-05-versioning-and-retirement.yaml",
+      "sha256": "e0d2c1ae6ed9c9b96c7325e39459a3239f4eeeb1861f3e26bafe32a8330680c0"
+    },
+    {
       "path": "docs/CORPUS.md",
-      "sha256": "5cd8fed8621b63fa2266db52aae56ff4630eaed69be82c4ce3e432a3f486c8c1"
+      "sha256": "f8809f199dd21054420c83f7cb56dfc019131786034227990f9d67d70c682446"
     },
     {
       "path": "docs/EXTERNAL-REVIEW.md",
-      "sha256": "162b548583c751a76b7685f2b0b0e77ef15a01553768bdc5be1ef0a83f33910d"
+      "sha256": "a69b621e99a3814fad1c9d86278412a0ac4b280a2e7836caaa4d01aad1efc283"
     },
     {
       "path": "docs/STAGE-open-source-spec.md",
@@ -63,7 +67,7 @@
     },
     {
       "path": "gates.lock.yaml",
-      "sha256": "3ca6bf7703789701677cc25b91b4a8e8cc4519f0bf64245aa866b9060663197e"
+      "sha256": "df621f1aadd9b19b538b61555e31c9d6313e431cacfd1661ac6b5df6441f5981"
     },
     {
       "path": "grid.yaml",
@@ -79,11 +83,11 @@
     },
     {
       "path": "package.json",
-      "sha256": "6796762e86243199b14b2d3fdbcaefa42fc4a2e4b7bb390558fb5e834d34a724"
+      "sha256": "3dc8ea007d1760fb3bc0ccba63f0a6465ad6cad86acec32f36759b8539fc51e1"
     },
     {
       "path": "PROJECT.yaml",
-      "sha256": "da855e8f8279758b8e065f6dd136ab28fd6ce145f4f347f9e7c9ca8dfeea7b9d"
+      "sha256": "50a1ea5a0e6ddd5320266a02dd82e85466382de90e3729a1f942cce813c0609e"
     },
     {
       "path": "README.md",
@@ -91,7 +95,7 @@
     },
     {
       "path": "release.manifest.json",
-      "sha256": "05e54124285afc58550e53d667c729087b087f5624b30185f0e129881753006a"
+      "sha256": "56d7e2a748727bda52e6c58b63d56d630a03d6390d844684638a7bef07984dc5"
     },
     {
       "path": "schema/block-manifest.schema.json",
@@ -127,7 +131,7 @@
     },
     {
       "path": "scripts/lib/law-version.mjs",
-      "sha256": "562788e57c102f95d88d934ad4e458a998f3c184c0a1b99a918e53db3782e6cd"
+      "sha256": "b20001d42b0465476d12ed2b75f847ed2e4a2c4f4eff2c98f84ddc8d4717dd3c"
     },
     {
       "path": "scripts/lib/yaml-lite.mjs",
@@ -151,7 +155,7 @@
     },
     {
       "path": "skill/skill.yaml",
-      "sha256": "966e8fd18f09df439df5b020dcee4095fd82be89fbb4ae3b208a023d7fa4be58"
+      "sha256": "7f9bef208befbb7fbd83e09c500cf67536d0fe4ae6bcd8ce50a53ff6b02ae2d0"
     },
     {
       "path": "stages/open-source-spec.yaml",
@@ -187,10 +191,17 @@
       "id": "github-wenjieflash",
       "role": "primary",
       "url": "git@github.com:wenjieflash/chatobuild-law.git",
-      "tag": "v0.6.1",
-      "tarballSha256": "6cfeb08f13de72d7710f86f398d6b2a63f71518063dd9245304a7a7e9004422f",
+      "tag": "v0.6.2",
+      "tarballSha256": "37030994e8176c95b607b1e038fc7b6e0e1edb4a7bde443eaf8e02d1c2d7f7b9",
       "verified": false
     }
   ],
-  "crossChannelCompare": "local-done"
+  "crossChannelCompare": "local-done",
+  "lawIdentity": {
+    "law": "0.2.0",
+    "rules": "444de423a9dc",
+    "gates": "cb417f85017a",
+    "ruleCount": 38,
+    "executorCount": 11
+  }
 }
