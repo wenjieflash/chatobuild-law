@@ -17,11 +17,13 @@
     "corpus",
     "docs",
     "gates.lock.yaml",
+    "grid.yaml",
     "index.js",
     "release.manifest.json",
     "schema",
     "scripts",
     "skill",
+    "stages",
     "statutes",
     "statutes.index.yaml"
   ],
@@ -34,11 +36,13 @@
   "license": "MIT",
   "scripts": {
     "check": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test",
-    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test && node scripts/render-corpus.mjs --check && node scripts/check-statute-grid.mjs && node scripts/check-local-paths.mjs",
+    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test && node scripts/render-corpus.mjs --check && node scripts/check-statute-grid.mjs && node scripts/check-local-paths.mjs && node scripts/check-grid.mjs && node scripts/render-stage.mjs --check",
     "gates:lock": "node scripts/make-gates-lock.mjs",
     "gates:check": "node scripts/check-gates.mjs --tamper-test",
     "corpus": "node scripts/render-corpus.mjs",
     "statute:grid": "node scripts/check-statute-grid.mjs",
-    "paths": "node scripts/check-local-paths.mjs"
+    "paths": "node scripts/check-local-paths.mjs",
+    "grid": "node scripts/check-grid.mjs",
+    "stage": "node scripts/render-stage.mjs"
   }
 }

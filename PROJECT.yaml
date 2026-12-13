@@ -13,7 +13,7 @@ capabilities: []           # 法规块不持权限能力（不判定、不发布
 authorizations: []         # 故无授权记录
 depsPolicy: zero-dependency（无第三方依赖，无供应链面）
 eol: []                   # A5：显式声明无废弃版本
-contractBudget: 7          # A1：预算＝当前实际数量；新增契约必须显式上调（不留静默余量）
+contractBudget: 12         # A1：预算＝当前实际数量（含新迁入的 4 份法条与网格）
 environment:              # A2：已验证 / 未验证必须同时声明，不假装跨平台
   lastVerified: "2026-12-13"
   validDays: 180
@@ -23,6 +23,11 @@ purpose: >-
   vibe coding 的宪法：7 条必要条件 + 1 条检验律 + 修宪程序。
   它治理「人 + AI 协作做软件」这件事本身，因此治理对象包含所有块（含 converge、map、engine）。
 provides:
+  - { id: release.open-source,   contract: statutes/open-source.statute.yaml, kind: law }
+  - { id: release.channels,      contract: statutes/release-channels.statute.yaml, kind: law }
+  - { id: release.bootstrap,     contract: statutes/bootstrap.statute.yaml, kind: law }
+  - { id: release.gates,         contract: statutes/gates.statute.yaml, kind: law }
+  - { id: release.grid,          contract: grid.yaml, kind: profile }
   - id: constitution.v1
     contract: constitution.v1.yaml
     kind: law
