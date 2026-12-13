@@ -15,7 +15,7 @@ const CHECK = process.argv.includes("--check");
 import { parse } from "./lib/yaml-lite.mjs";
 
 const corpus = parse(readFileSync(join(ROOT, "corpus/index.yaml"), "utf8"));
-const MARK = { present: "✅ 已有", partial: "⚠️ 部分", missing: "❌ 空白", unanchored: "⚠️ 未挂靠" };
+const MARK = { present: "✅ 已有", partial: "⚠️ 部分", missing: "❌ 空白", unanchored: "⚠️ 未挂靠", proposed: "📝 已出草案" };
 
 const L = [];
 L.push("<!-- GENERATED FILE — 改内容请改 corpus/index.yaml，然后运行 node scripts/render-corpus.mjs -->");
@@ -40,7 +40,7 @@ for (const layer of corpus.layers) {
   L.push("|---|---|---|---|---|");
   for (const p of layer.parts) {
     const rel = (p.relations ?? []).join(" ") || "—";
-    const existing = (p.existing ?? []).join(", ") || (p.source ?? p.why ?? "—");
+    const existing = (p.existing ?? []).join(", ") || (p.source ?? p.proposal ?? p.why ?? "—");
     L.push(`| \`${p.id}\` | ${p.name} | ${rel} | ${MARK[p.status] ?? p.status} | ${existing} |`);
   }
   L.push("");

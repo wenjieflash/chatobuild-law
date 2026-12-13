@@ -1,0 +1,107 @@
+apiVersion: chatobuild-law/v1
+kind: StatuteProposal
+id: L2-01
+title: 主体与授权法
+layer: L2
+relations: [R1, R4]
+status: proposed
+proposer: lead（AI 执行者）
+dependsOn: [P1, P2, P3, P4, P6, P7]
+note: >-
+  本法只定义「谁、能做什么、怎么取得与失去能力」。
+  「做错了怎么办」属 L2-06 责任与救济法，不在此处重复。
+
+derivation:
+  method: 枚举「主体与授权系统」的失效方式，逐条设条款；不列理想清单
+  note: >-
+    条目顺序按「授权生命周期」走：识别主体 → 定能力 → 授予 → 委托 → 转委托 → 行使 →
+    冲突 → 撤销 → 终止。走完一圈，每种失效方式必须落到某条。
+
+failureModes:
+  - { id: A1, mode: 主体缺失或不可识别, consequence: 不知向谁授权、向谁追责 }
+  - { id: A2, mode: 主体能力不清,       consequence: 越界或过度限制 }
+  - { id: A3, mode: 授权来源不明,       consequence: 无法证明权力正当 }
+  - { id: A4, mode: 授权范围不明,       consequence: 越权无法判定 }
+  - { id: A5, mode: 授给不该授的主体,   consequence: 块获得批准权、AI 获得否决权 }
+  - { id: A6, mode: 委托未成立,         consequence: 受托方无权却不承担（与 P7 冲突） }
+  - { id: A7, mode: 多重授权冲突,       consequence: 同一事务两个人说了算 }
+  - { id: A8, mode: 授权无限扩散,       consequence: 转授权链条断裂、来源不可追 }
+  - { id: A9, mode: 撤销失效或溯及不明, consequence: 撤销后旧决定效力不清 }
+  - { id: A10, mode: 代理与本人混淆,    consequence: 分不清哪句是人说的、哪句是 AI 说的 }
+  - { id: A11, mode: 利益冲突未申报,    consequence: 名义不同但实质自签 }
+  - { id: A12, mode: 主体资格终止无规则, consequence: 块退役后其授权悬空 }
+
+clauses:
+  - id: S1
+    name: 主体分类
+    statement: >-
+      主体只有两类：原始主体（人）与派生主体（块）。AI 执行者不是主体，是工具。
+      派生主体的能力全部来自人授予；原始主体是人，其能力来自宪法（P1）。
+    covers: [A1]
+  - id: S2
+    name: 能力上限
+    statement: >-
+      块只能行使「被授予且已接受」的能力，且不得行使批准、否决、立法三类能力。
+      这三类只能由人行使（P4）。
+    covers: [A2, A5]
+  - id: S3
+    name: 授权的成立要件
+    statement: >-
+      授权成立须同时具备：授予人有权、范围明确、期限明确、有记录。
+      缺一项即不成立；不成立的授权所支持的决定无效。
+    covers: [A3, A4]
+  - id: S4
+    name: 委托的双向性
+    statement: >-
+      块间委托须「一方指定 + 受托方接受」同时成立；未接受即未成立，
+      不得据未成立的委托作出对外决定（否则违反 P7：后果无处归属）。
+    covers: [A6]
+  - id: S5
+    name: 转委托
+    statement: 默认禁止。确需转委托时必须显式、最多一层、且链条可追溯至原始主体；链条断裂即整条授权失效。
+    covers: [A8]
+  - id: S6
+    name: 撤销的效力
+    statement: >-
+      撤销即时生效、不溯及既往；已作出的决定继续有效，
+      除非该决定本身违法或超出当时授权范围。
+    covers: [A9]
+  - id: S7
+    name: 代理标识
+    statement: >-
+      AI 代行的一切产出必须标明代行；人签署的批准必须可归属到具体的人（不是角色、不是「系统」）。
+    covers: [A10]
+  - id: S8
+    name: 实质利益冲突
+    statement: >-
+      名义主体不同但利益主体同一（同一所有者、同一执行者）时，视为自签风险；
+      该情形下的对外决定必须由利益之外的第三方复核方可成立（落实 P2）。
+    covers: [A11]
+  - id: S9
+    name: 资格终止
+    statement: 块退役或授权人失能时，其授权自动失效；在途决定须显式转移给新主体，未转移即作废。
+    covers: [A12]
+
+relationToHigherLaw:
+  - { clause: S2, basis: "P4 代行者边界" }
+  - { clause: S4, basis: "P7 后果归属" }
+  - { clause: S8, basis: "P2 禁止自签" }
+
+openQuestions:
+  - id: Q1
+    question: 块的能力应「声明式」（块清单里写明）还是「契约推导式」（从契约自动推出）？
+    tension: 声明式可判但会漂移；推导式一致但要求契约完备。
+  - id: Q2
+    question: 转委托是否一律允许一层，还是必须逐个批准？
+    tension: 允许一层省事但增加追溯成本；逐个批准安全但会阻塞。
+  - id: Q3
+    question: 「实质利益冲突」的判定标准取哪一条——同一 owner、同一执行者、还是同一出资方？
+    tension: 取同一 owner 最严但会误伤合作；取同一执行者只防 AI，防不住人。
+
+falsifiable:
+  - 若出现一种真实的主体/授权失效，不属 A1–A12 任何一类 → 枚举不完备
+  - 若 S8 在实践中从未触发 → 说明我把自签风险估高了
+  - 若 S5 与 S2 在实际判定中总是并用 → 说明该合并
+
+status_note: >-
+  提案不等于法律。须由所有者裁定后，方可写入 corpus/statutes/ 并挂靠宪法。
