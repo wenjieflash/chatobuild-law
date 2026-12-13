@@ -6,7 +6,7 @@ layer: L2
 relations: [R6]
 status: accepted
 derivesFrom: [A3, A4, C1, P2, P6]
-revision: 1
+revision: 2
 note: >-
   补齐结构完备性：7 要素 × 7 提问 = 49 格。
   由 AI 依所有者授权代拟，随 L2-02 一并待一次性追认。
@@ -58,6 +58,18 @@ rules:
     name: 复核
     statement: "任何判定都可复核，不存在终局（P6）；复核可推翻原判且不设次数上限，但两轮后仍无共识须转为修规范议题。"
     coversCells: [E5/Q6, E6/Q1, E6/Q2, E6/Q3, E6/Q4, E6/Q5, E6/Q6, E6/Q7]
+  - id: JD8
+    name: 判据覆盖自检
+    statement: >-
+      任何以「枚举文件或条目」为范围的判据，必须独立重算该枚举的基数，并与判据实际读到的数量比对；
+      不一致即拒。独立重算不得复用被判据的代码路径，否则同错同对。
+      同一要求适用于「门的测试覆盖」：每个门必须有测试手段——fixtures 用例，或内置自测（如 --self-test / --tamper-test）。
+    coversCells: [E4/Q5]
+    derivation: >-
+      真实发生：lawIdentity 只读 statutes/，漏掉 corpus/statutes/ 的 54 条法条。
+      它不是算错了，是看漏了整个房间——而所有门都报绿。
+      通用规律：枚举型判据都可能枚举不全，所以需要一条判据去检查「判据的枚举是否覆盖全部对象」。
+    coversCellsNote: 与 JD4 共同覆盖「方法可验」
   - id: JD7
     name: 记录
     statement: "判定须留可归属记录（判定者、依据版本、证据、方法指纹、结论、时间）；记录不擦除，可供外部复算。"
@@ -92,7 +104,7 @@ grid:
     - { elem: E4, q: Q2, status: covered, clause: JD4 }
     - { elem: E4, q: Q3, status: covered, clause: JD4 }
     - { elem: E4, q: Q4, status: covered, clause: JD4 }
-    - { elem: E4, q: Q5, status: covered, clause: JD4 }
+    - { elem: E4, q: Q5, status: covered, clauses: [JD4, JD8] }   # 方法可验 + 判据覆盖自检
     - { elem: E4, q: Q6, status: n/a, reason: "方法不可「撤销」：只能替换并留痕" }
     - { elem: E4, q: Q7, status: covered, clause: JD4 }
     - { elem: E5, q: Q1, status: covered, clause: JD5 }
