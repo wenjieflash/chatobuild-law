@@ -170,7 +170,8 @@ completeness:
       宪法一致性：L2-03 用 A1–A7 网格，其余五部用逐条覆盖清单；
       A1–A7 + P1–P7 + C1 共 15 条，每条至少被一部覆盖（见 conformance）。
     nextByGapAndCost:
-      - { id: L2-06, why: 唯一空白部；救济手段借用其他四部的动作，故排在最后 }
+      - { id: L3, why: 六部关系法 + 一部主题法齐备；剩余为领域规章归档（converge/map）与缺位块（intent/engine）}
+      - { id: 主题法, why: 已按包含度评估四个候选，仅「记录与留痕」达标并已立；其余不立 }
 
   # ── 宪法一致性矩阵：条款 × 部 ────────────────────────────────────
   conformance:
@@ -187,3 +188,21 @@ completeness:
       L2-06: [A6, A7, P2, P7]
       L2-07: [A1, A5, P7]
     uncovered: []
+
+# ── 主题法候选评估（唯一来源原则的落地记录）────────────────────────────
+# 判据不是关键词数，而是「跨部子句包含度」：只有同一规则被写了多遍才立项。
+thematicCandidates:
+  method: >-
+    对每个候选主题，取全部提到它的子句，两两计算包含度（字符二元组，较短一方被较长一方包含的比例）。
+    只有出现 ≥0.75 的跨部配对，才说明「同一规则被写了多遍」，才立项。
+    仅主题相关而措辞不同（0.5–0.7）不构成重复——那是不同对象上的相似纪律。
+  baseline: L2-07 立项时的证据为 1.00 包含度 × 4 部（「记录不擦除」逐字重复）
+  candidates:
+    - { theme: 标识与命名, clauses: 12, statutes: 7, maxContainment: 0.57, pair: "release.gates#GATE-PIN ≈ L2-04#JD2", verdict: 不立, why: 仅 1 处 0.57，属不同对象（发布钉版 vs 判定钉版）的相似纪律 }
+    - { theme: 时效与期限, clauses: 15, statutes: 6, maxContainment: 0, pair: null, verdict: 不立, why: 无跨部近似子句 }
+    - { theme: 可归属, clauses: 15, statutes: 7, maxContainment: 0, pair: null, verdict: 不立, why: 无跨部近似子句；且已由 L2-07 RC2 覆盖 }
+    - { theme: 有界与限额, clauses: 12, statutes: 6, maxContainment: 0.67, pair: "L2-02#CT5 ≈ L2-05#V5", verdict: 不立, why: "「不得无限期」是 A7 在各部的本地应用，已有宪法依据，不需另立" }
+  conclusion: >-
+    当前语料中只有「记录与留痕」一个主题达到立项标准，已立为 L2-07。
+    其余候选最高仅 0.67 的单点相似，属「主题相关」而非「重复规定」，不予立法。
+    这条记录本身是 A7（有界）在立法活动上的应用：不为「看起来整齐」而增加法律数量。

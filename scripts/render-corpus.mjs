@@ -114,6 +114,19 @@ if (corpus.completeness?.conformance) {
   const unc = cf.uncovered ?? [];
   L.push(unc.length ? `**无人覆盖：${unc.join(", ")}**` : "**每条宪法要求至少被一部覆盖。**", "");
 }
+// ── 主题法候选评估 ───────────────────────────────────────────────────
+if (corpus.thematicCandidates?.candidates?.length) {
+  const tc = corpus.thematicCandidates;
+  L.push("### 主题法候选：为什么不再立第二部", "");
+  L.push(`> ${tc.method.replace(/\n\s*/g, " ")}`, "");
+  L.push("| 主题 | 子句 | 部数 | 最高包含度 | 判定 | 理由 |");
+  L.push("|---|---|---|---|---|---|");
+  for (const c of tc.candidates) {
+    L.push(`| ${c.theme} | ${c.clauses} | ${c.statutes} | ${c.maxContainment} | **${c.verdict}** | ${c.why} |`);
+  }
+  L.push("");
+  L.push(`> ${tc.conclusion.replace(/\n\s*/g, " ")}`, "");
+}
 L.push("## 现在该做什么（按立法视角，不按维护视角）", "");
 L.push("1. **补宪法「权力与授权」章**（提案 `AMEND-001`）——它决定后面所有「谁有权」的问题");
 L.push("2. **立「主体与授权法」与「责任与救济法」**——两部空白，且被其他所有部依赖");
