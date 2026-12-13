@@ -11,6 +11,10 @@
 - 法条：`release.open-source`（开源就绪律 OS0–OS7）
 - 法条：`release.channels`（发布渠道律 CH0–CH5）+ `schema/release.manifest.v1`：平台无关发布单元
 - 门：`npm run release`（发布渠道门，可对任意块运行）
+- **推导程序**：`derivationProcedure`（不变量 × 违反性提问 = 49 格；三态；pending 棘轮）
+  —— 修正此前「条款→规则」翻译冒充推导的问题
+- `grid.yaml` + `npm run grid`：规范完备性网格，49 格全部有处置，输出 7×7 报告
+  当前：covered 12 · pending 10 · n/a 27 · 适用格覆盖率 55%
 - 块清单 / 法条 / 归属三份 schema
 - 块自检 `npm run check`（B1–B8 + K1–K6）
 - 开源就绪门 `npm run oss`（OS1–OS7，通用：可对任意块目录运行）

@@ -93,6 +93,31 @@ articles:
     testable: 闭集有上限；沉积量只降不升；每个治理任务有 DoD；每个探索有 abort 判据；缺一即违反。
     violations: [八十七篇文档, 二十七个证据目录零闭合, 只增不减, 治理任务无终止条件]
 
+# ── 推导程序（方法条款：防止"按条翻译"冒充推导）────────────────────────
+derivationProcedure:
+  problem: >-
+    「7 条宪法 → 7 条规则」的整齐对应不是推导，是翻译。
+    翻译只会产出已经想到的东西；它无法产出被漏掉的维度
+    （实例：交付渠道只在被指出后才补上，然后被反向合理化）。
+  method: 网格遍历，不是条款翻译
+  grid:
+    rows: 不变量（A1–A7）
+    columns: 违反性提问（对任意不变量都适用）
+    questions:
+      - { id: Q1, name: 存在, ask: 它在不在 }
+      - { id: Q2, name: 可达, ask: 需要它的人拿得到吗 }
+      - { id: Q3, name: 唯一, ask: 是不是只有一个权威版本 }
+      - { id: Q4, name: 现行, ask: 现在还成立吗 }
+      - { id: Q5, name: 可验, ask: 外部能自己判定吗 }
+      - { id: Q6, name: 可逆, ask: 错了能退回去吗 }
+      - { id: Q7, name: 有界, ask: 数量/成本有上限吗 }
+    size: 49
+  output: 每格必须落三态之一 —— covered(rule) / n/a(reason) / pending(owner+due+gap)
+  rule: >-
+    规范不得以"条款→规则"翻译的方式扩展；任何新增规则必须挂到具体格子，
+    且对应的格子之前必须是 n/a 或 pending。留白的格子即下一次"被指出才发现"的漏。
+  ratchet: pending 数只降不升（见 grid.yaml#baseline）
+
 # ── 修宪程序（宪法对自身施加 A7）──────────────────────────────────────
 amendment:
   who: owner（唯一）

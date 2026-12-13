@@ -29,8 +29,9 @@
   "description": "vibe coding constitution as a DSH plugin: cite statutes, verify conformance, guard amendment.",
   "license": "MIT",
   "scripts": {
-    "check": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs",
+    "check": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-grid.mjs",
     "oss": "node scripts/check-oss.mjs",
-    "release": "node scripts/check-release.mjs"
+    "release": "node scripts/check-release.mjs",
+    "grid": "node scripts/check-grid.mjs"
   }
 }
