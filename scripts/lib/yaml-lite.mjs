@@ -56,7 +56,9 @@ export function parse(text) {
       const line = lines[i];
       const m = /^([\w-]+):\s*(.*)$/.exec(line.trim());
       if (!m) { i++; continue; }
-      const [, key, rawVal] = m;
+      const [, key, rawValRaw] = m;
+      // 键后只有注释 → 视为空值（后续是块），否则 "# 说明" 会被当成字符串值
+      const rawVal = rawValRaw.trim().startsWith("#") ? "" : rawValRaw;
       i++;
       if (rawVal.trim() === "") {
         const next = lines[i];

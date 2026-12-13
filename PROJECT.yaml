@@ -5,9 +5,12 @@ version: 0.1.0
 layer: L1-法规
 scope: any-project
 owner: wenjie
-license: Apache-2.0
-maturity: L0-runnable-locally
+license: MIT
+maturity: L1-independently-installable
 openSourceStatus: not-yet
+environment:              # A2：已验证 / 未验证必须同时声明，不假装跨平台
+  verified: ["macOS 26 (darwin) · Node 25.9.0"]
+  unverified: ["Linux", "Windows", "Node < 22", "任何非本机 shell 环境"]
 purpose: >-
   vibe coding 的宪法：7 条必要条件 + 1 条检验律 + 修宪程序。
   它治理「人 + AI 协作做软件」这件事本身，因此治理对象包含所有块（含 converge、map、engine）。

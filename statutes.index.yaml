@@ -5,6 +5,16 @@ note: >-
   covers 字段为初步挂靠，标注「待审定」的需逐条复核。
   本表的用途不是宣称覆盖成立，而是让「哪些规则没有宪法依据」变得可见。
 statutes:
+  - id: pluginization.decomposition
+    location: statutes/decomposition.statute.yaml
+    status: pending-review
+    covers: [A1, A4, A7]
+    note: 本块自带法条（D1–D7）
+  - id: release.open-source
+    location: statutes/open-source.statute.yaml
+    status: pending-review
+    covers: [A1, A2, A3, A4, A5, A6, A7]
+    note: 本块自带法条（OS0–OS7），7 条宪法全覆盖
   - id: converge.governance
     location: chatobuild-converge/model/constitution.yaml
     status: pending-demotion

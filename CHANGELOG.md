@@ -1,0 +1,22 @@
+# Changelog
+
+> 版本 0.x：**未承诺兼容（no compatibility guarantee）**。接口可能在次版本变更。
+
+## [0.1.0] - 2026-12-13
+
+### 新增
+
+- 宪法本体：目的 + 推导记录 + 7 条必要条件（A1 外化 / A2 未知优先 / A3 判定独立 / A4 注意力预算 / A5 时效 / A6 减速带 / A7 有界与终止）+ 检验律 C1 不可静默 + 修宪程序 + 可证伪元规则
+- 法条：`pluginization.decomposition`（分解律 D1–D7）
+- 法条：`release.open-source`（开源就绪律 OS0–OS7）
+- 块清单 / 法条 / 归属三份 schema
+- 块自检 `npm run check`（B1–B8 + K1–K6）
+- 开源就绪门 `npm run oss`（OS1–OS7，通用：可对任意块目录运行）
+- DSH 插件形态：`package.json` + `cordis.patch.yml` + `index.js` + `skill/`（permissions 仅 `fs.read`）
+
+### 已知债务
+
+- KI-001：pm-tidy 与 map 争同一驱动（inventory），应合并
+- KI-002：pm-demand / pm-workflow 是编排，属配置层不是块
+- KI-003：pm-landingpage-original-4.0.0 已被取代但未退役
+- KI-004：intent 块缺位，9 个技能无归属块
