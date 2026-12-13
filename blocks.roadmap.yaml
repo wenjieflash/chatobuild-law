@@ -1,0 +1,59 @@
+# 块化路径规划：候选块 + 互益边 + 成本，用于计算「总互益」最优顺序
+#
+# 为什么需要这个文件：单看「谁的直接互益大」会选错顺序。
+# 例：A 的直接互益 > B，但若 B 先建能让 A 便宜一半，则 B→A 的总互益更高。
+# 这是「多度互益」——收益沿依赖边传递，只有先建的一方吃到。
+apiVersion: chatobuild-law/v1
+kind: BlockRoadmap
+version: 1
+
+model:
+  score: >-
+    orderScore(π) = Σ_edges gain(e) × w(e, π)，其中
+    w = +1 若改善方先于受益方（收益实现）；-0.5 若改善方晚于受益方（需 retrofit，收益打折且倒扣）。
+    成本不计入 orderScore（同一集合内成本恒定）；成本用于选集合。
+  whyRetrofitNegative: >-
+    后建不是「晚点获益」，而是「先建的那个没吃到，还要回头改」——
+    这是实测经验：判定器与发布混在一起时，判定能力建完后仍要返工拆分。
+  subsetRule: 按「总收益 / 总成本」排序，且硬依赖（P）必须满足，否则该组合无效。
+
+candidates:
+  - { id: map,              kind: inventory,            cost: 2, status: embedded, note: "块级+模块级盘点；产物可生成 blocks.index.yaml" }
+  - { id: intent,           kind: intent,               cost: 2, status: missing,  note: "9 个无家 skill 的归属；意图表达入口" }
+  - { id: platform,         kind: platform,             cost: 5, status: missing,  note: "机制：编译器/插件/运行时/适配器/可观测" }
+  - { id: domain:flow,      kind: "domain:flow",        cost: 3, status: in-engine, note: "调度流控：batch/dispatch/execution/route" }
+  - { id: domain:mes,       kind: "domain:mes",         cost: 3, status: in-engine, note: "制造执行：mes/backend/api_contract/web_execution" }
+  - { id: domain:generator, kind: "domain:generator",   cost: 4, status: in-engine, note: "生成器：storm/a0_decision/a1_design" }
+  - { id: domain:converge,  kind: "domain:converge",    cost: 4, status: exists,    note: "需求治理（2/16，未成形）" }
+
+# 既有块（不参与排序，但它们是收益的接受方/输出方）
+existing:
+  - { id: law,       driver: law,          note: "根：块定义与全部条款" }
+  - { id: judge,     driver: verification, note: "判定器：已拆出" }
+  - { id: release,   driver: release,      note: "交付" }
+  - { id: handoff,   driver: continuity,   note: "会话连续性" }
+
+edges:
+  # from 先建 → to 后建，gain 为该边能传递的收益（0-3）
+  - { from: map,              to: law,               gain: 3, why: "blocks.index.yaml 由手工变生成：K1–K7 从信任输入变验证生成物" }
+  - { from: map,              to: judge,             gain: 2, why: "待判定块清单由人工点名变全量枚举" }
+  - { from: map,              to: platform,          gain: 2, why: "模块级盘点给出拆分边界；没有它拆 platform 只能靠猜" }
+  - { from: map,              to: "domain:flow",     gain: 1, why: "盘点给出域边界" }
+  - { from: map,              to: "domain:mes",      gain: 1, why: "盘点给出域边界" }
+  - { from: map,              to: "domain:generator",gain: 1, why: "盘点给出域边界" }
+  - { from: map,              to: intent,            gain: 1, why: "无家 skill 的清单来自盘点" }
+  - { from: intent,           to: "domain:converge", gain: 2, why: "意图表达是需求治理的输入" }
+  - { from: intent,           to: map,               gain: 1, why: "盘点范围由意图确定（要治哪些项目）" }
+  - { from: platform,         to: "domain:flow",     gain: 3, why: "调度域直接复用运行时与插件机制" }
+  - { from: platform,         to: "domain:mes",      gain: 3, why: "MES 域复用适配器与可观测机制" }
+  - { from: platform,         to: "domain:generator",gain: 3, why: "生成域复用编译器与插件机制" }
+  - { from: platform,         to: "domain:converge", gain: 1, why: "需求治理较弱地依赖机制" }
+  - { from: "domain:flow",    to: platform,          gain: 1, why: "调度需求反哺机制（反馈边）" }
+  - { from: "domain:generator", to: platform,        gain: 2, why: "生成需求反哺机制（反馈边）" }
+  - { from: "domain:converge",to: intent,            gain: 1, why: "治理过程暴露意图表达的缺口（反馈边）" }
+
+hardDeps:
+  - { block: platform,         needs: [map], why: "拆分边界须有模块级盘点作依据，否则只能靠猜" }
+  - { block: "domain:flow",    needs: [platform], why: "调度域由机制层承载" }
+  - { block: "domain:mes",     needs: [platform], why: "业务域由机制层承载" }
+  - { block: "domain:generator", needs: [platform], why: "生成域由机制层承载" }
