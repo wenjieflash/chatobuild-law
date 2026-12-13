@@ -9,33 +9,84 @@ blocks:
     driver: law
     path: "~/Projects/chatobuild-law"
     status: exists
+    mutual: { root: true, note: "根块：无前置可消耗；它定义块模型与分解律，其余块的互益性都相对它度量" }
   - id: chatobuild-converge
     driver: verification
+    mutual:
+      consumes:
+        - { block: chatobuild-law, artifact: "corpus/statutes/L2-04-evidence-and-procedure.yaml", kind: 法条 }
+        - { block: chatobuild-release, artifact: "scripts/check-*.mjs", kind: 判定器 }
+      improves: []
+      weak: true
+      weakReason: >-
+        它能让 L2-04 的条款有真实用例，但不替换 any 存量产物（法条仍人工写）。
+        规格与 pm-demand / pm-workflow 高度重叠，成本也最大。
     path: "~/Projects/chatobuild-converge"
     status: exists
   - id: chatobuild-engine
     driver: capability
+    mutual:
+      consumes: [{ block: chatobuild-law, artifact: "PROJECT.yaml 块清单 schema", kind: schema }]
+      improves: []
+      weak: true
+      weakReason: 能力运行时与现有三块的产物无交集；改造它（embedded → 独立块）成本最高、收益最不明。
     path: "Personal/Chatobuild/engine"
     status: embedded
     note: 目前在 Chatobuild 内，未独立
   - id: chatobuild-map
     driver: inventory
+    mutual:
+      consumes:
+        - { block: chatobuild-law, artifact: "statutes/decomposition.statute.yaml（D1–D7 块定义）", kind: 法条 }
+        - { block: chatobuild-law, artifact: "schema/block-manifest.schema.json", kind: schema }
+        - { block: chatobuild-release, artifact: "scripts/check-oss.mjs 等 17 门", kind: 判定器 }
+      improves:
+        - block: chatobuild-law
+          artifact: blocks.index.yaml
+          change: 手工维护 → 由 map 扫描 + 生成
+          why: >-
+            K1–K6 现在判的是人手填的表——人可以填错、可以忘记更新，门却读得心安理得。
+            由 map 生成后，K 系列从「信任输入」变成「验证生成物」，这是产物替换，不是口头互益。
+        - block: chatobuild-release
+          artifact: 待判定块清单（目前靠人工点名）
+          change: 人工点名 → 由 map 提供全量清单
+          why: 判定范围不再取决于谁记得叫哪个块来判。
     path: "Personal/Chatobuild/chatobuild-map"
     status: embedded
   - id: chatobuild-handoff
     driver: continuity
     path: "~/Projects/chatobuild-handoff"
     status: exists
+    mutual:
+      consumes: [{ block: chatobuild-law, artifact: "PROJECT.yaml 块清单 schema", kind: schema }]
+      improves: []
+      weak: true
+      weakReason: >-
+        解决独立痛点（长会话结论可带证据交接），但不替换任何存量块的产物。
+        按 D8，它不构成互益——立它时用的是「缺口最大」标准。
   - id: chatobuild-release
     driver: release
     path: "~/Projects/chatobuild-release"
     status: local
+    mutual:
+      consumes: [{ block: chatobuild-law, artifact: "statutes/*.statute.yaml", kind: 法条 }]
+      improves: []          # 判定不是产物替换：它产出证据，不改变 law 的产物形态
+      weak: true
+      weakReason: >-
+        它使 law 的法条「可被执行」，但那不替换 law 的任何产物（law 仍是人工写法条）。
+        真实产物替换要等判定结果被 law 消费（例如网格覆盖数由判定生成），尚未做到。
     note: >-
       承载「开源规范」：OS/CH 法条、check-oss/check-release 判定器、合规网格、阶段视图。
       已建块（G0-1）：driver release · 自举条款 BOOT-1..3 可判定；
       OS/CH 法条与判定器仍待从 constitution 迁入（G0-2）。
   - id: chatobuild-intent
     driver: intent
+    mutual:
+      consumes: [{ block: chatobuild-law, artifact: "分解律 D1–D7（块定义与拒入条件）", kind: 法条 }]
+      improves: []
+      weak: true
+      weakReason: >-
+        它会让 K4 的「无家 9」归零，但那是数据变化，不是产物替换——K4 仍读人手填的索引。
     path: null
     status: missing
     note: 承载 PRD/术语/品牌/文案等「意图形式化」技能，当前无归属块，技能散落在 ~/.dsh/skills

@@ -75,6 +75,23 @@ t("K6 不得以「更纯/更清晰」为拆块理由（D7）", () => {
   return `禁用理由 ${banned.length} 个均未出现`;
 });
 
+t("K7 新块须声明互益性（D8）", () => {
+  const missing = [];
+  for (const b of index.blocks) {
+    const m = b.mutual;
+    if (!m) { missing.push(`${b.id}：缺 mutual 段`); continue; }
+    if (m.root === true) continue;
+    const improves = m.improves ?? [];
+    if (improves.length === 0 && m.weak !== true) missing.push(`${b.id}：improves 为空且未标 weak=true`);
+    for (const it of improves) if (!it.artifact) missing.push(`${b.id}：improves 项缺 artifact`);
+  }
+  assert(missing.length === 0, missing.join("; "));
+  const root = index.blocks.filter((b) => b.mutual?.root === true).length;
+  const weak = index.blocks.filter((b) => b.mutual?.weak === true).length;
+  const strong = index.blocks.filter((b) => (b.mutual?.improves ?? []).length > 0).length;
+  return `根 ${root} · 有产物替换 ${strong} · 显式 weak ${weak}`;
+});
+
 const w = Math.max(...[...oks, ...fails].map(([n]) => n.length));
 for (const [n, d] of oks) console.log(`PASS  ${n.padEnd(w)}  ${d}`);
 for (const [n, d] of fails) console.log(`FAIL  ${n.padEnd(w)}  ${d}`);
