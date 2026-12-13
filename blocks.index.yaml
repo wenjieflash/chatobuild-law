@@ -26,6 +26,13 @@ blocks:
     driver: continuity
     path: "~/Projects/chatobuild-handoff"
     status: exists
+  - id: chatobuild-release
+    driver: release
+    path: null
+    status: missing
+    note: >-
+      承载「开源规范」：OS/CH 法条、check-oss/check-release 判定器、合规网格、阶段视图。
+      从 constitution 搬出（净增块数 0）；候选名 chatobuild-release，待定。
   - id: chatobuild-intent
     driver: intent
     path: null
@@ -48,6 +55,12 @@ skills:
   - { name: pm-landingpage-original-4.0.0, driver: null,    target: null,               status: obsolete,    knownIssue: KI-003, note: 已被 pm-landingpage 取代，未退役（A5） }
 
 knownIssues:
+  - id: KI-005
+    rule: D2
+    summary: "开源规范（规则+判定器）错居 constitution；应独立为 release 块"
+    owner: wenjie
+    due: "2027-01-31"
+
   - id: KI-004
     rule: D1
     summary: "6 个驱动力里 intent 块缺位；9 个技能（intent 5 / capability 3 / verification 1）无归属块"

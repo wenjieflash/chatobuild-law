@@ -20,9 +20,19 @@
 - 开源就绪门 `npm run oss`（OS1–OS7，通用：可对任意块目录运行）
 - DSH 插件形态：`package.json` + `cordis.patch.yml` + `index.js` + `skill/`（permissions 仅 `fs.read`）
 
+### 决策变更（2026-12-13）
+
+- **承认第 7 个变更驱动 `release`**（交付/托管实践）。举证：换托管平台或加镜像时，法律/判定/产物/存量/上下文/意图六者全不变。
+  根因：此前环路模型止于「人的判断」，漏了「交给外部」这条回路。
+- **开源规范应从 constitution 独立成块**（driver: release），OS/CH 法条与判定器迁出，净增块数 = 0（D5）。
+- **开源顺序反转**：开源规范 → 用它判自己（固定点）→ 宪法 → converge/map。
+  理由：判据③（下一个动作的前置）决定顺序，此前只用了判据①（价值靠被引用）。
+- 阶段目标改为：让「够不够格开源」可判定，且第一件被它判定通过的东西就是它自己。
+
 ### 已知债务
 
 - KI-001：pm-tidy 与 map 争同一驱动（inventory），应合并
 - KI-002：pm-demand / pm-workflow 是编排，属配置层不是块
 - KI-003：pm-landingpage-original-4.0.0 已被取代但未退役
 - KI-004：intent 块缺位，9 个技能无归属块
+- KI-005：开源规范（规则+判定器）错居 constitution，应独立为 release 块

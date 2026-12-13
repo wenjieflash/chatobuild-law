@@ -22,6 +22,7 @@ drivers:
     - { id: inventory,    question: 项目集合/存量变了,        example: 加一个项目，不需要改门禁 }
     - { id: continuity,   question: 宿主/会话机制变了,        example: 换 harness，产物与门禁不动 }
     - { id: intent,       question: 人表达意图的方式变了,      example: 换 PRD 模板，生成器不动 }
+    - { id: release,      question: 交付/托管实践变了,          example: 换托管平台或加镜像，产物与判定都不变 }
 
 rules:
   - id: D1
@@ -52,6 +53,17 @@ rules:
     statement: 拆分理由只能是变更驱动力；「职责更纯」「更清晰」「单一职责」不得作为拆块依据。
     covers: [A1]
     testable: 拆分说明命中禁用理由词表 → 拒绝。
+
+driverAdmissions:
+  - id: release
+    at: "2026-12-13"
+    evidence: >-
+      真实情形：把仓库从单一托管改为「一主一镜像」（GitHub + Gitee）时，
+      法律、判定方法、产物内容、存量、上下文、意图表达六者全都不变，只有交付方式变。
+      现有 6 个驱动无一能吸收它，故构成新驱动。
+    consequence: >-
+      块数由 6 变 7；按 D5 必须是搬移而非新增：
+      OS/CH 法条与判定器从 constitution 移入新块，constitution 的 provides 相应减少，净增块数 = 0。
 
 limits:
   blockCountDerived: 6
