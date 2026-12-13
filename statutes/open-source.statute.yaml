@@ -22,30 +22,37 @@ rules:
     covers: [A3]
     testable: 若某块的发布决定由该块自带的检查器直接给出 → 违规（自签）。
   - id: OS1
+    appliesTo: contract
     statement: 有公开契约与版本号；外部只依赖契约，不需要读实现。
     covers: [A1]
     testable: package.json 有 version 与 exports；存在至少一份 schema/契约文件；版本符合 semver。
   - id: OS2
+    appliesTo: manifest
     statement: 声明已验证的环境矩阵，并显式列出未验证环境——不假装跨平台。
     covers: [A2]
     testable: PROJECT.yaml 有 environment.verified 与 environment.unverified；unverified 不得为空。
   - id: OS3
+    appliesTo: general
     statement: 提供可复现的自检命令；外部能自己判定它做了它说的事。
     covers: [A3]
     testable: package.json scripts 有自检入口，且该命令在干净检出上退出码为 0。
   - id: OS4
+    appliesTo: general
     statement: README 能在 5 分钟内跑通；上手路径零解释成本。
     covers: [A4]
     testable: README 存在，含快速开始段与可复制代码块；快速开始不超过 20 行。
   - id: OS5
+    appliesTo: general
     statement: 有兼容承诺与变更记录；破坏性变更必须升主版本。
     covers: [A5]
     testable: 存在 CHANGELOG.md，且当前版本在其中有条目；主版本为 0 时必须声明"未承诺兼容"。
   - id: OS6
+    appliesTo: general
     statement: 不伤害使用者——无密钥、无破坏性默认、权限最小化并显式声明。
     covers: [A6]
     testable: 无密钥特征文件；无绝对路径泄漏；skill.yaml permissions 最小化（法规块只允许 fs.read）。
   - id: OS7
+    appliesTo: general
     statement: 依赖有界且全公开；不得依赖私有路径或内部包。
     covers: [A7]
     testable: 依赖已声明；无 file:/link:/私有 scope 依赖；代码中无硬编码的本地绝对路径。
@@ -54,10 +61,12 @@ rules:
     covers: [C1]
     testable: 若某个检查在发售物为空、或块清单缺失时仍返回 PASS → 违规。
   - id: OS9
+    appliesTo: contract
     statement: 契约声明的每一项都必须在实现中存在；契约里写了、实现里没有，等于对使用者撒谎。
     covers: [A1]
     testable: PROJECT.yaml#provides[].contract、package.json#exports、distribution 声明的清单文件逐一检查存在性；缺一即拒并指名。
   - id: OS10
+    appliesTo: contract
     statement: >-
       契约数量必须有显式预算，超预算即拒。预算可以留余量，但余量必须写明理由——
       余量是「提前声明上限」还是「悄悄预批未来」，只能靠理由分辨。
@@ -66,30 +75,37 @@ rules:
       PROJECT.yaml 必须声明正整数 contractBudget，对外契约声明数不得超过它；
       当预算大于实际数时必须声明 contractBudgetReason（说明为何留这个余量）；缺理由即拒。
   - id: OS11
+    appliesTo: manifest
     statement: 未验证项必须出现在读者看得见的地方（README），并与清单一致；只写在清单里的未验证项，等于没说。
     covers: [A2]
     testable: README 须含「未验证」表述，且环境矩阵中每一项未验证环境的标识都在 README 出现；缺一即拒。
   - id: OS12
+    appliesTo: manifest
     statement: 环境矩阵必须带验证日期与有效期；过期即视为未验证，不得继续宣称「已验证」。
     covers: [A2]
     testable: environment.lastVerified 与 environment.validDays 必须存在；距今天数超过 validDays 即拒。
   - id: OS13
+    appliesTo: general
     statement: README 里出现的命令必须真的存在；文档说能跑、实际跑不了，比没有文档更坏。
     covers: [A4]
     testable: 抽取 README 中的 npm run <脚本> 与 node scripts/<文件>，逐一验证在 package.json / 文件系统中存在；且至少能抽出一条命令。
   - id: OS14
+    appliesTo: manifest
     statement: 废弃状态必须显式表达：声明了 EOL 的版本必须指向继任版本，且当前版本不得同时标为 EOL。
     covers: [A5]
     testable: PROJECT.yaml 必须显式声明 eol（可为空数组）；每条 eol 必须有 supersededBy 且版本号与继任者都出现在 CHANGELOG；当前版本出现在 eol 即拒。
   - id: OS15
+    appliesTo: general
     statement: 必须写明如何干净卸载；装得进去、卸不干净的东西，不该给外部用。
     covers: [A6]
     testable: README 必须含「卸载/移除/uninstall」段落且给出可执行命令；块内不得留运行时状态文件。
   - id: OS16
+    appliesTo: general
     statement: 依赖必须有版本下界与安全策略；写 * 或 latest 等于把安全性交给未来的某次安装。
     covers: [A7]
     testable: PROJECT.yaml 必须声明 depsPolicy；每个依赖必须带下界（不接受 */latest/x），不得使用本地/私有来源；零依赖块须显式声明 zero-dependency。
   - id: OS17
+    appliesTo: contract
     statement: >-
       声明 ⊆ 授权：块声明的每一项「权限能力」都必须有对应的授权记录，
       且授权人必须是人——块与 AI 不得自我授权。
@@ -97,3 +113,28 @@ rules:
     testable: >-
       PROJECT.yaml 必须显式声明 capabilities（可为空数组）与 authorizations（可为空数组）；
       capabilities 每项须被某条 authorizations[].scope 覆盖；grantedBy 必须是具体的人。
+# ── 分级（appliesTo）─────────────────────────────────────────────────
+# 立此分级的原因：把 17 条混成一个分数，对一个「不是块」的项目给出 2/16，
+# 会被读成「这个项目很差」。实际上下面的三类失败含义完全不同。
+#
+#   general  （通用） 任何软件都该满足：自检可复现、README 能跑、不写绝对路径、
+#                     依赖公开、有变更记录、可卸载、有依赖安全策略。
+#                     失败 = 这个项目对外部使用者确实有亏欠。
+#   contract （契约） 需要有「对外承诺」这个概念：契约与版本、契约↔实现、
+#                     契约预算、声明⊆授权。对普通软件，契约即公开 API。
+#                     失败 = 没讲清「它承诺什么」，外部无从依赖。
+#   manifest （清单） 需要有「块清单」这种载体：环境矩阵、未验证项展示、
+#                     时效、废弃状态。任何项目都该有这些信息，
+#                     但我们把载体限定成了 PROJECT.yaml。
+#                     失败 = 载体缺失，不等于内容不存在（需人工确认）。
+#
+# 判读规则：见 release.check-oss 的分组汇总。general 的分母才是「对外亏欠」的度量。
+grading:
+  rule: >-
+    一条法条的 appliesTo 决定它的失败说明什么。三类分数必须分开报，
+    不得合并成单一总分——合并会把「你不是块」和「你伤害使用者」混为一谈。
+  evidence: >-
+    实测：chatobuild-handoff 在合并口径下为 2/16，看起来像劣质项目；
+    分级后为 general 2/8 · contract 0/4 · manifest 0/4。
+    其中 general 的 6 项失败（无自检命令、无变更记录、含绝对路径、README 无可执行命令、
+    无卸载段、无依赖策略）是真实亏欠；manifest 的 4 项只是缺载体。
