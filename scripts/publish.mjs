@@ -35,7 +35,13 @@ const status = run("git", ["status", "--porcelain"]);
 const clean = status === "";
 console.log(`${clean ? "PASS" : "FAIL"}  工作区干净${clean ? "" : `（${status.split("\n").length} 项未提交）`}`);
 
-// ── 前置 2：除渠道外的门全绿 ──────────────────────────────────────────
+// ── 前置 2：git 身份已配置（打 tag 需要 committer；漏了就只推分支不打 tag）──
+const ident = tryRun("git", ["config", "user.email"]);
+const nameOk = tryRun("git", ["config", "user.name"]);
+const hasIdent = ident.ok && nameOk.ok && !!ident.out;
+console.log(`${hasIdent ? "PASS" : "FAIL"}  git 身份已配置${hasIdent ? `（${nameOk.out} <${ident.out}>）` : "：git tag -a 需要 committer，缺失会导致只推分支不打 tag"}`);
+
+// ── 前置 3：除渠道外的门全绿 ──────────────────────────────────────────
 const gateResults = [];
 for (const g of ["check-block", "check-decomposition", "check-grid", "check-oss"]) {
   const r = tryRun(process.execPath, [join("scripts", `${g}.mjs`)]);
@@ -43,7 +49,7 @@ for (const g of ["check-block", "check-decomposition", "check-grid", "check-oss"
   console.log(`${r.ok ? "PASS" : "FAIL"}  ${g}`);
 }
 
-// ── 前置 3：远端可达 ──────────────────────────────────────────────────
+// ── 前置 4：远端可达 ──────────────────────────────────────────────────
 let reach = { ok: false };
 if (URL) {
   reach = tryRun("git", ["ls-remote", "--heads", URL], {
@@ -65,6 +71,7 @@ console.log(`  4) 重跑 check-release，确认 CH1 转绿并可生成 release m
 const blockers = [];
 if (!clean) blockers.push("工作区有未提交改动");
 for (const [g, ok] of gateResults) if (!ok) blockers.push(`${g} 未通过`);
+if (!hasIdent) blockers.push("git 身份未配置：git config user.name/user.email（建议 repo-local）");
 if (!URL) blockers.push("publish.primary.url 缺失");
 if (!reach.ok) blockers.push(`远端不可达：${reach.err ?? "未知"}（仓库需先由凭据持有者创建）`);
 
