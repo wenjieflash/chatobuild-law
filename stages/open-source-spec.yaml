@@ -197,6 +197,23 @@ tasks:
       - 有外部判定记录（谁、在什么环境、指纹为何）
       - 作者未参与判定（自举条款）
 
+milestones:
+  - at: "2026-12-13"
+    title: 首次发布 v0.1.1（GitHub）
+    evidence: >-
+      tag v0.1.1 已推送；清单记录 tarball 4b2831634827… + 34 个文件 sha256；
+      git ls-remote 可达；发布门 6/6（CH0/CH1/CH2/CH5 由 N/A 转为真实通过）
+  - at: "2026-12-13"
+    title: 干净 clone 独立验证通过
+    evidence: >-
+      /tmp/oss-verify 与 /tmp/tag-verify 两处克隆（main 与 tag v0.1.1），
+      不走原目录、无绝对路径依赖：check 8/8 + 6/6 + 网格完整，oss 7/7，release 6/6
+  - at: "2026-12-13"
+    title: 发布单元与平台解耦落地
+    evidence: >-
+      tag + tarball(sha256) + 清单；清单在 tag 之后生成并作为发布记录，
+      避免「清单哈希要包含清单自己」的自指矛盾
+
 done:
   - id: G1-1
     at: "2026-12-13"

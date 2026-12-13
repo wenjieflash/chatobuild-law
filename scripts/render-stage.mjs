@@ -43,6 +43,15 @@ function renderStage(file) {
   ]);
   p(`> 汇报口径：${s.progress?.reporting ?? '按阶段报进度，不报单行改动'}`, '');
 
+  if ((s.milestones ?? []).length) {
+    p('## 已发生的关键事实（不是任务，是事实）', '');
+    for (const m of s.milestones) {
+      p(`- **${m.at} · ${m.title}**`);
+      p(`  - ${m.evidence}`);
+    }
+    p('');
+  }
+
   p('## 验收条件（阶段完成即全部成立）', '');
   for (const a of s.acceptance ?? []) p(`- ${a}`);
   p('');
