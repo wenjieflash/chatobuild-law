@@ -1,11 +1,11 @@
 # 由 chatobuild-map/scripts/emit-blocks.mjs 生成——请勿手改
 blocks:
-  - { id: "chatobuild-engine/platform-runtime", project: chatobuild-engine, module: platform-runtime, dirs: [compiler,plugins,runtime_backend,worker], driver: platform }
-  - { id: "chatobuild-engine/platform-io", project: chatobuild-engine, module: platform-io, dirs: [adapters,connectors,observability,security,logs,spec_registry], driver: platform }
-  - { id: "chatobuild-engine/verification-gates", project: chatobuild-engine, module: verification-gates, dirs: [examiner,selfcheck,release_checks,release_gates,release_readiness,release_testing,e2e,test_host], driver: verification }
+  - { id: "chatobuild-engine/generation-core", project: chatobuild-engine, module: generation-core, dirs: [compiler,a0_decision,a1_design], driver: "domain:generator" }
+  - { id: "chatobuild-engine/backend-service", project: chatobuild-engine, module: backend-service, dirs: [backend,web_execution], driver: "domain:web-backend" }
   - { id: "chatobuild-engine/delivery", project: chatobuild-engine, module: delivery, dirs: [deploy], driver: release }
-  - { id: "chatobuild-engine/domain-flow", project: chatobuild-engine, module: domain-flow, dirs: [batch_control,dispatch_control,execution_control,route_catalog], driver: "domain:flow" }
-  - { id: "chatobuild-engine/domain-mes", project: chatobuild-engine, module: domain-mes, dirs: [mes,backend,api_contract,web_execution], driver: "domain:mes" }
-  - { id: "chatobuild-engine/domain-generator", project: chatobuild-engine, module: domain-generator, dirs: [storm,a0_decision,a1_design,phase2], driver: "domain:generator" }
-  - { id: "chatobuild-engine/domain-engine-spec", project: chatobuild-engine, module: domain-engine-spec, dirs: [decisions,specs,contracts,patterns], driver: "domain:engine" }
+  - { id: "chatobuild-engine/verification", project: chatobuild-engine, module: verification, dirs: [examiner,selfcheck,release_checks,release_gates,release_readiness,release_testing,e2e,test_host], driver: verification }
+  - { id: "chatobuild-engine/pipeline-scheduling", project: chatobuild-engine, module: pipeline-scheduling, dirs: [batch_control,dispatch_control,execution_control,route_catalog], driver: "domain:pipeline" }
+  - { id: "chatobuild-engine/support-facilities", project: chatobuild-engine, module: support-facilities, dirs: [plugins,runtime_backend,worker,connectors,security,observability,spec_registry], driver: platform }
+  - { id: "chatobuild-engine/domain-samples", project: chatobuild-engine, module: domain-samples, dirs: [mes,storm,phase2], driver: "domain:manufacturing" }
+  - { id: "chatobuild-engine/spec-artifacts", project: chatobuild-engine, module: spec-artifacts, dirs: [contracts,specs,patterns,api_contract], driver: "domain:engine-spec" }
 # 共 8 个模块候选
