@@ -38,8 +38,15 @@ cd ~/.dsh && # 把本目录链接或复制为一个插件包
 
 ## 4. 它能独立做什么（`standalone.status: planned`）
 
-已交付：`node scripts/check-block.mjs` —— 块自检（8 项，零依赖）
-待交付：`bin/cons-law.mjs check|cite|verify` —— 宪法自检、法条挂靠判定、项目只读审查
+已交付（自检）：
+- `node scripts/check-block.mjs` —— 块清单一致性自检（8 项，零依赖；可对任意块运行）
+- `node scripts/check-decomposition.mjs` —— 分解律自检（6 项：块=驱动力、无争驱动、债务已承认）
+
+阶段作战图（`stages/` + 渲染器）已随开源规范迁至 release 块。
+
+**判定器不在本块**：开源就绪（OS）、发布渠道（CH）、合规网格（grid）、自举（BOOT）
+已迁至 `chatobuild-release` 块（G0-2）。理由：判定器的变更是 verification 驱动，不是 law 驱动；
+且判定器与被告同仓会让外部无法分辨"规则错"还是"判定错"（A3）。
 
 **未交付就标 planned，不许标 delivered**（B7 会拦）。
 
@@ -59,7 +66,7 @@ cd ~/.dsh && # 把本目录链接或复制为一个插件包
 ## 6. 块自检（这就是「一切即插件」的验收）
 
 ```
-$ node scripts/check-block.mjs
+$ npm run check
 PASS  B1 id ↔ package name 可机械互转
 PASS  B2 版本三处一致
 PASS  B3 作者/许可证一致
@@ -69,6 +76,9 @@ PASS  B6 DSH 补丁可解析且指向本包
 PASS  B7 不得声明尚未交付的入口（M0）
 PASS  B8 成熟度与开源状态自洽
 8/8 通过
+PASS  K1 驱动闭集与块数一致
+...
+6/6 通过
 ```
 
 **B7 抓过一次真实的虚报**：`standalone.entry` 指向不存在的 `bin/cons-law.mjs`，已经把 status 改成 `planned`。
@@ -80,8 +90,8 @@ PASS  B8 成熟度与开源状态自洽
         chatobuild-constitution  (L1 法规 · 治理所有块 · 只读)
                     ▲ read-only
    ┌────────────┬───┴────────┬─────────────┐
-converge      map        handoff        engine
-(执法/过程)  (空间)      (上下文)      (能力/产物)
+converge      map        handoff        engine        release
+(执法/过程)  (空间)      (上下文)      (能力)        (开源规范·判定器)
                     ▲
                   DSH  ← 首要宿主（一切即插件）
 ```

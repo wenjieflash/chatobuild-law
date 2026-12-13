@@ -11,7 +11,12 @@ export function parse(text) {
   // 标量类型化：null / true / false / number；引号内一律保持字符串
   const scalar = (raw) => {
     const s = raw.trim();
-    if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) return s.slice(1, -1);
+    // 引号值可能带行尾注释：先按引号配对取值，再交给下面的裸值处理
+    if (s.startsWith('"') || s.startsWith("'")) {
+      const q = s[0];
+      const end = s.indexOf(q, 1);
+      if (end > 0) return s.slice(1, end);
+    }
     const bare = s.replace(/\s+#.*$/, "").trim();
     if (bare === "" || bare === "~" || bare === "null" || bare === "Null" || bare === "NULL") return null;
     if (bare === "true" || bare === "True" || bare === "TRUE") return true;

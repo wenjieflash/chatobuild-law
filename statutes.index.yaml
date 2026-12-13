@@ -5,6 +5,21 @@ note: >-
   covers 字段为初步挂靠，标注「待审定」的需逐条复核。
   本表的用途不是宣称覆盖成立，而是让「哪些规则没有宪法依据」变得可见。
 statutes:
+  - id: release.open-source
+    location: "~/Projects/chatobuild-release/statutes/open-source.statute.yaml"
+    status: moved
+    covers: [A1, A2, A3, A4, A5, A6, A7]
+    note: 已迁出至 release 块（G0-2）；本表保留登记
+  - id: release.channels
+    location: "~/Projects/chatobuild-release/statutes/release-channels.statute.yaml"
+    status: moved
+    covers: [A1, A2, A3, A5, A7]
+    note: 已迁出至 release 块（G0-2）
+  - id: release.bootstrap
+    location: "~/Projects/chatobuild-release/statutes/bootstrap.statute.yaml"
+    status: accepted
+    covers: [A3, A6]
+    note: 自举条款（BOOT-1..3），本块提供
   - id: pluginization.decomposition
     location: statutes/decomposition.statute.yaml
     status: pending-review

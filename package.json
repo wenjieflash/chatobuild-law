@@ -14,13 +14,11 @@
     "README.md",
     "blocks.index.yaml",
     "constitution.v1.yaml",
-    "grid.yaml",
     "index.js",
     "release.manifest.json",
     "schema",
     "scripts",
     "skill",
-    "stages",
     "statutes",
     "statutes.index.yaml"
   ],
@@ -32,13 +30,7 @@
   "description": "vibe coding constitution as a DSH plugin: cite statutes, verify conformance, guard amendment.",
   "license": "MIT",
   "scripts": {
-    "check": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-grid.mjs",
-    "oss": "node scripts/check-oss.mjs",
-    "release": "node scripts/check-release.mjs",
-    "grid": "node scripts/check-grid.mjs",
-    "stage": "node scripts/render-stage.mjs",
-    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-grid.mjs && node scripts/check-oss.mjs && node scripts/check-release.mjs && node scripts/render-stage.mjs --check",
-    "publish": "node scripts/publish.mjs",
-    "manifest": "node scripts/make-manifest.mjs"
+    "check": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs",
+    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs"
   }
 }

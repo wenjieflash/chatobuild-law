@@ -43,6 +43,14 @@
   理由：判据③（下一个动作的前置）决定顺序，此前只用了判据①（价值靠被引用）。
 - 阶段目标改为：让「够不够格开源」可判定，且第一件被它判定通过的东西就是它自己。
 
+### 迁移：开源规划出（2026-12-13 · G0-2）
+
+- `release.open-source`（OS）与 `release.channels`（CH）法条、判定器 `check-oss`/`check-release`、
+  合规网格 `grid.yaml` 与 `check-grid`、阶段视图 `stages/` 全部迁至 `chatobuild-release` 块
+- 本块只保留：宪法 A1–A7、分解律、块/法条 schema、自检（check-block / check-decomposition）
+- 净增块数 = 0（D5）：块数仍为 7，只是把 release 驱动从 law 里提出来
+- 注意：`publish.mjs` / `make-manifest.mjs` 仍留本块（属 release 驱动，后续任务迁移；KI-006）
+
 ### 首次发布（2026-12-13）
 
 - 渠道：`git@github.com:wenjieflash/chatobuild-constitution.git`（GitHub，主渠道）

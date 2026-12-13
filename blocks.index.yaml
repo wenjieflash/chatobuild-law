@@ -56,6 +56,11 @@ skills:
   - { name: pm-landingpage-original-4.0.0, driver: null,    target: null,               status: obsolete,    knownIssue: KI-003, note: 已被 pm-landingpage 取代，未退役（A5） }
 
 knownIssues:
+  - id: KI-006
+    rule: D2
+    summary: "publish.mjs / make-manifest.mjs 属 release 驱动，仍留在 constitution"
+    owner: wenjie
+    due: "2027-01-31"
   - id: KI-005
     rule: D2
     summary: "开源规范（规则+判定器）错居 constitution；应独立为 release 块"
