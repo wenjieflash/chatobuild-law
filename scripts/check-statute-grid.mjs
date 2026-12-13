@@ -58,6 +58,10 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith(".yaml"))) {
   if (typeof base === "number" && counts.pending > base) fails.push(`${f}: 棘轮违反，pending ${counts.pending} > 基线 ${base}`);
 
   if (!fails.length) console.log(`PASS  STATUTE-GRID  ${f} · ${d.grid.cells.length}/${expected} 格 · covered ${counts.covered} · pending ${counts.pending} · n/a ${counts["n/a"]}`);
+  // 记账：立了规则但还没有检查器的部分必须可见（不阻断，但要说出来）
+  for (const u of d.unexecuted ?? []) {
+    console.log(`NOTE  STATUTE-GRID  ${f}: ${u.rule}（${u.part}）尚无检查器 · owner ${u.owner} · due ${u.due}`);
+  }
 }
 
 if (!checked) { console.log("SKIP  STATUTE-GRID  无法条草案"); process.exit(0); }

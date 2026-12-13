@@ -4,7 +4,7 @@ id: L2-05
 title: 版本与退役法
 layer: L2
 relations: [R5]
-status: proposed
+status: accepted
 derivesFrom: [A5, P6, P7]
 revision: 2
 note: >-
@@ -61,24 +61,43 @@ rules:
     coversCells: [E1/Q1, E1/Q3, E1/Q5]
   - id: V4
     name: 版本内容
-    statement: "每版必须有一份变更说明，讲清「变了什么、为什么、影响谁」；不得只罗列提交；说明须对使用者可达，且一版只有一份权威说明。"
-    coversCells: [E2/Q1, E2/Q2, E2/Q3]
+    statement: >-
+      每版必须有一份变更说明，讲清「变了什么、为什么、影响谁」；不得只罗列提交；
+      说明须对使用者可达，一版只有一份权威说明。
+      分层承担：涉及制品存在的条目（新增/删除契约、导出、文件）由门检查；
+      语义性条目（修复、优化、行为变化）无法机器判定，由发言人署名承担（S15）。
+      不要求「说明与制品完全一致」——该标准不可判定。
+    coversCells: [E2/Q1, E2/Q2, E2/Q3, E2/Q4]
   - id: V5
     name: 兼容承诺
-    statement: "每版必须声明它对哪些既有契约保持兼容、支持多久；未声明的视为不承诺；承诺不得无限期（须有有界期限）；承诺的变更只能通过终止条款进行。"
-    coversCells: [E3/Q1, E3/Q2, E3/Q3, E3/Q4, E3/Q7]
+    statement: >-
+      每版必须声明它对哪些既有契约保持兼容、支持多久；未声明的视为不承诺；
+      承诺不得无限期；承诺的变更只能通过终止条款进行。
+      兼容分两层：契约级（schema/导出/CLI 参数）须可机器 diff，破坏性变更须显式宣告；
+      行为级（同输入同输出）只要求声明，不要求测试。
+    coversCells: [E3/Q1, E3/Q2, E3/Q3, E3/Q4, E3/Q5, E3/Q7]
   - id: V6
     name: 生效时刻
-    statement: "生效时刻即 tag 推送时刻；在此之前不得对外宣称该版可用；同一版本只有一个生效时刻，且可机器验证。"
-    coversCells: [E4/Q1, E4/Q2, E4/Q3, E4/Q5]
+    statement: >-
+      生效时刻即 tag 推送时刻；在此之前不得对外宣称该版可用；同一版本只有一个生效时刻，可机器验证。
+      预发布版本允许被引用，但必须显式标注预发布状态，且不得成为渠道默认版本。
+    coversCells: [E4/Q1, E4/Q2, E4/Q3, E4/Q4, E4/Q5]
   - id: V7
     name: 终止：退役与撤回
-    statement: "终止分两种：退役（按计划不再支持，须指向继任者并给过渡期）与撤回（因缺陷立即作废，须说明原因与替代）。被终止的版本不得再被推荐；终止状态须可机器检查。"
-    coversCells: [E1/Q4, E3/Q6, E4/Q6, E5/Q1, E5/Q2, E5/Q3, E5/Q4, E5/Q5, E5/Q7]
+    statement: >-
+      终止分两种：退役（按计划不再支持，须指向继任者并给过渡期）与
+      撤回（因缺陷立即作废，须说明原因与替代）。
+      被终止的版本不得再被推荐；终止状态须可机器检查。
+      撤回不可撤销：误撤回的救济是发一个新版本来取代它，而不是翻案。
+    coversCells: [E1/Q4, E3/Q6, E4/Q6, E5/Q1, E5/Q2, E5/Q3, E5/Q4, E5/Q5, E5/Q6, E5/Q7]
   - id: V8
     name: 通知
-    statement: "变更须主动告知使用者（变更说明 + 复核记录），不得仅靠沉默；通知须有单一权威渠道，且随版本更新，不得过期不更。"
-    coversCells: [E6/Q1, E6/Q2, E6/Q4]
+    statement: >-
+      变更须主动告知使用者（变更说明 + 复核记录），不得仅靠沉默；
+      通知须有单一权威渠道，且随版本更新，不得过期不更。
+      义务是「发出且可查」，不要求证明送达——单向广播没有回执，送达不可判定。
+      单份面向使用者的摘要不超过 20 行（与 OS4 同一手段，A4 注意力预算），细节可另附。
+    coversCells: [E6/Q1, E6/Q2, E6/Q4, E6/Q5, E6/Q7]
   - id: V9
     name: 记录与可归属
     statement: "每版必须有可归属的清单（含三指纹与逐文件 sha256），可被外部独立复算；清单一版一份，为权威版本。"
@@ -86,7 +105,7 @@ rules:
 
 grid:
   size: 49
-  baseline: { covered: 36, pending: 6, na: 7 }
+  baseline: { covered: 42, pending: 0, na: 7 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: V3 }
     - { elem: E1, q: Q2, status: covered, clause: V9 }
@@ -98,7 +117,7 @@ grid:
     - { elem: E2, q: Q1, status: covered, clause: V4 }
     - { elem: E2, q: Q2, status: covered, clause: V4 }
     - { elem: E2, q: Q3, status: covered, clause: V4 }
-    - { elem: E2, q: Q4, status: pending, owner: wenjie, due: "2027-06-30", gap: "变更说明与制品是否一致无机制：说明可能漏记或过期" }
+    - { elem: E2, q: Q4, status: covered, clause: V4 }   # 分层：可验证项门检 + 语义项署名
     - { elem: E2, q: Q5, status: covered, clause: V9 }
     - { elem: E2, q: Q6, status: n/a, reason: "说明不能「撤回」，只能追加更正并留痕" }
     - { elem: E2, q: Q7, status: n/a, reason: "变更条目越多说明改动越大，不应设上限" }
@@ -106,13 +125,13 @@ grid:
     - { elem: E3, q: Q2, status: covered, clause: V5 }
     - { elem: E3, q: Q3, status: covered, clause: V5 }
     - { elem: E3, q: Q4, status: covered, clause: V5 }
-    - { elem: E3, q: Q5, status: pending, owner: wenjie, due: "2027-06-30", gap: "兼容承诺如何被验证未定义：没有兼容性测试或回放要求" }
+    - { elem: E3, q: Q5, status: covered, clause: V5 }   # 契约级须可 diff（检查器待建）
     - { elem: E3, q: Q6, status: covered, clause: V7 }
     - { elem: E3, q: Q7, status: covered, clause: V5 }
     - { elem: E4, q: Q1, status: covered, clauses: [V6, V2] }   # 生效须先通过复核
     - { elem: E4, q: Q2, status: covered, clause: V6 }
     - { elem: E4, q: Q3, status: covered, clause: V6 }
-    - { elem: E4, q: Q4, status: pending, owner: wenjie, due: "2027-06-30", gap: "预发布（pre-release）语义未定义：生效前的版本能否被引用" }
+    - { elem: E4, q: Q4, status: covered, clause: V6 }   # 允许引用 + 须标注 + 不得做默认版
     - { elem: E4, q: Q5, status: covered, clause: V6 }
     - { elem: E4, q: Q6, status: covered, clause: V7 }
     - { elem: E4, q: Q7, status: n/a, reason: "生效时刻是一个点，无数量概念" }
@@ -121,15 +140,15 @@ grid:
     - { elem: E5, q: Q3, status: covered, clause: V7 }
     - { elem: E5, q: Q4, status: covered, clause: V7 }
     - { elem: E5, q: Q5, status: covered, clause: V7 }
-    - { elem: E5, q: Q6, status: pending, owner: wenjie, due: "2027-06-30", gap: "撤回/退役能否恢复未定义：误撤回后如何补救" }
+    - { elem: E5, q: Q6, status: covered, clause: V7 }   # 不可撤销；救济=发新版本
     - { elem: E5, q: Q7, status: covered, clause: V7 }
     - { elem: E6, q: Q1, status: covered, clause: V8 }
     - { elem: E6, q: Q2, status: covered, clause: V8 }
     - { elem: E6, q: Q3, status: covered, clause: V8 }
     - { elem: E6, q: Q4, status: covered, clause: V8 }
-    - { elem: E6, q: Q5, status: pending, owner: wenjie, due: "2027-06-30", gap: "「用户已被告知」无法验证：没有送达或确认机制" }
+    - { elem: E6, q: Q5, status: covered, clause: V8 }   # 义务改为「发出且可查」
     - { elem: E6, q: Q6, status: n/a, reason: "通知不可撤回，只能追加更正" }
-    - { elem: E6, q: Q7, status: pending, owner: wenjie, due: "2027-06-30", gap: "通知频率是否需要上限未定：防噪音 vs 防漏报" }
+    - { elem: E6, q: Q7, status: covered, clause: V8 }   # 单份摘要 ≤ 20 行，不设累计上限
     - { elem: E7, q: Q1, status: covered, clause: V9 }
     - { elem: E7, q: Q2, status: covered, clause: V9 }
     - { elem: E7, q: Q3, status: covered, clause: V9 }
@@ -143,5 +162,21 @@ openQuestions:
   - { id: Q2, question: "撤回后是否允许恢复", tension: "允许则需说明恢复条件；不允许则误撤回无救济" }
   - { id: Q3, question: "通知的送达是否需要确认机制", tension: "需要则增加使用成本；不需要则「已告知」永远无法验证" }
 
+ratification:
+  decidedBy: wenjie（所有者）
+  at: "2026-12-13"
+  decisions:
+    - { cell: E2/Q4, ruling: 分层承担——可验证项门检、语义项发言人署名；不要求"完全一致"（不可判定） }
+    - { cell: E3/Q5, ruling: 契约级须可机器 diff；行为级只要求声明 }
+    - { cell: E4/Q4, ruling: 预发布允许被引用，须标注且不得做渠道默认版 }
+    - { cell: E5/Q6, ruling: 撤回不可撤销；误撤回的救济是发新版本（追认 v0.4.4→v0.4.5 的既有实践） }
+    - { cell: E6/Q5, ruling: 义务由「送达」改为「发出且可查」——送达不可判定 }
+    - { cell: E6/Q7, ruling: 不设累计上限；单份摘要 ≤ 20 行（与 OS4 同手段） }
+  method: 六条均由「分配验证成本」与「不可判定的标准不许立」推出，非偏好
+
+unexecuted:
+  - { rule: V5, part: 契约级兼容的机器 diff, why: 检查器尚未编写, owner: wenjie, due: "2027-06-30" }
+
 status_note: >-
-  草案：49 格中 covered 36 · pending 6 · n/a 7。pending 为真实缺口，待所有者裁定。
+  已定稿：49 格中 covered 42 · pending 0 · n/a 7。
+  V5 的契约级 diff 检查器尚未编写，记入 unexecuted（立了规则但未执行，须可见）。

@@ -119,9 +119,9 @@ completeness:
       structural:
         status: grid
         axis: [版本标识, 内容, 兼容承诺, "生效（含判定前置）", "终止（退役/撤回）", 通知, 记录]
-        cells: { covered: 36, pending: 6, na: 7, total: 49 }
+        cells: { covered: 42, pending: 0, na: 7, total: 49 }
         source: corpus/statutes/L2-05-versioning-and-retirement.yaml
-        note: 6 个 pending 为真实缺口（内容与制品一致、兼容如何验证、预发布语义、终止可否恢复、通知送达、通知数量上限）
+        note: 六处缺口已由所有者裁定归入条款；V5 的契约级兼容 diff 检查器尚未编写（记 unexecuted）
       constitutional:
         status: partial
         mapped: [A5]
