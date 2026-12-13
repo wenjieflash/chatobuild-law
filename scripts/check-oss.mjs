@@ -14,7 +14,9 @@ import { parse as parseYaml } from "./lib/yaml-lite.mjs";
 import { versionLine } from "./lib/law-version.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const RAW = process.argv[2];
+const ARGS = process.argv.slice(2);
+const FLAGS = ARGS.filter((a) => a.startsWith("--"));
+const RAW = ARGS.find((a) => !a.startsWith("--"));
 const TARGET = RAW ? (isAbsolute(RAW) ? RAW : join(process.cwd(), RAW)) : join(HERE, "..");
 const read = (p) => readFileSync(join(TARGET, p), "utf8");
 const has = (p) => existsSync(join(TARGET, p));

@@ -7,12 +7,35 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import { parse as parseYaml } from "./lib/yaml-lite.mjs";
-import { versionLine } from "./lib/law-version.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const RAW = process.argv[2];
+
+const ARGS = process.argv.slice(2);
+const FLAGS = ARGS.filter((a) => a.startsWith("--"));
+const RAW = ARGS.find((a) => !a.startsWith("--"));
 const TARGET = RAW ? (isAbsolute(RAW) ? RAW : join(process.cwd(), RAW)) : join(HERE, "..");
+const OFFLINE = FLAGS.includes("--offline");
+
+/** 用 git ls-remote 测可达性：这是 CH1 与字符串检查的分界。 */
+function reachable(url) {
+  if (!url) return { ok: false, why: "url 为空" };
+  try {
+    const out = execFileSync("git", ["ls-remote", "--heads", url], {
+      timeout: 20000,
+      stdio: "pipe",
+      encoding: "utf8",
+      env: { ...process.env, GIT_SSH_COMMAND: "ssh -o BatchMode=yes -o ConnectTimeout=10" },
+    });
+    return { ok: true, heads: out.trim() ? out.trim().split("\n").length : 0 };
+  } catch (e) {
+    const msg = String(e.stderr || e.message || "").split("\n").find((l) => l.trim()) || "unknown";
+    return { ok: false, why: msg.trim() };
+  }
+}
+import { versionLine } from "./lib/law-version.mjs";
+
 const read = (p) => readFileSync(join(TARGET, p), "utf8");
 const has = (p) => existsSync(join(TARGET, p));
 
@@ -25,8 +48,12 @@ const release = has("release.manifest.json") ? JSON.parse(read("release.manifest
 const results = [];
 console.log(versionLine());
 const t = (id, name, fn) => {
-  try { const d = fn(); results.push([id, name, true, typeof d === "string" ? d : "ok"]); }
-  catch (e) { results.push([id, name, false, e.message]); }
+  try {
+    const d = fn();
+    // 约定：返回 { skip: true, detail } 表示「未验证」，不等于通过（OS8）
+    if (d && typeof d === "object" && d.skip) results.push([id, name, "skip", d.detail]);
+    else results.push([id, name, "pass", typeof d === "string" ? d : "ok"]);
+  } catch (e) { results.push([id, name, "fail", e.message]); }
 };
 const assert = (c, m) => { if (!c) throw new Error(m); };
 const pub = project.publish ?? {};
@@ -41,15 +68,18 @@ t("CH0", "发布单元与平台解耦（未发布→N/A）", () => {
   return `${release.tag} · ${release.tarball.sha256.slice(0, 12)}…`;
 });
 
-t("CH1", "渠道声明与安装指令平台无关", () => {
+t("CH1", "渠道可达 + 安装指令平台无关", () => {
   assert(pub.primary, "PROJECT.yaml 缺 publish.primary");
-  assert(pub.primary.url, "primary.url 为空：尚无外部可访问地址（这是待你决定的事，不是代码问题）");
+  assert(pub.primary.url, "primary.url 为空：尚无外部可访问地址");
   const cmd = String(pub.installCommand ?? "");
   assert(cmd.length > 0, "缺 publish.installCommand");
   const hosts = ["github.com", "gitee.com", "gitlab.com", "npmjs.com"];
   const hit = hosts.filter((h) => cmd.includes(h));
   assert(hit.length === 0, `安装指令写死了平台域名：${hit.join(", ")}（换渠道就要改命令，违反 CH1）`);
-  return `primary=${pub.primary.id} · 指令无平台域名`;
+  if (OFFLINE) return { skip: true, detail: "SKIP（--offline）：可达性未验证" };
+  const r = reachable(pub.primary.url);
+  assert(r.ok, `地址不可达：${r.why}（仓库可能尚未创建）`);
+  return `${pub.primary.url} · ${r.heads} 个分支可达`;
 });
 
 t("CH2", "跨渠道同源一致（无法本地比对时必须显式声明）", () => {
@@ -94,8 +124,12 @@ t("CH5", "提供 sha256 清单供外部独立校验", () => {
 });
 
 const w = Math.max(...results.map(([id, n]) => id.length + n.length + 1));
-for (const [id, name, ok, detail] of results) console.log(`${ok ? "PASS" : "FAIL"}  ${(id + " " + name).padEnd(w)}  ${detail}`);
-const pass = results.filter((r) => r[2]).length;
-console.log(`\n发布渠道就绪：${pass}/${results.length}`);
+const LABEL = { pass: "PASS", fail: "FAIL", skip: "SKIP" };
+for (const [id, name, st, detail] of results) console.log(`${LABEL[st]}  ${(id + " " + name).padEnd(w)}  ${detail}`);
+const nPass = results.filter((r) => r[2] === "pass").length;
+const nFail = results.filter((r) => r[2] === "fail").length;
+const nSkip = results.filter((r) => r[2] === "skip").length;
+console.log(`\n发布渠道就绪：${nPass}/${results.length}` + (nSkip ? ` · 未验证 ${nSkip}（不等于通过）` : ""));
+if (nSkip) console.log("⚠️  结论不完整（partial）：存在未验证项，不得引用为「就绪」");
 console.log("注意：本门只产证据，不产批准（OS0）。");
-process.exit(pass === results.length ? 0 : 1);
+process.exit(nFail ? 1 : 0);
