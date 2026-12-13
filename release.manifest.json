@@ -2,13 +2,17 @@
   "apiVersion": "chatobuild-law/v1",
   "kind": "ReleaseManifest",
   "block": "chatobuild-constitution",
-  "version": "0.1.0",
-  "tag": "v0.1.0",
+  "version": "0.1.1",
+  "tag": "v0.1.1",
   "tarball": {
-    "name": "dsh-constitution-0.1.0.tar.gz",
-    "sha256": "ef24eed219bc3e699049ad9c37ba25f4402bcd62cd80e6813189b645ef6c68ea"
+    "name": "dsh-constitution-0.1.1.tar.gz",
+    "sha256": "4b2831634827b96405af1828055d7ffe25d776fc12b79e178c8d2d35f50c256f"
   },
   "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "58aea3d6b4b0f8799c1e00c3b023898516997f6369ee8e13d8d4b4215f70a62b"
+    },
     {
       "path": "BLOCK.md",
       "sha256": "1909393620d59281accc71533f5bbe3138ce6fc8d745ea7d497abc0fc8271a38"
@@ -19,7 +23,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "a9e72da5cf878b1606615f91f8cab952f3b64f0773e7d9de23cf5673a3d1acfe"
+      "sha256": "0a8de1cdecdb3eaae3c4851ef3a27770df55d076ed7cd80afaf4b35fddacb445"
     },
     {
       "path": "constitution.v1.yaml",
@@ -47,15 +51,19 @@
     },
     {
       "path": "package.json",
-      "sha256": "c09a1aad94b94bbee33e72c1939c095fef3b9f6e04b7deba59ad0c9c43e0ca48"
+      "sha256": "f50f58e6604d2f89ed586ab3955db774f3f20f32d1b6a439ccdf74c380851bf6"
     },
     {
       "path": "PROJECT.yaml",
-      "sha256": "25c572c52481b681681c39ecbac0eca91b28ca84f614ad0c1d2d5538070a5840"
+      "sha256": "f6331907383db8ad49a903351ae3e9739debbb857ee2809f1c7470e15a01ba13"
     },
     {
       "path": "README.md",
       "sha256": "5b703d0fd7a8ebc6dcaf58a0a356a78e8a2d340262e906396957ee410ea10c16"
+    },
+    {
+      "path": "release.manifest.json",
+      "sha256": "d57c9d8f543feb30902f2df8ce83897d8a3626b330564f2eb57b919a793d98cb"
     },
     {
       "path": "schema/block-manifest.schema.json",
@@ -87,7 +95,7 @@
     },
     {
       "path": "scripts/check-release.mjs",
-      "sha256": "8d0e439dfc5dbfdba23ec059f4b4025898e98f981c980d9e208a9c32e8334ada"
+      "sha256": "ba78dc5f85efa08e95dae5d8baf90cbdb32dd65818978bfd2072c404e6eca3f4"
     },
     {
       "path": "scripts/lib/law-version.mjs",
@@ -96,6 +104,10 @@
     {
       "path": "scripts/lib/yaml-lite.mjs",
       "sha256": "ad452a0bb713ff90bb1bc161061752b779cb4fa57e90a09a36b7b170d462ad2f"
+    },
+    {
+      "path": "scripts/make-manifest.mjs",
+      "sha256": "f582b75bed65e518763b657f2e74676cce796280ab52470f5863fa91a063575e"
     },
     {
       "path": "scripts/publish.mjs",
@@ -111,7 +123,7 @@
     },
     {
       "path": "skill/skill.yaml",
-      "sha256": "0340e223ed371672431ea6fbad643529f74f7ddee689ee6f6250c51e6684fb65"
+      "sha256": "30266edb14e5e568e76a35d37a382d4b43715e30f31d1d369b31b62a2e811c61"
     },
     {
       "path": "stages/open-source-spec.yaml",
@@ -139,8 +151,8 @@
       "id": "github-wenjieflash",
       "role": "primary",
       "url": "git@github.com:wenjieflash/chatobuild-constitution.git",
-      "tag": "v0.1.0",
-      "tarballSha256": "ef24eed219bc3e699049ad9c37ba25f4402bcd62cd80e6813189b645ef6c68ea",
+      "tag": "v0.1.1",
+      "tarballSha256": "4b2831634827b96405af1828055d7ffe25d776fc12b79e178c8d2d35f50c256f",
       "verified": false
     }
   ],
