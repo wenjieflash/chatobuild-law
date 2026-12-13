@@ -12,10 +12,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "./lib/yaml-lite.mjs";
+import { versionLine } from "./lib/law-version.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const fails = [];
+console.log(versionLine());
 const oks = [];
 const t = (name, fn) => {
   try {

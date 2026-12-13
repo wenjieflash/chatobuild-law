@@ -7,10 +7,12 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "./lib/yaml-lite.mjs";
+import { versionLine } from "./lib/law-version.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const fails = [], oks = [];
+console.log(versionLine());
 const t = (n, fn) => { try { const d = fn(); oks.push([n, typeof d === "string" ? d : "ok"]); } catch (e) { fails.push([n, e.message]); } };
 const assert = (c, m) => { if (!c) throw new Error(m); };
 

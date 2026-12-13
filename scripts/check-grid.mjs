@@ -10,6 +10,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "./lib/yaml-lite.mjs";
+import { versionLine } from "./lib/law-version.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
@@ -27,6 +28,7 @@ for (const f of readdirSync(join(ROOT, "statutes")).filter((f) => f.endsWith(".y
 }
 
 const fails = [];
+console.log(versionLine());
 const key = (i, q) => `${i}·${q}`;
 const cells = new Map();
 for (const c of grid.cells ?? []) {

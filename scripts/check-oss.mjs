@@ -11,6 +11,7 @@ import { dirname, isAbsolute, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { parse as parseYaml } from "./lib/yaml-lite.mjs";
+import { versionLine } from "./lib/law-version.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const RAW = process.argv[2];
@@ -19,6 +20,7 @@ const read = (p) => readFileSync(join(TARGET, p), "utf8");
 const has = (p) => existsSync(join(TARGET, p));
 
 const results = [];
+console.log(versionLine());
 const t = (id, name, fn) => {
   try { const d = fn(); results.push([id, name, true, typeof d === "string" ? d : "ok"]); }
   catch (e) { results.push([id, name, false, e.message]); }

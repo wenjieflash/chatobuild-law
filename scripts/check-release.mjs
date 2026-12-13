@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "./lib/yaml-lite.mjs";
+import { versionLine } from "./lib/law-version.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const RAW = process.argv[2];
@@ -22,6 +23,7 @@ if (!has("PROJECT.yaml")) {
 const project = parseYaml(read("PROJECT.yaml"));
 const release = has("release.manifest.json") ? JSON.parse(read("release.manifest.json")) : null;
 const results = [];
+console.log(versionLine());
 const t = (id, name, fn) => {
   try { const d = fn(); results.push([id, name, true, typeof d === "string" ? d : "ok"]); }
   catch (e) { results.push([id, name, false, e.message]); }

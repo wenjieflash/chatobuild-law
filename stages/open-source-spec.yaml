@@ -144,6 +144,13 @@ tasks:
       - 外部人在干净 clone 上跑出与本机一致的结论
       - 输出首行含规范版本，结论可归属
 
+done:
+  - id: G1-1
+    at: "2026-12-13"
+    evidence: >-
+      五道门首行均输出 law 0.1.0 · rules ea42c002998a (22 条) · gates a0f8c5d78bbf (8 个执行器)；
+      负例已验证：改动一条法条规则 → rules 指纹变为 0a4aaea48e75，还原后回到 ea42c002998a
+
 progress:
   baseline: { covered: 12, pending: 10, na: 27 }
   target:   { covered: 22, pending: 0,  na: 27 }
