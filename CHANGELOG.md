@@ -2,6 +2,32 @@
 
 > 版本 0.x：**未承诺兼容（no compatibility guarantee）**。接口可能在次版本变更。
 
+## [0.6.0] - 2026-12-13
+
+### 立法归立法：法条与网格回迁本块
+
+原则：立法者不得是执法者（P2 → D1/A3）。此前 OS/CH/BOOT/GATE 法条与 49 格网格
+住在 release 块，而 release 又跑判定——等于自己定标准、自己检查，实质自签。
+
+迁入：
+- `statutes/open-source.statute.yaml`（OS1–OS17）
+- `statutes/release-channels.statute.yaml`（CH0–CH5）
+- `statutes/bootstrap.statute.yaml`（BOOT-1..3）
+- `statutes/gates.statute.yaml`（GATE-LOCK / CI / FIXTURE / PIN）
+- `grid.yaml`（交付法 49 格完备性）、`stages/` + `render-stage`
+
+### L2-01 主体与授权法定稿
+
+- S13–S16 补齐：依据失效传播 / 范围重确认 / 对外发言唯一性 / 承诺撤回
+- 49 格 pending 归零（covered 38 · n/a 11），状态 proposed → **accepted**
+- 所有者裁定四项默认：传播自动 · 兜底 12 个月 · 仅 published 强制发言人 · 静默不构撤回
+
+### 数据
+
+- 本块新增 `spokesperson: wenjie`（S15：已发布块唯一对外发言人，必须是人）
+- provides +5 项，contractBudget 7 → 12
+- `statutes.index`：四份法条由 moved 改回 accepted（本块自带）
+
 ## [0.5.0] - 2026-12-13
 
 ### 改名：chatobuild-constitution → chatobuild-law
