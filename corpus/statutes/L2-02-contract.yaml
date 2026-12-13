@@ -1,0 +1,144 @@
+apiVersion: chatobuild-law/v1
+kind: Statute
+id: L2-02
+title: 契约法
+layer: L2
+relations: [R2]
+status: proposed
+derivesFrom: [A1, A5, P5, P7]
+revision: 1
+note: >-
+  此前只有分解律 D1–D7（管怎么切块），没有契约律（管块与块之间承诺什么）。
+  本版按 L2-01/L2-05 同法：三路径交叉确认要素轴 → 8 × 7 = 56 格。
+
+derivation:
+  method: 三路径交叉（功能性问句 / 契约法要件 / 证伪），再走网格
+  object: 一份块间承诺（契约）
+  paths:
+    - { id: A, name: 功能性问句, note: 受诺方必须能回答：谁对谁 / 承诺什么 / 管哪些事 / 什么条件下 / 到何时 / 怎么终止 / 不履行怎么办 / 怎么证明是同一份 }
+    - { id: B, name: 契约法要件, mapping: '当事人→当事方 · 标的→承诺内容 · 成立条件与期限→前提条件+期限 · 解除→终止 · 违约责任→违反后果 · 形式→形式' }
+    - { id: C, name: 证伪, result: '找到一处：原 7 项漏了「终止」。合同解除与违约责任在法理上是两个独立制度，不能合并' }
+  correction:
+    from: [当事方, 承诺内容, 范围, 前提条件, 期限, 违约后果, 形式]
+    to: [当事方, 承诺内容, 范围, 前提条件, 期限, 终止, 违反后果, 形式]
+    why: >-
+      契约的结束不只有「到期」与「违约」两条路：还有协商终止与依据失效。
+      把它们压进「违约后果」会漏掉非违约的终止，故独立为第 6 要素。
+  elements:
+    - { id: E1, name: 当事方, asks: 谁对谁承诺 }
+    - { id: E2, name: 承诺内容, asks: 承诺什么 }
+    - { id: E3, name: 范围, asks: 对哪些事务、哪些版本有效 }
+    - { id: E4, name: 前提条件, asks: 在什么情况下承诺成立 }
+    - { id: E5, name: 期限, asks: 从何时起、到何时止 }
+    - { id: E6, name: 终止, asks: 如何终止（到期/解除/协商/依据失效） }
+    - { id: E7, name: 违反后果, asks: 不履行怎么办 }
+    - { id: E8, name: 形式, asks: 怎么证明这份承诺存在且是同一份 }
+  crossReferences:
+    - { element: 解释权与争议解决, to: 'P5 法源位阶 + L2-04 程序法', reason: 不属契约构成 }
+    - { element: 转让/转委托, to: 'L2-01 S5', reason: 属授权问题 }
+    - { element: 担保/背书人, to: 'L2-01 S15 发言人', reason: 承诺者即背书者 }
+    - { element: 契约变更的通知, to: 'L2-05 V8 通知', reason: 属版本通知 }
+  falsifiable: 只要能举出一个真实的块间承诺情形，不落在这 8 要素任何一项上，则轴不完备、网格作废
+
+rules:
+  - id: CT1
+    name: 当事方
+    statement: "契约须明确承诺方与受诺方；双方均须是可识别主体（L2-01 S1），对外承诺方须是该块的发言人（S15）。"
+    coversCells: [E1/Q1, E1/Q3]
+  - id: CT2
+    name: 承诺内容
+    statement: "须写明承诺什么（接口 / 行为 / 兼容），且内容须与当前契约文件一致；变更须显式替代，不得静默修改。"
+    coversCells: [E2/Q1, E2/Q3, E2/Q4]
+  - id: CT3
+    name: 范围
+    statement: "须写明适用于哪些事务与哪些版本；范围之外不构成承诺。"
+    coversCells: [E3/Q1, E3/Q3, E3/Q5]
+  - id: CT4
+    name: 前提条件
+    statement: "须写明成立条件（如「仅在自检通过后」）；条件不成立时契约不成立。"
+    coversCells: [E4/Q1, E4/Q3, E4/Q4]
+  - id: CT5
+    name: 期限
+    statement: "须写明起止；期限须有界，不得承诺无限期；日期须可机器判定。"
+    coversCells: [E5/Q1, E5/Q3, E5/Q5, E5/Q7]
+  - id: CT6
+    name: 终止
+    statement: "须写明终止方式：到期 / 违约解除 / 协商终止 / 依据失效；终止后双方义务与过渡期须明确；终止不可恢复，续约须以新契约形式。"
+    coversCells: [E3/Q6, E4/Q6, E5/Q6, E6/Q1, E6/Q2, E6/Q3, E6/Q4, E6/Q5, E6/Q6, E6/Q7]
+  - id: CT7
+    name: 违反后果
+    statement: "须写明违反时怎么办，且后果须可执行、可检查、与损害成比例。"
+    coversCells: [E7/Q1, E7/Q3, E7/Q4, E7/Q5, E7/Q7]
+  - id: CT8
+    name: 形式
+    statement: "契约须是可归属的制品（契约文件 + 版本 + 可 diff）；一份契约只有一个权威版本；变更以显式替代完成；记录不擦除。"
+    coversCells: [E1/Q2, E1/Q5, E2/Q2, E2/Q6, E3/Q2, E4/Q2, E5/Q2, E6/Q2, E8/Q1, E8/Q2, E8/Q3, E8/Q4, E8/Q5]
+
+grid:
+  size: 56
+  baseline: { covered: 42, pending: 7, na: 7 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: CT1 }
+    - { elem: E1, q: Q2, status: covered, clause: CT8 }
+    - { elem: E1, q: Q3, status: covered, clause: CT1 }
+    - { elem: E1, q: Q4, status: pending, owner: wenjie, due: "2027-06-30", gap: "当事方资格终止（块退役/人失能）后契约是否自动失效：尚未接 L2-01 S9" }
+    - { elem: E1, q: Q5, status: covered, clause: CT8 }
+    - { elem: E1, q: Q6, status: n/a, reason: "当事方不可「撤销」：要终止的是契约本身，见 E6" }
+    - { elem: E1, q: Q7, status: n/a, reason: "当事方数量不应设上限" }
+    - { elem: E2, q: Q1, status: covered, clause: CT2 }
+    - { elem: E2, q: Q2, status: covered, clause: CT8 }
+    - { elem: E2, q: Q3, status: covered, clause: CT2 }
+    - { elem: E2, q: Q4, status: covered, clause: CT2 }
+    - { elem: E2, q: Q5, status: pending, owner: wenjie, due: "2027-06-30", gap: "承诺是否「可测」未要求：一个无法判定的承诺不可执行" }
+    - { elem: E2, q: Q6, status: covered, clause: CT8 }
+    - { elem: E2, q: Q7, status: n/a, reason: "承诺条目越多说明契约越复杂，不设上限" }
+    - { elem: E3, q: Q1, status: covered, clause: CT3 }
+    - { elem: E3, q: Q2, status: covered, clause: CT8 }
+    - { elem: E3, q: Q3, status: covered, clause: CT3 }
+    - { elem: E3, q: Q4, status: pending, owner: wenjie, due: "2027-06-30", gap: "范围随版本漂移时何时需重新确认：可借 L2-01 S14，但尚未接入" }
+    - { elem: E3, q: Q5, status: covered, clause: CT3 }
+    - { elem: E3, q: Q6, status: covered, clause: CT6 }
+    - { elem: E3, q: Q7, status: pending, owner: wenjie, due: "2027-06-30", gap: "契约数量或范围是否需要上限：多到无法审计时无法判定" }
+    - { elem: E4, q: Q1, status: covered, clause: CT4 }
+    - { elem: E4, q: Q2, status: covered, clause: CT8 }
+    - { elem: E4, q: Q3, status: covered, clause: CT4 }
+    - { elem: E4, q: Q4, status: covered, clause: CT4 }
+    - { elem: E4, q: Q5, status: pending, owner: wenjie, due: "2027-06-30", gap: "前提条件是否满足如何验证：无检查机制" }
+    - { elem: E4, q: Q6, status: covered, clause: CT6 }
+    - { elem: E4, q: Q7, status: n/a, reason: "前提条件不设数量上限" }
+    - { elem: E5, q: Q1, status: covered, clause: CT5 }
+    - { elem: E5, q: Q2, status: covered, clause: CT8 }
+    - { elem: E5, q: Q3, status: covered, clause: CT5 }
+    - { elem: E5, q: Q4, status: pending, owner: wenjie, due: "2027-06-30", gap: "到期后是否自动失效：无自动到期机制，只能靠人记得" }
+    - { elem: E5, q: Q5, status: covered, clause: CT5 }
+    - { elem: E5, q: Q6, status: covered, clause: CT6 }
+    - { elem: E5, q: Q7, status: covered, clause: CT5 }
+    - { elem: E6, q: Q1, status: covered, clause: CT6 }
+    - { elem: E6, q: Q2, status: covered, clause: CT8 }
+    - { elem: E6, q: Q3, status: covered, clause: CT6 }
+    - { elem: E6, q: Q4, status: covered, clause: CT6 }
+    - { elem: E6, q: Q5, status: covered, clause: CT6 }
+    - { elem: E6, q: Q6, status: covered, clause: CT6 }
+    - { elem: E6, q: Q7, status: covered, clause: CT6 }
+    - { elem: E7, q: Q1, status: covered, clause: CT7 }
+    - { elem: E7, q: Q2, status: pending, owner: wenjie, due: "2027-06-30", gap: "违反后果对受损方是否可达：依赖 L2-06 救济机制，尚未立法" }
+    - { elem: E7, q: Q3, status: covered, clause: CT7 }
+    - { elem: E7, q: Q4, status: covered, clause: CT7 }
+    - { elem: E7, q: Q5, status: covered, clause: CT7 }
+    - { elem: E7, q: Q6, status: n/a, reason: "后果本身不需「可逆」：可撤回的是决定，不是后果" }
+    - { elem: E7, q: Q7, status: covered, clause: CT7 }
+    - { elem: E8, q: Q1, status: covered, clause: CT8 }
+    - { elem: E8, q: Q2, status: covered, clause: CT8 }
+    - { elem: E8, q: Q3, status: covered, clause: CT8 }
+    - { elem: E8, q: Q4, status: covered, clause: CT8 }
+    - { elem: E8, q: Q5, status: covered, clause: CT8 }
+    - { elem: E8, q: Q6, status: n/a, reason: "记录不擦除，只追加" }
+    - { elem: E8, q: Q7, status: n/a, reason: "契约文件数量随块增长，不设上限" }
+
+openQuestions:
+  - { id: Q1, question: "承诺「可测」是否是硬性要求", tension: "硬性则大量承诺被拒；不硬则承诺无法执行" }
+  - { id: Q2, question: "契约是否需要登记表", tension: "需要则增加维护成本；不需要则受诺方难发现契约存在" }
+  - { id: Q3, question: "到期是否自动失效", tension: "自动则需机制；不自动则依赖人记得" }
+
+status_note: >-
+  草案：56 格中 covered 42 · pending 7 · n/a 7。pending 为真实缺口，待所有者裁定。

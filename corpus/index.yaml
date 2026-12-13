@@ -80,9 +80,11 @@ completeness:
       name: 契约法
       object: 一份块间承诺
       structural:
-        status: proposed
-        axis: [当事方, 承诺内容, 范围, 前提条件, 期限, 违约后果, 形式]
-        why: 现有 D1–D7 是「分解律」（管怎么切块），不是「契约律」（管块间承诺什么）
+        status: grid
+        axis: [当事方, 承诺内容, 范围, 前提条件, 期限, 终止, 违反后果, 形式]
+        cells: { covered: 42, pending: 7, na: 7, total: 56 }
+        source: corpus/statutes/L2-02-contract.yaml
+        note: 原 7 项漏「终止」（证伪所得）；56 格中 7 个 pending 为真实缺口
       constitutional:
         status: partial
         mapped: [A1]
@@ -128,10 +130,10 @@ completeness:
         note: OS5 / OS12 / OS14 覆盖时效与退役；其余条款未映射
 
   summary:
-    cells: { done: 3, partial: 3, none: 4, total: 10 }
+    cells: { done: 4, partial: 2, none: 4, total: 10 }
     verdict: >-
-      五部 × 两类 = 10 格，3 格完成（L2-01 结构、L2-03 宪法、L2-05 结构）。
-      结构完备性两部建网格、三部未做；宪法一致性仅一部建网格，且未含 P 章。
+      五部 × 两类 = 10 格，4 格完成（L2-01/L2-02/L2-05 结构、L2-03 宪法）。
+      结构完备性三部建网格、两部未做；宪法一致性仅一部建网格，且未含 P 章。
     nextByGapAndCost:
       - { id: L2-05, why: 对象最小、缺口 5/7、已有 V1/V2 骨架，最适合先验证方法 }
       - { id: L2-02, why: 几乎全空，但被所有块依赖（契约是块间唯一耦合方式） }
