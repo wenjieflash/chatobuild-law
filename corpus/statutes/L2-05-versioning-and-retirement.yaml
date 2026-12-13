@@ -174,9 +174,9 @@ ratification:
     - { cell: E6/Q7, ruling: 不设累计上限；单份摘要 ≤ 20 行（与 OS4 同手段） }
   method: 六条均由「分配验证成本」与「不可判定的标准不许立」推出，非偏好
 
-unexecuted:
-  - { rule: V5, part: 契约级兼容的机器 diff, why: 检查器尚未编写, owner: wenjie, due: "2027-06-30" }
+unexecuted: []      # V5 的契约级兼容 diff 检查器已由 release 块实现（scripts/check-compat.mjs）
 
 status_note: >-
   已定稿：49 格中 covered 42 · pending 0 · n/a 7。
-  V5 的契约级 diff 检查器尚未编写，记入 unexecuted（立了规则但未执行，须可见）。
+  V5 的契约级 diff 检查器已实现（release/scripts/check-compat.mjs）：
+  比较上一个 tag 与 HEAD 的 provides id / exports 键 / schema 顶层字段，有删除即要求宣告。
