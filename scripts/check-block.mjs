@@ -1,0 +1,100 @@
+#!/usr/bin/env node
+/**
+ * 块自检：三份清单必须彼此一致，且不得声明尚未交付的东西。
+ *
+ * 起因：块的「身份」被三处表达 —— PROJECT.yaml（块清单）、package.json（npm/DSH 安装）、
+ * skill/skill.yaml（DSH 技能分发）。三处漂移 = 同一事实多种说法（A1 违反）。
+ * 本脚本把它变成机械检查，而不是靠记得同步。
+ *
+ * 零依赖，只读。
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parse as parseYaml } from "./lib/yaml-lite.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => readFileSync(join(ROOT, p), "utf8");
+const fails = [];
+const oks = [];
+const t = (name, fn) => {
+  try {
+    const d = fn();
+    oks.push([name, typeof d === "string" ? d : "ok"]);
+  } catch (e) {
+    fails.push([name, e.message]);
+  }
+};
+const assert = (c, m) => { if (!c) throw new Error(m); };
+
+const project = parseYaml(read("PROJECT.yaml"));
+const pkg = JSON.parse(read("package.json"));
+const skill = parseYaml(read("skill/skill.yaml"));
+
+t("B1 id ↔ package name 可机械互转", () => {
+  assert(project.id === "chatobuild-" + pkg.name.split("/").pop().replace(/^dsh-/, ""), `PROJECT.id=${project.id} 与 package.name=${pkg.name} 不互转`);
+  assert(skill.id === project.id, `skill.id=${skill.id} ≠ PROJECT.id=${project.id}`);
+  return `${project.id} ↔ ${pkg.name}`;
+});
+
+t("B2 版本三处一致", () => {
+  assert(project.version === pkg.version, `PROJECT ${project.version} ≠ package ${pkg.version}`);
+  assert(skill.version === project.version, `skill ${skill.version} ≠ PROJECT ${project.version}`);
+  return project.version;
+});
+
+t("B3 作者/许可证一致", () => {
+  assert(skill.author === project.owner, `skill.author=${skill.author} ≠ PROJECT.owner=${project.owner}`);
+  assert(pkg.license === project.license, `package.license=${pkg.license} ≠ PROJECT.license=${project.license}`);
+  return `${project.owner} · ${project.license}`;
+});
+
+t("B4 法规层必须只读（A3/A6 在安装层面成立）", () => {
+  const perms = skill.permissions ?? [];
+  assert(perms.length > 0, "skill.permissions 为空：未声明即默认可写");
+  const write = perms.filter((p) => /write|exec|process\.local-cli/.test(p));
+  assert(write.length === 0, `法规块声明了写/执行权限：${write.join(", ")}`);
+  assert(project.layer.startsWith("L1"), "只有法规层适用本检查");
+  return perms.join(", ");
+});
+
+t("B5 requires 与 skill.requires.skills 一致", () => {
+  const a = [...(project.requires ?? [])].sort().join(",");
+  const b = [...(skill.requires?.skills ?? [])].sort().join(",");
+  assert(a === b, `PROJECT.requires=[${a}] ≠ skill.requires.skills=[${b}]`);
+  const inbound = (project.integration?.consumes ?? []).length;
+  assert(inbound === 0, `法规块不得消费任何块（方向应为 outbound-only），当前 consumes=${inbound}`);
+  return a === "" ? "无依赖（法规层正确）" : a;
+});
+
+t("B6 DSH 补丁可解析且指向本包", () => {
+  assert(existsSync(join(ROOT, "cordis.patch.yml")), "缺 cordis.patch.yml");
+  assert(pkg.dsh?.bundle?.patch === "./cordis.patch.yml", "package.json 缺 dsh.bundle.patch");
+  const patch = parseYaml(read("cordis.patch.yml"));
+  const names = patch.flatMap((x) => (x.insert ?? []).map((i) => i.name));
+  assert(names.includes(pkg.name), `补丁未指向 ${pkg.name}，实际：${names.join(",")}`);
+  return names.join(",");
+});
+
+t("B7 不得声明尚未交付的入口（M0）", () => {
+  const st = project.standalone ?? {};
+  assert(st.status, "standalone.status 缺失（planned / delivered）");
+  if (st.status === "delivered") assert(existsSync(join(ROOT, st.entry)), `声明 delivered 但 ${st.entry} 不存在`);
+  if (st.status === "planned") return `planned：${st.entry}（尚未交付，符合声明）`;
+  return "delivered 且文件存在";
+});
+
+t("B8 成熟度与开源状态自洽", () => {
+  assert(["L0-runnable-locally", "L1-independently-installable", "L2-host-adapter-ready", "L3-external-users"].includes(project.maturity), `maturity 非法：${project.maturity}`);
+  if (project.openSourceStatus !== "not-yet") {
+    assert(existsSync(join(ROOT, "LICENSE")), "声明可开源但缺 LICENSE");
+    assert(existsSync(join(ROOT, "README.md")), "声明可开源但缺 README.md");
+  }
+  return `${project.maturity} · ${project.openSourceStatus}`;
+});
+
+const w = Math.max(...[...oks, ...fails].map(([n]) => n.length));
+for (const [n, d] of oks) console.log(`PASS  ${n.padEnd(w)}  ${d}`);
+for (const [n, d] of fails) console.log(`FAIL  ${n.padEnd(w)}  ${d}`);
+console.log(`\n${oks.length}/${oks.length + fails.length} 通过`);
+process.exit(fails.length ? 1 : 0);

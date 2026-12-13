@@ -1,60 +1,87 @@
 # chatobuild-constitution · 块契约
 
-> 这是一个**积木块**，不是一个项目。它有三个属性：**能独立跑**、**能被宿主装**、**能单独开源**。
+> 一个**积木块**：能独立跑、能被宿主装、能单独开源。
+> 形态对齐 DSH 的「一切即插件」：**块是发布/治理单位，插件是运行时单位**。
 
 ## 1. 它是什么
 
 vibe coding 的宪法：**7 条必要条件 + 1 条检验律 + 修宪程序**。
 
-它治理的是「人 + AI 协作做软件」这件事本身，所以——**它的治理对象包含所有块**，包括 converge、map、handoff、engine。
+治理对象是「人 + AI 协作做软件」这件事本身 → **包含所有块**（converge / map / handoff / engine）。
+所以法律不能住在被治对象内部。
 
-这一条决定了它的位置：**法律不能住在被治对象内部**。
+## 2. 块 ↔ DSH 插件的对应
 
-## 2. 它能独立做什么
+| 我的概念 | DSH 的对应 | 关系 |
+|---|---|---|
+| `PROJECT.yaml`（块清单） | `skill/skill.yaml`（技能分发元数据） | **超集**：多出 layer / scope / maturity / openSourceStatus / provides |
+| `id` | `skill.yaml#id` + `package.json#name` | 机械互转：`chatobuild-X` ↔ `@chatobuild/dsh-X` |
+| `version` / `owner` / `license` | 三处同名或同义字段 | **必须一致**，由 `check-block.mjs` 校验 |
+| `requires`（块间依赖） | `skill.yaml#requires.skills`（宿主服务依赖） | **不等同**：块间靠契约解耦，不靠 import |
+| `hostAdapters[dsh]` | `package.json#dsh.bundle.patch` + `cordis.patch.yml` | 同 |
+| `distribution.permissions` | `skill.yaml#permissions` | 法规块只声明 `fs.read` |
+| — | `package.json#exports` / `index.js#apply(ctx)` | DSH 独有：运行时注入入口 |
+
+**结论：块清单不是新发明，是 DSH 插件清单的超集。** 新增的只有治理维度（层级/范围/成熟度/开源状态/对外契约）。
+
+## 3. 它怎么被安装
 
 ```bash
-cons-law check              # 宪法自检：7 条齐备、每条有可判定形式、修宪记录完整
-cons-law cite <statute>     # 检查一份法条是否挂靠了宪法条款（防私法）
-cons-law verify <project>   # 对一个项目目录做只读审查：声明遵守哪些法条、是否可解析
+# 作为 DSH 插件（首要宿主）
+cd ~/.dsh && # 把本目录链接或复制为一个插件包
+# cordis 补丁会 insert: @chatobuild/dsh-constitution
 ```
 
-**零外部依赖**：不 import converge，不 import map。对任意目录只读运行。
+安装后它提供：
+- **一个 skill**（`/law`）：告诉宿主何时该用宪法
+- **零写权限**：只声明 `fs.read`——**只读在安装层面就是硬约束，不是口头承诺**
 
-## 3. 它怎么被宿主装
+## 4. 它能独立做什么（`standalone.status: planned`）
 
-| 宿主 | 形态 | 状态 |
-|---|---|---|
-| **DSH** | skill（`skill/SKILL.md`）+ 可选插件 | planned（首要支持） |
-| 任意 CLI | 独立命令 | planned |
-| CI / pre-commit | 适配器 | planned |
+已交付：`node scripts/check-block.mjs` —— 块自检（8 项，零依赖）
+待交付：`bin/cons-law.mjs check|cite|verify` —— 宪法自检、法条挂靠判定、项目只读审查
 
-**单向依赖**：任何块可以读宪法；宪法永不读任何块。
+**未交付就标 planned，不许标 delivered**（B7 会拦）。
 
-## 4. 它何时可以开源（成熟度阶梯）
+## 5. 开源成熟度阶梯与闸门
 
-| 级别 | 含义 | 开源性 |
-|---|---|---|
-| L0 | 本地可跑，测试绿 | 不开 |
-| L1 | 无外部依赖、无内部路径、无密钥；别人能 clone 后一条命令跑通 | **可开源（本块目标）** |
-| L2 | 有宿主适配器 + 契约 schema + 版本化 | 可开源 |
-| L3 | 有外部使用者与兼容性承诺 | 可开源 |
+| 级别 | 含义 |
+|---|---|
+| L0 | 本地可跑、自检绿 |
+| **L1** | 无外部依赖、无内部路径、无密钥；别人 clone 后一条命令跑通 → **可开源** |
+| L2 | 有宿主适配器 + 契约 schema + 版本化 |
+| L3 | 有外部使用者与兼容性承诺 |
 
-开源闸门（8 条，全过才发）：无密钥、无内部绝对路径、LICENSE 齐、README 能在 5 分钟内跑通、测试绿、依赖已声明、scope 已声明、版本化。
+闸门 8 条（`check-block.mjs` B8 已机械拦截部分）：无密钥、无内部绝对路径、LICENSE 齐、README 5 分钟跑通、自检绿、依赖已声明、scope 已声明、版本化。
 
-## 5. 它不做什么
+当前：**L0 · not-yet**。缺 `LICENSE`、`README.md`、`bin/cons-law.mjs`、`adapters/ci`。
 
-- 不执行任何法律：**立法与执法分离**。converge 是执法者（gates/proof），本块只提供法条与判定依据。
-- 不定义具体领域的法条（文档治理、项目布局、任务编排都是"法条"，挂在它下面）。
-- 不替人做判断：宪法可以被机器检验，但不能被机器解释。
-
-## 6. 与其它块的关系
+## 6. 块自检（这就是「一切即插件」的验收）
 
 ```
-        chatobuild-constitution  (L1 法规 · 治理所有块)
+$ node scripts/check-block.mjs
+PASS  B1 id ↔ package name 可机械互转
+PASS  B2 版本三处一致
+PASS  B3 作者/许可证一致
+PASS  B4 法规层必须只读（A3/A6 在安装层面成立）
+PASS  B5 requires 与 skill.requires.skills 一致
+PASS  B6 DSH 补丁可解析且指向本包
+PASS  B7 不得声明尚未交付的入口（M0）
+PASS  B8 成熟度与开源状态自洽
+8/8 通过
+```
+
+**B7 抓过一次真实的虚报**：`standalone.entry` 指向不存在的 `bin/cons-law.mjs`，已经把 status 改成 `planned`。
+**B8 抓过一次**：声称可开源但缺 LICENSE。
+
+## 7. 与其它块
+
+```
+        chatobuild-constitution  (L1 法规 · 治理所有块 · 只读)
                     ▲ read-only
    ┌────────────┬───┴────────┬─────────────┐
 converge      map        handoff        engine
-(执法/过程)  (空间/定位)  (上下文)      (能力/产物)
+(执法/过程)  (空间)      (上下文)      (能力/产物)
                     ▲
-                  DSH  ← 首要支持的宿主
+                  DSH  ← 首要宿主（一切即插件）
 ```

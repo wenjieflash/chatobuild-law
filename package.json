@@ -1,0 +1,11 @@
+{
+  "name": "@chatobuild/dsh-constitution",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./index.js" },
+  "files": ["index.js", "skill/skill.yaml", "skill/SKILL.md", "constitution.v1.yaml", "statutes.index.yaml", "schema"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "description": "vibe coding constitution as a DSH plugin: cite statutes, verify conformance, guard amendment.",
+  "license": "Apache-2.0"
+}

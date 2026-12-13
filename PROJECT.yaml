@@ -24,14 +24,21 @@ provides:
     kind: schema
 requires: []
   # 宪法不依赖任何块。这是硬约束：法律不能依赖被治对象的实现。
+distribution:                # 与 DSH「一切即插件」对齐：块 = 发布/治理单位，插件 = 运行时单位
+  packageName: "@chatobuild/dsh-constitution"
+  packageJson: package.json
+  cordisPatch: cordis.patch.yml
+  skillManifest: skill/skill.yaml
+  permissions: [fs.read]     # 法规块只读；写/执行在安装层面即被禁止
 hostAdapters:
-  - { id: dsh, path: skill/SKILL.md, status: planned }
+  - { id: dsh, path: skill/SKILL.md, status: stable }
   - { id: cli, path: bin/cons-law.mjs, status: planned }
   - { id: ci, path: adapters/ci, status: planned }
 standalone:
+  status: planned            # planned | delivered —— 声明 delivered 就必须真的有文件（M0）
   entry: bin/cons-law.mjs
   commands: [check, cite, verify]
-  note: 不需要任何其他块即可运行；对任意项目目录做只读审查。
+  note: 不需要任何其他块即可运行；对任意项目目录做只读审查。当前已交付 scripts/check-block.mjs（块自检），cons-law CLI 待建。
 integration:
   direction: outbound-only
   consumes: []
