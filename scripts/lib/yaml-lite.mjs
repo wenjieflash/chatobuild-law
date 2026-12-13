@@ -13,10 +13,23 @@ export function parse(text) {
     if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) return s.slice(1, -1);
     return s.replace(/\s+#.*$/, "").trim();
   };
-  const flow = (s) => {
-    const inner = s.trim().replace(/^\[|\]$/g, "");
-    if (!inner.trim()) return [];
-    return inner.split(",").map((x) => unquote(x)).filter(Boolean);
+  // 递归解析 flow 结构：{k: v, k2: [a, b]} / [a, {b: c}] / 标量
+  const parseFlow = (src) => {
+    let i = 0;
+    const skipSep = () => { while (i < src.length && /[\s,]/.test(src[i])) i++; };
+    const quoted = (q) => { i++; let out = ""; while (i < src.length && src[i] !== q) out += src[i++]; i++; return out; };
+    const bare = () => { let out = ""; while (i < src.length && !/[,\]}]/.test(src[i])) out += src[i++]; return out.trim(); };
+    const arr = () => { i++; const out = []; skipSep(); if (src[i] === "]") { i++; return out; } while (i < src.length) { out.push(value()); skipSep(); if (src[i] === "]") { i++; break; } if (src[i] === ",") i++; } return out; };
+    const obj = () => { i++; const out = {}; skipSep(); if (src[i] === "}") { i++; return out; } while (i < src.length) { skipSep(); let k = ""; while (i < src.length && !/[:}]/.test(src[i])) k += src[i++]; k = k.trim().replace(/^["']|["']$/g, ""); if (src[i] === ":") i++; out[k] = value(); skipSep(); if (src[i] === "}") { i++; break; } if (src[i] === ",") i++; } return out; };
+    const value = () => {
+      skipSep();
+      const c = src[i];
+      if (c === "{") return obj();
+      if (c === "[") return arr();
+      if (c === '"' || c === "'") return quoted(c);
+      return bare();
+    };
+    return value();
   };
   function parseBlock(indent) {
     const first = lines[i];
@@ -28,6 +41,9 @@ export function parse(text) {
         if (/^[\w-]+:/.test(rest)) {
           lines[i] = " ".repeat(indent + 2) + rest;
           arr.push(parseBlock(indent + 2));
+        } else if (rest.trimStart().startsWith("{") || rest.trimStart().startsWith("[")) {
+          arr.push(parseFlow(rest));
+          i++;
         } else {
           arr.push(unquote(rest));
           i++;
@@ -46,8 +62,8 @@ export function parse(text) {
         const next = lines[i];
         if (next !== undefined && next.startsWith(" ".repeat(indent + 2))) obj[key] = parseBlock(indent + 2);
         else obj[key] = null;
-      } else if (rawVal.trim().startsWith("[")) {
-        obj[key] = flow(rawVal);
+      } else if (/^[\[{]/.test(rawVal.trim())) {
+        obj[key] = parseFlow(rawVal);
       } else {
         obj[key] = unquote(rawVal);
       }

@@ -1,0 +1,59 @@
+# 块与能力归属表：把「分解律」变成可机读的事实
+apiVersion: chatobuild-law/v1
+kind: BlockIndex
+version: 1
+statute: pluginization.decomposition
+
+blocks:
+  - id: chatobuild-constitution
+    driver: law
+    path: "~/Projects/chatobuild-constitution"
+    status: exists
+  - id: chatobuild-converge
+    driver: verification
+    path: "~/Projects/chatobuild-converge"
+    status: exists
+  - id: chatobuild-engine
+    driver: capability
+    path: "Personal/Chatobuild/engine"
+    status: embedded
+    note: 目前在 Chatobuild 内，未独立
+  - id: chatobuild-map
+    driver: inventory
+    path: "Personal/Chatobuild/chatobuild-map"
+    status: embedded
+  - id: chatobuild-handoff
+    driver: continuity
+    path: "~/Projects/chatobuild-handoff"
+    status: exists
+  - id: chatobuild-intent
+    driver: intent
+    path: null
+    status: missing
+    note: 承载 PRD/术语/品牌/文案等「意图形式化」技能，当前无归属块，技能散落在 ~/.dsh/skills
+
+skills:
+  - { name: pm-prd,                   driver: intent,       target: chatobuild-intent,  status: homeless, knownIssue: KI-004 }
+  - { name: pm-glossary,              driver: intent,       target: chatobuild-intent,  status: homeless, knownIssue: KI-004 }
+  - { name: pm-brand-domain,          driver: intent,       target: chatobuild-intent,  status: homeless, knownIssue: KI-004, note: 边界存疑：品牌决策是否属意图形式化待定 }
+  - { name: ui-text-i18n,             driver: intent,       target: chatobuild-intent,  status: homeless, knownIssue: KI-004 }
+  - { name: pm-package,               driver: intent,       target: chatobuild-intent,  status: homeless, knownIssue: KI-004, note: 实为视图渲染（D4），应下沉为块内产物 }
+  - { name: pm-design,                driver: capability,   target: chatobuild-engine,  status: homeless, knownIssue: KI-004 }
+  - { name: pm-landingpage,           driver: capability,   target: chatobuild-engine,  status: homeless, knownIssue: KI-004 }
+  - { name: pm-prototype,             driver: capability,   target: chatobuild-engine,  status: homeless, knownIssue: KI-004 }
+  - { name: pm-assurance,             driver: verification, target: chatobuild-converge,status: homeless, knownIssue: KI-004 }
+  - { name: pm-tidy,                  driver: inventory,    target: chatobuild-map,     status: duplicate, knownIssue: KI-001 }
+  - { name: pm-demand,                driver: null,         target: null,               status: not-a-block, knownIssue: KI-002, note: 编排/索引（D4）→ 配置层，不是块 }
+  - { name: pm-workflow,              driver: null,         target: null,               status: not-a-block, knownIssue: KI-002, note: 流程编排（D4）→ 配置层，不是块 }
+  - { name: pm-landingpage-original-4.0.0, driver: null,    target: null,               status: obsolete,    knownIssue: KI-003, note: 已被 pm-landingpage 取代，未退役（A5） }
+
+knownIssues:
+  - id: KI-004
+    rule: D1
+    summary: "6 个驱动力里 intent 块缺位；9 个技能（intent 5 / capability 3 / verification 1）无归属块"
+    owner: wenjie
+    due: "2027-01-31"
+
+  - { id: KI-001, rule: D2, summary: "pm-tidy 与 map 争同一驱动（inventory），应合并", owner: wenjie, due: "2027-01-31" }
+  - { id: KI-002, rule: D4, summary: "pm-demand / pm-workflow 是编排，按 D4 不是块，应在配置层", owner: wenjie, due: "2027-01-31" }
+  - { id: KI-003, rule: A5, summary: "pm-landingpage-original-4.0.0 已被取代但未退役", owner: wenjie, due: "2027-01-31" }

@@ -4,29 +4,76 @@
   "title": "Chatobuild Statute Manifest v1",
   "description": "一份法条必须声明它挂靠哪几条宪法条款。挂不上任何一条的规则不允许以法条形式存在（私法）。",
   "type": "object",
-  "required": ["id", "title", "covers", "rules", "status"],
+  "required": [
+    "apiVersion",
+    "kind",
+    "id",
+    "title",
+    "status",
+    "covers",
+    "rules"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
-    "title": { "type": "string" },
-    "status": { "type": "string", "enum": ["draft", "pending-review", "accepted", "superseded"] },
+    "apiVersion": {
+      "const": "chatobuild-law/v1"
+    },
+    "kind": {
+      "const": "Statute"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]*$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending-review",
+        "accepted",
+        "superseded"
+      ]
+    },
     "covers": {
       "type": "array",
       "minItems": 1,
       "description": "挂靠的宪法条款 id；C1 表示这是检验律在某个领域的具体化",
-      "items": { "type": "string", "pattern": "^(A[1-7]|C1)$" }
+      "items": {
+        "type": "string",
+        "pattern": "^(A[1-7]|C1)$"
+      }
     },
     "rules": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "statement", "covers"],
+        "required": [
+          "id",
+          "statement",
+          "covers"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "statement": { "type": "string" },
-          "covers": { "type": "array", "items": { "type": "string", "pattern": "^(A[1-7]|C1)$" } },
-          "testable": { "type": "string", "description": "违反时如何被发现；写不成检测器的不算规则" }
+          "id": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "covers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(A[1-7]|C1)$"
+            }
+          },
+          "testable": {
+            "type": "string",
+            "description": "违反时如何被发现；写不成检测器的不算规则"
+          }
         }
       }
     }
