@@ -2,16 +2,16 @@
   "apiVersion": "chatobuild-law/v1",
   "kind": "ReleaseManifest",
   "block": "chatobuild-constitution",
-  "version": "0.3.1",
-  "tag": "v0.3.1",
+  "version": "0.4.0",
+  "tag": "v0.4.0",
   "tarball": {
-    "name": "dsh-constitution-0.3.1.tar.gz",
-    "sha256": "0b775097756d6128ef8fbf9fd600c7e2ee1a59b77442cb27e70f9f7b438fe7fe"
+    "name": "dsh-constitution-0.4.0.tar.gz",
+    "sha256": "14cd947edc914984ff882ff4a6e2940bd9392d609ea80e902d3223743fce184c"
   },
   "files": [
     {
       "path": ".github/workflows/audit.yml",
-      "sha256": "947247c50232f0c998c9fa8573b676c93e60c20875f99b4c58ba2f29c8ad8fc2"
+      "sha256": "5dc2b9a774dfe91e2120839860dc32944f549baebac1263d02911a40bb6a4f11"
     },
     {
       "path": ".gitignore",
@@ -27,15 +27,27 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "8b8aaa66f945aaa1514718acaaf6242a2f8ac277042dab2eee8efea405f8a623"
+      "sha256": "e218402ff0467d4f98a4a58ab617039dc607a48f5daf08032d36802adcc6bfde"
     },
     {
       "path": "constitution.v1.yaml",
-      "sha256": "12653803d08bedf9e554ba82d45d011f0174145a210f0ad4f12e262224a57d2f"
+      "sha256": "d48be053d7382b0da690c24f9c386c14dac89c18f24d5c3f8e0ab50ac1161942"
     },
     {
       "path": "cordis.patch.yml",
       "sha256": "75b6e16c53509458f6e099a9098770fb49e18e6f5b8bae3b486b237477dbbef3"
+    },
+    {
+      "path": "corpus/amendments/AMEND-001-power-and-authority.yaml",
+      "sha256": "75d2f2f0892e83efe349b069149394c670caf165d1e7325ceb5da51ba000b9e4"
+    },
+    {
+      "path": "corpus/index.yaml",
+      "sha256": "5eba6b00fde9d4b5e3697dcbf8d5b56d758607bc320541413e07b83281e24188"
+    },
+    {
+      "path": "docs/CORPUS.md",
+      "sha256": "1bdc50138f9647c1b270f647c5859d20cbd3080c01a8a8afbb0fb0ce2b92cb7a"
     },
     {
       "path": "docs/EXTERNAL-REVIEW.md",
@@ -43,7 +55,7 @@
     },
     {
       "path": "gates.lock.yaml",
-      "sha256": "c68ac9352c7a5c5895fee1bdf0654b8716547c01ac502512487e613597e9e463"
+      "sha256": "a41b43f25202edce0e419da1792811b12ec1445999c5374468b933437ec76188"
     },
     {
       "path": "index.js",
@@ -55,11 +67,11 @@
     },
     {
       "path": "package.json",
-      "sha256": "0c68d01fd4ffa11807e6accee9ce425bbe3be6fea72b2e8a568fefb6d50d2c6b"
+      "sha256": "16f53bc96d0d97121946f28c30f1ce515f9f76445804cba5a729afbf2f6874c3"
     },
     {
       "path": "PROJECT.yaml",
-      "sha256": "004a1fdd060126c67bae60c0c45008513b3200a77b8d08b3390e40d8a2847ef9"
+      "sha256": "a807bad59862c60e3696ea3262694cc2815561e8b00df468882902588d7290d2"
     },
     {
       "path": "README.md",
@@ -67,7 +79,7 @@
     },
     {
       "path": "release.manifest.json",
-      "sha256": "8b44967c04488a4c8518c43550ebb85c72a3bd0f9bbef70f35d7c4e1738c8194"
+      "sha256": "56b9e24949e46336d30d8ebb7d53dba87d6537c48eb2575d41a4676f0c8e52fd"
     },
     {
       "path": "schema/block-manifest.schema.json",
@@ -102,16 +114,20 @@
       "sha256": "71f89f9d88263ed1930cbe61add0a9578603bdb3bfa9f2becc32871bba9b1fcc"
     },
     {
+      "path": "scripts/render-corpus.mjs",
+      "sha256": "59fcf2eb957612885ac913092adad780fe3ff7ed319d9535f075a5d8fafc9db4"
+    },
+    {
       "path": "skill/SKILL.md",
       "sha256": "e3a1613a03ab1379f5ea1abfaf7ef325ed031c4b3afc8781e2b6b137e8350937"
     },
     {
       "path": "skill/skill.yaml",
-      "sha256": "3288d13ef415c798fbba4bf691a85b2dbe4acc03cab204b8d614a82f217b832e"
+      "sha256": "f54da0b086eeb665012540e42a4afb2a4da7786285c6adc9328fab4fa4248b85"
     },
     {
       "path": "statutes.index.yaml",
-      "sha256": "232f3133615b1e49add4e90569697dac042b83e44bd49cfb1f5d0a2875abe133"
+      "sha256": "7728fb04f6cf81402fc36186d0f11dac0b73a27f3437e361225a2690b6091dfd"
     },
     {
       "path": "statutes/decomposition.statute.yaml",
@@ -123,8 +139,8 @@
       "id": "github-wenjieflash",
       "role": "primary",
       "url": "git@github.com:wenjieflash/chatobuild-constitution.git",
-      "tag": "v0.3.1",
-      "tarballSha256": "0b775097756d6128ef8fbf9fd600c7e2ee1a59b77442cb27e70f9f7b438fe7fe",
+      "tag": "v0.4.0",
+      "tarballSha256": "14cd947edc914984ff882ff4a6e2940bd9392d609ea80e902d3223743fce184c",
       "verified": false
     }
   ],
