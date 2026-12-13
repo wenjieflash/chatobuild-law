@@ -14,10 +14,13 @@
     "README.md",
     "blocks.index.yaml",
     "constitution.v1.yaml",
+    "grid.yaml",
     "index.js",
+    "release.manifest.json",
     "schema",
     "scripts",
     "skill",
+    "stages",
     "statutes",
     "statutes.index.yaml"
   ],
@@ -35,6 +38,7 @@
     "grid": "node scripts/check-grid.mjs",
     "stage": "node scripts/render-stage.mjs",
     "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-grid.mjs && node scripts/check-oss.mjs && node scripts/check-release.mjs && node scripts/render-stage.mjs --check",
-    "publish": "node scripts/publish.mjs"
+    "publish": "node scripts/publish.mjs",
+    "manifest": "node scripts/make-manifest.mjs"
   }
 }

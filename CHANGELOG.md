@@ -29,6 +29,13 @@
   理由：判据③（下一个动作的前置）决定顺序，此前只用了判据①（价值靠被引用）。
 - 阶段目标改为：让「够不够格开源」可判定，且第一件被它判定通过的东西就是它自己。
 
+### 首次发布（2026-12-13）
+
+- 渠道：`git@github.com:wenjieflash/chatobuild-constitution.git`（GitHub，主渠道）
+- tag `v0.1.0` 已推送；发布单元 = tag + tarball(sha256) + 31 个文件的 sha256 清单
+- `npm run publish`：四条前置 fail-closed（工作区干净 / git 身份 / 除渠道外全门绿 / 远端可达），默认 dry-run
+- `npm run manifest`：由 tag 生成内容定址清单（先打 tag 再生成，避免自指矛盾）
+
 ### 已知债务
 
 - KI-001：pm-tidy 与 map 争同一驱动（inventory），应合并

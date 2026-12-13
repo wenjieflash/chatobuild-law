@@ -61,11 +61,19 @@ const channels = [pub.primary, ...(pub.mirrors ?? [])].filter(Boolean);
 
 t("CH0", "发布单元与平台解耦（未发布→N/A）", () => {
   if (!release) return "N/A：尚未发布，无清单可检";
-  const platformKeys = ["github", "gitee", "actions", "workflow", "releasePage"];
-  const found = platformKeys.filter((k) => JSON.stringify(release).toLowerCase().includes(k));
+  // 判据只在「字段」层面：渠道 id/url 提到平台是正常的，依赖平台私有产物才违规
+  const FORBIDDEN_KEYS = ["releasePage", "workflow", "runId", "assetId", "actions", "pipeline", "artifacts", "ciRun"];
+  const keys = [];
+  (function walk(o) {
+    if (Array.isArray(o)) o.forEach(walk);
+    else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { keys.push(k); walk(v); }
+  })(release);
+  const found = FORBIDDEN_KEYS.filter((k) => keys.includes(k));
   assert(found.length === 0, `清单含平台私有字段：${found.join(", ")}`);
+  assert(release.apiVersion === "chatobuild-law/v1" && release.kind === "ReleaseManifest", "清单缺 apiVersion/kind 判别式");
+  assert(release.tag === `v${release.version}`, `tag 与 version 不匹配：${release.tag} vs v${release.version}`);
   assert(release.tag && release.tarball?.sha256 && release.files?.length, "清单缺 tag/tarball 哈希/files");
-  return `${release.tag} · ${release.tarball.sha256.slice(0, 12)}…`;
+  return `${release.tag} · tarball ${release.tarball.sha256.slice(0, 12)}… · ${release.files.length} 文件`;
 });
 
 t("CH1", "渠道可达 + 安装指令平台无关", () => {
@@ -89,6 +97,11 @@ t("CH2", "跨渠道同源一致（无法本地比对时必须显式声明）", (
   assert(tags.size === 1, `渠道 tag 不一致：${[...tags].join(" / ")}（版本漂移）`);
   assert(shas.size === 1, `渠道产物哈希不一致：${[...shas].join(" / ")}`);
   assert(release.crossChannelCompare, "缺 crossChannelCompare 字段（本地比对完成还是需外部执行）");
+  if (release.channels.length === 1) {
+    const c = release.channels[0];
+    assert(c.tarballSha256 === release.tarball.sha256, "单渠道哈希与清单 tarball 哈希不一致");
+    return `单渠道：${c.id} 声明哈希与清单一致（${c.tarballSha256.slice(0, 12)}…）`;
+  }
   if (release.crossChannelCompare === "external-required") {
     return `${[...tags][0]} · 哈希声明一致 · 实体比对需外部执行（已显式声明，未默认通过）`;
   }
