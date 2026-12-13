@@ -9,12 +9,16 @@
  * 零依赖，只读。
  */
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "./lib/yaml-lite.mjs";
 import { versionLine } from "./lib/law-version.mjs";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const HERE = join(dirname(fileURLToPath(import.meta.url)), "..");
+// 允许对任意块运行：node check-block.mjs <块目录>
+const ARGS = process.argv.slice(2);
+const RAW = ARGS.find((a) => !a.startsWith("--"));
+const ROOT = RAW ? (isAbsolute(RAW) ? RAW : join(process.cwd(), RAW)) : HERE;
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const fails = [];
 console.log(versionLine());
@@ -55,9 +59,12 @@ t("B4 法规层必须只读（A3/A6 在安装层面成立）", () => {
   const perms = skill.permissions ?? [];
   assert(perms.length > 0, "skill.permissions 为空：未声明即默认可写");
   const write = perms.filter((p) => /write|exec|process\.local-cli/.test(p));
-  assert(write.length === 0, `法规块声明了写/执行权限：${write.join(", ")}`);
-  assert(project.layer.startsWith("L1"), "只有法规层适用本检查");
-  return perms.join(", ");
+  const isLaw = String(project.layer ?? "").startsWith("L1");
+  if (isLaw) {
+    assert(write.length === 0, `法规块声明了写/执行权限：${write.join(", ")}`);
+    return `${perms.join(", ")}（法规层：只读）`;
+  }
+  return `${perms.join(", ")}（非法规层：允许写，但必须声明）`;
 });
 
 t("B5 requires 与 skill.requires.skills 一致", () => {

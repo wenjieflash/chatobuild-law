@@ -28,11 +28,12 @@ blocks:
     status: exists
   - id: chatobuild-release
     driver: release
-    path: null
-    status: missing
+    path: "~/Projects/chatobuild-release"
+    status: local
     note: >-
       承载「开源规范」：OS/CH 法条、check-oss/check-release 判定器、合规网格、阶段视图。
-      从 constitution 搬出（净增块数 0）；候选名 chatobuild-release，待定。
+      已建块（G0-1）：driver release · 自举条款 BOOT-1..3 可判定；
+      OS/CH 法条与判定器仍待从 constitution 迁入（G0-2）。
   - id: chatobuild-intent
     driver: intent
     path: null
