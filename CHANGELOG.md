@@ -2,6 +2,16 @@
 
 > 版本 0.x：**未承诺兼容（no compatibility guarantee）**。接口可能在次版本变更。
 
+## [未发布]
+
+### 新增
+
+- 统一完备性矩阵（`corpus/index.yaml#completeness` → `docs/CORPUS.md`）
+  两类完备性 × 五部法 = 10 格，当前只有 2 格完成。
+- `render-corpus` 支持渲染该矩阵（要素级状态 + 建议顺序）
+
+按 V1：gates 指纹已变但未发版，故显式标注「未发布」。
+
 ## [0.6.4] - 2026-12-13
 
 ### 新增：L2-05 增 V2 外部复核触发规则
