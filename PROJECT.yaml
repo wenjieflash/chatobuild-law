@@ -10,7 +10,7 @@ maturity: L1-independently-installable
 openSourceStatus: not-yet
 depsPolicy: zero-dependency（无第三方依赖，无供应链面）
 eol: []                   # A5：显式声明无废弃版本
-contractBudget: 10         # A1：对外契约数量预算
+contractBudget: 7          # A1：预算＝当前实际数量；新增契约必须显式上调（不留静默余量）
 environment:              # A2：已验证 / 未验证必须同时声明，不假装跨平台
   lastVerified: "2026-12-13"
   validDays: 180
