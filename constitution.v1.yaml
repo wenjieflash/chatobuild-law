@@ -186,6 +186,12 @@ amendment:
   forbidden:
     - 「感觉不够用」即修宪
     - 以新增条款代替对既有条款的收紧（先判断：是模型缺接口，还是条款表述不严）
+  # ── 修订记录（旧版本不可删；每次修宪追加一条）────────────────────────
+  amendments:
+    - { revision: "0.3.0", at: "2026-12-13", by: wenjie, change: "增 derivationProcedure.singleSource（同一规则只在一处规定）",
+        evidence: "记录/留痕主题在 8 部法条中重复 24 条；「记录不擦除」被逐字写入 4 部",
+        countersignedBy: wenjie, countersignedAt: "2026-12-13",
+        note: "反例场景：同一规则写两遍，改一处忘一处 → 两份规定必然分叉（已实际发生 4 次）" }
   metaRule: >-
     本宪法的完备性可被证伪：只要能给出一条既不落在 7 个接口上、又真实造成损失的风险，
     则环路模型不完整，须修模型而非加条款。
