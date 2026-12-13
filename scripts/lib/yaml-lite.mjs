@@ -68,6 +68,20 @@ export function parse(text) {
       // 键后只有注释 → 视为空值（后续是块），否则 "# 说明" 会被当成字符串值
       const rawVal = rawValRaw.trim().startsWith("#") ? "" : rawValRaw;
       i++;
+      // 块标量：> / >- / | / |- （折叠 / 字面）
+      if (/^[>|][-+]?$/.test(rawVal.trim())) {
+        const kind = rawVal.trim()[0];
+        const buf = [];
+        while (i < lines.length) {
+          const ln = lines[i];
+          const ind = ln.search(/\S/);
+          if (ind <= indent) break;
+          buf.push(ln.trim());
+          i++;
+        }
+        obj[key] = kind === ">" ? buf.join(" ") : buf.join("\n");
+        continue;
+      }
       if (rawVal.trim() === "") {
         const next = lines[i];
         if (next !== undefined && next.startsWith(" ".repeat(indent + 2))) obj[key] = parseBlock(indent + 2);

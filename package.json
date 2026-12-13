@@ -32,6 +32,8 @@
     "check": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-grid.mjs",
     "oss": "node scripts/check-oss.mjs",
     "release": "node scripts/check-release.mjs",
-    "grid": "node scripts/check-grid.mjs"
+    "grid": "node scripts/check-grid.mjs",
+    "stage": "node scripts/render-stage.mjs",
+    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-grid.mjs && node scripts/check-oss.mjs && node scripts/check-release.mjs && node scripts/render-stage.mjs --check"
   }
 }
