@@ -7,6 +7,7 @@
 
 ```
 specTag: v0.2.0
+specRepo: https://github.com/wenjieflash/chatobuild-release.git
 ```
 
 外部复核实际使用的规范版本为 `chatobuild-release v0.2.0`（已批准发布版），
