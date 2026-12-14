@@ -694,3 +694,109 @@ $ node scripts/check-local-paths.mjs                                 PASS
 ```
 
 三个块里唯一全绿的一个。转绿只证明"记录存在"，不证明该发布（OS0）。
+
+## v0.15.1 复核（2026-12-14）
+
+**复核者**：新上下文 agent（blocks-v2-reviewer），非本次改动的作者；人工签核：**待 wenjie**。
+
+### 时间与环境
+
+| 项 | 值 |
+|---|---|
+| 时间 | 2026-12-14（第四轮收尾） |
+| 系统 | macOS 14.5（23F79）· arm64 · node v25.9.0 |
+| 复核时点 | HEAD `e4c24da`（清单随版本重生成）· tag `v0.15.1` → commit `3f24edf` |
+| 判定器 | `chatobuild-judge` **0.5.2**（tag `v0.5.2` = HEAD） |
+
+### 依据的规范版本
+
+- 宪法 `revision` = **0.3.0**；法规身份 `law 0.3.0 · rules 5556654b3891 (102 条) · gates d1629bdacf07 (14 个执行器)`
+- 本版性质：纯修复（打包清单），判据与法条均未动
+
+### 逐条验证（实际命令 + 输出摘要）
+
+#### 1. `package.json#files`（第三轮 P1）
+
+```
+$ node -e "const f=require('./package.json').files;console.log('含 skill:',f.includes('skill'),'含 skills:',f.includes('skills'))"
+含 skill: false 含 skills: true
+
+$ git ls-files skills/ | wc -l        → 2
+skills/chatobuild-law/SKILL.md
+skills/chatobuild-law/skill.yaml
+
+$ npm pack --dry-run --json | …（统计打包内容）
+打包文件数 51 · 含 skills/ 2 项：
+  skills/chatobuild-law/SKILL.md
+  skills/chatobuild-law/skill.yaml
+```
+
+**真修好**：`npm pack` 现在真的把 `skills/` 打进去了（上一轮会漏掉整个目录）。
+`git ls-files skills/` 的 2 个文件与 `files` 里的 `skills` 自洽。
+
+#### 2. 八个门
+
+```
+$ for f in scripts/check-*.mjs; do node "$f" >/dev/null 2>&1; echo "$f $?"; done
+check-block 0 · check-decomposition 0 · check-disposition-templates 0 · check-gates 0
+check-grid 0 · check-local-paths 0 · check-statute-grid 0 · check-version 1
+```
+
+7 绿 + 1 红，红的只有版本门。
+
+#### 3. 版本 / tag / 清单
+
+```
+$ node scripts/check-version.mjs
+PASS  V1  三指纹与发布清单一致（v0.15.1）
+FAIL  V2  v0.15.1 已发布但无外部复核记录
+PASS  V6  v0.15.1 有 tag
+PASS  V7  清单与当前版本一致（0.15.1）
+EXIT=1
+```
+
+| 位置 | 值 |
+|---|---|
+| PROJECT.yaml / package.json / skill.yaml | 0.15.1 / 0.15.1 / 0.15.1 |
+| release.manifest.json | 0.15.1 · tag v0.15.1 · files 57 |
+| tag | `v0.15.1` → `3f24edf` |
+
+```
+$ diff <tag 路径排序> <清单路径排序>      → 完全一致（57 vs 57）
+tag 树自检：node scripts/check-gates.mjs → PASS GATE-LOCK 14 个门脚本与锁一致
+```
+
+#### 4. 前几轮遗留项
+
+- 空档台账（v0.15.0 补记）仍在，未被后续改动冲掉。
+- `L2-05#revision` = 3。
+- 未发现新的"声明 ≠ 事实"：`CHANGELOG#0.15.1` 只声明了一件事（把 `files` 的 `skill` 改成 `skills`），
+  实测为真。
+
+### 发现的问题
+
+| 编号 | 严重度 | 问题 |
+|---|---|---|
+| **P1** | 低 | 第五次出现"tag 内清单是上一版"：tag `v0.15.1` 树里的 `release.manifest.json` 仍是 **0.15.0**（发布记录在 tag 后提交，`make-manifest` 自指设计使然）。不是缺陷，但每个复核者都会报一次，建议在 README/发布流程里写明。 |
+
+### 结论
+
+**技术事实：成立。**
+
+- ✅ 第三轮 P1 真修好：`files` 已 `skills`，`npm pack` 实测把 2 个技能文件打进去。
+- ✅ 八门 7 绿 1 红（仅 V2）；V1/V6/V7 绿；版本三处 + 清单 + tag 一致；清单 57 = tag 树 57；tag 树过自己的门。
+- ✅ 无新自违；前几轮的台账与 revision 修正在位。
+- ⚠️ 唯一遗留是低优先级的"tag 内清单滞后一版"（P1，自指设计）。
+
+**发布批准：不由本记录给出。** 本记录只产证据（OS0 / BOOT-2）；人工签核待 wenjie。
+
+#### 写入后的复跑（同日）
+
+```
+$ node scripts/check-version.mjs
+PASS V1 · PASS V2（v0.15.1 有外部复核记录）· PASS V6 · PASS V7     EXIT=0
+$ npm run audit                                                    EXIT=0
+$ node scripts/check-local-paths.mjs                               PASS
+```
+
+三块里唯一全绿的一个；转绿只表示"记录存在"（OS0）。
