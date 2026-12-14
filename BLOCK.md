@@ -14,13 +14,17 @@ vibe coding 的宪法：**7 条必要条件 + 1 条检验律 + 修宪程序**。
 
 | 我的概念 | DSH 的对应 | 关系 |
 |---|---|---|
-| `PROJECT.yaml`（块清单） | `skill/skill.yaml`（技能分发元数据） | **超集**：多出 layer / scope / maturity / openSourceStatus / provides |
+| `PROJECT.yaml`（块清单） | `skills/<id>/skill.yaml`（技能分发元数据） | **超集**：多出 layer / scope / maturity / openSourceStatus / provides |
 | `id` | `skill.yaml#id` + `package.json#name` | 机械互转：`chatobuild-X` ↔ `@chatobuild/dsh-X` |
 | `version` / `owner` / `license` | 三处同名或同义字段 | **必须一致**，由 `check-block.mjs` 校验 |
 | `requires`（块间依赖） | `skill.yaml#requires.skills`（宿主服务依赖） | **不等同**：块间靠契约解耦，不靠 import |
 | `hostAdapters[dsh]` | `package.json#dsh.bundle.patch` + `cordis.patch.yml` | 同 |
 | `distribution.permissions` | `skill.yaml#permissions` | 法规块只声明 `fs.read` |
 | — | `package.json#exports` / `index.js#apply(ctx)` | DSH 独有：运行时注入入口 |
+
+**路径标准（2026-12-14 统一）**：技能清单在 `skills/<块 id>/skill.yaml`。
+依据：DSH 已安装的 15 个技能全部是 `~/.dsh/skills/<id>/skill.yaml`；
+旧布局 `skill/skill.yaml`（单数、不按 id 分目录）已废弃。
 
 **结论：块清单不是新发明，是 DSH 插件清单的超集。** 新增的只有治理维度（层级/范围/成熟度/开源状态/对外契约）。
 

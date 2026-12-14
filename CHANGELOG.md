@@ -23,6 +23,29 @@
 块的定义是否适用于"被代码调用的库类块"（judge / map）——需按
 `constitution.v1.yaml#amendment` 由所有者裁决。本文只提交反例与论证，不自行修宪。
 
+## [0.10.0] - 2026-12-14
+
+### 变更（破坏性）
+
+**技能清单路径统一**：`skill/skill.yaml` → **`skills/<块 id>/skill.yaml`**
+
+依据：DSH 已安装的 15 个技能全部是 `~/.dsh/skills/<id>/skill.yaml`。
+旧布局（单数 `skill/`、不按 id 分目录）在同一个 `~/.dsh/skills` 命名空间里会与真技能冲突，
+且 `check-block.mjs` 只认单数路径 → 对 `skills/<id>/skill.yaml` 的块（如 converge）**假阴性**。
+
+- `check-block.mjs`：skill 路径按块 id 推导；旧路径不再接受
+- 本块自身迁移：`skill/skill.yaml` → `skills/chatobuild-law/skill.yaml`
+- `PROJECT.yaml#skillManifest` 同步；`BLOCK.md` 的三方对齐表更新
+
+### 迁移指引（其它块）
+
+```bash
+mkdir -p skills/<块 id>
+git mv skill/skill.yaml skills/<块 id>/skill.yaml
+rmdir skill
+# 同步 PROJECT.yaml#skillManifest 与 package.json#files（如有）
+```
+
 ## [未发布]
 
 ### 新增：模块候选入法（K8）—— blocks.modules.yaml 由 map 生成
@@ -83,6 +106,29 @@ converge / engine / intent 均标 weak。
 
 块的定义是否适用于"被代码调用的库类块"（judge / map）——需按
 `constitution.v1.yaml#amendment` 由所有者裁决。本文只提交反例与论证，不自行修宪。
+
+## [0.10.0] - 2026-12-14
+
+### 变更（破坏性）
+
+**技能清单路径统一**：`skill/skill.yaml` → **`skills/<块 id>/skill.yaml`**
+
+依据：DSH 已安装的 15 个技能全部是 `~/.dsh/skills/<id>/skill.yaml`。
+旧布局（单数 `skill/`、不按 id 分目录）在同一个 `~/.dsh/skills` 命名空间里会与真技能冲突，
+且 `check-block.mjs` 只认单数路径 → 对 `skills/<id>/skill.yaml` 的块（如 converge）**假阴性**。
+
+- `check-block.mjs`：skill 路径按块 id 推导；旧路径不再接受
+- 本块自身迁移：`skill/skill.yaml` → `skills/chatobuild-law/skill.yaml`
+- `PROJECT.yaml#skillManifest` 同步；`BLOCK.md` 的三方对齐表更新
+
+### 迁移指引（其它块）
+
+```bash
+mkdir -p skills/<块 id>
+git mv skill/skill.yaml skills/<块 id>/skill.yaml
+rmdir skill
+# 同步 PROJECT.yaml#skillManifest 与 package.json#files（如有）
+```
 
 ## [未发布]
 

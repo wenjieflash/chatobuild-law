@@ -3,7 +3,11 @@
  * 块自检：三份清单必须彼此一致，且不得声明尚未交付的东西。
  *
  * 起因：块的「身份」被三处表达 —— PROJECT.yaml（块清单）、package.json（npm/DSH 安装）、
- * skill/skill.yaml（DSH 技能分发）。三处漂移 = 同一事实多种说法（A1 违反）。
+ * skills/<id>/skill.yaml（DSH 技能分发）。三处漂移 = 同一事实多种说法（A1 违反）。
+ *
+ * 路径标准（2026-12-14 统一）：**skills/<块 id>/skill.yaml**
+ *   依据：DSH 已安装的 15 个技能全部是 ~/.dsh/skills/<id>/skill.yaml；
+ *   旧布局 skill/skill.yaml（单数、不按 id 分目录）已废弃，本门不再接受。
  * 本脚本把它变成机械检查，而不是靠记得同步。
  *
  * 零依赖，只读。
@@ -36,7 +40,11 @@ const assert = (c, m) => { if (!c) throw new Error(m); };
 // 前置：被判对象必须先是"块"。缺件要报 FAIL 并说清缺什么，**不能崩**。
 // 这条是 2026-12-14 判 chatobuild-engine 时暴露的：它没有 package.json，
 // 于是本脚本 ENOENT 崩栈——判据崩溃比判定失败更坏，因为它看起来"没跑过"。
-const REQUIRED = ["PROJECT.yaml", "package.json", "skill/skill.yaml", "cordis.patch.yml"];
+// skill 清单路径按块 id 推导（先读 PROJECT.yaml 拿 id，读不到则用目录名兜底）
+let _blockId = null;
+try { _blockId = parseYaml(read("PROJECT.yaml")).id; } catch { _blockId = null; }
+const SKILL_PATH = `skills/${_blockId ?? "?"}/skill.yaml`;
+const REQUIRED = ["PROJECT.yaml", "package.json", SKILL_PATH, "cordis.patch.yml"];
 const missing = REQUIRED.filter((f) => !existsSync(join(ROOT, f)));
 if (missing.length) {
   const w = Math.max(...REQUIRED.map((f) => f.length));
@@ -46,7 +54,7 @@ if (missing.length) {
   }
   console.log("");
   console.log(`FAIL  前置  ${ROOT} 不是块：缺 ${missing.join(" / ")}`);
-  console.log("理由：块的「身份」由 PROJECT.yaml + package.json + skill/skill.yaml 三处表达，");
+  console.log(`理由：块的「身份」由 PROJECT.yaml + package.json + ${SKILL_PATH} 三处表达，`);
   console.log("      cordis.patch.yml 声明其安装补丁；四者缺一，它就是目录而不是块。");
   console.log("注意：本门只产证据，不产批准（OS0）。");
   process.exit(1);
@@ -54,7 +62,7 @@ if (missing.length) {
 
 const project = parseYaml(read("PROJECT.yaml"));
 const pkg = JSON.parse(read("package.json"));
-const skill = parseYaml(read("skill/skill.yaml"));
+const skill = parseYaml(read(SKILL_PATH));
 
 t("B1 id ↔ package name 可机械互转", () => {
   assert(project.id === "chatobuild-" + pkg.name.split("/").pop().replace(/^dsh-/, ""), `PROJECT.id=${project.id} 与 package.name=${pkg.name} 不互转`);
