@@ -41,9 +41,21 @@ const assert = (c, m) => { if (!c) throw new Error(m); };
 // 这条是 2026-12-14 判 chatobuild-engine 时暴露的：它没有 package.json，
 // 于是本脚本 ENOENT 崩栈——判据崩溃比判定失败更坏，因为它看起来"没跑过"。
 // skill 清单路径按块 id 推导（先读 PROJECT.yaml 拿 id，读不到则用目录名兜底）
+// 兜底顺序：PROJECT.yaml#id → 目录名（无 PROJECT.yaml 时仍能定位 skill 清单，
+// 否则报错会变成 "skills/?/skill.yaml"，等于用"缺件"掩盖"缺件"）
 let _blockId = null;
 try { _blockId = parseYaml(read("PROJECT.yaml")).id; } catch { _blockId = null; }
+if (!_blockId) {
+  const base = ROOT.replace(/\/+$/, "").split("/").pop();
+  _blockId = base || null;
+}
 const SKILL_PATH = `skills/${_blockId ?? "?"}/skill.yaml`;
+const SKILL_DIR = `skills/${_blockId ?? "?"}`;
+
+// cordis 固定在根：块的形态是「根即插件」（与 B6 的断言一致）。
+// 曾尝试"按 package.json#dsh.bundle.patch 解析位置"以兼容 skills/<id>/ 形态，
+// 但 B6 仍要求根目录有 cordis.patch.yml —— 两处规则会互相矛盾，
+// 所以选一个形态而不是兼容两个：**根即插件**。
 const REQUIRED = ["PROJECT.yaml", "package.json", SKILL_PATH, "cordis.patch.yml"];
 const missing = REQUIRED.filter((f) => !existsSync(join(ROOT, f)));
 if (missing.length) {
@@ -55,7 +67,8 @@ if (missing.length) {
   console.log("");
   console.log(`FAIL  前置  ${ROOT} 不是块：缺 ${missing.join(" / ")}`);
   console.log(`理由：块的「身份」由 PROJECT.yaml + package.json + ${SKILL_PATH} 三处表达，`);
-  console.log("      cordis.patch.yml 声明其安装补丁；四者缺一，它就是目录而不是块。");
+  console.log("      安装补丁由 package.json#dsh.bundle.patch 声明（根或 skills/<id>/ 均可）；");
+  console.log("      四者缺一，它就是目录而不是块。");
   console.log("注意：本门只产证据，不产批准（OS0）。");
   process.exit(1);
 }

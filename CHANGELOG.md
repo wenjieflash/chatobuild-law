@@ -46,6 +46,19 @@ rmdir skill
 # 同步 PROJECT.yaml#skillManifest 与 package.json#files（如有）
 ```
 
+## [0.10.1] - 2026-12-14
+
+### 修复
+
+`check-block` 的两处路径问题（都是在判 converge 时暴露的）：
+
+1. **无 PROJECT.yaml 时无法定位 skill 清单**：原来用 `PROJECT.yaml#id` 推导路径，
+   缺 PROJECT.yaml 就变成 `skills/?/skill.yaml` —— 用"缺件"掩盖"缺件"。
+   已加目录名兜底。
+2. 曾尝试"按 `package.json#dsh.bundle.patch` 解析 cordis 位置"以兼容
+   `skills/<id>/` 形态，但 B6 仍要求根目录有 `cordis.patch.yml` —— **两处规则互相矛盾**。
+   已选定单一形态：**根即插件**（根 package.json 声明补丁，补丁在根）。
+
 ## [未发布]
 
 ### 新增：模块候选入法（K8）—— blocks.modules.yaml 由 map 生成
@@ -129,6 +142,19 @@ git mv skill/skill.yaml skills/<块 id>/skill.yaml
 rmdir skill
 # 同步 PROJECT.yaml#skillManifest 与 package.json#files（如有）
 ```
+
+## [0.10.1] - 2026-12-14
+
+### 修复
+
+`check-block` 的两处路径问题（都是在判 converge 时暴露的）：
+
+1. **无 PROJECT.yaml 时无法定位 skill 清单**：原来用 `PROJECT.yaml#id` 推导路径，
+   缺 PROJECT.yaml 就变成 `skills/?/skill.yaml` —— 用"缺件"掩盖"缺件"。
+   已加目录名兜底。
+2. 曾尝试"按 `package.json#dsh.bundle.patch` 解析 cordis 位置"以兼容
+   `skills/<id>/` 形态，但 B6 仍要求根目录有 `cordis.patch.yml` —— **两处规则互相矛盾**。
+   已选定单一形态：**根即插件**（根 package.json 声明补丁，补丁在根）。
 
 ## [未发布]
 
