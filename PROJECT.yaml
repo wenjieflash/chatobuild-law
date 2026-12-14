@@ -1,7 +1,7 @@
 apiVersion: chatobuild/block/v1
 kind: Block
 id: chatobuild-law
-version: 0.15.0
+version: 0.15.1
 layer: L1-法规
 scope: any-project
 owner: wenjie

@@ -572,3 +572,125 @@ $ npm run audit → 9 步，仅 V2 红，EXIT=1
 
 **处置**：不追溯补复核（无法补造），但按 V3（版本标识不可变）保留这些 tag；
 空档在此登记后，读者可据此判断哪些版本只有作者侧验证。
+
+## v0.15.0 复核（2026-12-14）
+
+**复核者**：新上下文 agent（blocks-v2-reviewer），非本次改动的作者；人工签核：**待 wenjie**。
+
+### 时间与环境
+
+| 项 | 值 |
+|---|---|
+| 时间 | 2026-12-14（第三轮，承接 v0.13.0 / v0.14.0 复核） |
+| 系统 | macOS 14.5（23F79）· arm64 |
+| 运行时 | node v25.9.0 |
+| 复核时点 | HEAD `26f3029`（清单从 tag 重生成）· tag `v0.15.0` → commit `3e3b0c8` |
+
+### 依据的规范版本
+
+- 宪法 `revision` = **0.3.0**；法规身份：`law 0.3.0 · rules 5556654b3891 (102 条) · gates d1629bdacf07 (14 个执行器)`
+- 判定器：`chatobuild-judge` **0.5.1**（HEAD `a42a384` = tag `v0.5.1`，`gates.lock` version 1，16 个门）
+- 本版性质：文档补记 + 法条元数据（`L2-05#revision`）递增，不是判据变更
+
+### 逐条验证（实际命令 + 输出摘要）
+
+#### 1. 空档台账是否足以判断"哪些版本只有作者侧验证"
+
+`docs/EXTERNAL-REVIEW.md` 新增：
+
+```
+$ grep -n "复核空档台账" docs/EXTERNAL-REVIEW.md
+554:## 复核空档台账：v0.9.0 ~ v0.12.0（补记于 2026-12-14）
+```
+
+内容逐版本一行（v0.9.0 / 0.10.0 / 0.10.1 / 0.11.0 / 0.12.0 全部标 `❌ 无`，v0.13.0 / 0.14.0 标 `✅ 有`），
+并写明：这是**补记不是复核记录**、根因（当时无版本门，门禁层面不可见）、处置（不追溯补造、按 A5 保留 tag）。
+
+**判断：够用。** 一个外部读者拿这份台账能直接回答"哪几版只有作者侧验证"（0.9.0~0.12.0 五版），
+也知道这不是补做的复核。台账还准确把我两轮复核（0.13.0 / 0.14.0）标为"有"，没有把补记冒充复核。
+
+#### 2. `L2-05#revision` 是否真的改了
+
+```
+$ grep -m1 "^revision:" corpus/statutes/L2-05-versioning-and-retirement.yaml
+revision: 3   # 2026-12-14：V2 收紧（定义纯文档版本），实质修订必须递增
+
+$ git show v0.15.0:corpus/statutes/L2-05-versioning-and-retirement.yaml | grep -m1 "^revision:"
+revision: 3
+```
+
+工作区与 tag 树都是 3（上一轮实测为 2）。`CHANGELOG#0.15.0` 也记了这条。
+
+#### 3. 八个门
+
+```
+$ for f in scripts/check-*.mjs; do node "$f" >/dev/null 2>&1; echo "$f $?"; done
+check-block 0 · check-decomposition 0 · check-disposition-templates 0 · check-gates 0
+check-grid 0 · check-local-paths 0 · check-statute-grid 0 · check-version 1
+$ node scripts/check-version.mjs
+PASS  V1  三指纹与发布清单一致（v0.15.0）
+FAIL  V2  v0.15.0 已发布但无外部复核记录：补复核段，或声明 doc-only
+PASS  V6  v0.15.0 有 tag
+PASS  V7  清单与当前版本一致（0.15.0）
+EXIT=1
+```
+
+7 绿 + 1 红，红的只有版本门的 V2，与本轮"只剩 V2"的声明一致。
+
+#### 4. 版本 / tag / 清单
+
+| 位置 | 值 |
+|---|---|
+| `PROJECT.yaml` / `package.json` / `skills/chatobuild-law/skill.yaml` | 0.15.0 / 0.15.0 / 0.15.0 |
+| `release.manifest.json` | version 0.15.0 · tag v0.15.0 · files 57 |
+| tag | `v0.15.0` → `3e3b0c8`（annotated） |
+
+```
+$ git ls-tree -r v0.15.0 --name-only | wc -l        → 57
+$ diff <tag 路径排序> <清单路径排序>                → 完全一致
+$ git show v0.15.0:release.manifest.json | …version  → 0.14.0   ← tag 内仍是上一版清单
+tag 树自检：check-gates / check-block / check-local-paths → 全 PASS
+```
+
+#### 5. 跨块一致性（本块为立法块，在此汇总）
+
+| 块 | version | tag | 清单 | 备注 |
+|---|---|---|---|---|
+| law | 0.15.0 | `v0.15.0` → `3e3b0c8` | 0.15.0 · 57 文件 = tag 树 57 | tag 内清单是 0.14.0（发布记录在 tag 后提交） |
+| judge | 0.5.1 | `v0.5.1` → `a42a384` = HEAD | 无清单（V1/V7 恒 SKIP） | tag 树 `GATE-LOCK` 已 PASS |
+| release | 0.6.4 | `v0.6.4` → `7ac9456` | 0.6.4 · 20 文件 = tag 树 20 | `docs/SELF-ASSAY.md` 仍写 0.6.3（见该块复核 P1） |
+
+三块的三处版本号与各自 tag 均一致；两处"tag 内清单是上一版"属 `make-manifest` 的自指设计（清单描述 tag 树、不能含自己），
+不是新问题。
+
+### 发现的问题
+
+| 编号 | 严重度 | 问题 |
+|---|---|---|
+| **P1** | 低 | 首轮 P3 未处理（也未声称处理）：`package.json#files` 仍写 `"skill"`、无 `"skills"`，与 v0.10.0 自订的迁移指引不符。对 git-archive 产物无影响，仍属"迁移漏项"的活证据。 |
+| **P2** | 低 | 第三次出现"tag 内清单是上一版"（tag 树 `release.manifest.json` = 0.14.0）。属自指设计，但已在三个版本里重复三次，建议在 `make-manifest` 输出或 README 里一句话说明"清单在 tag 之后提交"，省掉每个复核者都报一遍。 |
+| **P3** | 低 | 台账把 v0.13.0 标 `✅ 有`：记录本身没错（我的 v0.13.0 复核确实存在），但它是随 v0.14.0 提交进去的，**tag `v0.13.0` 树里没有这份记录**。按 tag 取用的人仍会看到"无记录"。可在台账脚注里点明"记录落在其后的版本"。 |
+
+### 结论
+
+**技术事实：成立。**
+
+- ✅ 空档台账真实、可判定、如实标注"补记不是复核"；三块里唯一能让人看出"哪些版本只有作者侧验证"的地方。
+- ✅ `L2-05#revision` 由 2 → 3，工作区与 tag 树一致。
+- ✅ 八门 7 绿 1 红（仅 V2）；V1/V6/V7 绿。
+- ✅ 版本四处一致（0.15.0）+ tag 存在 + 清单 57 = tag 树 57；tag 树能通过自己的门。
+- ⚠️ 遗留低项：`package.json#files` 旧路径（P1）、tag 内清单滞后（P2）、台账脚注（P3）。
+
+**发布批准：不由本记录给出。** 本记录只产证据（OS0 / BOOT-2）；人工签核待 wenjie。
+本节写入后 V2 会因"记录存在"转绿——那只证明记录在，不证明版本该发。
+
+#### 写入后的复跑（同日）
+
+```
+$ node scripts/check-version.mjs
+PASS V1 · PASS V2（v0.15.0 有外部复核记录）· PASS V6 · PASS V7      EXIT=0
+$ npm run audit                                                      EXIT=0
+$ node scripts/check-local-paths.mjs                                 PASS
+```
+
+三个块里唯一全绿的一个。转绿只证明"记录存在"，不证明该发布（OS0）。

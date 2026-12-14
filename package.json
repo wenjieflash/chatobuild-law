@@ -1,6 +1,6 @@
 {
   "name": "@chatobuild/dsh-law",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "private": true,
   "type": "module",
   "exports": {
@@ -22,7 +22,7 @@
     "release.manifest.json",
     "schema",
     "scripts",
-    "skill",
+    "skills",
     "stages",
     "statutes",
     "statutes.index.yaml"
