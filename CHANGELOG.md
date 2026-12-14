@@ -188,7 +188,11 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 - 证据文档头部从 `/tmp/chain2.sh…` 改为指向仓内 `docs/experiments/*.sh`
 - 并留痕：文档里写明第一版是错的、被哪个门抓到
 
-验证：`check-local-paths` PASS（扫描 61 个文本文件）；八门全过；
+> 更正（外部复核指出）：本段原写"八门全过"，**失实**——版本门 `check-version` 此时是红的
+> （`FAIL V6 缺 tag v0.15.2`）。那在"准备中"状态下属预期，但"八门全过"是错的说法。
+> 准确表述：除版本门待 tag 外全过。
+
+验证：`check-local-paths` PASS（扫描 61 个文本文件）；其余七门全过；
 四个脚本重跑结果与修改前完全一致。
 
 ## [未发布]
@@ -417,7 +421,11 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 - 证据文档头部从 `/tmp/chain2.sh…` 改为指向仓内 `docs/experiments/*.sh`
 - 并留痕：文档里写明第一版是错的、被哪个门抓到
 
-验证：`check-local-paths` PASS（扫描 61 个文本文件）；八门全过；
+> 更正（外部复核指出）：本段原写"八门全过"，**失实**——版本门 `check-version` 此时是红的
+> （`FAIL V6 缺 tag v0.15.2`）。那在"准备中"状态下属预期，但"八门全过"是错的说法。
+> 准确表述：除版本门待 tag 外全过。
+
+验证：`check-local-paths` PASS（扫描 61 个文本文件）；其余七门全过；
 四个脚本重跑结果与修改前完全一致。
 
 ## [未发布]
