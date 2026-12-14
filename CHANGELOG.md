@@ -78,6 +78,41 @@ rmdir skill
 `skill/SKILL.md` 在 v0.10.0 迁移时被遗漏（只移了 skill.yaml），已补到
 `skills/chatobuild-law/SKILL.md`，并同步 `index.js` 的 locator。
 
+## [0.12.0] - 2026-12-14
+
+### 变更
+
+**身份位置由块清单声明，判据不再按约定猜。**
+
+三种块形态此前只有一种能被判对：
+
+| 形态 | 例子 | 身份位置 |
+|---|---|---|
+| 单包块 | law / judge / map / release | 根 |
+| 插件在子目录 | converge（已迁到根） | 根 |
+| **多包仓库** | **handoff**（4 个包，插件在 `packages/dsh-handoff/`） | **不在根** |
+
+现在 `check-block` 从 `PROJECT.yaml#distribution` 读三处位置：
+`packageJson` / `skillManifest` / `cordisPatch`，缺省才回退到根。
+这样多包仓库不必为了合规把插件搬到根，单包块也不必写多余声明。
+
+### B9 口径修正
+
+原判据要求"注册 skill"，但 DSH 插件可以注册 tools / commands / inject——
+handoff 注册的就是 3 个 tools。改为「apply 跑通且至少注册一件事」。
+
+### 修掉的 bug
+
+1. 入口路径推导：`packageJson` 无斜杠时目录算成文件名 → 得到 `package.json/index.js`
+2. 缺件检查一度被我误删，导致缺文件时 ENOENT 崩栈（判据崩溃比判定失败更坏）
+
+### 顺带（判六个块时暴露）
+
+- **release / converge 的 `index.js` 与 law 有同一个 bug**：`new URL("../")` 把根算到仓库上一级，
+  `apply()` 一调用就 ENOENT。三个插件（law/release/converge）此前**从来加载不起来**，
+  而没有任何门能发现——B9 第一次运行就抓到了。
+- release 的 `skill/SKILL.md` 迁移漏项（与 law 同一处）
+
 ## [未发布]
 
 ### 新增：模块候选入法（K8）—— blocks.modules.yaml 由 map 生成
@@ -193,6 +228,41 @@ rmdir skill
 
 `skill/SKILL.md` 在 v0.10.0 迁移时被遗漏（只移了 skill.yaml），已补到
 `skills/chatobuild-law/SKILL.md`，并同步 `index.js` 的 locator。
+
+## [0.12.0] - 2026-12-14
+
+### 变更
+
+**身份位置由块清单声明，判据不再按约定猜。**
+
+三种块形态此前只有一种能被判对：
+
+| 形态 | 例子 | 身份位置 |
+|---|---|---|
+| 单包块 | law / judge / map / release | 根 |
+| 插件在子目录 | converge（已迁到根） | 根 |
+| **多包仓库** | **handoff**（4 个包，插件在 `packages/dsh-handoff/`） | **不在根** |
+
+现在 `check-block` 从 `PROJECT.yaml#distribution` 读三处位置：
+`packageJson` / `skillManifest` / `cordisPatch`，缺省才回退到根。
+这样多包仓库不必为了合规把插件搬到根，单包块也不必写多余声明。
+
+### B9 口径修正
+
+原判据要求"注册 skill"，但 DSH 插件可以注册 tools / commands / inject——
+handoff 注册的就是 3 个 tools。改为「apply 跑通且至少注册一件事」。
+
+### 修掉的 bug
+
+1. 入口路径推导：`packageJson` 无斜杠时目录算成文件名 → 得到 `package.json/index.js`
+2. 缺件检查一度被我误删，导致缺文件时 ENOENT 崩栈（判据崩溃比判定失败更坏）
+
+### 顺带（判六个块时暴露）
+
+- **release / converge 的 `index.js` 与 law 有同一个 bug**：`new URL("../")` 把根算到仓库上一级，
+  `apply()` 一调用就 ENOENT。三个插件（law/release/converge）此前**从来加载不起来**，
+  而没有任何门能发现——B9 第一次运行就抓到了。
+- release 的 `skill/SKILL.md` 迁移漏项（与 law 同一处）
 
 ## [未发布]
 

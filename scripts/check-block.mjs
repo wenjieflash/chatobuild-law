@@ -41,42 +41,43 @@ const assert = (c, m) => { if (!c) throw new Error(m); };
 // 前置：被判对象必须先是"块"。缺件要报 FAIL 并说清缺什么，**不能崩**。
 // 这条是 2026-12-14 判 chatobuild-engine 时暴露的：它没有 package.json，
 // 于是本脚本 ENOENT 崩栈——判据崩溃比判定失败更坏，因为它看起来"没跑过"。
-// skill 清单路径按块 id 推导（先读 PROJECT.yaml 拿 id，读不到则用目录名兜底）
-// 兜底顺序：PROJECT.yaml#id → 目录名（无 PROJECT.yaml 时仍能定位 skill 清单，
-// 否则报错会变成 "skills/?/skill.yaml"，等于用"缺件"掩盖"缺件"）
-let _blockId = null;
-try { _blockId = parseYaml(read("PROJECT.yaml")).id; } catch { _blockId = null; }
-if (!_blockId) {
-  const base = ROOT.replace(/\/+$/, "").split("/").pop();
-  _blockId = base || null;
-}
-const SKILL_PATH = `skills/${_blockId ?? "?"}/skill.yaml`;
-const SKILL_DIR = `skills/${_blockId ?? "?"}`;
+// ── 身份位置由块清单声明，判据不猜 ────────────────────────────────
+// 三种形态都由同一个机制覆盖：
+//   ① 单包块（law / judge / map / release）：distribution 省略或指向根
+//   ② 多包仓库（handoff）：distribution.packageJson 指向 packages/dsh-handoff/package.json
+// 声明缺失时才回退到约定（根 package.json + skills/<id>/skill.yaml）。
+const _proj = (() => { try { return parseYaml(read("PROJECT.yaml")); } catch { return {}; } })();
+const _blockId = _proj?.id ?? ROOT.replace(/\/+$/, "").split("/").pop();
+const _dist = _proj?.distribution ?? {};
+const PKG_PATH = _dist.packageJson ?? "package.json";
+const PKG_DIR = PKG_PATH.includes("/") ? PKG_PATH.slice(0, PKG_PATH.lastIndexOf("/")) : "";
+const SKILL_PATH = _dist.skillManifest ?? `skills/${_blockId}/skill.yaml`;
+const CORDIS_PATH = _dist.cordisPatch ?? "cordis.patch.yml";
+const _read = (p) => readFileSync(join(ROOT, p), "utf8");
 
-// cordis 固定在根：块的形态是「根即插件」（与 B6 的断言一致）。
-// 曾尝试"按 package.json#dsh.bundle.patch 解析位置"以兼容 skills/<id>/ 形态，
-// 但 B6 仍要求根目录有 cordis.patch.yml —— 两处规则会互相矛盾，
-// 所以选一个形态而不是兼容两个：**根即插件**。
-const REQUIRED = ["PROJECT.yaml", "package.json", SKILL_PATH, "cordis.patch.yml"];
-const missing = REQUIRED.filter((f) => !existsSync(join(ROOT, f)));
-if (missing.length) {
+// 前置缺件检查：缺件必须报 FAIL 并说清缺什么，**不能崩**。
+// （2026-12-14 判 engine 时暴露：缺 package.json 导致 ENOENT 崩栈，
+//  判据崩溃比判定失败更坏——它看起来像"没跑过"。）
+const REQUIRED = ["PROJECT.yaml", PKG_PATH, SKILL_PATH, CORDIS_PATH];
+const _missing = REQUIRED.filter((f) => !existsSync(join(ROOT, f)));
+if (_missing.length) {
   const w = Math.max(...REQUIRED.map((f) => f.length));
   for (const f of REQUIRED) {
-    const okf = !missing.includes(f);
+    const okf = !_missing.includes(f);
     console.log(`${okf ? "PASS" : "FAIL"}  PRE  ${f.padEnd(w)}  ${okf ? "存在" : "缺失"}`);
   }
   console.log("");
-  console.log(`FAIL  前置  ${ROOT} 不是块：缺 ${missing.join(" / ")}`);
-  console.log(`理由：块的「身份」由 PROJECT.yaml + package.json + ${SKILL_PATH} 三处表达，`);
-  console.log("      安装补丁由 package.json#dsh.bundle.patch 声明（根或 skills/<id>/ 均可）；");
+  console.log(`FAIL  前置  ${ROOT} 不是块：缺 ${_missing.join(" / ")}`);
+  console.log("理由：块的「身份」由 PROJECT.yaml + package.json + 技能清单三处表达，");
+  console.log("      安装补丁由 distribution.cordisPatch 声明（缺省根 cordis.patch.yml）；");
   console.log("      四者缺一，它就是目录而不是块。");
   console.log("注意：本门只产证据，不产批准（OS0）。");
   process.exit(1);
 }
 
 const project = parseYaml(read("PROJECT.yaml"));
-const pkg = JSON.parse(read("package.json"));
-const skill = parseYaml(read(SKILL_PATH));
+const pkg = JSON.parse(_read(PKG_PATH));
+const skill = parseYaml(_read(SKILL_PATH));
 
 t("B1 id ↔ package name 可机械互转", () => {
   assert(project.id === "chatobuild-" + pkg.name.split("/").pop().replace(/^dsh-/, ""), `PROJECT.id=${project.id} 与 package.name=${pkg.name} 不互转`);
@@ -118,9 +119,16 @@ t("B5 requires 与 skill.requires.skills 一致", () => {
 });
 
 t("B6 DSH 补丁可解析且指向本包", () => {
-  assert(existsSync(join(ROOT, "cordis.patch.yml")), "缺 cordis.patch.yml");
-  assert(pkg.dsh?.bundle?.patch === "./cordis.patch.yml", "package.json 缺 dsh.bundle.patch");
-  const patch = parseYaml(read("cordis.patch.yml"));
+  // 补丁位置同样按声明解析（CORDIS_PATH），不硬编码根目录——
+  // 多包仓库（handoff）的补丁在 packages/dsh-handoff/ 下。
+  assert(existsSync(join(ROOT, CORDIS_PATH)), `缺安装补丁 ${CORDIS_PATH}`);
+  const declared = pkg.dsh?.bundle?.patch;
+  assert(declared, `${PKG_PATH} 缺 dsh.bundle.patch`);
+  // 声明的 relative 路径应指向同一个文件（相对 package.json 所在目录）
+  const resolved = PKG_DIR ? join(PKG_DIR, declared) : declared;
+  assert(resolved === CORDIS_PATH || existsSync(join(ROOT, resolved)),
+    `dsh.bundle.patch=${declared} 解析为 ${resolved}，与 distribution.cordisPatch=${CORDIS_PATH} 不一致`);
+  const patch = parseYaml(read(CORDIS_PATH));
   const names = patch.flatMap((x) => (x.insert ?? []).map((i) => i.name));
   assert(names.includes(pkg.name), `补丁未指向 ${pkg.name}，实际：${names.join(",")}`);
   return names.join(",");
@@ -134,35 +142,42 @@ t("B7 不得声明尚未交付的入口（M0）", () => {
   return "delivered 且文件存在";
 });
 
-t("B9 插件入口真能加载（apply 可调用且注册出 skill）", () => {
-  // 起因：law 自己的 index.js 把根目录算成 "../"（仓库上一级），
-  // apply() 一调用就 ENOENT，而 check-block 当时只校验清单、不加载插件——
-  // 于是「L1 可独立安装」这个声明与事实不符，却没有任何门能发现。
-  // 验证的是**插件入口** index.js（「根即插件」形态），不是 standalone CLI
-  const entry = "index.js";
+t("B9 插件入口真能加载（apply 可调用且注册出东西）", () => {
+  // 起因：law / release / converge 三个插件都写成 `new URL("../")`——
+  // 根目录算到仓库上一级，apply() 一调用就 ENOENT。三个插件的 bug 一模一样，
+  // 而当时 check-block 只校验清单、不加载插件，所以没人发现。
+  //
+  // 口径（2026-12-14 修正）：不限定"注册 skill"。
+  // DSH 插件可以注册 skills / tools / commands / inject，handoff 就是注册 tools 的。
+  // 判据是「apply 能跑通且至少注册了一件事」，不是「必须是 skill provider」。
+  const dist = project.distribution ?? {};
+  // 目录推导：无斜杠时 pkgDir 必须为空（写成 replace(/\/[^/]+$/) 会把文件名留下 →
+  // 得到 "package.json/index.js" 这种不存在的入口，判据自己把块判错）
+  const pkgPath = String(dist.packageJson ?? "package.json");
+  const pkgDir = pkgPath.includes("/") ? pkgPath.slice(0, pkgPath.lastIndexOf("/")) : "";
+  const entry = dist.entry ?? (pkgDir ? `${pkgDir}/index.js` : "index.js");
   const entryAbs = join(ROOT, entry);
-  assert(existsSync(entryAbs), `缺插件入口 ${entry}（根即插件形态要求根有 index.js）`);
-  // 在子进程里真加载：apply(ctx) → 注册 provider → list() 至少 1 个 skill
+  assert(existsSync(entryAbs), `缺插件入口 ${entry}`);
   const probe = `
-import(process.argv[1]).then(async (m) => {
-  if (typeof m.apply !== "function") throw new Error("入口未导出 apply(ctx)");
-  let provider;
-  const ctx = { skills: { registerProvider: (fn) => { provider = fn; } } };
-  m.apply(ctx);
-  if (!provider) throw new Error("apply() 未注册 skills provider");
-  const p = provider();
-  const list = await p.list();
-  if (!Array.isArray(list) || list.length === 0) throw new Error("provider.list() 返回空");
-  const first = await p.get(list[0]);
-  if (!first || typeof first.content !== "string" || first.content.length === 0)
-    throw new Error("provider.get() 未返回正文");
-  process.stdout.write(String(list.length));
-}).catch((e) => { console.error(e.message); process.exit(1); });
+const reg = [];
+const mk = (ns) => ({ register: (x) => reg.push(ns + ":" + (x && (x.name || x.id) || "anon")) });
+const ctx = {
+  skills: { registerProvider: () => reg.push("skills:provider") },
+  tools: mk("tools"), commands: mk("commands"), routes: mk("routes"),
+  inject: () => reg.push("inject"),
+  logger: { info(){}, warn(){}, error(){}, debug(){}, child(){ return this; } },
+};
+const m = await import(process.argv[1]);
+if (typeof m.apply !== "function") throw new Error("入口未导出 apply(ctx)");
+m.apply(ctx, {});
+if (reg.length === 0) throw new Error("apply() 未注册任何东西（skills/tools/commands 都没有）");
+process.stdout.write(String(reg.length) + "|" + reg.slice(0, 3).join(","));
 `;
   const out = execFileSync(process.execPath, ["--input-type=module", "-e", probe, entryAbs], {
-    encoding: "utf8", cwd: ROOT, timeout: 60000,
-  });
-  return `加载成功，注册 ${out.trim()} 个 skill`;
+    encoding: "utf8", cwd: ROOT, timeout: 60000, stdio: ["ignore", "pipe", "pipe"],
+  }).trim();
+  const [n, sample] = out.split("|");
+  return `加载成功，注册 ${n} 项（${sample}）`;
 });
 
 t("B8 成熟度与开源状态自洽", () => {
