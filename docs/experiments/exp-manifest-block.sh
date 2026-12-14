@@ -1,6 +1,10 @@
 #!/bin/bash
 # 在有清单的块（law 形态）上确认同一模式
-J=/Users/zuowenjie/Projects/chatobuild-judge/scripts/check-version.mjs
+# 判定器位置：$JUDGE_DIR → 同级 ../chatobuild-judge → 失败关闭
+# （不写死本机路径：law 自己的 LOCAL-PATH 门要求脚本在别人机器上也能跑）
+JUDGE_DIR="${JUDGE_DIR:-$(cd "$(dirname "$0")/../../.." && pwd)/chatobuild-judge}"
+J="$JUDGE_DIR/scripts/check-version.mjs"
+[ -f "$J" ] || { echo "FAIL  前置  找不到 chatobuild-judge（设 JUDGE_DIR）"; exit 1; }
 T=/tmp/lawconfirm; rm -rf $T; mkdir -p $T/scripts $T/docs; cd $T
 git init -q; git config user.name t; git config user.email t@t
 printf '{"name":"@chatobuild/dsh-y","version":"2.0.0"}\n' > package.json

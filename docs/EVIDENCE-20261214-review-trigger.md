@@ -1,7 +1,21 @@
 # 证据附录：关于「为什么每次改动都要一轮复核」的实验
 
 > 本文是 `STATUTE-REVISION-PROPOSAL-20261214-review-trigger.md` 的证据部分。
-> 脚本在 `/tmp/chain2.sh`、`/tmp/chain3.sh`、`/tmp/lawconfirm.sh`（可原样重跑）。
+> 脚本已入库，见 `docs/experiments/*.sh`。重跑方式（不依赖本机路径）：
+>
+> ```bash
+> cd chatobuild-law
+> bash docs/experiments/exp-chain.sh            # S0–S5
+> bash docs/experiments/exp-escape.sh           # S6–S7
+> bash docs/experiments/exp-manifest-block.sh   # T0–T2
+> bash docs/experiments/exp-v1-forces-bump.sh   # U0–U1
+> ```
+>
+> 判定器位置解析：`$JUDGE_DIR` → 同级 `../chatobuild-judge` → 失败关闭。
+>
+> **更正留痕**：本文件第一版写的是 `/tmp/chain2.sh` 等临时路径，且入库脚本写死了本机绝对路径
+> ——被 law 自己的 LOCAL-PATH 门抓到（`FAIL LOCAL-PATH … docs/experiments/*.sh`），
+> 等于"本地能跑、别人不能跑"。已改为 `$JUDGE_DIR` 解析并验证重跑结果不变。
 > 所有实验都用 judge 的 `scripts/check-version.mjs` 打真实判定，不是推理。
 
 ---

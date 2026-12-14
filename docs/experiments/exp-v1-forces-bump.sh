@@ -1,5 +1,9 @@
 #!/bin/bash
-J=/Users/zuowenjie/Projects/chatobuild-judge/scripts/check-version.mjs
+# 判定器位置：$JUDGE_DIR → 同级 ../chatobuild-judge → 失败关闭
+# （不写死本机路径：law 自己的 LOCAL-PATH 门要求脚本在别人机器上也能跑）
+JUDGE_DIR="${JUDGE_DIR:-$(cd "$(dirname "$0")/../../.." && pwd)/chatobuild-judge}"
+J="$JUDGE_DIR/scripts/check-version.mjs"
+[ -f "$J" ] || { echo "FAIL  前置  找不到 chatobuild-judge（设 JUDGE_DIR）"; exit 1; }
 T=/tmp/f3; rm -rf $T; mkdir -p $T/scripts $T/docs; cd $T
 git init -q; git config user.name t; git config user.email t@t
 printf '{"name":"@chatobuild/dsh-y","version":"2.0.0"}\n' > package.json
@@ -8,8 +12,8 @@ printf '# CHANGELOG\n' > CHANGELOG.md
 printf '## v2.0.0 复核（2026-12-14）\n' > docs/EXTERNAL-REVIEW.md
 printf '// gate\n' > scripts/check-foo.mjs
 # 关键：清单里要记录三指纹，V1 才会真的比对
-node -e "
-import('/Users/zuowenjie/Projects/chatobuild-judge/scripts/lib/law-version.mjs').then(m => {
+JUDGE_DIR_LIB="$JUDGE_DIR/scripts/lib/law-version.mjs" node -e "
+import(process.env.JUDGE_DIR_LIB).then(m => {
   const id = m.lawIdentity('$T');
   require('node:fs').writeFileSync('$T/release.manifest.json',
     JSON.stringify({version:'2.0.0', lawIdentity: id}, null, 2));

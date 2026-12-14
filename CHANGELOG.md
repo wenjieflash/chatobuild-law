@@ -167,6 +167,30 @@ judge 已新增 V7 判据补这一维；本块需按发布流程重新生成清�
 `package.json#files` 仍写 `skill`（单数），而技能清单早已迁到 `skills/<id>/`（v0.10.0）。
 按 `files` 打包时会漏掉整个 `skills/` 目录——首轮外部复核即指出，v0.13/0.14 未处理。
 
+## [0.15.2] - 2026-12-14
+
+### 修复
+
+**本块过不了自己的 LOCAL-PATH 门**（外部复核第八轮指出，责任在我）。
+
+起因：为"法条修订提案"补证据时，把四个实验脚本放进 `docs/experiments/*.sh`，
+里面写死了本机的 judge 绝对路径（形如 `<家目录>/Projects/chatobuild-judge/...`）。
+
+```
+FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
+（四个脚本全中）→ npm run audit EXIT=1
+```
+
+这正好是 LOCAL-PATH 判据要防的：**本地能跑 ≠ 别人能跑**。
+而且它出现在"用来证明我值得信任"的证据包里，讽刺得很具体。
+
+- 四个脚本改为 `$JUDGE_DIR` → 同级 `../chatobuild-judge` → 失败关闭（各块已有的解析方式）
+- 证据文档头部从 `/tmp/chain2.sh…` 改为指向仓内 `docs/experiments/*.sh`
+- 并留痕：文档里写明第一版是错的、被哪个门抓到
+
+验证：`check-local-paths` PASS（扫描 61 个文本文件）；八门全过；
+四个脚本重跑结果与修改前完全一致。
+
 ## [未发布]
 
 ### 新增：模块候选入法（K8）—— blocks.modules.yaml 由 map 生成
@@ -371,6 +395,30 @@ judge 已新增 V7 判据补这一维；本块需按发布流程重新生成清�
 
 `package.json#files` 仍写 `skill`（单数），而技能清单早已迁到 `skills/<id>/`（v0.10.0）。
 按 `files` 打包时会漏掉整个 `skills/` 目录——首轮外部复核即指出，v0.13/0.14 未处理。
+
+## [0.15.2] - 2026-12-14
+
+### 修复
+
+**本块过不了自己的 LOCAL-PATH 门**（外部复核第八轮指出，责任在我）。
+
+起因：为"法条修订提案"补证据时，把四个实验脚本放进 `docs/experiments/*.sh`，
+里面写死了本机的 judge 绝对路径（形如 `<家目录>/Projects/chatobuild-judge/...`）。
+
+```
+FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
+（四个脚本全中）→ npm run audit EXIT=1
+```
+
+这正好是 LOCAL-PATH 判据要防的：**本地能跑 ≠ 别人能跑**。
+而且它出现在"用来证明我值得信任"的证据包里，讽刺得很具体。
+
+- 四个脚本改为 `$JUDGE_DIR` → 同级 `../chatobuild-judge` → 失败关闭（各块已有的解析方式）
+- 证据文档头部从 `/tmp/chain2.sh…` 改为指向仓内 `docs/experiments/*.sh`
+- 并留痕：文档里写明第一版是错的、被哪个门抓到
+
+验证：`check-local-paths` PASS（扫描 61 个文本文件）；八门全过；
+四个脚本重跑结果与修改前完全一致。
 
 ## [未发布]
 
