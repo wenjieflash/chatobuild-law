@@ -13,6 +13,7 @@
  * 零依赖，只读。
  */
 import { existsSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "./lib/yaml-lite.mjs";
@@ -131,6 +132,37 @@ t("B7 不得声明尚未交付的入口（M0）", () => {
   if (st.status === "delivered") assert(existsSync(join(ROOT, st.entry)), `声明 delivered 但 ${st.entry} 不存在`);
   if (st.status === "planned") return `planned：${st.entry}（尚未交付，符合声明）`;
   return "delivered 且文件存在";
+});
+
+t("B9 插件入口真能加载（apply 可调用且注册出 skill）", () => {
+  // 起因：law 自己的 index.js 把根目录算成 "../"（仓库上一级），
+  // apply() 一调用就 ENOENT，而 check-block 当时只校验清单、不加载插件——
+  // 于是「L1 可独立安装」这个声明与事实不符，却没有任何门能发现。
+  // 验证的是**插件入口** index.js（「根即插件」形态），不是 standalone CLI
+  const entry = "index.js";
+  const entryAbs = join(ROOT, entry);
+  assert(existsSync(entryAbs), `缺插件入口 ${entry}（根即插件形态要求根有 index.js）`);
+  // 在子进程里真加载：apply(ctx) → 注册 provider → list() 至少 1 个 skill
+  const probe = `
+import(process.argv[1]).then(async (m) => {
+  if (typeof m.apply !== "function") throw new Error("入口未导出 apply(ctx)");
+  let provider;
+  const ctx = { skills: { registerProvider: (fn) => { provider = fn; } } };
+  m.apply(ctx);
+  if (!provider) throw new Error("apply() 未注册 skills provider");
+  const p = provider();
+  const list = await p.list();
+  if (!Array.isArray(list) || list.length === 0) throw new Error("provider.list() 返回空");
+  const first = await p.get(list[0]);
+  if (!first || typeof first.content !== "string" || first.content.length === 0)
+    throw new Error("provider.get() 未返回正文");
+  process.stdout.write(String(list.length));
+}).catch((e) => { console.error(e.message); process.exit(1); });
+`;
+  const out = execFileSync(process.execPath, ["--input-type=module", "-e", probe, entryAbs], {
+    encoding: "utf8", cwd: ROOT, timeout: 60000,
+  });
+  return `加载成功，注册 ${out.trim()} 个 skill`;
 });
 
 t("B8 成熟度与开源状态自洽", () => {

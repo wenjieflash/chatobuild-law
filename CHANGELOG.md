@@ -59,6 +59,25 @@ rmdir skill
    `skills/<id>/` 形态，但 B6 仍要求根目录有 `cordis.patch.yml` —— **两处规则互相矛盾**。
    已选定单一形态：**根即插件**（根 package.json 声明补丁，补丁在根）。
 
+## [0.11.0] - 2026-12-14
+
+### 新增
+
+**B9 判据：插件入口必须真能加载**（apply(ctx) → 注册 provider → list/get 返回非空正文）。
+
+起因是本块自己的一个真缺陷：
+`index.js` 用 `new URL("../", import.meta.url)` 取仓库根，实际指向**上一级目录**，
+`apply()` 一调用就 ENOENT。而当时 check-block 只校验清单、不加载插件，
+于是「L1 可独立安装」这个声明**与事实不符，却没有任何门能发现**。
+
+这是"声明与兑现分离"的典型：清单写得再一致，不真跑一遍就不知道能不能装。
+负例验证：把 `./` 改回 `../` → B9 立刻红。
+
+### 迁移补漏
+
+`skill/SKILL.md` 在 v0.10.0 迁移时被遗漏（只移了 skill.yaml），已补到
+`skills/chatobuild-law/SKILL.md`，并同步 `index.js` 的 locator。
+
 ## [未发布]
 
 ### 新增：模块候选入法（K8）—— blocks.modules.yaml 由 map 生成
@@ -155,6 +174,25 @@ rmdir skill
 2. 曾尝试"按 `package.json#dsh.bundle.patch` 解析 cordis 位置"以兼容
    `skills/<id>/` 形态，但 B6 仍要求根目录有 `cordis.patch.yml` —— **两处规则互相矛盾**。
    已选定单一形态：**根即插件**（根 package.json 声明补丁，补丁在根）。
+
+## [0.11.0] - 2026-12-14
+
+### 新增
+
+**B9 判据：插件入口必须真能加载**（apply(ctx) → 注册 provider → list/get 返回非空正文）。
+
+起因是本块自己的一个真缺陷：
+`index.js` 用 `new URL("../", import.meta.url)` 取仓库根，实际指向**上一级目录**，
+`apply()` 一调用就 ENOENT。而当时 check-block 只校验清单、不加载插件，
+于是「L1 可独立安装」这个声明**与事实不符，却没有任何门能发现**。
+
+这是"声明与兑现分离"的典型：清单写得再一致，不真跑一遍就不知道能不能装。
+负例验证：把 `./` 改回 `../` → B9 立刻红。
+
+### 迁移补漏
+
+`skill/SKILL.md` 在 v0.10.0 迁移时被遗漏（只移了 skill.yaml），已补到
+`skills/chatobuild-law/SKILL.md`，并同步 `index.js` 的 locator。
 
 ## [未发布]
 

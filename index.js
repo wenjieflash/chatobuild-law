@@ -32,8 +32,12 @@ function parseSkill(raw, skillPath) {
 }
 
 export function apply(ctx) {
-  const root = fileURLToPath(new URL("../", import.meta.url));
-  const locator = join(root, "skill", "SKILL.md");
+  // 注意：这里必须是 "./"，不是 "../"。
+// "../" 会指向本仓库的**上一级目录**（Projects/），导致 locator 落在仓库外，
+// apply() 一调用就 ENOENT。这个错误此前没有任何门能发现——
+// 因为 check-block 只校验清单，不加载插件。现已加 B9 判据。
+  const root = fileURLToPath(new URL("./", import.meta.url));
+  const locator = join(root, "skills", "chatobuild-law", "SKILL.md");
   const skill = parseSkill(readFileSync(locator, "utf8"), locator);
   const candidate = {
     ...skill,
