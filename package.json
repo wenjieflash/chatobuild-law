@@ -1,6 +1,6 @@
 {
   "name": "@chatobuild/dsh-law",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -36,13 +36,14 @@
   "license": "MIT",
   "scripts": {
     "check": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test",
-    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test && node scripts/render-corpus.mjs --check && node scripts/check-statute-grid.mjs && node scripts/check-local-paths.mjs && node scripts/check-grid.mjs && node scripts/render-stage.mjs --check",
+    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test && node scripts/render-corpus.mjs --check && node scripts/check-statute-grid.mjs && node scripts/check-local-paths.mjs && node scripts/check-grid.mjs && node scripts/render-stage.mjs --check && node scripts/check-version.mjs",
     "gates:lock": "node scripts/make-gates-lock.mjs",
     "gates:check": "node scripts/check-gates.mjs --tamper-test",
     "corpus": "node scripts/render-corpus.mjs",
     "statute:grid": "node scripts/check-statute-grid.mjs",
     "paths": "node scripts/check-local-paths.mjs",
     "grid": "node scripts/check-grid.mjs",
-    "stage": "node scripts/render-stage.mjs"
+    "stage": "node scripts/render-stage.mjs",
+    "version": "node scripts/check-version.mjs"
   }
 }
