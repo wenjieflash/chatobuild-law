@@ -7,7 +7,7 @@ kindOfLaw: relational
 relations: [R5]
 status: accepted
 derivesFrom: [A5, P6, P7]
-revision: 2
+revision: 3   # 2026-12-14：V2 收紧（定义纯文档版本），实质修订必须递增
 note: >-
   第一版只有 V1/V2（从「反复问要不要发版」归纳而来）。本版补上结构完备性：
   7 个构成要素 × 7 个违反性提问 = 49 格，逐格处置。
