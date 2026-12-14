@@ -2,11 +2,11 @@
   "apiVersion": "chatobuild-law/v1",
   "kind": "ReleaseManifest",
   "block": "chatobuild-law",
-  "version": "0.15.1",
-  "tag": "v0.15.1",
+  "version": "0.15.2",
+  "tag": "v0.15.2",
   "tarball": {
-    "name": "dsh-law-0.15.1.tar.gz",
-    "sha256": "e6ab4939d6681bb8ccf87c07a81bde02b60b0c768fe1d0457da5712ed4a15426"
+    "name": "dsh-law-0.15.2.tar.gz",
+    "sha256": "7bc633209dce2dbb7c14c2f366425d0f0904b153a9893ff0f3a6f196146952c5"
   },
   "files": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "99dcdd73b33dafba9a9d634774e987b825004e992e8c4b18865c4c763d43ab4d"
+      "sha256": "e6d7c5dec033ccc77073a6db5c117060bdce0c443719f1de600246aeac6090cf"
     },
     {
       "path": "constitution.v1.yaml",
@@ -86,8 +86,28 @@
       "sha256": "206825cb1dffa5d1c9a4ad8eca9047847e50bb8a406e0ea6cd126cc63737041a"
     },
     {
+      "path": "docs/EVIDENCE-20261214-review-trigger.md",
+      "sha256": "92fd25111fffe2284941edd116bf6af309f903143487fdd91cc42246a6fbedd5"
+    },
+    {
+      "path": "docs/experiments/exp-chain.sh",
+      "sha256": "b25e7d4f2896f3361e4e88ec2390e08a541716c9e0ccdcecb6d18919806df24f"
+    },
+    {
+      "path": "docs/experiments/exp-escape.sh",
+      "sha256": "2e83a4a3e5f26a1e950714847cb365cc5de4688506b8f8b92e155e45b22afc5b"
+    },
+    {
+      "path": "docs/experiments/exp-manifest-block.sh",
+      "sha256": "c423ec3967a49d33b428ca2929bd3a189d29d0ebc0ab00b3068715734a3a6ac3"
+    },
+    {
+      "path": "docs/experiments/exp-v1-forces-bump.sh",
+      "sha256": "cb18e1ac7de419a9f2a374462e690c433d1c6ea073d8bc9b7be035b902ff7ace"
+    },
+    {
       "path": "docs/EXTERNAL-REVIEW.md",
-      "sha256": "d1b57c6a49980285187575b8054d2b4e0dde6151c942a2ba194d4e2cce198d70"
+      "sha256": "184bdf7230971689caf0b7dc77902251740cb42b988cd4814ac7ae09b65da8ce"
     },
     {
       "path": "docs/FAILURE-MODES.md",
@@ -100,6 +120,14 @@
     {
       "path": "docs/STAGE-open-source-spec.md",
       "sha256": "177897f90f82d2299d39c6216da36ff1d84c250730ec1bc62d3878eb187674fb"
+    },
+    {
+      "path": "docs/STATUTE-REVISION-PROCEDURE-PROPOSAL-20261214.md",
+      "sha256": "f34519d193dd4465e1055da0ce37bf4a0df7cbf779e9dfee74000b6aca5676ae"
+    },
+    {
+      "path": "docs/STATUTE-REVISION-PROPOSAL-20261214-review-trigger.md",
+      "sha256": "da7bfc9a379aaee30d0ec482977ec627cc5ecbdac92471a4ade708d82bda3e99"
     },
     {
       "path": "gates.lock.yaml",
@@ -119,7 +147,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "fe1ffd339edef26ce1582bcd823a6ecc1567099ae2544bb17c55424e769c5238"
+      "sha256": "fcb215d115ee9ca83f7c74ee3f623c4644bb189a6eae51c3209540c007b1fa91"
     },
     {
       "path": "procedures/disposition-templates.yaml",
@@ -127,7 +155,7 @@
     },
     {
       "path": "PROJECT.yaml",
-      "sha256": "3d230c8df00c2fddcb089addf4d50449b86da5e6c2811c0fc476fa198a9c408d"
+      "sha256": "fac2ce8fd5f410a8b40c3e781b19864c2e4f0bac97fa4aa5d66fa0e043b80cf1"
     },
     {
       "path": "README.md",
@@ -135,7 +163,7 @@
     },
     {
       "path": "release.manifest.json",
-      "sha256": "c5feba336d81087299578ba66a49016ff12a74ef3d12d883f80cdafc86738cf8"
+      "sha256": "f48a6398fcf82e1303fc426e75418e3a1846ace7fee73e9b90c8e355b6cfd761"
     },
     {
       "path": "schema/block-manifest.schema.json",
@@ -207,7 +235,7 @@
     },
     {
       "path": "skills/chatobuild-law/skill.yaml",
-      "sha256": "51dc6872e45c718d777beec3d716dc39ae77e95640ddf7a453437626f5c62871"
+      "sha256": "38b46ba47dfa8e104de59d39b995aa479b975400708c42b59b65105c24a0fc0c"
     },
     {
       "path": "stages/open-source-spec.yaml",
@@ -243,8 +271,8 @@
       "id": "github-wenjieflash",
       "role": "primary",
       "url": "git@github.com:wenjieflash/chatobuild-law.git",
-      "tag": "v0.15.1",
-      "tarballSha256": "e6ab4939d6681bb8ccf87c07a81bde02b60b0c768fe1d0457da5712ed4a15426",
+      "tag": "v0.15.2",
+      "tarballSha256": "7bc633209dce2dbb7c14c2f366425d0f0904b153a9893ff0f3a6f196146952c5",
       "verified": false
     }
   ],
