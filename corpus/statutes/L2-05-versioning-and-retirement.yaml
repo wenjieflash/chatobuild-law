@@ -54,7 +54,30 @@ rules:
     coversCells: [E1/Q7]
   - id: V2
     name: 外部复核触发规则
-    statement: "已发布版本须有该版本号的复核记录；纯文档版本可在 CHANGELOG 该版本条目下以独占一行 `doc-only: true` 免除；未声明即视为需要复核。"
+    statement: >-
+      已发布版本须有该版本号的复核记录。**纯文档版本**可豁免；未声明 `doc-only: true`
+      即视为需要复核。声明的有效性由 judge 校验（不得只凭一个布尔值免检）。
+    pureDocDefinition: >-
+      2026-12-14 收紧：此前只写「纯文档版本可免除」，**从未定义"纯文档"**，
+      于是任何人写下 `doc-only: true` 就能跳过复核——条款表述不严造成的漏洞。
+      纯文档版本 = 同时满足下列全部条件：
+      (a) 自上一发布 tag 以来的变更文件，全部落在允许集内：
+          `docs/**` · 任意 `*.md`
+      (b) 身份文件的改动只允许出现在 `version:` 这一行：
+          `PROJECT.yaml` / `package.json` / `skills/<id>/skill.yaml`
+          （新增或删除的行必须形如 `version: x.y.z`，不得改其它字段）
+      (c) CHANGELOG 该版本条目下必须有独占一行 `doc-only: true`，
+          且必须有 `doc-only-reason: <一句话说明为何无行为变化>`
+      (d) 其余一切文件视为非文档（含注释改动——无法机器判定其不影响行为）
+    notPureDoc: >-
+      下列改动**永不构成**纯文档版本，声明 `doc-only: true` 无效：
+      `scripts/**` 或任意 `*.mjs` `*.js` `*.py` `*.sh`；
+      `schema/**` 与任意 `*.json`（`package.json` 的 version 行除外）；
+      法条与判据本身（`corpus/**`、`gates.lock.yaml`、`*.yaml` 中承载规则的）；
+      依赖与安全相关文件（`package-lock.json`、`requirements*.txt`、`*.patch.yml`）。
+    rationale: >-
+      豁免通道的目的是让"只改文档"不必走复核，而不是让"改代码"绕过复核。
+      判据必须可机械验证：能算出 changed-file 集合，并检查身份文件只有 version 行变化。
     coversCells: [E4/Q1]
   - id: V3
     name: 版本标识不可变

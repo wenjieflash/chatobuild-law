@@ -131,6 +131,26 @@ handoff 注册的就是 3 个 tools。改为「apply 跑通且至少注册一件
 陈旧清单让 V1/V2 一直走「正在准备」的捷径——**清单自己从不被校验新鲜度**。
 judge 已新增 V7 判据补这一维；本块需按发布流程重新生成清单（release 块有 make-manifest）。
 
+## [0.14.0] - 2026-12-14
+
+### 变更（立法）
+
+**V2 收紧：定义「纯文档版本」——堵住 doc-only 免检漏洞**
+
+此前 V2 只写「纯文档版本可在 CHANGELOG 声明 `doc-only: true` 免除复核」，
+**从未定义"纯文档"**。于是任何人写下这一行就能跳过复核——条款表述不严造成的漏洞
+（按本宪法 metaRule，应先判"模型缺接口还是条款不严"，此处是**条款不严**，故收紧而非新增条款）。
+
+现在 `pureDocDefinition` 给出可机械验证的判据：
+1. 自上一发布 tag 起的 changed-file 全在 `docs/**` 或 `*.md`
+2. 身份文件只允许 `version:` 一行变化（键感知比较，单行 JSON 不会误杀）
+3. CHANGELOG 该版本条目下必须有 `doc-only: true` **且** `doc-only-reason: <一句话>`
+
+并给出负面清单 `notPureDoc`（永不豁免）：`scripts/**`、`*.mjs|js|py|sh`、`schema/**`、
+任意 `*.json`（身份文件 version 行除外）、`corpus/**`、`gates.lock.yaml`、`*.patch.yml`、依赖与锁文件。
+
+执行侧在 judge v0.5.0（V2 的 doc-only 分支改为机器校验）。
+
 ## [未发布]
 
 ### 新增：模块候选入法（K8）—— blocks.modules.yaml 由 map 生成
@@ -299,6 +319,26 @@ handoff 注册的就是 3 个 tools。改为「apply 跑通且至少注册一件
 本块 `release.manifest.json` 停在 **0.8.0**，而 package 已到 0.13.0（落后 4 个 minor）。
 陈旧清单让 V1/V2 一直走「正在准备」的捷径——**清单自己从不被校验新鲜度**。
 judge 已新增 V7 判据补这一维；本块需按发布流程重新生成清单（release 块有 make-manifest）。
+
+## [0.14.0] - 2026-12-14
+
+### 变更（立法）
+
+**V2 收紧：定义「纯文档版本」——堵住 doc-only 免检漏洞**
+
+此前 V2 只写「纯文档版本可在 CHANGELOG 声明 `doc-only: true` 免除复核」，
+**从未定义"纯文档"**。于是任何人写下这一行就能跳过复核——条款表述不严造成的漏洞
+（按本宪法 metaRule，应先判"模型缺接口还是条款不严"，此处是**条款不严**，故收紧而非新增条款）。
+
+现在 `pureDocDefinition` 给出可机械验证的判据：
+1. 自上一发布 tag 起的 changed-file 全在 `docs/**` 或 `*.md`
+2. 身份文件只允许 `version:` 一行变化（键感知比较，单行 JSON 不会误杀）
+3. CHANGELOG 该版本条目下必须有 `doc-only: true` **且** `doc-only-reason: <一句话>`
+
+并给出负面清单 `notPureDoc`（永不豁免）：`scripts/**`、`*.mjs|js|py|sh`、`schema/**`、
+任意 `*.json`（身份文件 version 行除外）、`corpus/**`、`gates.lock.yaml`、`*.patch.yml`、依赖与锁文件。
+
+执行侧在 judge v0.5.0（V2 的 doc-only 分支改为机器校验）。
 
 ## [未发布]
 
