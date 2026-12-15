@@ -34,7 +34,7 @@ export function lawIdentity(at = ROOT) {
   // 法条可能分处多个根：领域法条在 statutes/，基本法在 corpus/statutes/。
   // 此前只读 statutes/，导致六部基本法（54 条）从未进入指纹——
   // 那意味着 V1/V2 无法察觉基本法的变更，属严重的归属缺陷（2026-12-13 修正）。
-  const statuteRoots = ["statutes", join("corpus", "statutes")];
+  const statuteRoots = ["statutes", join("corpus", "statutes"), join("corpus", "meta")];
   const statuteFiles = [];
   for (const dir of statuteRoots) {
     const full = join(at, dir);
@@ -44,6 +44,7 @@ export function lawIdentity(at = ROOT) {
   const ruleLines = [];
   for (const { dir, name } of statuteFiles) {
     const st = parseYaml(readFileSync(join(at, dir, name), "utf8"));
+    if (String(st.status ?? "") === "superseded") continue;
     // 两种形态都计入：rules（领域法条）与 clauses（基本法）
     for (const r of [...(st.rules ?? []), ...(st.clauses ?? [])].slice().sort((a, b) => String(a.id).localeCompare(String(b.id)))) {
       ruleLines.push(`${st.id}:${r.id}:${r.statement}`);

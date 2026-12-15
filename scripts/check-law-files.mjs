@@ -11,13 +11,15 @@
  *   node scripts/check-law-files.mjs [root]
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { dirname, isAbsolute, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAudited } from "./lib/yaml-lite.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ARGS = process.argv.slice(2);
-const RAW = ARGS.find((a) => !a.startsWith("--"));
+const LAW_IDX = ARGS.indexOf("--law");
+const LAW_ARG = LAW_IDX >= 0 ? ARGS[LAW_IDX + 1] : null;
+const RAW = ARGS.find((a, i) => !a.startsWith("--") && i !== LAW_IDX + 1);
 const ROOT = RAW ? (isAbsolute(RAW) ? RAW : resolve(process.cwd(), RAW)) : join(HERE, "..");
 
 const STATUSES = new Set(["draft", "proposed", "pending-review", "accepted", "superseded", "retired"]);
@@ -92,16 +94,57 @@ function validateLawFile(rel, d, category) {
   for (const [i, rule] of rules.entries()) {
     if (!rule || rule.id === undefined || rule.statement === undefined) fail(`${rel}: 第 ${i + 1} 条缺 id/statement`);
   }
-  if (category === "corpus" && d.layer !== "L2") fail(`${rel}: corpus 法条缺 layer: L2`);
+  if (category === "corpus" && !["L2", "L3"].includes(String(d.layer))) fail(`${rel}: corpus 法条 layer 须为 L2 或 L3（实为 ${d.layer}）`);
+  if (category === "meta" && d.layer !== "L1") fail(`${rel}: corpus/meta 元法须有 layer: L1`);
+  if (category === "meta") {
+    for (const [i, rule] of rules.entries()) {
+      if (rule?.testable === undefined || rule?.testable === null || String(rule.testable).trim() === "") fail(`${rel}: 第 ${i + 1} 条缺少 testable`);
+      if (rule?.consequence === undefined || rule?.consequence === null || String(rule.consequence).trim() === "") fail(`${rel}: 第 ${i + 1} 条缺少 consequence`);
+    }
+    const text = read(rel);
+    const inversions = [
+      /下位法[^。\n]{0,30}(?:优先|覆盖)[^。\n]{0,20}宪法/u,
+      /(?:lower|subordinate)[^\n]{0,40}(?:override|prevail)[^\n]{0,30}constitution/iu,
+    ];
+    for (const re of inversions) if (re.test(text)) fail(`${rel}: 出现「下位法优先/覆盖宪法」的层级倒置表述`);
+  }
   ok(`${rel} 解析/字段/状态/owner 通过`);
+}
+
+const categoryOf = (rel) => {
+  if (rel.startsWith("statutes/")) return "statutes";
+  if (rel.startsWith("corpus/statutes/")) return "corpus";
+  if (rel.startsWith("corpus/meta/")) return "meta";
+  return null;
+};
+
+// --law <file>：只校验单份法（W2/W3/W5/W7 验收用）
+if (LAW_IDX >= 0) {
+  if (!LAW_ARG) {
+    fail("--law 缺路径");
+  } else {
+    const abs = isAbsolute(LAW_ARG) ? LAW_ARG : resolve(ROOT, LAW_ARG);
+    const rel = relative(ROOT, abs).replaceAll("\\", "/");
+    const category = categoryOf(rel);
+    if (!category) fail(`--law 路径不在 statutes/、corpus/statutes/ 或 corpus/meta/：${rel}`);
+    else if (!existsSync(abs)) fail(`--law 文件不存在：${rel}`);
+    else {
+      const d = parseFile(rel);
+      if (d) validateLawFile(rel, d, category);
+    }
+  }
+  for (const m of oks) console.log(`PASS  LAW-FILES  ${m}`);
+  for (const m of fails) console.log(`FAIL  LAW-FILES  ${m}`);
+  process.exit(fails.length ? 1 : 0);
 }
 
 const seenIds = new Map();
 const files = [
   ...listYaml("statutes").map((n) => ({ rel: `statutes/${n}`, category: "statutes" })),
   ...listYaml("corpus/statutes").map((n) => ({ rel: `corpus/statutes/${n}`, category: "corpus" })),
+  ...listYaml("corpus/meta").map((n) => ({ rel: `corpus/meta/${n}`, category: "meta" })),
 ];
-if (files.length === 0) fail("找不到任何法文件（statutes/ 或 corpus/statutes/）");
+if (files.length === 0) fail("找不到任何法文件（statutes/、corpus/statutes/ 或 corpus/meta/）");
 const fileData = new Map();
 for (const { rel, category } of files) {
   const d = parseFile(rel);

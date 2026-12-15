@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### W2：L1-02 法源与立法程序元法（2026-12-15）
+
+- 新增 `corpus/meta/law-framework.yaml`：法源位阶/冲突规则、法的生命周期与版本、先立法后执法、修法/废止、日落/复审、法与判定三指纹绑定、反死条文、例外与自豁免禁止。
+- `check-law-files.mjs` 支持 `corpus/meta`（L1 元法须有 testable + consequence，禁止层级倒置）与 `--law <file>` 单文件校验。
+- `law-version.mjs` 将 `corpus/meta` 纳入规则指纹；跳过 superseded 法条（为 W3 迁移准备）。
+- 状态保持 `pending-review`，待 G1 owner 批准；`gates.lock.yaml` 同步。
+
 ### W1：法系清理与状态正源（2026-12-15）
 
 - 统一 `release.open-source` / `release.channels` 的文件状态为 `accepted`（与 `statutes.index`、0.6.0 迁移记录一致）；`release.gates` 纳入 `statutes.index`。
