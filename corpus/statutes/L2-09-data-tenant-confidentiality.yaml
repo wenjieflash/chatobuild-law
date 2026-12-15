@@ -133,6 +133,27 @@ rules:
     consequence: >-
       无法证明合规的数据处理不得上线/发布；补证或停止；按 L2-06 处理。
 
+  - id: DT11
+    name: 数据主体权利
+    statement: >-
+      个人数据主体的查阅、更正、删除、导出/可携带请求须有受理、身份核验、时限、处理与拒绝理由；
+      不得因行使权利而歧视；拒绝须留记录；与留存/删除冲突按 L2-07/L2-04 处理。
+    testable: >-
+      请求记录含时间、身份核验、处理、结果与拒绝理由；超时未处理或无法查即 FAIL；
+      人工审计或抽样复核。
+    consequence: >-
+      未处理或拒绝无理由视违规；按 L2-06 处理；补处理或说明。
+  - id: DT12
+    name: 数据泄露通知
+    statement: >-
+      确认数据泄露后，须在约定期限或 72 小时（以较短者为准）内通知 owner、受影响数据主体或
+      合同约定方；记录发现/确认/通知时间、范围、影响与补救；高风险后续处理须人工批准；不得隐瞒。
+    testable: >-
+      事件记录含发现/确认/通知时间、对象、范围与补救；未在时限内通知或隐瞒即 FAIL；
+      按 L3-03/L2-06 联动。
+    consequence: >-
+      未通知或隐瞒按数据事件与 L2-06 处理；阻断相关服务/发布。
+
 grid:
   size: 49
   baseline: { covered: 43, pending: 0, na: 6 }
@@ -149,7 +170,7 @@ grid:
     - { elem: E2, q: Q3, status: covered, clause: DT2 }
     - { elem: E2, q: Q4, status: covered, clause: DT2 }
     - { elem: E2, q: Q5, status: covered, clause: DT10 }
-    - { elem: E2, q: Q6, status: covered, clause: DT2 }
+    - { elem: E2, q: Q6, status: covered, clauses: [DT2, DT11] }
     - { elem: E2, q: Q7, status: covered, clause: DT2 }
     - { elem: E3, q: Q1, status: covered, clause: DT3 }
     - { elem: E3, q: Q2, status: covered, clause: DT3 }
@@ -168,7 +189,7 @@ grid:
     - { elem: E5, q: Q1, status: covered, clause: DT6 }
     - { elem: E5, q: Q2, status: covered, clause: DT6 }
     - { elem: E5, q: Q3, status: covered, clause: DT6 }
-    - { elem: E5, q: Q4, status: covered, clause: DT6 }
+    - { elem: E5, q: Q4, status: covered, clauses: [DT6, DT12] }
     - { elem: E5, q: Q5, status: covered, clause: DT10 }
     - { elem: E5, q: Q6, status: n/a, reason: "删除/匿名化不可逆：只能以新数据或备份恢复策略处理" }
     - { elem: E5, q: Q7, status: covered, clause: DT6 }

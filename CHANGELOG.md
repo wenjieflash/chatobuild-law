@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### 复核修复：L2-09 隐私/泄露、L3-08 许可撤回、事件权威（2026-12-15）
+
+- L2-09 增加 DT11 数据主体权利、DT12 数据泄露通知；网格通过 clauses 引用新规则；规则数 10→12（pending）。
+- L3-08 OP5 改为「公开许可发布后不得单方撤回，只能新版/退役/按许可证处理」，同步 testable/consequence。
+- L3-03 CH3 声明为事件登记与分级的一般权威；L3-07 SC6 引用 L3-03，不另设平行登记。
+- audit 通过；law-coverage 仍 145（L2-09 未 accepted）。
+
 ### 治理门 schema 接线与 revision 绑定（2026-12-15）
 
 - 新增 `scripts/lib/json-schema-lite.mjs`：零依赖校验 `owner-mandate` / `acceptance-record` / `review-record` 三份 schema。
