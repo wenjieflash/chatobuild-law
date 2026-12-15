@@ -197,6 +197,12 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### W4：L2-10 AI 行为与授权法（2026-12-15）
+
+- 新增 `corpus/statutes/L2-10-ai-authority.yaml`：AI1–AI8（角色/批准权、禁止自签、授权范围与可撤销、工具/模型/数据边界、意图与不确定性、举证与可追溯、停止/升级/人工 Gate、责任与救济）；状态 pending-review，待 G1。
+- 新增 `scripts/check-ai-authority.mjs`：校验 AI1–AI8/testable/consequence 与关键义务，并拒绝「允许 AI 自批/越权/绕过人批准」条款；纳入 check/audit。
+- `gates.lock.yaml` 同步（16 个门脚本）；audit 通过。
+
 ### W3：L2-08 块与组织法（2026-12-15）
 
 - 新增 `corpus/statutes/L2-08-block-organization.yaml`：D1–D8 升格 + BO1–BO7（独立重大问题、高内聚低耦合、独立安装/开源、所有权/单写者、契约边界、身份/索引、独立验收）；状态 pending-review，待 G1。
