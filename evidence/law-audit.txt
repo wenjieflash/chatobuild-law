@@ -2,7 +2,7 @@
 > @chatobuild/dsh-law@0.15.2 audit
 > node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test && node scripts/render-corpus.mjs --check && node scripts/check-law-files.mjs && node scripts/check-ai-authority.mjs && node scripts/check-law-fingerprint.mjs && node scripts/check-generation-law.mjs && node scripts/check-law-coverage.mjs && node scripts/check-delegation.mjs && node scripts/check-delegation.mjs --self-test && node scripts/check-statute-grid.mjs && node scripts/check-local-paths.mjs && node scripts/check-grid.mjs && node scripts/render-stage.mjs --check && node scripts/check-version.mjs && node scripts/judge-bootstrap.mjs . && node scripts/judge-release.mjs . && node scripts/judge-oss.mjs . && node scripts/check-law-identity-parity.mjs
 
-law 0.3.0 · rules 37189845116a (205 条) · gates ebf94fb83a2d (26 个执行器)
+law 0.3.0 · rules 37189845116a (205 条) · gates cada83cdd459 (26 个执行器)
 PASS  B1 id ↔ package name 可机械互转              chatobuild-law ↔ @chatobuild/dsh-law
 PASS  B2 版本三处一致                               0.15.2
 PASS  B3 作者/许可证一致                             wenjie · MIT
@@ -14,7 +14,7 @@ PASS  B9 插件入口真能加载（apply 可调用且注册出东西）        
 PASS  B8 成熟度与开源状态自洽                           L1-independently-installable · published
 
 9/9 通过
-law 0.3.0 · rules 37189845116a (205 条) · gates ebf94fb83a2d (26 个执行器)
+law 0.3.0 · rules 37189845116a (205 条) · gates cada83cdd459 (26 个执行器)
 PASS  K1 驱动闭集与块数一致（块数 = 驱动力数）           8 块 / 6 横向类型 / 1 领域实例 / 1 待定
 PASS  K2 每个块声明唯一且合法的 driver（D1/D3）      law→law domain:converge→converge unresolved→engine inventory→map continuity→handoff verification→judge release→release intent→intent
 PASS  K3 每个块有 driver 且无块缺位（闭集全覆盖）       缺位：platform（已登记 knownIssue）
@@ -107,8 +107,8 @@ PASS  STATUTE-GRID  L3-05-quality-and-operations.yaml · 49/49 格 · covered 40
 PASS  STATUTE-GRID  L3-06-model-supplier-ai-assets.yaml · 49/49 格 · covered 41 · pending 0 · n/a 8
 PASS  STATUTE-GRID  L3-07-security-and-supply-chain.yaml · 49/49 格 · covered 39 · pending 0 · n/a 10
 PASS  STATUTE-GRID  L3-08-open-licensing-and-knowledge.yaml · 49/49 格 · covered 39 · pending 0 · n/a 10
-PASS  LOCAL-PATH  未发现本机绝对路径（扫描 114 个文本文件）
-law 0.3.0 · rules 37189845116a (205 条) · gates ebf94fb83a2d (26 个执行器)
+PASS  LOCAL-PATH  未发现本机绝对路径（扫描 116 个文本文件）
+law 0.3.0 · rules 37189845116a (205 条) · gates cada83cdd459 (26 个执行器)
 | 不变量 | Q1 存在 | Q2 可达 | Q3 唯一 | Q4 现行 | Q5 可验 | Q6 可逆 | Q7 有界 |
 |---|---|---|---|---|---|---|---|
 | **A1** | ✓ OS1 | ✓ CH1 | ✓ CH2 | ✓ OS9 | N/A | N/A | ✓ OS10 |
@@ -123,12 +123,12 @@ law 0.3.0 · rules 37189845116a (205 条) · gates ebf94fb83a2d (26 个执行器
 覆盖率（适用格）= 22/22 = 100%
 PASS  GRID  49/49 格齐全、三态合法、pending 未超基线
 阶段视图与源一致（1 个）。
-PASS  V1  指纹已变但已标注「未发布」（rules 5556654b3891→37189845116a · gates d1629bdacf07→ebf94fb83a2d）
+PASS  V1  指纹已变但已标注「未发布」（rules 5556654b3891→37189845116a · gates d1629bdacf07→cada83cdd459）
 PASS  V2  v0.15.2 有外部复核记录
 PASS  V6  v0.15.2 有 tag
 PASS  V7  清单与当前版本一致（0.15.2）
-PASS  BOOT-1  本块未为自身定义例外（扫描 111 个文件）
-law 0.3.0 · rules 37189845116a (205 条) · gates ebf94fb83a2d (26 个执行器)
+PASS  BOOT-1  本块未为自身定义例外（扫描 113 个文件）
+law 0.3.0 · rules 37189845116a (205 条) · gates cada83cdd459 (26 个执行器)
 PASS  CH0 发布单元与平台解耦（未发布→N/A）      v0.15.2 · tarball 7bc633209dce… · 64 文件
 PASS  CH1 渠道可达 + 安装指令平台无关         https://github.com/wenjieflash/chatobuild-law.git · 1 个分支可达（匿名 HTTPS）
 PASS  CH2 跨渠道同源一致（无法本地比对时必须显式声明）  单渠道：github-wenjieflash 声明哈希与清单一致（7bc633209dce…）
@@ -138,13 +138,13 @@ PASS  CH5 提供 sha256 清单供外部独立校验     64 个文件有 sha256
 
 发布渠道就绪：6/6
 注意：本门只产证据，不产批准（OS0）。
-law 0.3.0 · rules 37189845116a (205 条) · gates ebf94fb83a2d (26 个执行器)
+law 0.3.0 · rules 37189845116a (205 条) · gates cada83cdd459 (26 个执行器)
 PASS  OS1 有公开契约与版本号            0.15.2 · 契约 32 份 · MIT
 PASS  OS2 环境矩阵已声明且未验证项非空（A2）   已验证 1 · 未验证 4
 PASS  OS3 自检命令可复现（A3）          node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-law-files.mjs && node scripts/check-ai-authority.mjs && node scripts/check-law-fingerprint.mjs && node scripts/check-generation-law.mjs && node scripts/check-law-coverage.mjs && node scripts/check-delegation.mjs && node scripts/check-delegation.mjs --self-test && node scripts/check-gates.mjs --tamper-test
 PASS  OS4 README 5 分钟跑通（A4）    8 行
 PASS  OS5 兼容承诺与变更记录（A5）        v0.15.2 · 未承诺兼容
-PASS  OS6 不伤害使用者（A6）           发售物 103 个 · 无密钥 · 无本机路径 · 权限最小
+PASS  OS6 不伤害使用者（A6）           发售物 111 个 · 无密钥 · 无本机路径 · 权限最小
 PASS  OS7 依赖有界且全公开（A7）         零依赖
 PASS  OS9 契约声明的每一项都在实现中存在（A1）  12 项契约全部存在
 PASS  OS10 契约数量不超预算（A1）        12/12 · 无余量
@@ -165,7 +165,7 @@ PASS  OS17 声明 ⊆ 授权（A3）         未声明任何权限能力 · 授�
   "law": {
     "law": "0.3.0",
     "rules": "37189845116a",
-    "gates": "ebf94fb83a2d",
+    "gates": "cada83cdd459",
     "governance": "30b37131e58f",
     "ruleCount": 205,
     "executorCount": 26
@@ -173,7 +173,7 @@ PASS  OS17 声明 ⊆ 授权（A3）         未声明任何权限能力 · 授�
   "judge": {
     "law": "0.3.0",
     "rules": "37189845116a",
-    "gates": "ebf94fb83a2d",
+    "gates": "cada83cdd459",
     "governance": "30b37131e58f",
     "ruleCount": 205,
     "executorCount": 26

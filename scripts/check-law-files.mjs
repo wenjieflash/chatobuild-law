@@ -14,6 +14,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAudited } from "./lib/yaml-lite.mjs";
+import { createValidator } from "./lib/json-schema-lite.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ARGS = process.argv.slice(2);
@@ -22,6 +23,7 @@ const LAW_ARG = LAW_IDX >= 0 ? ARGS[LAW_IDX + 1] : null;
 const RAW = ARGS.find((a, i) => !a.startsWith("--") && i !== LAW_IDX + 1);
 const ROOT = RAW ? (isAbsolute(RAW) ? RAW : resolve(process.cwd(), RAW)) : join(HERE, "..");
 
+const schemaValidator = createValidator(join(ROOT, "schema"));
 const STATUSES = new Set(["draft", "proposed", "pending-review", "accepted", "superseded", "retired"]);
 const fails = [];
 const oks = [];
@@ -82,6 +84,7 @@ function parseFile(rel) {
 }
 
 function validateLawFile(rel, d, category) {
+  for (const e of schemaValidator.validate("statute.schema.json", d)) fail(`${rel}: schema ${e}`);
   for (const key of ["apiVersion", "kind", "id", "title", "status", "owner"]) {
     if (d[key] === undefined || d[key] === null || String(d[key]).trim() === "") fail(`${rel}: 缺字段 ${key}`);
   }
