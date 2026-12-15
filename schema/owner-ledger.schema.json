@@ -3,28 +3,131 @@
   "$id": "https://chatobuild.dev/schema/owner-ledger.v1.json",
   "title": "Owner Manual Ledger v1",
   "type": "object",
-  "required": ["apiVersion", "kind", "version", "owner", "sampling", "revocations"],
+  "required": [
+    "apiVersion",
+    "kind",
+    "version",
+    "owner",
+    "sampling",
+    "revocations"
+  ],
   "properties": {
-    "apiVersion": { "const": "chatobuild-law/v1" },
-    "kind": { "const": "OwnerLedger" },
-    "version": { "type": "integer" },
-    "owner": { "type": "string", "minLength": 1 },
-    "note": { "type": "string" },
+    "apiVersion": {
+      "const": "chatobuild-law/v1"
+    },
+    "kind": {
+      "const": "OwnerLedger"
+    },
+    "version": {
+      "type": "integer"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": "string"
+    },
     "sampling": {
       "type": "object",
-      "required": ["mode", "ownerSampleRate", "samples"],
+      "required": [
+        "mode",
+        "ownerSampleRate",
+        "samples"
+      ],
       "properties": {
-        "mode": { "const": "manual" },
-        "ownerSampleRate": { "type": "number", "minimum": 0, "maximum": 1 },
-        "samples": { "type": "array", "items": { "type": "object" } }
+        "mode": {
+          "const": "manual"
+        },
+        "ownerSampleRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "law",
+              "revision",
+              "result"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "law": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "integer"
+              },
+              "result": {
+                "enum": [
+                  "pass",
+                  "issue",
+                  "fail"
+                ]
+              },
+              "sampledAt": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "acceptanceId": {
+                "type": "string"
+              }
+            }
+          }
+        }
       }
     },
     "revocations": {
       "type": "object",
-      "required": ["mode", "records"],
+      "required": [
+        "mode",
+        "records"
+      ],
       "properties": {
-        "mode": { "const": "manual" },
-        "records": { "type": "array", "items": { "type": "object" } }
+        "mode": {
+          "const": "manual"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "law",
+              "revision",
+              "revokedAt",
+              "reason"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "law": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "integer"
+              },
+              "revokedAt": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "acceptanceId": {
+                "type": "string"
+              }
+            }
+          }
+        }
       }
     }
   }

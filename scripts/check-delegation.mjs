@@ -162,6 +162,13 @@ function decisionCardValid(rel, lawId, lawRevision) {
   return typeOk && lawOk && revOk && ownerOk;
 }
 
+function ledgerBlocks(ledger, law) {
+  const rev = (ledger?.revocations?.records ?? []).some((r) => String(r.law) === String(law.id) && Number(r.revision) === Number(law.revision));
+  const issue = (ledger?.sampling?.samples ?? []).some((s) =>
+    String(s.law) === String(law.id) && Number(s.revision) === Number(law.revision) && ["fail", "issue"].includes(String(s.result)));
+  return { rev, issue };
+}
+
 function scanLaws() {
   const out = [];
   for (const dir of ["statutes", "corpus/statutes", "corpus/meta"]) {
@@ -178,11 +185,12 @@ function scanLaws() {
 function main() {
   const mandate = loadMandate();
   const legacy = loadLegacy();
+  let ledger = null;
   if (!mandate) { print(); return; }
   if (!existsSync(join(ROOT, "governance/decision-cards"))) fail("缺 governance/decision-cards 目录");
   if (!existsSync(join(ROOT, "governance/owner-ledger.yaml"))) fail("缺 governance/owner-ledger.yaml（owner 手工台账）");
   else {
-    const ledger = readYaml("governance/owner-ledger.yaml");
+    ledger = readYaml("governance/owner-ledger.yaml");
     for (const e of schemas.validate("owner-ledger.schema.json", ledger)) fail(`ledger schema: ${e}`);
     if (ledger.owner !== mandate.owner) fail("owner-ledger.owner 与 mandate.owner 不一致");
     if (ledger.sampling?.mode !== "manual" || ledger.revocations?.mode !== "manual") fail("owner-ledger 必须声明 manual 抽样/撤回");
@@ -191,6 +199,9 @@ function main() {
   }
   let checked = 0, legacySkipped = 0;
   for (const law of scanLaws()) {
+    const blocks = ledgerBlocks(ledger, law);
+    if (law.status === "accepted" && blocks.rev) fail(`${law.id}: 被 owner 台账撤回/否决（revision ${law.revision}）`);
+    if (law.acceptance && blocks.issue) fail(`${law.id}: owner 抽样结果为 fail/issue，须重审`);
     if (!law.acceptance) {
       if (law.status === "accepted") {
         if (legacy.has(String(law.id))) legacySkipped++;

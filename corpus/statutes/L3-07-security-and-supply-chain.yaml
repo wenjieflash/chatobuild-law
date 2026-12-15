@@ -99,7 +99,7 @@ rules:
 
 grid:
   size: 49
-  baseline: { covered: 37, pending: 0, na: 12 }
+  baseline: { covered: 39, pending: 0, na: 10 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: SC1 }
     - { elem: E1, q: Q2, status: covered, clause: SC1 }
@@ -107,14 +107,14 @@ grid:
     - { elem: E1, q: Q4, status: covered, clause: SC1 }
     - { elem: E1, q: Q5, status: covered, clause: SC1 }
     - { elem: E1, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC1 处理" }
-    - { elem: E1, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E1, q: Q7, status: n/a, reason: "数量上限按 SC1「威胁建模」的范围/责任控制" }
     - { elem: E2, q: Q1, status: covered, clause: SC2 }
     - { elem: E2, q: Q2, status: covered, clause: SC2 }
     - { elem: E2, q: Q3, status: covered, clause: SC2 }
     - { elem: E2, q: Q4, status: covered, clause: SC2 }
     - { elem: E2, q: Q5, status: covered, clause: SC2 }
     - { elem: E2, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC2 处理" }
-    - { elem: E2, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E2, q: Q7, status: n/a, reason: "数量上限按 SC2「供应链清单」的范围/责任控制" }
     - { elem: E3, q: Q1, status: covered, clause: SC3 }
     - { elem: E3, q: Q2, status: covered, clause: SC3 }
     - { elem: E3, q: Q3, status: covered, clause: SC3 }
@@ -128,25 +128,25 @@ grid:
     - { elem: E4, q: Q4, status: covered, clause: SC4 }
     - { elem: E4, q: Q5, status: covered, clause: SC4 }
     - { elem: E4, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC4 处理" }
-    - { elem: E4, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E4, q: Q7, status: n/a, reason: "数量上限按 SC4「安全测试与负例」的范围/责任控制" }
     - { elem: E5, q: Q1, status: covered, clause: SC5 }
     - { elem: E5, q: Q2, status: covered, clause: SC5 }
     - { elem: E5, q: Q3, status: covered, clause: SC5 }
     - { elem: E5, q: Q4, status: covered, clause: SC5 }
     - { elem: E5, q: Q5, status: covered, clause: SC5 }
-    - { elem: E5, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC5 处理" }
-    - { elem: E5, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E5, q: Q6, status: covered, clause: SC5 }
+    - { elem: E5, q: Q7, status: n/a, reason: "数量上限按 SC5「构建与发布完整性」的范围/责任控制" }
     - { elem: E6, q: Q1, status: covered, clause: SC6 }
     - { elem: E6, q: Q2, status: covered, clause: SC6 }
     - { elem: E6, q: Q3, status: covered, clause: SC6 }
     - { elem: E6, q: Q4, status: covered, clause: SC6 }
     - { elem: E6, q: Q5, status: covered, clause: SC6 }
     - { elem: E6, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC6 处理" }
-    - { elem: E6, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E6, q: Q7, status: n/a, reason: "数量上限按 SC6「安全事件响应」的范围/责任控制" }
     - { elem: E7, q: Q1, status: covered, clause: SC7 }
     - { elem: E7, q: Q2, status: covered, clause: SC7 }
     - { elem: E7, q: Q3, status: covered, clause: SC7 }
     - { elem: E7, q: Q4, status: covered, clause: SC7 }
     - { elem: E7, q: Q5, status: covered, clause: SC7 }
-    - { elem: E7, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC7 处理" }
+    - { elem: E7, q: Q6, status: covered, clause: SC7 }
     - { elem: E7, q: Q7, status: covered, clause: SC7 }

@@ -93,22 +93,22 @@ rules:
       过期质量承诺无效；须复审或撤回。
 grid:
   size: 49
-  baseline: { covered: 37, pending: 0, na: 12 }
+  baseline: { covered: 40, pending: 0, na: 9 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: QU1 }
     - { elem: E1, q: Q2, status: covered, clause: QU1 }
     - { elem: E1, q: Q3, status: covered, clause: QU1 }
     - { elem: E1, q: Q4, status: covered, clause: QU1 }
     - { elem: E1, q: Q5, status: covered, clause: QU1 }
-    - { elem: E1, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 QU1 处理" }
-    - { elem: E1, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E1, q: Q6, status: covered, clause: QU1 }
+    - { elem: E1, q: Q7, status: n/a, reason: "数量上限按 QU1「质量目标」的范围/责任控制" }
     - { elem: E2, q: Q1, status: covered, clause: QU2 }
     - { elem: E2, q: Q2, status: covered, clause: QU2 }
     - { elem: E2, q: Q3, status: covered, clause: QU2 }
     - { elem: E2, q: Q4, status: covered, clause: QU2 }
     - { elem: E2, q: Q5, status: covered, clause: QU2 }
     - { elem: E2, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 QU2 处理" }
-    - { elem: E2, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E2, q: Q7, status: n/a, reason: "数量上限按 QU2「指标与基线」的范围/责任控制" }
     - { elem: E3, q: Q1, status: covered, clause: QU3 }
     - { elem: E3, q: Q2, status: covered, clause: QU3 }
     - { elem: E3, q: Q3, status: covered, clause: QU3 }
@@ -122,25 +122,25 @@ grid:
     - { elem: E4, q: Q4, status: covered, clause: QU4 }
     - { elem: E4, q: Q5, status: covered, clause: QU4 }
     - { elem: E4, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 QU4 处理" }
-    - { elem: E4, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E4, q: Q7, status: n/a, reason: "数量上限按 QU4「可观测性」的范围/责任控制" }
     - { elem: E5, q: Q1, status: covered, clause: QU5 }
     - { elem: E5, q: Q2, status: covered, clause: QU5 }
     - { elem: E5, q: Q3, status: covered, clause: QU5 }
     - { elem: E5, q: Q4, status: covered, clause: QU5 }
     - { elem: E5, q: Q5, status: covered, clause: QU5 }
     - { elem: E5, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 QU5 处理" }
-    - { elem: E5, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E5, q: Q7, status: n/a, reason: "数量上限按 QU5「质量门与回归」的范围/责任控制" }
     - { elem: E6, q: Q1, status: covered, clause: QU6 }
     - { elem: E6, q: Q2, status: covered, clause: QU6 }
     - { elem: E6, q: Q3, status: covered, clause: QU6 }
     - { elem: E6, q: Q4, status: covered, clause: QU6 }
     - { elem: E6, q: Q5, status: covered, clause: QU6 }
-    - { elem: E6, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 QU6 处理" }
-    - { elem: E6, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E6, q: Q6, status: covered, clause: QU6 }
+    - { elem: E6, q: Q7, status: n/a, reason: "数量上限按 QU6「质量事件」的范围/责任控制" }
     - { elem: E7, q: Q1, status: covered, clause: QU7 }
     - { elem: E7, q: Q2, status: covered, clause: QU7 }
     - { elem: E7, q: Q3, status: covered, clause: QU7 }
     - { elem: E7, q: Q4, status: covered, clause: QU7 }
     - { elem: E7, q: Q5, status: covered, clause: QU7 }
-    - { elem: E7, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 QU7 处理" }
+    - { elem: E7, q: Q6, status: covered, clause: QU7 }
     - { elem: E7, q: Q7, status: covered, clause: QU7 }

@@ -114,36 +114,36 @@ rules:
 
 grid:
   size: 49
-  baseline: { covered: 41, pending: 0, na: 8 }
+  baseline: { covered: 42, pending: 0, na: 7 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: CH1 }
     - { elem: E1, q: Q2, status: covered, clause: CH1 }
     - { elem: E1, q: Q3, status: covered, clause: CH1 }
     - { elem: E1, q: Q4, status: covered, clause: CH1 }
     - { elem: E1, q: Q5, status: covered, clause: CH1 }
-    - { elem: E1, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 CH1 处理" }
-    - { elem: E1, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E1, q: Q6, status: covered, clause: CH1 }
+    - { elem: E1, q: Q7, status: n/a, reason: "数量上限按 CH1「变更集」的范围/责任控制" }
     - { elem: E2, q: Q1, status: covered, clause: CH2 }
     - { elem: E2, q: Q2, status: covered, clause: CH2 }
     - { elem: E2, q: Q3, status: covered, clause: CH2 }
     - { elem: E2, q: Q4, status: covered, clause: CH2 }
     - { elem: E2, q: Q5, status: covered, clause: CH2 }
     - { elem: E2, q: Q6, status: covered, clause: CH2 }
-    - { elem: E2, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E2, q: Q7, status: n/a, reason: "数量上限按 CH2「影响分析与审批」的范围/责任控制" }
     - { elem: E3, q: Q1, status: covered, clause: CH3 }
     - { elem: E3, q: Q2, status: covered, clause: CH3 }
     - { elem: E3, q: Q3, status: covered, clause: CH3 }
     - { elem: E3, q: Q4, status: covered, clauses: [CH3, CH8, CH9] }
     - { elem: E3, q: Q5, status: covered, clause: CH3 }
     - { elem: E3, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 CH3 处理" }
-    - { elem: E3, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E3, q: Q7, status: n/a, reason: "数量上限按 CH3「事故定义与分级」的范围/责任控制" }
     - { elem: E4, q: Q1, status: covered, clause: CH4 }
     - { elem: E4, q: Q2, status: covered, clause: CH4 }
     - { elem: E4, q: Q3, status: covered, clause: CH4 }
     - { elem: E4, q: Q4, status: covered, clause: CH4 }
     - { elem: E4, q: Q5, status: covered, clause: CH4 }
     - { elem: E4, q: Q6, status: covered, clause: CH4 }
-    - { elem: E4, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E4, q: Q7, status: n/a, reason: "数量上限按 CH4「恢复与补偿」的范围/责任控制" }
     - { elem: E5, q: Q1, status: covered, clause: CH5 }
     - { elem: E5, q: Q2, status: covered, clause: CH5 }
     - { elem: E5, q: Q3, status: covered, clause: CH5 }
