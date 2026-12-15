@@ -66,10 +66,10 @@ export function lawIdentity(at = ROOT) {
   for (const { dir, name } of statuteFiles) {
     const st = parseYaml(readFileSync(join(at, dir, name), "utf8"));
     if (String(st.status ?? "") === "superseded") continue;
-    metaLines.push(`${st.id}:meta:${JSON.stringify(stable({ status: st.status ?? null, revision: st.revision ?? null, grid: st.grid ?? null, acceptance: st.acceptance ?? null }))}`);
+    metaLines.push(`${st.id}:meta:${JSON.stringify(stable({ revision: st.revision ?? null, grid: st.grid ?? null }))}`);
     // 两种形态都计入：rules（领域法条）与 clauses（基本法）
     for (const r of [...(st.rules ?? []), ...(st.clauses ?? [])].slice().sort((a, b) => String(a.id).localeCompare(String(b.id)))) {
-      ruleLines.push(`${st.id}:${r.id}:${st.status ?? ""}:${st.revision ?? ""}:${r.statement}:${r.testable ?? ""}:${r.consequence ?? ""}`);
+      ruleLines.push(`${st.id}:${r.id}:${st.revision ?? ""}:${r.statement}:${r.testable ?? ""}:${r.consequence ?? ""}`);
     }
   }
   // 空规则集的哈希会与任何无法条的块相同（sha256("") = e3b0c442…）：

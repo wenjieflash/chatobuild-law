@@ -9,6 +9,7 @@
  * 判定在 judge，批准权在 owner；本门只验证授权与复核是否真实存在。
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "./lib/yaml-lite.mjs";
@@ -54,6 +55,27 @@ function validateMandate(m, task = "mandate") {
   return e;
 }
 
+function stable(v) {
+  if (Array.isArray(v)) return v.map(stable);
+  if (v && typeof v === "object") {
+    const o = {};
+    for (const k of Object.keys(v).sort()) o[k] = stable(v[k]);
+    return o;
+  }
+  return v;
+}
+
+function lawContentFingerprint(law) {
+  const rules = Array.isArray(law?.rules) ? law.rules : Array.isArray(law?.clauses) ? law.clauses : [];
+  const content = {
+    id: law?.id ?? null,
+    revision: law?.revision ?? null,
+    grid: law?.grid ?? null,
+    rules: rules.map((r) => ({ id: r.id, statement: r.statement, testable: r.testable ?? null, consequence: r.consequence ?? null })),
+  };
+  return "sha256:" + createHash("sha256").update(JSON.stringify(stable(content))).digest("hex");
+}
+
 export function validateAcceptance({ mandate, law, acceptance, task = "acceptance", decisionCardValid = () => true, evidenceExists = () => true, now = today }) {
   const errors = [];
   const m = (...xs) => errors.push(`${task}: ${xs.join(" ")}`);
@@ -72,6 +94,7 @@ export function validateAcceptance({ mandate, law, acceptance, task = "acceptanc
   else if (String(pilot.risk) !== String(acceptance.risk)) m(`风险等级不匹配：acceptance=${acceptance.risk}，mandate=${pilot.risk}`);
   if (String(acceptance.acceptedAt ?? "") < String(mandate.issuedAt ?? "")) m("acceptedAt 早于 mandate 签发日");
   if (Number(acceptance.lawRevision) !== Number(law.revision)) m(`lawRevision 不匹配：acceptance=${acceptance.lawRevision}，law=${law.revision}`);
+  if (String(acceptance.contentFingerprint ?? "") !== lawContentFingerprint(law)) m("contentFingerprint 不匹配当前法条内容");
   if (Number(acceptance.unresolvedCritical ?? 0) !== 0) m("unresolvedCritical 必须为 0");
   const reviews = Array.isArray(acceptance.reviews) ? acceptance.reviews : [];
   const minReviews = Number(mandate.review?.minIndependentReviews ?? 2);
@@ -217,8 +240,9 @@ function selftest() {
     id: `RV-${role}-${reviewer}`, role, reviewer, author: "author-ai", independent: true,
     reviewedRevision: 1, findings: [], conclusion: "conditional", evidence: ["test/evidence.txt"], ...extra,
   });
+  const lawObj = { id: "LT-1", revision: 1 };
   const base = {
-    basis: "OM-TEST", approvedBy: "wenjie（所有者）", acceptedAt: "2026-12-15",
+    basis: "OM-TEST", approvedBy: "wenjie（所有者）", acceptedAt: "2026-12-15", contentFingerprint: lawContentFingerprint(lawObj),
     risk: "R1", author: "author-ai", reviews: [review("red-team", "rev-red"), review("verifier", "rev-ver")],
     evidence: ["test/evidence.txt"], unresolvedCritical: 0, lawRevision: 1,
   };
@@ -238,7 +262,7 @@ function selftest() {
   ];
   let bad = 0;
   for (const [name, acceptance, mnd, expectFail, opts = {}] of cases) {
-    const errs = validateAcceptance({ mandate: mnd, law: { id: "LT-1", revision: 1 }, acceptance, task: name, now: "2026-12-15", ...opts });
+    const errs = validateAcceptance({ mandate: mnd, law: lawObj, acceptance, task: name, now: "2026-12-15", ...opts });
     const failed = errs.length > 0;
     if (failed !== Boolean(expectFail)) { bad++; console.log(`FAIL  DELEGATION-SELFTEST  ${name}：期望${expectFail ? "FAIL" : "PASS"}，实际${failed ? "FAIL" : "PASS"}（${errs.join("；")}）`); }
     else console.log(`PASS  DELEGATION-SELFTEST  ${name}`);

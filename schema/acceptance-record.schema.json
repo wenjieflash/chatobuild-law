@@ -12,7 +12,8 @@
     "reviews",
     "evidence",
     "unresolvedCritical",
-    "lawRevision"
+    "lawRevision",
+    "contentFingerprint"
   ],
   "properties": {
     "basis": {
@@ -67,6 +68,10 @@
     "lawRevision": {
       "type": "integer",
       "minimum": 1
+    },
+    "contentFingerprint": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
     }
   }
 }
