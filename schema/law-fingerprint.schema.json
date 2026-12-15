@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chatobuild.dev/schema/law-fingerprint.v1.json",
+  "title": "Law Fingerprint Envelope v1",
+  "description": "判定/证据输出携带 law/rules/gates 三指纹与过期状态；law 侧契约，供 judge 集成消费。",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "subject", "law", "rules", "gates", "verdict", "status", "issuedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "kind": { "const": "law-fingerprint" },
+    "subject": { "type": "string", "minLength": 1, "description": "被判定对象/块的标识" },
+    "law": {
+      "type": "object",
+      "required": ["id", "revision", "fingerprint"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "revision": { "type": "string", "minLength": 1 },
+        "fingerprint": { "type": "string", "minLength": 1 }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": ["fingerprint"],
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": { "type": "string", "minLength": 1 }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "required": ["fingerprint"],
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": { "type": "string", "minLength": 1 }
+      }
+    },
+    "verdict": { "type": "string", "enum": ["pass", "fail"] },
+    "status": { "type": "string", "enum": ["current", "expired"] },
+    "issuedAt": { "type": "string", "format": "date-time" },
+    "expiredAt": { "type": ["string", "null"], "format": "date-time" },
+    "evidenceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "note": { "type": "string" }
+  }
+}

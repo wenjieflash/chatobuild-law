@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### W5：L2-04 证据与程序法修订 + law 指纹约定（2026-12-15）
+
+- L2-04 修订（revision 4，status pending-review）：JD2 三指纹绑定与过期；JD3 证据独立性/失效；JD6 复核与过期重判；JD7 记录含三指纹/过期/不擦除。
+- 新增 `schema/law-fingerprint.schema.json`：要求 law/rules/gates 三指纹、verdict、status=current|expired、issuedAt。
+- 新增 `scripts/check-law-fingerprint.mjs`：校验 schema 与 L2-04 条款，拒绝「无指纹/过期判定继续有效」；纳入 check/audit。
+- `gates.lock.yaml` 同步（17 个门脚本）；audit 通过。
+
 ### W4：L2-10 AI 行为与授权法（2026-12-15）
 
 - 新增 `corpus/statutes/L2-10-ai-authority.yaml`：AI1–AI8（角色/批准权、禁止自签、授权范围与可撤销、工具/模型/数据边界、意图与不确定性、举证与可追溯、停止/升级/人工 Gate、责任与救济）；状态 pending-review，待 G1。

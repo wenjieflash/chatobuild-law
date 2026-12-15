@@ -10,6 +10,7 @@ entries:
   - { path: scripts/check-gates.mjs, sha256: 6aa7ea5150e799b1349beca85492a7f939f37bc81c186b33ef8013109796ecb8 }
   - { path: scripts/check-grid.mjs, sha256: 1bae8467582e50c8bd0f550178307a89b4aea084e9cd6724220edcd95a4054f6 }
   - { path: scripts/check-law-files.mjs, sha256: a850e18935a547fdfdbdaea845baf6084b68bed082424e774e80759fff386490 }
+  - { path: scripts/check-law-fingerprint.mjs, sha256: 586d1e6b400e32a1b7cee4cc1eb1f07c35022fad51d134758205ebe0c054bca7 }
   - { path: scripts/check-local-paths.mjs, sha256: e4a14be3c383ba2817bd9d86bddab25325a563aeea91a3576e9c8aad687eb4d7 }
   - { path: scripts/check-statute-grid.mjs, sha256: 0e4a77a82b6e6ad60969b00d0c41374ce9c5c5507562f58247dd37109e996bb6 }
   - { path: scripts/check-version.mjs, sha256: dc999784dbdac7af2d771b10a0c667c8cde44026e9d1b51f1dccb23f6c75d219 }
