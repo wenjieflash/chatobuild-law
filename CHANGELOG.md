@@ -197,6 +197,16 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### 跨法收敛（owner 决定后，2026-12-15）
+
+- L3-02 判定与证据法退役（supersededBy: L2-04）；内容由 L2-04 权威覆盖；冲突裁决 CR-2026-12-15-LAW-CONVERGENCE。
+- 事件：L3-03 为登记/分级一般权威；L2-09 DT9、L3-07 SC6 引用。
+- 发布：L3-04 为环境/发布/回读权威；L3-08 OP5 引用 L3-04 发布程序。
+- 供应商/模型：L2-09 DT8 为第三方数据流向权威；L3-06 MI1/MI3 引用；L2-10 AI4 为 AI 工具/模型授权权威；L3-06 MI2/MI5 引用；L3-08 OP1 为资产归属权威，MI7 引用。
+- 构建/产物：L3-01 GEN2/GEN5 权威；L3-04 EN2、L3-07 SC5 引用；L3-07 SC2 引用 L3-08 OP3；SC7 明确 owner 明示批准、AI 不得批准。
+- `check-statute-grid`：superseded 跳过；accepted 法条缺网格即 FAIL（关闭 fail-open）。
+- `corpus/index` L3-02 移除、L3 summary 更新；audit 通过。
+
 ### 复核修复：L2-09 隐私/泄露、L3-08 许可撤回、事件权威（2026-12-15）
 
 - L2-09 增加 DT11 数据主体权利、DT12 数据泄露通知；网格通过 clauses 引用新规则；规则数 10→12（pending）。

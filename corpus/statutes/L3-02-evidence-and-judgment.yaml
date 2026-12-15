@@ -5,7 +5,9 @@ title: 判定与证据法
 layer: L3
 kindOfLaw: general
 relations: [R6]
-status: pending-review
+status: superseded
+supersededBy: L2-04
+supersededAt: "2026-12-15"
 owner: wenjie
 revision: 1
 reviewDue: "2027-06-30"
@@ -18,7 +20,8 @@ derivesFrom: [A2, A3, A4, A5, A7, P2, P6, C1]
 purpose: >-
   跨块适用的判定与证据规则：证据来源、独立性、覆盖、对抗、有效期与复核；细化 L2-04 并覆盖所有块。
 note: >-
-  L3-02 草案（pending-review）：与 L2-04 衔接，不替代 L2-04；由 owner 按立法法批准。
+  2026-12-15 依 LF13 冲突裁决 CR-2026-12-15-LAW-CONVERGENCE 退役并并入 L2-04；
+  本文件保留历史，不再单独生效；规则内容以 L2-04 为权威。
 scope: >-
   所有块的判定、证据、覆盖报告与复核
 

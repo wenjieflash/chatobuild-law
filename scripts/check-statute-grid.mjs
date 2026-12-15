@@ -23,7 +23,11 @@ if (!existsSync(DIR)) {
 
 for (const f of readdirSync(DIR).filter((x) => x.endsWith(".yaml"))) {
   const d = parseYaml(readFileSync(join(DIR, f), "utf8"));
-  if (!d.grid?.cells) continue;
+  if (d.status === "superseded") continue;
+  if (!d.grid?.cells) {
+    if (d.status === "accepted") fails.push(`${f}: status=accepted 但缺少结构网格`);
+    continue;
+  }
   checked++;
   const elems = (d.derivation?.elements ?? []).map((e) => e.id);
   const qs = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7"];

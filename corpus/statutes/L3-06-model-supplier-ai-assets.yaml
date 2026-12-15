@@ -37,28 +37,34 @@ derivation:
 rules:
   - id: MI1
     name: 模型与供应商清单
-    statement: >-
-      模型、供应商、版本、用途、数据流向、地域、合约与负责人须登记；未登记不得接入。
-    testable: >-
+    statement:     >-
+      模型与供应商登记：第三方身份、用途、数据流向、地域与合约按 L2-09 DT8；
+      本条补充模型、版本、评测与负责人记录；未登记不得接入。
+    testable:     >-
       清单字段齐全、可查；未登记接入即 FAIL。
-    consequence: >-
+    consequence:     >-
       未登记供应商/模型不得使用；阻断或清退。
+
   - id: MI2
     name: 版本与来源
-    statement: >-
-      模型、权重、提示与模板的版本和来源须可追溯；变更须评估、通知并留痕；不得使用未声明版本。
-    testable: >-
+    statement:     >-
+      模型、权重、提示与模板的版本和来源须可追溯；模型/供应商变更的声明与评估按 L2-10 AI4；
+      变更须留痕；不得使用未声明版本。
+    testable:     >-
       版本/来源/变更记录可查；未声明版本或来源缺失即 FAIL。
-    consequence: >-
+    consequence:     >-
       不可追溯版本不得用于生产；补记录或回滚。
+
   - id: MI3
     name: 数据与提示谱系
-    statement: >-
-      训练/微调/提示/检索所用数据与来源须记录；禁止未授权数据训练与使用；接 L2-09 DT8。
-    testable: >-
+    statement:     >-
+      训练/微调/提示/检索所用数据与来源须记录；禁止未授权数据训练与使用按 L2-09 DT8；
+      本条补充提示/检索谱系。
+    testable:     >-
       数据/提示谱系与授权记录可查；未授权数据即 FAIL。
-    consequence: >-
+    consequence:     >-
       违规训练/使用停止并删除；按数据事件处理。
+
   - id: MI4
     name: 评测与门
     statement: >-
@@ -69,12 +75,14 @@ rules:
       未过评测的模型变更不得上线；回滚或重评。
   - id: MI5
     name: 替换与兼容
-    statement: >-
-      供应商/模型替换须保持契约、行为、数据边界与证据；须可回滚；替换前须有兼容性证据。
-    testable: >-
+    statement:     >-
+      供应商/模型替换须保持契约、行为、数据边界与证据；须可回滚；替换前须有兼容性证据；
+      模型/供应商变更评估按 L2-10 AI4。
+    testable:     >-
       替换/兼容/回滚记录可查；无兼容证据即 FAIL。
-    consequence: >-
+    consequence:     >-
       不兼容替换不得执行；恢复原供应商/模型。
+
   - id: MI6
     name: 供应商风险与退出
     statement: >-
@@ -85,12 +93,14 @@ rules:
       无退出计划的供应商不得作为关键依赖；补计划。
   - id: MI7
     name: AI 资产归属
-    statement: >-
-      模型、提示、评测集与微调产物的归属与许可按 L3-08 与合约处理；不得使用未授权资产。
-    testable: >-
+    statement:     >-
+      AI 资产归属与许可按 L3-08 OP1；本条补充模型权重、提示、评测集与微调产物的版本归属；
+      不得使用未授权资产。
+    testable:     >-
       归属/许可记录可查；未授权使用即 FAIL。
-    consequence: >-
+    consequence:     >-
       未授权资产不得使用/发布；删除或补授权。
+
 grid:
   size: 49
   baseline: { covered: 35, pending: 0, na: 14 }

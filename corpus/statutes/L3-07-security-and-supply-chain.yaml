@@ -45,12 +45,14 @@ rules:
       无威胁模型不得上线高风险系统；补建模/复审。
   - id: SC2
     name: 供应链清单
-    statement: >-
-      依赖、镜像、构建工具与来源须登记，含版本、哈希与许可证；不得使用未登记来源。
-    testable: >-
+    statement:     >-
+      依赖、镜像、构建工具与来源须登记，含版本、哈希与许可证；许可证合规按 L3-08 OP3；
+      不得使用未登记来源。
+    testable:     >-
       SBOM/依赖清单可查；未登记来源即 FAIL。
-    consequence: >-
+    consequence:     >-
       未登记依赖不得进入构建；阻断或替换。
+
   - id: SC3
     name: 漏洞与补丁
     statement: >-
@@ -69,12 +71,14 @@ rules:
       无安全负例的发布不得通过；补测试。
   - id: SC5
     name: 构建与发布完整性
-    statement: >-
-      构建须可复现、签名或来源可验证；发布物须与源清单一致；不得篡改构建链。
-    testable: >-
+    statement:     >-
+      构建须可复现、签名或来源可验证；产物身份/不可变按 L3-01 GEN2/GEN5；
+      发布物须与源清单一致；不得篡改构建链。
+    testable:     >-
       构建复现/签名/来源验证可查；不一致即 FAIL。
-    consequence: >-
+    consequence:     >-
       完整性未证明的产物不得发布；重新构建/回滚。
+
   - id: SC6
     name: 安全事件响应
     statement: >-
@@ -86,12 +90,13 @@ rules:
       未处置安全事件不得宣称正常；按事件追责。
   - id: SC7
     name: 安全例外
-    statement: >-
-      安全例外须法律明示，限定范围、期限、owner、批准与补偿控制；不得自豁免。
-    testable: >-
-      例外批准/补偿控制记录可查；无法律依据即 FAIL。
-    consequence: >-
+    statement:     >-
+      安全例外按 L1-02 LF8；须由 owner 明示批准，限定范围、期限与补偿控制；AI 不得批准；不得自豁免。
+    testable:     >-
+      owner 批准/补偿控制记录可查；无法律依据或 AI 批准即 FAIL。
+    consequence:     >-
       未批准例外无效；阻断并撤销。
+
 grid:
   size: 49
   baseline: { covered: 35, pending: 0, na: 14 }
