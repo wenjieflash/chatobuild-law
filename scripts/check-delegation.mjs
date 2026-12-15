@@ -12,6 +12,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "./lib/yaml-lite.mjs";
+import { createValidator } from "./lib/json-schema-lite.mjs";
 
 const HERE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ARGS = process.argv.slice(2);
@@ -24,6 +25,7 @@ const oks = [];
 const fail = (m) => fails.push(m);
 const ok = (m) => oks.push(m);
 const today = new Date().toISOString().slice(0, 10);
+const schemas = createValidator(join(ROOT, "schema"));
 
 function readYaml(rel) { return parseYaml(readFileSync(join(ROOT, rel), "utf8")); }
 
@@ -69,6 +71,7 @@ export function validateAcceptance({ mandate, law, acceptance, task = "acceptanc
   if (!pilot) m(`法案不在试点风险表：${lawId}`);
   else if (String(pilot.risk) !== String(acceptance.risk)) m(`风险等级不匹配：acceptance=${acceptance.risk}，mandate=${pilot.risk}`);
   if (String(acceptance.acceptedAt ?? "") < String(mandate.issuedAt ?? "")) m("acceptedAt 早于 mandate 签发日");
+  if (Number(acceptance.lawRevision) !== Number(law.revision)) m(`lawRevision 不匹配：acceptance=${acceptance.lawRevision}，law=${law.revision}`);
   if (Number(acceptance.unresolvedCritical ?? 0) !== 0) m("unresolvedCritical 必须为 0");
   const reviews = Array.isArray(acceptance.reviews) ? acceptance.reviews : [];
   const minReviews = Number(mandate.review?.minIndependentReviews ?? 2);
@@ -83,6 +86,7 @@ export function validateAcceptance({ mandate, law, acceptance, task = "acceptanc
     if (r.independent !== true) m(`review[${i}] 未声明独立`);
     if (!r.reviewer) m(`review[${i}] 缺 reviewer`);
     if (String(r.author ?? author) !== author) m(`review[${i}] author 不一致`);
+    if (Number(r.reviewedRevision) !== Number(law.revision)) m(`review[${i}] reviewedRevision 不匹配：${r.reviewedRevision} vs ${law.revision}`);
     if (String(r.reviewer) === author) m(`review[${i}] 作者自审`);
     const ev = Array.isArray(r.evidence) ? r.evidence : [];
     if (!ev.length) m(`review[${i}] 缺 evidence`);
@@ -111,6 +115,7 @@ function loadMandate() {
   if (!existsSync(join(ROOT, MANIFEST))) { fail(`缺授权书 ${MANIFEST}`); return null; }
   try {
     const m = readYaml(MANIFEST);
+    for (const e of schemas.validate("owner-mandate.schema.json", m)) fail(`schema ${e}`);
     for (const e of validateMandate(m)) fail(e);
     return m;
   } catch (e) { fail(`授权书解析失败：${e.message}`); return null; }
@@ -156,6 +161,10 @@ function main() {
       }
       continue;
     }
+    for (const e of schemas.validate("acceptance-record.schema.json", law.acceptance)) fail(`schema ${e}`);
+    for (const [i, r] of (law.acceptance.reviews ?? []).entries()) {
+      for (const e of schemas.validate("review-record.schema.json", r)) fail(`schema ${law.id}.reviews[${i}] ${e}`);
+    }
     const errors = validateAcceptance({
       mandate, law, acceptance: law.acceptance, task: law.id,
       decisionCardValid,
@@ -184,7 +193,7 @@ function selftest() {
   const mandate = {
     apiVersion: "chatobuild-law/v1", kind: "OwnerMandate", id: "OM-TEST",
     owner: "wenjie", issuedAt: "2026-12-15", expiresAt: "2099-12-31", status: "active",
-    scope: { laws: ["LT-1"] }, pilot: [{ law: "LT-1", risk: "R1" }],
+    scope: { programs: ["test"], laws: ["LT-1"], activities: ["acceptance"] }, pilot: [{ law: "LT-1", risk: "R1" }],
     review: { minIndependentReviews: 2, roles: ["red-team", "verifier"], authorMayReview: false, requireEvidence: true, requireNoOpenCritical: true },
     acceptance: { requireOwnerOnRecord: true, aiMayApprove: false, requireBasis: true, requireReview: true, requireEvidence: true },
     reserved: ["x"], sampling: { ownerSampleRate: 0.1 }, revocation: { revocable: true },
@@ -192,12 +201,12 @@ function selftest() {
   };
   const review = (role, reviewer, extra = {}) => ({
     id: `RV-${role}-${reviewer}`, role, reviewer, author: "author-ai", independent: true,
-    findings: [], conclusion: "conditional", evidence: ["test/evidence.txt"], ...extra,
+    reviewedRevision: 1, findings: [], conclusion: "conditional", evidence: ["test/evidence.txt"], ...extra,
   });
   const base = {
     basis: "OM-TEST", approvedBy: "wenjie（所有者）", acceptedAt: "2026-12-15",
     risk: "R1", author: "author-ai", reviews: [review("red-team", "rev-red"), review("verifier", "rev-ver")],
-    evidence: ["test/evidence.txt"], unresolvedCritical: 0,
+    evidence: ["test/evidence.txt"], unresolvedCritical: 0, lawRevision: 1,
   };
   const cases = [
     ["valid", base, mandate, 0],
@@ -214,7 +223,7 @@ function selftest() {
   ];
   let bad = 0;
   for (const [name, acceptance, mnd, expectFail, opts = {}] of cases) {
-    const errs = validateAcceptance({ mandate: mnd, law: { id: "LT-1" }, acceptance, task: name, now: "2026-12-15", ...opts });
+    const errs = validateAcceptance({ mandate: mnd, law: { id: "LT-1", revision: 1 }, acceptance, task: name, now: "2026-12-15", ...opts });
     const failed = errs.length > 0;
     if (failed !== Boolean(expectFail)) { bad++; console.log(`FAIL  DELEGATION-SELFTEST  ${name}：期望${expectFail ? "FAIL" : "PASS"}，实际${failed ? "FAIL" : "PASS"}（${errs.join("；")}）`); }
     else console.log(`PASS  DELEGATION-SELFTEST  ${name}`);

@@ -11,7 +11,8 @@
     "author",
     "reviews",
     "evidence",
-    "unresolvedCritical"
+    "unresolvedCritical",
+    "lawRevision"
   ],
   "properties": {
     "basis": {
@@ -62,6 +63,10 @@
     },
     "ownerExplicit": {
       "type": "boolean"
+    },
+    "lawRevision": {
+      "type": "integer",
+      "minimum": 1
     }
   }
 }

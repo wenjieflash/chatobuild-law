@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### 治理门 schema 接线与 revision 绑定（2026-12-15）
+
+- 新增 `scripts/lib/json-schema-lite.mjs`：零依赖校验 `owner-mandate` / `acceptance-record` / `review-record` 三份 schema。
+- acceptance 必填 `lawRevision`、每个 review 必填 `reviewedRevision`；check-delegation 校验与法条 revision 一致。
+- schema 校验已在 check-delegation 主检查与 mandate 加载中执行；负向自测仍 11/11。
+- audit 通过；law-coverage 145/145。
+
 ### L3 结构网格补全与 L2-09 证据冲突修复（2026-12-15）
 
 - L3-02–L3-08 各补 49 格结构网格（7 要素 × 7 问；covered 35 / pending 0 / n/a 14）。
