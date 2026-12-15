@@ -41,19 +41,25 @@ layers:
       - { id: L2-07, name: 记录与留痕法, relations: [R1,R2,R3,R5,R6], kindOfLaw: thematic, status: present, source: "corpus/statutes/L2-07-records.yaml", note: "主题法（横跨全部关系）：49 格（37/1/11）" }
 
   - id: L3
-    name: 领域规章
-    governs: 某个块的内部做法；随块演进
+    name: 一般性法律
+    governs: 跨块适用的行业法（面向一类对象或活动，比基本法具体）；本层待建，目录见 Law 架构与覆盖计划
+    parts: []
+
+  - id: L4
+    name: 块/领域规章
+    governs: 某个块的内部做法；随块演进（原 L3 领域规章迁入）
     parts:
-      - { id: L3-01, name: 编排与交付编排, block: chatobuild-converge, status: unanchored, existing: ["converge.governance", "converge.work-item", "converge.spec-artifact"] }
-      - { id: L3-02, name: 空间与文件布局, block: chatobuild-map, status: unanchored, existing: ["map.rules", "map.failure-modes"] }
-      - { id: L3-03, name: 需求与文档, block: chatobuild-intent, status: missing, why: "intent 块缺位，9 个技能无家" }
-      - { id: L3-04, name: 生成与产物形态, block: chatobuild-engine, status: missing, why: "engine 尚未成块" }
+      - { id: L4-01, name: 编排与交付编排, block: chatobuild-converge, status: unanchored, migratedFrom: L3-01, existing: ["converge.governance", "converge.work-item", "converge.spec-artifact"] }
+      - { id: L4-02, name: 空间与文件布局, block: chatobuild-map, status: unanchored, migratedFrom: L3-02, existing: ["map.rules", "map.failure-modes"] }
+      - { id: L4-03, name: 需求与文档, block: chatobuild-intent, status: missing, migratedFrom: L3-03, why: "intent 块缺位，9 个技能无家" }
+      - { id: L4-04, name: 生成与产物形态, block: chatobuild-engine, status: missing, migratedFrom: L3-04, why: "engine 尚未成块" }
 
 summary:
   L1: { present: 4, missing: 0 }
   L2: { present: 7, partial: 0, missing: 0 }
-  L3: { unanchored: 2, missing: 2 }
-  verdict: 宪法四部齐全；六部基本法三部完整（交付/主体授权/版本退役）、两部部分（契约/证据程序）、一部空白（责任与救济）
+  L3: { present: 0, partial: 0, missing: 0 }
+  L4: { present: 0, partial: 0, unanchored: 2, missing: 2 }
+  verdict: 宪法四部齐全；七部基本法均已立（责任与救济、记录与留痕仍为 proposed）；旧 L3 领域规章已迁为 L4 块/领域规章；L3 一般性法律层待建
 
 # ── 统一完备性矩阵：两类完备性 × 五部法 ──────────────────────────────
 # 结构完备性 = 对象的「所有要素」是否都被规制（要素 × 7 提问 = 网格）
@@ -170,7 +176,8 @@ completeness:
       宪法一致性：L2-03 用 A1–A7 网格，其余五部用逐条覆盖清单；
       A1–A7 + P1–P7 + C1 共 15 条，每条至少被一部覆盖（见 conformance）。
     nextByGapAndCost:
-      - { id: L3, why: 六部关系法 + 一部主题法齐备；剩余为领域规章归档（converge/map）与缺位块（intent/engine）}
+      - { id: L4, why: 旧领域规章已迁入（converge/map 未挂靠；intent/engine 缺位）}
+      - { id: L3, why: 一般性法律层待建（生成、证据、变更、发布、质量、模型、安全、开放）}
       - { id: 主题法, why: 已按包含度评估四个候选，仅「记录与留痕」达标并已立；其余不立 }
 
   # ── 宪法一致性矩阵：条款 × 部 ────────────────────────────────────

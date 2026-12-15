@@ -2,7 +2,8 @@ apiVersion: chatobuild-law/v1
 kind: Statute
 id: release.open-source
 title: 开源就绪律
-status: pending-review
+status: accepted
+owner: wenjie
 covers: [A1, A2, A3, A4, A5, A6, A7]
 purpose: >-
   「成熟一个、开源一个」的可执行定义：不是清单，而是 7 条宪法在

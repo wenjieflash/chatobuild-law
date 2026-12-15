@@ -3,6 +3,7 @@ kind: Statute
 id: release.bootstrap
 title: 自举条款
 status: accepted
+owner: wenjie
 covers: [A3, A6]
 purpose: >-
   规范最容易做的作弊，是给自己开例外。本律让「不得自开例外」成为可判定的事，
@@ -15,7 +16,7 @@ rules:
   - id: BOOT-1
     statement: 本块不得为自身定义任何 OS/CH/BOOT 规则的例外。
     covers: [A3]
-    testable: 仓库内任一文件出现「本块豁免/本块例外/self-exempt: true」等声明 → 判定失败并指名文件。
+    testable: "仓库内任一文件出现「本块豁免/本块例外/self-exempt: true」等声明 → 判定失败并指名文件。"
   - id: BOOT-2
     statement: >-
       首次发布必须由外部按本规范判定；作者不得自签发布结论。

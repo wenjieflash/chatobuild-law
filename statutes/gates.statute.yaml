@@ -3,6 +3,7 @@ kind: Statute
 id: release.gates
 title: 门可信律
 status: accepted
+owner: wenjie
 covers: [A3]
 purpose: >-
   回答「这个判定器凭什么可信」。OS 律管的是「块够不够格」，本律管的是

@@ -197,6 +197,14 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### W1：法系清理与状态正源（2026-12-15）
+
+- 统一 `release.open-source` / `release.channels` 的文件状态为 `accepted`（与 `statutes.index`、0.6.0 迁移记录一致）；`release.gates` 纳入 `statutes.index`。
+- 修复 `statutes/bootstrap.statute.yaml` 的严格 YAML 解析（`testable` 值加引号）。
+- 所有 `statutes/*.yaml` 与 `corpus/statutes/*.yaml` 补 `owner: wenjie`；`schema/statute.schema.json` 允许 `owner` 与 `proposed` / `retired` 状态。
+- 旧 L3 块级规章迁为 L4（`L4-01..L4-04`）；L3 改为「一般性法律」层（待建）；`render-corpus` 与 `docs/CORPUS.md` 同步。
+- 新增 `scripts/check-law-files.mjs` 并纳入 `check`/`audit`：校验解析、字段、状态、owner、索引与 L3/L4 层级；`gates.lock.yaml` 同步。
+
 ### 新增：模块候选入法（K8）—— blocks.modules.yaml 由 map 生成
 
 `chatobuild-map` 的模块级盘点（Module 概念）已在 engine 落地：41 个顶层目录 →

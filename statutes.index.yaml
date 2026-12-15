@@ -24,7 +24,12 @@ statutes:
     location: statutes/decomposition.statute.yaml
     status: pending-review
     covers: [A1, A4, A7]
-    note: 本块自带法条（D1–D7）
+    note: 本块自带法条（D1–D8；W3 待升为 L2-08）
+  - id: release.gates
+    location: statutes/gates.statute.yaml
+    status: accepted
+    covers: [A3]
+    note: 门可信律（GATE-LOCK / GATE-CI / GATE-FIXTURE / GATE-PIN）
   - id: converge.governance
     location: chatobuild-converge/model/constitution.yaml
     status: pending-demotion

@@ -6,6 +6,7 @@ layer: L2
 kindOfLaw: relational
 relations: [R3]
 status: accepted
+owner: wenjie
 derivesFrom: [A1, A2, A5, A6, P3]
 revision: 1
 note: >-

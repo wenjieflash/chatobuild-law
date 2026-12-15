@@ -2,7 +2,8 @@ apiVersion: chatobuild-law/v1
 kind: Statute
 id: release.channels
 title: 发布渠道律
-status: pending-review
+status: accepted
+owner: wenjie
 covers: [A1, A2, A3, A5, A7]
 purpose: >-
   回答「交到哪里、怎么交、怎么证明交对了」。与 release.open-source（够不够格）互补：

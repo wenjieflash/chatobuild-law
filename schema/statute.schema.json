@@ -23,18 +23,24 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9.-]*$"
+      "pattern": "^[A-Za-z][A-Za-z0-9.-]*$"
     },
     "title": {
       "type": "string"
+    },
+    "owner": {
+      "type": "string",
+      "description": "法条 owner（负责该法条维护与复审的人）"
     },
     "status": {
       "type": "string",
       "enum": [
         "draft",
+        "proposed",
         "pending-review",
         "accepted",
-        "superseded"
+        "superseded",
+        "retired"
       ]
     },
     "covers": {

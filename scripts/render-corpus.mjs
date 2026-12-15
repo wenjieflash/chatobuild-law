@@ -32,7 +32,7 @@ L.push("");
 L.push(`**阶段**：${corpus.derivation.phases.join(" → ")}`, "");
 L.push(`**归部规则**：${corpus.derivation.rule}`, "");
 
-L.push("## 三层结构", "");
+L.push("## 法系结构", "");
 for (const layer of corpus.layers) {
   L.push(`### ${layer.id} · ${layer.name}`, "");
   L.push(`> ${layer.governs}`, "");
@@ -50,7 +50,7 @@ L.push("## 缺口汇总", "");
 const s = corpus.summary;
 L.push("| 层 | 已有 | 部分 | 空白 / 未挂靠 |");
 L.push("|---|---|---|---|");
-for (const id of ["L1", "L2", "L3"]) {
+for (const id of ["L1", "L2", "L3", "L4"]) {
   const v = s[id];
   L.push(`| ${id} | ${v.present ?? 0} | ${v.partial ?? 0} | ${(v.missing ?? 0) + (v.unanchored ?? 0)} |`);
 }

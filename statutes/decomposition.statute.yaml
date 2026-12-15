@@ -3,6 +3,7 @@ kind: Statute
 id: pluginization.decomposition
 title: 插件化分解律
 status: pending-review
+owner: wenjie
 covers: [A1, A4, A7]
 purpose: >-
   回答「什么该做成独立块、什么不该」。插件化是理念不是强制：
