@@ -173,3 +173,11 @@ entries:
   - { law: "L1-02", rule: "LF6", verifiers: ["check-law-files", "owner-law-review", "check-law-fingerprint"], consequence: "缺指纹或过期的判定不得作为当前结论；必须重跑判定；相关批准须重新审定。" }
   - { law: "L1-02", rule: "LF7", verifiers: ["check-law-files", "owner-law-review", "check-law-coverage"], consequence: "无覆盖规则不得 accepted；已 accepted 的退回 pending-review；不得据其作出判定。" }
   - { law: "L1-02", rule: "LF8", verifiers: ["check-law-files", "owner-law-review"], consequence: "未经法律明示的例外无效；越权例外视为未授权；可被阻断/撤销。" }
+  - { law: "L1-02", rule: "LF9", verifiers: ["check-law-files", "owner-law-review"], consequence: "未经人批准的规则不生效；自批/越权提案作废；须补批准或撤回。" }
+  - { law: "L1-02", rule: "LF10", verifiers: ["owner-law-review"], consequence: "未审阅或未公开（无合法例外）的草案不得生效；须补审议或撤回。" }
+  - { law: "L1-02", rule: "LF11", verifiers: ["check-law-files", "owner-law-review"], consequence: "未公布/未登记者不得执行；须补登记与公布；已执行事项按未授权处理。" }
+  - { law: "L1-02", rule: "LF12", verifiers: ["owner-law-review"], consequence: "未经授权或越权的解释无效；受影响的决定须重审。" }
+  - { law: "L1-02", rule: "LF13", verifiers: ["check-law-files", "owner-law-review"], consequence: "冲突未裁决时不得执行/发布；已执行的可被撤销或重判；需修法。" }
+  - { law: "L1-02", rule: "LF14", verifiers: ["owner-law-review"], consequence: "失效清理不合格不得发布新法典版本；发现静默删除须恢复并追责。" }
+  - { law: "L1-02", rule: "LF15", verifiers: ["owner-law-review"], consequence: "未经批准的溯及适用无效；过渡缺失导致的操作须回滚或按旧法处理。" }
+  - { law: "L1-02", rule: "LF16", verifiers: ["owner-law-review"], consequence: "未登记的块规则/外部规则不得作为法定依据；冲突规则以上位法为准；须补登记或修订。" }

@@ -197,6 +197,12 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### 立法法：L1-02 正名并补全（2026-12-15）
+
+- `corpus/meta/law-framework.yaml` 正名为「立法法」，revision 2；保留 LF1–LF8，新增 LF9–LF16：立法主体与提案权、审议与公开、批准/公布/生效、法律解释、冲突裁决与法律审查、法律清理与法典编纂、过渡与溯及、块规章与外部规则接入。
+- 记录 owner 指示为修法依据；status 保持 accepted；`corpus/index.yaml` L1-P5 改名并重生成 `docs/CORPUS.md`。
+- `law-coverage.yaml` 同步至 141 条 accepted 规则（自动 104 / 仅人工 37）；audit 通过。
+
 ### W9：索引/corpus/审计与指纹同步（2026-12-15）
 
 - `corpus/index.yaml`：L1 增 L1-P5（L1-02）；L2 增 L2-08/L2-10；L3 增 L3-01 并登记待立目录 L3-02..08；L4-04 注明通用规则迁 L3-01。

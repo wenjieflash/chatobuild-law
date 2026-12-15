@@ -27,7 +27,7 @@ layers:
       - { id: L1-P2, name: 不变量 A1–A7 + 检验律 C1, status: present, source: "constitution.v1.yaml#articles,metaCheck" }
       - { id: L1-P3, name: 权力与授权（P1–P7）, status: present, source: "constitution.v1.yaml#powerAndAuthority", note: "2026-12-13 由 AMEND-001 批准入宪" }
       - { id: L1-P4, name: 修宪程序, status: present, source: "constitution.v1.yaml#amendment" }
-      - { id: L1-P5, name: 法源与立法程序元法, status: present, source: "corpus/meta/law-framework.yaml", note: "L1-02；W2；G1 accepted" }
+      - { id: L1-P5, name: 立法法, status: present, source: "corpus/meta/law-framework.yaml", note: "L1-02；G1 accepted；owner 指示正名并补全" }
 
   - id: L2
     name: 基本法

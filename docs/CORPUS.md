@@ -33,7 +33,7 @@
 | `L1-P2` | 不变量 A1–A7 + 检验律 C1 | — | ✅ 已有 | constitution.v1.yaml#articles,metaCheck |
 | `L1-P3` | 权力与授权（P1–P7） | — | ✅ 已有 | constitution.v1.yaml#powerAndAuthority |
 | `L1-P4` | 修宪程序 | — | ✅ 已有 | constitution.v1.yaml#amendment |
-| `L1-P5` | 法源与立法程序元法 | — | ✅ 已有 | corpus/meta/law-framework.yaml |
+| `L1-P5` | 立法法 | — | ✅ 已有 | corpus/meta/law-framework.yaml |
 
 ### L2 · 基本法
 
