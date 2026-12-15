@@ -4,74 +4,220 @@
   "title": "Chatobuild Statute Manifest v2",
   "description": "与当前 corpus 法条结构一致的最小结构契约；内容语义由 check-law-files/其它门校验。",
   "type": "object",
-  "required": ["apiVersion", "kind", "id", "title", "status", "owner"],
+  "required": [
+    "apiVersion",
+    "kind",
+    "id",
+    "title",
+    "status",
+    "owner"
+  ],
   "additionalProperties": false,
   "properties": {
-    "apiVersion": { "const": "chatobuild-law/v1" },
-    "kind": { "enum": ["Statute", "StatuteProposal"] },
-    "id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9.-]*$" },
-    "title": { "type": "string" },
-    "status": { "enum": ["draft", "proposed", "pending-review", "accepted", "superseded", "retired"] },
-    "owner": { "type": "string" },
-    "revision": { "type": "integer", "minimum": 1 },
-    "layer": { "type": "string" },
-    "kindOfLaw": { "type": "string" },
-    "relations": { "type": "array" },
-    "derivesFrom": { "type": "array" },
-    "covers": { "type": "array" },
-    "purpose": { "type": "string" },
-    "note": { "type": "string" },
-    "scope": { "type": "string" },
-    "status_note": { "type": "string" },
-    "effectiveAt": { "type": "string" },
-    "effectiveCondition": { "type": "string" },
-    "transition": { "type": "string" },
-    "reviewDue": { "type": "string" },
-    "supersededBy": { "type": "string" },
-    "supersededAt": { "type": "string" },
-    "principle": { "type": "string" },
-    "position": { "type": "string" },
-    "proposer": { "type": "string" },
-    "g1Approval": { "type": "object" },
-    "ownerApproval": { "type": "object" },
-    "ratification": { "type": "object" },
-    "amendment": { "type": "object" },
-    "acceptance": { "type": "object" },
-    "drivers": { "type": "object" },
-    "driverAdmissions": { "type": "array" },
-    "limits": { "type": "object" },
-    "grading": { "type": "object" },
-    "grid": { "type": "object" },
-    "derivation": { "type": ["object", "string"] },
-    "openQuestions": { "type": "array" },
-    "currentRules": { "type": "array" },
-    "dependsOn": { "type": "array" },
-    "unexecuted": { "type": "array" },
-    "clauses": { "type": "array", "items": { "type": "object" } },
+    "apiVersion": {
+      "const": "chatobuild-law/v1"
+    },
+    "kind": {
+      "enum": [
+        "Statute",
+        "StatuteProposal"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9.-]*$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "pending-review",
+        "accepted",
+        "superseded",
+        "retired"
+      ]
+    },
+    "owner": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "layer": {
+      "type": "string"
+    },
+    "kindOfLaw": {
+      "type": "string"
+    },
+    "relations": {
+      "type": "array"
+    },
+    "derivesFrom": {
+      "type": "array"
+    },
+    "covers": {
+      "type": "array"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "status_note": {
+      "type": "string"
+    },
+    "effectiveAt": {
+      "type": "string"
+    },
+    "effectiveCondition": {
+      "type": "string"
+    },
+    "transition": {
+      "type": "string"
+    },
+    "reviewDue": {
+      "type": "string"
+    },
+    "supersededBy": {
+      "type": "string"
+    },
+    "supersededAt": {
+      "type": "string"
+    },
+    "principle": {
+      "type": "string"
+    },
+    "position": {
+      "type": "string"
+    },
+    "proposer": {
+      "type": "string"
+    },
+    "g1Approval": {
+      "type": "object"
+    },
+    "ownerApproval": {
+      "type": "object"
+    },
+    "ratification": {
+      "type": "object"
+    },
+    "amendment": {
+      "type": "object"
+    },
+    "acceptance": {
+      "type": "object"
+    },
+    "drivers": {
+      "type": "object"
+    },
+    "driverAdmissions": {
+      "type": "array"
+    },
+    "limits": {
+      "type": "object"
+    },
+    "grading": {
+      "type": "object"
+    },
+    "grid": {
+      "type": "object"
+    },
+    "derivation": {
+      "type": [
+        "object",
+        "string"
+      ]
+    },
+    "openQuestions": {
+      "type": "array"
+    },
+    "currentRules": {
+      "type": "array"
+    },
+    "dependsOn": {
+      "type": "array"
+    },
+    "unexecuted": {
+      "type": "array"
+    },
+    "clauses": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
     "rules": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "statement"],
+        "required": [
+          "id",
+          "statement"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string" },
-          "name": { "type": "string" },
-          "statement": { "type": "string" },
-          "testable": { "type": "string" },
-          "consequence": { "type": "string" },
-          "covers": { "type": "array" },
-          "coversCells": { "type": "array" },
-          "coversCellsNote": { "type": "string" },
-          "appliesTo": { "type": "string" },
-          "rationale": { "type": "string" },
-          "derivation": { "type": "string" },
-          "domainNote": { "type": "string" },
-          "evidence": { "type": "string" },
-          "pureDocDefinition": { "type": "string" },
-          "notPureDoc": { "type": "string" }
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "testable": {
+            "type": "string"
+          },
+          "consequence": {
+            "type": "string"
+          },
+          "covers": {
+            "type": "array"
+          },
+          "coversCells": {
+            "type": "array"
+          },
+          "coversCellsNote": {
+            "type": "string"
+          },
+          "appliesTo": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "derivation": {
+            "type": "string"
+          },
+          "domainNote": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "pureDocDefinition": {
+            "type": "string"
+          },
+          "notPureDoc": {
+            "type": "string"
+          }
         }
       }
+    },
+    "amendmentRev3": {
+      "type": "object"
+    },
+    "amendmentRev4": {
+      "type": "object"
     }
   }
 }

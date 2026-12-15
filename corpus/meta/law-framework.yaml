@@ -19,8 +19,24 @@ ownerApproval:
   at: "2026-12-15"
   decision: 按方案固化 AI 治理（owner 授权/独立复核/风险分级/决策卡与抽样/撤回），新增 LF17–LF20；批准 L2-09/L3-02–L3-08 试点
   evidence: "owner instruction 2026-12-15：按这个方案固化，并以当前 L2-09/L3-02–L3-08 为试点；常规项走授权流程，重大、不可逆、对外发布给 owner 决策卡。"
-revision: 3
+amendmentRev3:
+  decidedBy: wenjie（所有者）
+  at: "2026-12-15"
+  reason: 按 owner 指示固化 AI 治理；增补 LF17–LF20
+  affected: [LF17, LF18, LF19, LF20]
+  migration: 治理门与授权书生效；旧判定按三指纹
+amendmentRev4:
+  decidedBy: wenjie（所有者）
+  at: "2026-12-15"
+  reason: 修 LF1 与宪法 P5 冲突；LF5 expired 状态统一为 pending-review；补生效/过渡与修订记录
+  affected: [LF1, LF5]
+  migration: 旧判定按旧版保留；新版生效后重判
+revision: 4
 reviewDue: "2027-06-30"
+effectiveAt: "2027-01-01"
+effectiveCondition: "owner 批准并公布后生效"
+transition: >-
+  本修订（rev4）自 owner 批准并公布后生效；生效前按已公布旧版执行；旧版可读；不溯及既往。
 covers: [A5, C1]
 derivesFrom: [P3, P5, P6, P7]
 purpose: >-
@@ -38,8 +54,8 @@ rules:
     name: 法源位阶与冲突规则
     statement: >-
       法的位阶为：宪法 > 基本法 > 一般性法律 > 块/领域规章。下位法不得违反上位法。
-      同一事项多法并存时，特别法优先于一般法、新法优先于旧法；冲突须有显式裁决记录，
-      不得由实现、测试、fixture 或口头约定静默覆盖。
+      同一事项多法并存时，特别法优先于一般法；以新替旧必须显式声明替代，未声明即两法并存、
+      按一般规定处理；冲突须有显式裁决记录，不得由实现、测试、fixture 或口头约定静默覆盖。
     testable: >-
       人工法源审查 + 后续 law-coverage 映射：任一条款能指向上位依据；
       冲突事项有裁决记录（依据、结论、日期、owner）；不能指出依据的条款不得 accepted。
@@ -81,7 +97,7 @@ rules:
     name: 日落与复审
     statement: >-
       每部法须声明复审到期日（reviewDue）或日落条款；到期前由 owner 复审；
-      到期未复审的规范自动转为 expired / pending-review，不得继续作为裁定依据。
+      到期未复审的规范自动转为 pending-review，不得继续作为裁定依据。
       既有法在过渡期内补齐复审字段。
     testable: >-
       owner 复审记录 + 定期人工审计；检查 reviewDue 与当前日期；

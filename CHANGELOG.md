@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### L1-02 rev4 文本修复（2026-12-15）
+
+- LF1 改为与宪法 P5 一致：同层特别法优先；以新替旧必须显式声明，未声明并存。
+- LF5 删除不可表示的 `expired` 状态，统一为 `pending-review`。
+- 补 `effectiveAt` / `effectiveCondition` / `transition`；补 `amendmentRev3`、`amendmentRev4` 修订记录。
+- revision 3 → 4；L1-02 仍待 R3 acceptance/新复核，尚未移出 legacy。
+
 ### M7 证据入仓与指纹口径说明（2026-12-15）
 
 - 新增 law 仓内 `evidence/`（law-files/statute-grid/law-coverage/delegation/law-identity-parity/audit/judge-audit），acceptance/review 可直接引用仓内路径。
