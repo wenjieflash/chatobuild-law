@@ -5,8 +5,13 @@ title: 生成与产物法
 layer: L3
 kindOfLaw: general
 relations: [R2, R6]
-status: pending-review
+status: accepted
 owner: wenjie
+g1Approval:
+  decidedBy: wenjie（所有者）
+  at: "2026-12-15"
+  decision: 按 owner 指示继续 W8–W10、G2 审阅；批准第一批现有法条文本
+  evidence: "converge/law-architecture-first-batch/evidence/G1-approval.md"
 revision: 1
 reviewDue: "2027-06-30"
 derivesFrom: [A1, A2, A3, A4, A5, A7, P5, P6, P7, C1]

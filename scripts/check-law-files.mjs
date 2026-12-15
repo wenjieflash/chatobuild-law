@@ -102,7 +102,9 @@ function validateLawFile(rel, d, category) {
     const ratOk = approver.includes("所有者");
     const note = String(d.status_note ?? "");
     const noteOk = /所有者/u.test(note) && /(通过|追认|裁定|批准)/u.test(note);
-    if (!ratOk && !noteOk) fail(`${rel}: status=accepted 但缺 owner 批准证据（ratification.countersignedBy 或 status_note 中所有者批准记录）`);
+    const g1 = d.g1Approval && typeof d.g1Approval === "object" ? d.g1Approval : null;
+    const g1Ok = /所有者/u.test(String(g1?.decidedBy ?? ""));
+    if (!ratOk && !noteOk && !g1Ok) fail(`${rel}: status=accepted 但缺 owner 批准证据（ratification/g1Approval 含所有者，或 status_note 中所有者批准记录）`);
   }
   if (category === "meta") {
     for (const [i, rule] of rules.entries()) {

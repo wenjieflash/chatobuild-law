@@ -5,8 +5,13 @@ title: 记录与留痕法
 layer: L2
 kindOfLaw: thematic
 relations: [R1, R2, R3, R5, R6]
-status: proposed
+status: accepted
 owner: wenjie
+g1Approval:
+  decidedBy: wenjie（所有者）
+  at: "2026-12-15"
+  decision: 按 owner 指示继续 W8–W10、G2 审阅；批准第一批现有法条文本
+  evidence: "converge/law-architecture-first-batch/evidence/G1-approval.md"
 derivesFrom: [A1, A5, P7]
 revision: 1
 note: >-
