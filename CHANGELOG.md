@@ -197,6 +197,12 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### L3 结构网格补全与 L2-09 证据冲突修复（2026-12-15）
+
+- L3-02–L3-08 各补 49 格结构网格（7 要素 × 7 问；covered 35 / pending 0 / n/a 14）。
+- L2-09 DT9 改为判定/证据记录按 L2-04/L2-07 只追加、不擦除，过期标记 expired；修复与 JD7/RC7 的冲突。
+- `check-statute-grid` 覆盖新增 7 部；audit 通过。
+
 ### 治理机制修复第一轮（独立复核后，2026-12-15）
 
 - 试点风险分级统一为 R2（L3-02–L3-05 原 R1 与 LF19 冲突），全部需 owner 决策卡。

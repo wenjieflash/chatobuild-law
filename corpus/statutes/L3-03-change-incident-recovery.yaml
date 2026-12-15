@@ -22,6 +22,18 @@ note: >-
 scope: >-
   所有块的生产变更、事故、恢复与复盘
 
+derivation:
+  method: 7 要素 × 7 问
+  object: 本法所规范的对象
+  elements:
+    - { id: E1, name: 变更集, asks: "本要素的 Q1–Q5 由 CH1 覆盖" }
+    - { id: E2, name: 影响分析与审批, asks: "本要素的 Q1–Q5 由 CH2 覆盖" }
+    - { id: E3, name: 事故定义与分级, asks: "本要素的 Q1–Q5 由 CH3 覆盖" }
+    - { id: E4, name: 恢复与补偿, asks: "本要素的 Q1–Q5 由 CH4 覆盖" }
+    - { id: E5, name: 复盘与改进, asks: "本要素的 Q1–Q5 由 CH5 覆盖" }
+    - { id: E6, name: 演练, asks: "本要素的 Q1–Q5 由 CH6 覆盖" }
+    - { id: E7, name: 冻结与止损, asks: "本要素的 Q1–Q5 由 CH7 覆盖" }
+
 rules:
   - id: CH1
     name: 变更集
@@ -79,3 +91,56 @@ rules:
       冻结/解除记录可查；无范围/owner/条件即 FAIL。
     consequence: >-
       无记录的冻结无效；须解除或补审批。
+grid:
+  size: 49
+  baseline: { covered: 35, pending: 0, na: 14 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: CH1 }
+    - { elem: E1, q: Q2, status: covered, clause: CH1 }
+    - { elem: E1, q: Q3, status: covered, clause: CH1 }
+    - { elem: E1, q: Q4, status: covered, clause: CH1 }
+    - { elem: E1, q: Q5, status: covered, clause: CH1 }
+    - { elem: E1, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 CH1 处理" }
+    - { elem: E1, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E2, q: Q1, status: covered, clause: CH2 }
+    - { elem: E2, q: Q2, status: covered, clause: CH2 }
+    - { elem: E2, q: Q3, status: covered, clause: CH2 }
+    - { elem: E2, q: Q4, status: covered, clause: CH2 }
+    - { elem: E2, q: Q5, status: covered, clause: CH2 }
+    - { elem: E2, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 CH2 处理" }
+    - { elem: E2, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E3, q: Q1, status: covered, clause: CH3 }
+    - { elem: E3, q: Q2, status: covered, clause: CH3 }
+    - { elem: E3, q: Q3, status: covered, clause: CH3 }
+    - { elem: E3, q: Q4, status: covered, clause: CH3 }
+    - { elem: E3, q: Q5, status: covered, clause: CH3 }
+    - { elem: E3, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 CH3 处理" }
+    - { elem: E3, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E4, q: Q1, status: covered, clause: CH4 }
+    - { elem: E4, q: Q2, status: covered, clause: CH4 }
+    - { elem: E4, q: Q3, status: covered, clause: CH4 }
+    - { elem: E4, q: Q4, status: covered, clause: CH4 }
+    - { elem: E4, q: Q5, status: covered, clause: CH4 }
+    - { elem: E4, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 CH4 处理" }
+    - { elem: E4, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E5, q: Q1, status: covered, clause: CH5 }
+    - { elem: E5, q: Q2, status: covered, clause: CH5 }
+    - { elem: E5, q: Q3, status: covered, clause: CH5 }
+    - { elem: E5, q: Q4, status: covered, clause: CH5 }
+    - { elem: E5, q: Q5, status: covered, clause: CH5 }
+    - { elem: E5, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 CH5 处理" }
+    - { elem: E5, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E6, q: Q1, status: covered, clause: CH6 }
+    - { elem: E6, q: Q2, status: covered, clause: CH6 }
+    - { elem: E6, q: Q3, status: covered, clause: CH6 }
+    - { elem: E6, q: Q4, status: covered, clause: CH6 }
+    - { elem: E6, q: Q5, status: covered, clause: CH6 }
+    - { elem: E6, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 CH6 处理" }
+    - { elem: E6, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E7, q: Q1, status: covered, clause: CH7 }
+    - { elem: E7, q: Q2, status: covered, clause: CH7 }
+    - { elem: E7, q: Q3, status: covered, clause: CH7 }
+    - { elem: E7, q: Q4, status: covered, clause: CH7 }
+    - { elem: E7, q: Q5, status: covered, clause: CH7 }
+    - { elem: E7, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 CH7 处理" }
+    - { elem: E7, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }

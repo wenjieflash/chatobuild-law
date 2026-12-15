@@ -4,7 +4,7 @@
 - 事项 / 法条：L2-09、L3-02–L3-08（全部 pending-review，未 accepted）
 - 风险等级：R2（全部为新增/跨块法；L2-09 涉数据/租户/保密）
 - 推荐：**不按现稿接受；先执行跨法收敛 + 补 L3 结构网格，再重新独立复核**
-- 变更摘要：两路独立复核均未通过（red-team fail；verifier conditional）。主要阻断：L3-02 重复/削弱 L2-04；L2-09 DT9 与 L2-04/L2-07 证据不擦除冲突；事故/安全事件/数据事件规则三法重叠；L3-04 发布规则与 L3-08 重叠；L3-02–L3-08 缺结构网格；L2-09 隐私/导出/删除/跨境缺口。
+- 变更摘要：两路独立复核均未通过（red-team fail；verifier conditional）。主要阻断：L3-02 重复/削弱 L2-04；L2-09 DT9 与 L2-04/L2-07 证据不擦除冲突；事故/安全事件/数据事件规则三法重叠；L3-04 发布规则与 L3-08 重叠；L3-02–L3-08 原缺结构网格（2026-12-15 已补，仍需复核）；L2-09 隐私/导出/删除/跨境缺口。
 - 依据：L1-02 LF17–LF20；owner-mandate `OM-2026-12-15-LAW-GOV-01`；review 记录 `governance/reviews/REV-2026-12-15-red-team.md`、`REV-2026-12-15-verifier.md`。
 - 证据：独立复核报告；law audit PASS；law-coverage 145/145；check-delegation 11 项负向自测通过。
 - 主要风险与未决问题：

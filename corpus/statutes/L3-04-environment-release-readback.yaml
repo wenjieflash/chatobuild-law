@@ -22,6 +22,18 @@ note: >-
 scope: >-
   所有环境、发布单元、发布渠道与回读
 
+derivation:
+  method: 7 要素 × 7 问
+  object: 本法所规范的对象
+  elements:
+    - { id: E1, name: 环境声明与隔离, asks: "本要素的 Q1–Q5 由 EN1 覆盖" }
+    - { id: E2, name: 发布单元身份, asks: "本要素的 Q1–Q5 由 EN2 覆盖" }
+    - { id: E3, name: 发布前检查与审批, asks: "本要素的 Q1–Q5 由 EN3 覆盖" }
+    - { id: E4, name: 迁移与兼容, asks: "本要素的 Q1–Q5 由 EN4 覆盖" }
+    - { id: E5, name: 回读与验证, asks: "本要素的 Q1–Q5 由 EN5 覆盖" }
+    - { id: E6, name: 回滚与恢复, asks: "本要素的 Q1–Q5 由 EN6 覆盖" }
+    - { id: E7, name: 渠道与发布证据, asks: "本要素的 Q1–Q5 由 EN7 覆盖" }
+
 rules:
   - id: EN1
     name: 环境声明与隔离
@@ -79,3 +91,56 @@ rules:
       渠道/签名/发布记录可查；私自发版或记录缺失即 FAIL。
     consequence: >-
       违规发布无效；须撤回并追责。
+grid:
+  size: 49
+  baseline: { covered: 35, pending: 0, na: 14 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: EN1 }
+    - { elem: E1, q: Q2, status: covered, clause: EN1 }
+    - { elem: E1, q: Q3, status: covered, clause: EN1 }
+    - { elem: E1, q: Q4, status: covered, clause: EN1 }
+    - { elem: E1, q: Q5, status: covered, clause: EN1 }
+    - { elem: E1, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 EN1 处理" }
+    - { elem: E1, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E2, q: Q1, status: covered, clause: EN2 }
+    - { elem: E2, q: Q2, status: covered, clause: EN2 }
+    - { elem: E2, q: Q3, status: covered, clause: EN2 }
+    - { elem: E2, q: Q4, status: covered, clause: EN2 }
+    - { elem: E2, q: Q5, status: covered, clause: EN2 }
+    - { elem: E2, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 EN2 处理" }
+    - { elem: E2, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E3, q: Q1, status: covered, clause: EN3 }
+    - { elem: E3, q: Q2, status: covered, clause: EN3 }
+    - { elem: E3, q: Q3, status: covered, clause: EN3 }
+    - { elem: E3, q: Q4, status: covered, clause: EN3 }
+    - { elem: E3, q: Q5, status: covered, clause: EN3 }
+    - { elem: E3, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 EN3 处理" }
+    - { elem: E3, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E4, q: Q1, status: covered, clause: EN4 }
+    - { elem: E4, q: Q2, status: covered, clause: EN4 }
+    - { elem: E4, q: Q3, status: covered, clause: EN4 }
+    - { elem: E4, q: Q4, status: covered, clause: EN4 }
+    - { elem: E4, q: Q5, status: covered, clause: EN4 }
+    - { elem: E4, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 EN4 处理" }
+    - { elem: E4, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E5, q: Q1, status: covered, clause: EN5 }
+    - { elem: E5, q: Q2, status: covered, clause: EN5 }
+    - { elem: E5, q: Q3, status: covered, clause: EN5 }
+    - { elem: E5, q: Q4, status: covered, clause: EN5 }
+    - { elem: E5, q: Q5, status: covered, clause: EN5 }
+    - { elem: E5, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 EN5 处理" }
+    - { elem: E5, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E6, q: Q1, status: covered, clause: EN6 }
+    - { elem: E6, q: Q2, status: covered, clause: EN6 }
+    - { elem: E6, q: Q3, status: covered, clause: EN6 }
+    - { elem: E6, q: Q4, status: covered, clause: EN6 }
+    - { elem: E6, q: Q5, status: covered, clause: EN6 }
+    - { elem: E6, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 EN6 处理" }
+    - { elem: E6, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E7, q: Q1, status: covered, clause: EN7 }
+    - { elem: E7, q: Q2, status: covered, clause: EN7 }
+    - { elem: E7, q: Q3, status: covered, clause: EN7 }
+    - { elem: E7, q: Q4, status: covered, clause: EN7 }
+    - { elem: E7, q: Q5, status: covered, clause: EN7 }
+    - { elem: E7, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 EN7 处理" }
+    - { elem: E7, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }

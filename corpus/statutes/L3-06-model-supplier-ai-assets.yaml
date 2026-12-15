@@ -22,6 +22,18 @@ note: >-
 scope: >-
   所有模型、API/云/外包/数据供应商、提示/评测/微调资产
 
+derivation:
+  method: 7 要素 × 7 问
+  object: 本法所规范的对象
+  elements:
+    - { id: E1, name: 模型与供应商清单, asks: "本要素的 Q1–Q5 由 MI1 覆盖" }
+    - { id: E2, name: 版本与来源, asks: "本要素的 Q1–Q5 由 MI2 覆盖" }
+    - { id: E3, name: 数据与提示谱系, asks: "本要素的 Q1–Q5 由 MI3 覆盖" }
+    - { id: E4, name: 评测与门, asks: "本要素的 Q1–Q5 由 MI4 覆盖" }
+    - { id: E5, name: 替换与兼容, asks: "本要素的 Q1–Q5 由 MI5 覆盖" }
+    - { id: E6, name: 供应商风险与退出, asks: "本要素的 Q1–Q5 由 MI6 覆盖" }
+    - { id: E7, name: AI 资产归属, asks: "本要素的 Q1–Q5 由 MI7 覆盖" }
+
 rules:
   - id: MI1
     name: 模型与供应商清单
@@ -79,3 +91,56 @@ rules:
       归属/许可记录可查；未授权使用即 FAIL。
     consequence: >-
       未授权资产不得使用/发布；删除或补授权。
+grid:
+  size: 49
+  baseline: { covered: 35, pending: 0, na: 14 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: MI1 }
+    - { elem: E1, q: Q2, status: covered, clause: MI1 }
+    - { elem: E1, q: Q3, status: covered, clause: MI1 }
+    - { elem: E1, q: Q4, status: covered, clause: MI1 }
+    - { elem: E1, q: Q5, status: covered, clause: MI1 }
+    - { elem: E1, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 MI1 处理" }
+    - { elem: E1, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E2, q: Q1, status: covered, clause: MI2 }
+    - { elem: E2, q: Q2, status: covered, clause: MI2 }
+    - { elem: E2, q: Q3, status: covered, clause: MI2 }
+    - { elem: E2, q: Q4, status: covered, clause: MI2 }
+    - { elem: E2, q: Q5, status: covered, clause: MI2 }
+    - { elem: E2, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 MI2 处理" }
+    - { elem: E2, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E3, q: Q1, status: covered, clause: MI3 }
+    - { elem: E3, q: Q2, status: covered, clause: MI3 }
+    - { elem: E3, q: Q3, status: covered, clause: MI3 }
+    - { elem: E3, q: Q4, status: covered, clause: MI3 }
+    - { elem: E3, q: Q5, status: covered, clause: MI3 }
+    - { elem: E3, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 MI3 处理" }
+    - { elem: E3, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E4, q: Q1, status: covered, clause: MI4 }
+    - { elem: E4, q: Q2, status: covered, clause: MI4 }
+    - { elem: E4, q: Q3, status: covered, clause: MI4 }
+    - { elem: E4, q: Q4, status: covered, clause: MI4 }
+    - { elem: E4, q: Q5, status: covered, clause: MI4 }
+    - { elem: E4, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 MI4 处理" }
+    - { elem: E4, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E5, q: Q1, status: covered, clause: MI5 }
+    - { elem: E5, q: Q2, status: covered, clause: MI5 }
+    - { elem: E5, q: Q3, status: covered, clause: MI5 }
+    - { elem: E5, q: Q4, status: covered, clause: MI5 }
+    - { elem: E5, q: Q5, status: covered, clause: MI5 }
+    - { elem: E5, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 MI5 处理" }
+    - { elem: E5, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E6, q: Q1, status: covered, clause: MI6 }
+    - { elem: E6, q: Q2, status: covered, clause: MI6 }
+    - { elem: E6, q: Q3, status: covered, clause: MI6 }
+    - { elem: E6, q: Q4, status: covered, clause: MI6 }
+    - { elem: E6, q: Q5, status: covered, clause: MI6 }
+    - { elem: E6, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 MI6 处理" }
+    - { elem: E6, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E7, q: Q1, status: covered, clause: MI7 }
+    - { elem: E7, q: Q2, status: covered, clause: MI7 }
+    - { elem: E7, q: Q3, status: covered, clause: MI7 }
+    - { elem: E7, q: Q4, status: covered, clause: MI7 }
+    - { elem: E7, q: Q5, status: covered, clause: MI7 }
+    - { elem: E7, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 MI7 处理" }
+    - { elem: E7, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
