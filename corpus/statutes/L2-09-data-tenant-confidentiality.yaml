@@ -7,7 +7,7 @@ kindOfLaw: relational
 relations: [R1, R2, R3, R6]
 status: pending-review
 owner: wenjie
-revision: 2
+revision: 3
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -156,6 +156,17 @@ rules:
     consequence: >-
       未通知或隐瞒按数据事件与 L2-06 处理；阻断相关服务/发布。
 
+  - id: DT13
+    name: 数据地域与跨境
+    statement: >-
+      数据所在区域、跨境传输与访问须声明合法依据、接收方范围、保护措施与记录；
+      租户/合同/适用法律要求驻留的须遵守；未声明或未授权不得跨境传输或访问。
+    testable: >-
+      地域/跨境记录、授权与保护措施可查；未声明、未授权或违反驻留要求即 FAIL；
+      按 L3-03/L2-06 留痕与处置。
+    consequence: >-
+      未授权跨境传输/访问阻断、追回或删除；按数据事件与 L2-06 处理。
+
 grid:
   size: 49
   baseline: { covered: 43, pending: 0, na: 6 }
@@ -203,16 +214,14 @@ grid:
     - { elem: E6, q: Q6, status: n/a, reason: "脱敏不可逆，错误以重建/替换处理" }
     - { elem: E6, q: Q7, status: covered, clause: DT7 }
     - { elem: E7, q: Q1, status: covered, clause: DT8 }
-    - { elem: E7, q: Q2, status: covered, clause: DT8 }
+    - { elem: E7, q: Q2, status: covered, clauses: [DT8, DT13] }
     - { elem: E7, q: Q3, status: covered, clause: DT8 }
     - { elem: E7, q: Q4, status: covered, clause: DT8 }
     - { elem: E7, q: Q5, status: covered, clause: DT10 }
     - { elem: E7, q: Q6, status: covered, clause: DT8 }
     - { elem: E7, q: Q7, status: covered, clause: DT8 }
 
-openQuestions:
-  - { id: Q1, question: "数据地域/跨境驻留是否纳入 L2 还是交给 L3 行业法", tension: "纳入则法条较重；不纳入则具体部署可能漏管" }
-  - { id: Q2, question: "AI 模型供应商是否默认禁止用客户数据训练", tension: "默认禁止最安全但限制服务；默认允许则须强审计与开关" }
+openQuestions: []
 
 status_note: >-
   草案：49 格 covered 43 · pending 0 · n/a 6。

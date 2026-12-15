@@ -26,13 +26,13 @@ derivation:
   method: 7 要素 × 7 问
   object: 本法所规范的对象
   elements:
-    - { id: E1, name: 质量目标, asks: "本要素的 Q1–Q5 由 QU1 覆盖" }
-    - { id: E2, name: 指标与基线, asks: "本要素的 Q1–Q5 由 QU2 覆盖" }
-    - { id: E3, name: 容量与配额, asks: "本要素的 Q1–Q5 由 QU3 覆盖" }
-    - { id: E4, name: 可观测性, asks: "本要素的 Q1–Q5 由 QU4 覆盖" }
-    - { id: E5, name: 质量门与回归, asks: "本要素的 Q1–Q5 由 QU5 覆盖" }
-    - { id: E6, name: 质量事件, asks: "本要素的 Q1–Q5 由 QU6 覆盖" }
-    - { id: E7, name: 周期复审, asks: "本要素的 Q1–Q5 由 QU7 覆盖" }
+    - { id: E1, name: 质量目标, asks: "围绕质量目标的定义、覆盖、归属与验证" }
+    - { id: E2, name: 指标与基线, asks: "围绕指标与基线的定义、覆盖、归属与验证" }
+    - { id: E3, name: 容量与配额, asks: "围绕容量与配额的定义、覆盖、归属与验证" }
+    - { id: E4, name: 可观测性, asks: "围绕可观测性的定义、覆盖、归属与验证" }
+    - { id: E5, name: 质量门与回归, asks: "围绕质量门与回归的定义、覆盖、归属与验证" }
+    - { id: E6, name: 质量事件, asks: "围绕质量事件的定义、覆盖、归属与验证" }
+    - { id: E7, name: 周期复审, asks: "围绕周期复审的定义、覆盖、归属与验证" }
 
 rules:
   - id: QU1

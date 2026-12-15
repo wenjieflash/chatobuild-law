@@ -197,6 +197,14 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### 第二轮复核后修复续（2026-12-15）
+
+- L2-09 增加 DT13 数据地域/跨境；openQuestions 清零；规则 13 条（pending）。
+- L3-03/04/06/08 修正与回滚/撤回矛盾的 n/a 格（E4/Q6、E6/Q6、E5/Q6、E5/Q6）；asks 改为要素化问句。
+- check-statute-grid：所有非 superseded/retired 法缺网格都 FAIL；修复 checked=0 掩盖 fails 的路径。
+- 新增 `scripts/check-law-identity-parity.mjs`（JUDGE_DIR/sibling），纳入 `npm run audit`；executor 26。
+- 当前 lawIdentity `rules a049...` 需以本轮实跑为准；ruleCount 200（145 accepted + 55 pending）。
+
 ### 跨法收敛（owner 决定后，2026-12-15）
 
 - L3-02 判定与证据法退役（supersededBy: L2-04）；内容由 L2-04 权威覆盖；冲突裁决 CR-2026-12-15-LAW-CONVERGENCE。

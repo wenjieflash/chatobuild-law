@@ -26,13 +26,13 @@ derivation:
   method: 7 要素 × 7 问
   object: 本法所规范的对象
   elements:
-    - { id: E1, name: 知识成果归属, asks: "本要素的 Q1–Q5 由 OP1 覆盖" }
-    - { id: E2, name: 开源就绪与发布, asks: "本要素的 Q1–Q5 由 OP2 覆盖" }
-    - { id: E3, name: 第三方许可合规, asks: "本要素的 Q1–Q5 由 OP3 覆盖" }
-    - { id: E4, name: 署名与声明, asks: "本要素的 Q1–Q5 由 OP4 覆盖" }
-    - { id: E5, name: 发布、撤回与退役, asks: "本要素的 Q1–Q5 由 OP5 覆盖" }
-    - { id: E6, name: 社区贡献与外部复用, asks: "本要素的 Q1–Q5 由 OP6 覆盖" }
-    - { id: E7, name: 商业与开放边界, asks: "本要素的 Q1–Q5 由 OP7 覆盖" }
+    - { id: E1, name: 知识成果归属, asks: "围绕知识成果归属的定义、覆盖、归属与验证" }
+    - { id: E2, name: 开源就绪与发布, asks: "围绕开源就绪与发布的定义、覆盖、归属与验证" }
+    - { id: E3, name: 第三方许可合规, asks: "围绕第三方许可合规的定义、覆盖、归属与验证" }
+    - { id: E4, name: 署名与声明, asks: "围绕署名与声明的定义、覆盖、归属与验证" }
+    - { id: E5, name: 发布、撤回与退役, asks: "围绕发布、撤回与退役的定义、覆盖、归属与验证" }
+    - { id: E6, name: 社区贡献与外部复用, asks: "围绕社区贡献与外部复用的定义、覆盖、归属与验证" }
+    - { id: E7, name: 商业与开放边界, asks: "围绕商业与开放边界的定义、覆盖、归属与验证" }
 
 rules:
   - id: OP1
@@ -98,7 +98,7 @@ rules:
 
 grid:
   size: 49
-  baseline: { covered: 35, pending: 0, na: 14 }
+  baseline: { covered: 36, pending: 0, na: 13 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: OP1 }
     - { elem: E1, q: Q2, status: covered, clause: OP1 }
@@ -133,7 +133,7 @@ grid:
     - { elem: E5, q: Q3, status: covered, clause: OP5 }
     - { elem: E5, q: Q4, status: covered, clause: OP5 }
     - { elem: E5, q: Q5, status: covered, clause: OP5 }
-    - { elem: E5, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 OP5 处理" }
+    - { elem: E5, q: Q6, status: covered, clause: OP5 }
     - { elem: E5, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
     - { elem: E6, q: Q1, status: covered, clause: OP6 }
     - { elem: E6, q: Q2, status: covered, clause: OP6 }

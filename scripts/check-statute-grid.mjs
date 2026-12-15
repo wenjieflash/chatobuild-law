@@ -23,9 +23,9 @@ if (!existsSync(DIR)) {
 
 for (const f of readdirSync(DIR).filter((x) => x.endsWith(".yaml"))) {
   const d = parseYaml(readFileSync(join(DIR, f), "utf8"));
-  if (d.status === "superseded") continue;
+  if (d.status === "superseded" || d.status === "retired") continue;
   if (!d.grid?.cells) {
-    if (d.status === "accepted") fails.push(`${f}: status=accepted 但缺少结构网格`);
+    fails.push(`${f}: status=${d.status} 但缺少结构网格`);
     continue;
   }
   checked++;
@@ -68,5 +68,5 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith(".yaml"))) {
   }
 }
 
-if (!checked) { console.log("SKIP  STATUTE-GRID  无法条草案"); process.exit(0); }
 if (fails.length) { for (const x of fails) console.log(`FAIL  STATUTE-GRID  ${x}`); process.exit(1); }
+if (!checked) { console.log("SKIP  STATUTE-GRID  无法条草案"); process.exit(0); }

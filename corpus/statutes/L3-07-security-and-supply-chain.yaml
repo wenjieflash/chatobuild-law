@@ -26,13 +26,13 @@ derivation:
   method: 7 要素 × 7 问
   object: 本法所规范的对象
   elements:
-    - { id: E1, name: 威胁建模, asks: "本要素的 Q1–Q5 由 SC1 覆盖" }
-    - { id: E2, name: 供应链清单, asks: "本要素的 Q1–Q5 由 SC2 覆盖" }
-    - { id: E3, name: 漏洞与补丁, asks: "本要素的 Q1–Q5 由 SC3 覆盖" }
-    - { id: E4, name: 安全测试与负例, asks: "本要素的 Q1–Q5 由 SC4 覆盖" }
-    - { id: E5, name: 构建与发布完整性, asks: "本要素的 Q1–Q5 由 SC5 覆盖" }
-    - { id: E6, name: 安全事件响应, asks: "本要素的 Q1–Q5 由 SC6 覆盖" }
-    - { id: E7, name: 安全例外, asks: "本要素的 Q1–Q5 由 SC7 覆盖" }
+    - { id: E1, name: 威胁建模, asks: "围绕威胁建模的定义、覆盖、归属与验证" }
+    - { id: E2, name: 供应链清单, asks: "围绕供应链清单的定义、覆盖、归属与验证" }
+    - { id: E3, name: 漏洞与补丁, asks: "围绕漏洞与补丁的定义、覆盖、归属与验证" }
+    - { id: E4, name: 安全测试与负例, asks: "围绕安全测试与负例的定义、覆盖、归属与验证" }
+    - { id: E5, name: 构建与发布完整性, asks: "围绕构建与发布完整性的定义、覆盖、归属与验证" }
+    - { id: E6, name: 安全事件响应, asks: "围绕安全事件响应的定义、覆盖、归属与验证" }
+    - { id: E7, name: 安全例外, asks: "围绕安全例外的定义、覆盖、归属与验证" }
 
 rules:
   - id: SC1
