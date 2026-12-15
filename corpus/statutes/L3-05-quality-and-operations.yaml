@@ -1,0 +1,77 @@
+apiVersion: chatobuild-law/v1
+kind: Statute
+id: L3-05
+title: 质量与运行法
+layer: L3
+kindOfLaw: general
+relations: [R3, R6]
+status: pending-review
+owner: wenjie
+revision: 1
+reviewDue: "2027-06-30"
+derivesFrom: [A4, A5, A7, P6, C1]
+
+purpose: >-
+  跨块适用的质量与运行规则：质量目标、指标基线、容量配额、可观测性、质量门、运行事件与周期复审。
+note: >-
+  L3-05 草案（pending-review）：与 L3-03/04 接续；尚未 accepted。
+scope: >-
+  所有生产系统/块的质量目标、运行指标、容量与复审
+
+rules:
+  - id: QU1
+    name: 质量目标
+    statement: >-
+      每个生产系统/块须声明可用性、延迟、正确性、安全等质量目标与测量方式；不可测目标不得作为承诺。
+    testable: >-
+      目标与测量方式可查；不可测或缺失即 FAIL。
+    consequence: >-
+      无目标/不可测不得对外承诺；补目标或撤回。
+  - id: QU2
+    name: 指标与基线
+    statement: >-
+      测量须可复现、可归因（版本/环境/数据）；须设基线、阈值与告警；异常须记录。
+    testable: >-
+      指标采集/基线/阈值/告警记录可查；不可复现或不归因即 FAIL。
+    consequence: >-
+      无基线的指标不得作为质量结论；补测量。
+  - id: QU3
+    name: 容量与配额
+    statement: >-
+      资源、成本、配额、限流与超时须有界；不得无限增长；接近边界须告警与处置。
+    testable: >-
+      配额/限流/成本边界与告警可查；超限未处置即 FAIL。
+    consequence: >-
+      超限写入/请求须阻断；补扩容或限额。
+  - id: QU4
+    name: 可观测性
+    statement: >-
+      日志、指标与追踪须覆盖关键路径；敏感数据按 L2-09 脱敏；保留、权限与访问可查。
+    testable: >-
+      关键路径覆盖与脱敏检查可查；缺可观测性或含机密即 FAIL。
+    consequence: >-
+      不可观测或泄露的发布不得继续；补观测/脱敏。
+  - id: QU5
+    name: 质量门与回归
+    statement: >-
+      发布前须跑质量、回归与性能门；阈值与失败处置明确；不得以跳过代替失败。
+    testable: >-
+      门输出与阈值记录可查；跳过失败即 FAIL。
+    consequence: >-
+      未过质量门的发布阻断；须修复重跑。
+  - id: QU6
+    name: 质量事件
+    statement: >-
+      超过阈值或退化的质量事件按 L3-03 处理；须记录、恢复并复盘。
+    testable: >-
+      事件与恢复记录可查；未按事件处理即 FAIL。
+    consequence: >-
+      质量事件未处理不得宣称正常；按事故追责。
+  - id: QU7
+    name: 周期复审
+    statement: >-
+      质量目标、阈值与基线须定期复审；过期指标不得继续作为承诺。
+    testable: >-
+      复审记录与到期日可查；过期未复审即 FAIL。
+    consequence: >-
+      过期质量承诺无效；须复审或撤回。

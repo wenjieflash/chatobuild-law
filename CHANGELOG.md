@@ -197,6 +197,12 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### L3-02–L3-08 一般性法律草案（2026-12-15）
+
+- 新增 L3-02 判定与证据法、L3-03 变更/事故/恢复法、L3-04 环境/发布/回读法、L3-05 质量与运行法、L3-06 模型/供应商/AI 资产法、L3-07 安全与供应链法、L3-08 开放/许可/知识成果法；均为 pending-review，未 accepted。
+- 每部 7 条规则，均含 testable/consequence；`corpus/index.yaml` L3 条目改为 proposed，`docs/CORPUS.md` 重生成。
+- `law-coverage` 保持 141 accepted 规则（新草案未 accepted，不纳入）；audit 通过。
+
 ### L2-09 数据、租户与保密法（草案，2026-12-15）
 
 - 新增 `corpus/statutes/L2-09-data-tenant-confidentiality.yaml`（DT1–DT10；49 格：covered 43 / pending 0 / n/a 6）；状态 `pending-review`，待 owner 按立法法批准。

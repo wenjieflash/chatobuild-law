@@ -1,0 +1,77 @@
+apiVersion: chatobuild-law/v1
+kind: Statute
+id: L3-02
+title: 判定与证据法
+layer: L3
+kindOfLaw: general
+relations: [R6]
+status: pending-review
+owner: wenjie
+revision: 1
+reviewDue: "2027-06-30"
+derivesFrom: [A2, A3, A4, A5, A7, P2, P6, C1]
+
+purpose: >-
+  跨块适用的判定与证据规则：证据来源、独立性、覆盖、对抗、有效期与复核；细化 L2-04 并覆盖所有块。
+note: >-
+  L3-02 草案（pending-review）：与 L2-04 衔接，不替代 L2-04；由 owner 按立法法批准。
+scope: >-
+  所有块的判定、证据、覆盖报告与复核
+
+rules:
+  - id: EV1
+    name: 证据来源与可复算
+    statement: >-
+      证据须来自可识别来源，含采集时间、版本与内容指纹；须可复算。生成方自述不得作为唯一证据。
+    testable: >-
+      证据字段含来源、时间、版本、指纹；可由第三方复算；缺项或不可复算即 FAIL。
+    consequence: >-
+      不可复算证据不得作为判定依据；须补证或重判。
+  - id: EV2
+    name: 判定独立性
+    statement: >-
+      判定者、证据采集者与生产方须分离；利益冲突须披露；不得自判。
+    testable: >-
+      判定/采集角色与生产方分离记录；冲突披露；自判即 FAIL。
+    consequence: >-
+      不独立判定无效；须由独立判定者重判。
+  - id: EV3
+    name: 覆盖与抽样
+    statement: >-
+      证据须覆盖声明的规则、门与场景；抽样须说明样本量、偏置与置信边界；未覆盖不得声称通过。
+    testable: >-
+      覆盖报告与抽样说明可复算；未覆盖项须列出；缺失或隐藏即 FAIL。
+    consequence: >-
+      覆盖不足的结论不得作为通过依据。
+  - id: EV4
+    name: 对抗与负例
+    statement: >-
+      每个判定/门须有负例或对抗样本，证明其能把违规判为 FAIL；只测正常路径不算验证。
+    testable: >-
+      负例/对抗用例存在且实际 FAIL；无负例或只跑正例即 FAIL。
+    consequence: >-
+      无负例的门不得作为有效门；补负例后重判。
+  - id: EV5
+    name: 有效期与过期
+    statement: >-
+      判定须绑定 law/rules/gates 指纹与有效期；法/门变化或到期须重判，不得复用旧结论（接 L2-04 JD2）。
+    testable: >-
+      判定记录含三指纹与有效期；变更后旧判定标 expired；缺指纹/过期仍用即 FAIL。
+    consequence: >-
+      过期判定无效；相关批准须重新审定。
+  - id: EV6
+    name: 记录与公开
+    statement: >-
+      判定记录须含证据、方法、结论、失败项与复核；按 L2-07 保存；对外公开按 L3-08；不得隐藏失败。
+    testable: >-
+      记录字段齐全、可查；关键失败项可追溯；缺失败项/隐藏即 FAIL。
+    consequence: >-
+      记录不全或隐藏失败须重判并追责。
+  - id: EV7
+    name: 争议与复核
+    statement: >-
+      任何判定均可复核；复核者须独立；两轮无共识转修规范；不得以成本或次数阻止复核。
+    testable: >-
+      复核请求/结论记录；复核被拒绝或复核者不独立即 FAIL。
+    consequence: >-
+      拒绝复核或复核不独立的结论无效；须重判或修法。

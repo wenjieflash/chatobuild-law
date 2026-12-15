@@ -1,0 +1,77 @@
+apiVersion: chatobuild-law/v1
+kind: Statute
+id: L3-03
+title: 变更、事故与恢复法
+layer: L3
+kindOfLaw: general
+relations: [R2, R5, R6]
+status: pending-review
+owner: wenjie
+revision: 1
+reviewDue: "2027-06-30"
+derivesFrom: [A5, A6, A7, P6, P7, C1]
+
+purpose: >-
+  跨块适用的变更、事故与恢复规则：变更集、影响分析、事故分级、恢复补偿、复盘与演练。
+note: >-
+  L3-03 草案（pending-review）：与 L2-06/L2-07 接续；尚未 accepted。
+scope: >-
+  所有块的生产变更、事故、恢复与复盘
+
+rules:
+  - id: CH1
+    name: 变更集
+    statement: >-
+      每次变更须有唯一 ChangeSet：范围、作者/owner、影响面、风险、回滚点与验证计划；无变更集不得修改生产、法或契约。
+    testable: >-
+      变更集记录字段齐全且与实际变更对应；缺失即 FAIL。
+    consequence: >-
+      无变更集的操作无效；回滚并补记录。
+  - id: CH2
+    name: 影响分析与审批
+    statement: >-
+      变更前须识别受影响块、契约、数据、租户与证据；高风险变更须 owner 或人工 Gate 批准；无影响分析不得合并。
+    testable: >-
+      影响分析/审批记录可查；高风险无人工批准即 FAIL。
+    consequence: >-
+      未审批高风险变更不得执行；已执行须回滚/追责。
+  - id: CH3
+    name: 事故定义与分级
+    statement: >-
+      事故、未授权、泄露、丢失或重大回归须登记：现象、时间、影响、证据与等级；不得隐瞒。
+    testable: >-
+      事件记录可查；隐瞒或漏报即 FAIL。
+    consequence: >-
+      未登记事件按违规处理；须补记、评估与追责。
+  - id: CH4
+    name: 恢复与补偿
+    statement: >-
+      须定义恢复目标、回滚/补偿步骤与验证；恢复后须校验数据/证据完整性；无法恢复的须明示影响与补救。
+    testable: >-
+      恢复/补偿方案与验证结果可查；未验证即 FAIL。
+    consequence: >-
+      未验证恢复不得宣称恢复完成；须继续修复或补偿。
+  - id: CH5
+    name: 复盘与改进
+    statement: >-
+      事故后须有根因、反例、行动项、owner 与到期；行动项须进入法/契约/门并验证闭环。
+    testable: >-
+      复盘记录与行动项关闭证据可查；无行动项/未闭环即 FAIL。
+    consequence: >-
+      复盘缺失或未闭环不得关闭事故。
+  - id: CH6
+    name: 演练
+    statement: >-
+      关键恢复、回滚与重建流程须定期演练；演练记录与结果可查；不得只写文档不演练。
+    testable: >-
+      演练记录可查；无演练或记录缺失即 FAIL。
+    consequence: >-
+      未演练的恢复流程不得作为承诺。
+  - id: CH7
+    name: 冻结与止损
+    statement: >-
+      事故或未批准变更期间可冻结发布/写入；冻结须有范围、owner 与解除条件；不得无限期无记录冻结。
+    testable: >-
+      冻结/解除记录可查；无范围/owner/条件即 FAIL。
+    consequence: >-
+      无记录的冻结无效；须解除或补审批。

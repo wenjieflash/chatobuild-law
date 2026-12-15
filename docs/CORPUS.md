@@ -59,13 +59,13 @@
 | 部 | 名称 | 关系 | 状态 | 现有条款 |
 |---|---|---|---|---|
 | `L3-01` | 生成与产物法 | — | ✅ 已有 | corpus/statutes/L3-01-generation-and-artifacts.yaml |
-| `L3-02` | 判定与证据法 | — | ❌ 空白 | P1，待立 |
-| `L3-03` | 变更、事故与恢复法 | — | ❌ 空白 | P1，待立 |
-| `L3-04` | 环境、发布与回读法 | — | ❌ 空白 | P1，待立 |
-| `L3-05` | 质量与运行法 | — | ❌ 空白 | P2，待立 |
-| `L3-06` | 模型、供应商与 AI 资产法 | — | ❌ 空白 | P2，待立 |
-| `L3-07` | 安全与供应链法 | — | ❌ 空白 | P1，待立 |
-| `L3-08` | 开放、许可与知识成果法 | — | ❌ 空白 | P1，待立 |
+| `L3-02` | 判定与证据法 | — | 📝 已出草案 | corpus/statutes/L3-02-evidence-and-judgment.yaml |
+| `L3-03` | 变更、事故与恢复法 | — | 📝 已出草案 | corpus/statutes/L3-03-change-incident-recovery.yaml |
+| `L3-04` | 环境、发布与回读法 | — | 📝 已出草案 | corpus/statutes/L3-04-environment-release-readback.yaml |
+| `L3-05` | 质量与运行法 | — | 📝 已出草案 | corpus/statutes/L3-05-quality-and-operations.yaml |
+| `L3-06` | 模型、供应商与 AI 资产法 | — | 📝 已出草案 | corpus/statutes/L3-06-model-supplier-ai-assets.yaml |
+| `L3-07` | 安全与供应链法 | — | 📝 已出草案 | corpus/statutes/L3-07-security-and-supply-chain.yaml |
+| `L3-08` | 开放、许可与知识成果法 | — | 📝 已出草案 | corpus/statutes/L3-08-open-licensing-and-knowledge.yaml |
 
 ### L4 · 块/领域规章
 
@@ -84,10 +84,10 @@
 |---|---|---|---|---|
 | L1 | 5 | 0 | 0 | 0 |
 | L2 | 9 | 0 | 0 | 1 |
-| L3 | 1 | 0 | 7 | 0 |
+| L3 | 1 | 0 | 0 | 7 |
 | L4 | 0 | 0 | 4 | 0 |
 
-**判定**：宪法五部齐全；九部基本法 accepted（L2-06/L2-07 仍各有 1 个 pending 格）；L2-09 数据/租户/保密法草案（pending-review）待 owner 批准；L3-01 已立、其余 7 部待立；旧 L3 领域规章已迁为 L4 块/领域规章
+**判定**：宪法五部齐全；九部基本法 accepted（L2-06/L2-07 仍各有 1 个 pending 格）；L2-09 数据/租户/保密法草案（pending-review）待 owner 批准；L3-01 已立、L3-02–L3-08 为 pending-review 草案待 owner 批准；旧 L3 领域规章已迁为 L4 块/领域规章
 
 ## 完备性矩阵（两类 × 10 部）
 
@@ -129,7 +129,7 @@
 
 1. **L2-08/L2-10** — 结构完备性网格待补（49 格）；规则已由 law-coverage 覆盖
 1. **L4** — 旧领域规章已迁入（converge/map 未挂靠；intent/engine 缺位）
-1. **L3** — 一般性法律层：L3-01 已立，其余目录待立
+1. **L3** — 一般性法律层：L3-01 已立，L3-02–L3-08 草案待 owner 批准
 1. **主题法** — 已按包含度评估四个候选，仅「记录与留痕」达标并已立；其余不立
 
 ### 宪法一致性：条款 × 部

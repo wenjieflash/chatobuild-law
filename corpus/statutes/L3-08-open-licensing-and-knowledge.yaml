@@ -1,0 +1,77 @@
+apiVersion: chatobuild-law/v1
+kind: Statute
+id: L3-08
+title: 开放、许可与知识成果法
+layer: L3
+kindOfLaw: general
+relations: [R1, R3, R5]
+status: pending-review
+owner: wenjie
+revision: 1
+reviewDue: "2027-06-30"
+derivesFrom: [A1, A5, A6, A7, P1, P3, P5, P6, P7, C1]
+
+purpose: >-
+  跨块适用的开放、许可与知识成果规则：归属、开源就绪、第三方许可、署名、发布/撤回、社区复用与商业边界。
+note: >-
+  L3-08 草案（pending-review）：与 release 块的 OS/CH/BOOT、L3-04 接续；尚未 accepted。
+scope: >-
+  所有代码、文档、模型、数据、提示、评测与证据的开放/许可/发布
+
+rules:
+  - id: OP1
+    name: 知识成果归属
+    statement: >-
+      代码、文档、模型、数据、提示、评测集与证据的归属与许可须明确；由 owner/合同决定；不得冒用。
+    testable: >-
+      归属/许可记录可查；归属不清或冒用即 FAIL。
+    consequence: >-
+      归属不明/冒用资产不得发布；补归属或撤回。
+  - id: OP2
+    name: 开源就绪与发布
+    statement: >-
+      开源前须按 release.open-source / release.channels / release.bootstrap 评估；未就绪不得开放发布；开放不免除法律/安全。
+    testable: >-
+      OS/CH/BOOT 判定与发布记录可查；未通过即 FAIL。
+    consequence: >-
+      未就绪的开放发布无效；撤回或补齐。
+  - id: OP3
+    name: 第三方许可合规
+    statement: >-
+      依赖、素材、模型与数据的许可证须登记与校验；不得引入不合规/未授权许可；许可证变化须评估。
+    testable: >-
+      许可证清单/校验记录可查；不合规或未授权即 FAIL。
+    consequence: >-
+      不合规资产不得使用/发布；移除或替换。
+  - id: OP4
+    name: 署名与声明
+    statement: >-
+      发布物须保留必要的版权、署名、许可证与来源声明；不得删除或篡改。
+    testable: >-
+      发布物声明与来源检查可查；缺失或篡改即 FAIL。
+    consequence: >-
+      声明缺失的发布无效；补声明或撤回。
+  - id: OP5
+    name: 发布、撤回与退役
+    statement: >-
+      对外发布须 owner 批准、按合法渠道与版本发布，并有撤回/退役计划；旧版本可追溯；不得私自发版。
+    testable: >-
+      批准/渠道/版本/撤回记录可查；未批准或私自发版即 FAIL。
+    consequence: >-
+      违规发布撤回并追责；旧版本留档。
+  - id: OP6
+    name: 社区贡献与外部复用
+    statement: >-
+      外部贡献与复用时须有贡献者许可、归属、安全与行为规范；须可审计；不得绕过法律。
+    testable: >-
+      贡献者许可/归属/安全记录可查；缺失即 FAIL。
+    consequence: >-
+      未合规贡献不得合入/发布；补合规或拒绝。
+  - id: OP7
+    name: 商业与开放边界
+    statement: >-
+      商业/专有、开源、评测与数据授权的边界须明确；不得把受限/机密资产混入开放发布。
+    testable: >-
+      边界/资产清单与发布检查可查；受限资产混入即 FAIL。
+    consequence: >-
+      违规开放发布撤回；按数据/安全事件处理。

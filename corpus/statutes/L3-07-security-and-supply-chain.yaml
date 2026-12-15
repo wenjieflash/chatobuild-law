@@ -1,0 +1,77 @@
+apiVersion: chatobuild-law/v1
+kind: Statute
+id: L3-07
+title: 安全与供应链法
+layer: L3
+kindOfLaw: general
+relations: [R2, R3, R6]
+status: pending-review
+owner: wenjie
+revision: 1
+reviewDue: "2027-06-30"
+derivesFrom: [A2, A3, A5, A6, A7, P2, P6, P7, C1]
+
+purpose: >-
+  跨块适用的安全与供应链规则：威胁模型、SBOM/依赖、漏洞补丁、安全负例、构建完整性、安全事件与例外。
+note: >-
+  L3-07 草案（pending-review）：与 L2-09、L3-03 接续；尚未 accepted。
+scope: >-
+  所有块、系统、构建与供应链
+
+rules:
+  - id: SC1
+    name: 威胁建模
+    statement: >-
+      每个块/系统须有威胁模型（资产、边界、攻击面、缓解）；高风险须复审；变更后须更新。
+    testable: >-
+      威胁模型/复审记录可查；缺失或过期即 FAIL。
+    consequence: >-
+      无威胁模型不得上线高风险系统；补建模/复审。
+  - id: SC2
+    name: 供应链清单
+    statement: >-
+      依赖、镜像、构建工具与来源须登记，含版本、哈希与许可证；不得使用未登记来源。
+    testable: >-
+      SBOM/依赖清单可查；未登记来源即 FAIL。
+    consequence: >-
+      未登记依赖不得进入构建；阻断或替换。
+  - id: SC3
+    name: 漏洞与补丁
+    statement: >-
+      漏洞须登记、评级、处置与验证；关键漏洞须有时限；不得静默忽略或删除记录。
+    testable: >-
+      漏洞记录/处置/验证可查；超期未处置或删除记录即 FAIL。
+    consequence: >-
+      关键漏洞未处置不得发布；阻断并修复。
+  - id: SC4
+    name: 安全测试与负例
+    statement: >-
+      安全门须含负例、对抗、滥用或渗透测试；不能只跑正常路径；测试范围与结果可复算。
+    testable: >-
+      安全测试/负例结果可复算；只测正常路径即 FAIL。
+    consequence: >-
+      无安全负例的发布不得通过；补测试。
+  - id: SC5
+    name: 构建与发布完整性
+    statement: >-
+      构建须可复现、签名或来源可验证；发布物须与源清单一致；不得篡改构建链。
+    testable: >-
+      构建复现/签名/来源验证可查；不一致即 FAIL。
+    consequence: >-
+      完整性未证明的产物不得发布；重新构建/回滚。
+  - id: SC6
+    name: 安全事件响应
+    statement: >-
+      安全事件按 L3-03/L2-09 处置：隔离、遏制、取证、通知与复盘；不得隐瞒。
+    testable: >-
+      事件/隔离/取证/通知记录可查；隐瞒或未处置即 FAIL。
+    consequence: >-
+      未处置安全事件不得宣称正常；按事件追责。
+  - id: SC7
+    name: 安全例外
+    statement: >-
+      安全例外须法律明示，限定范围、期限、owner、批准与补偿控制；不得自豁免。
+    testable: >-
+      例外批准/补偿控制记录可查；无法律依据即 FAIL。
+    consequence: >-
+      未批准例外无效；阻断并撤销。
