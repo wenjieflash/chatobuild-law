@@ -197,6 +197,12 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### G1：owner 批准第一批法条（2026-12-15）
+
+- owner 指示继续 W8–W10 并记录 G1 批准；七部首批法条状态转 `accepted`（L1-02、L2-04 rev4、L2-06、L2-07、L2-08、L2-10、L3-01），每部加 `g1Approval`。
+- `check-law-files.mjs` 认可 `g1Approval` 作为 accepted 的 owner 批准证据；`gates.lock.yaml` 同步。
+- 已知债务继续公开（L2-06/L2-07 pending 格、L2-08/L2-10/L3-01 网格待补、judge 集成另立），不假装已解决。
+
 ### G1 前一致性补齐（2026-12-15）
 
 - L2-04 的 JD1/JD4/JD5/JD8 补 `testable` / `consequence`；L2-08 的 D1–D8 补 `consequence`。
