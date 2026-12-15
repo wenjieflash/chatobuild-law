@@ -197,6 +197,12 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### W6：L2-06/L2-07 审定材料（2026-12-15）
+
+- L2-06 责任与救济法、L2-07 记录与留痕法：为规则补 `testable` / `consequence`；状态保持 proposed，待 G1 owner 批准后转 accepted。
+- `check-law-files.mjs` 增加批准证据检查：corpus 中 `status: accepted` 必须有 ratification（countersignedBy/decidedBy 含所有者）或 status_note 中的所有者批准记录；无批准即 FAIL。
+- `gates.lock.yaml` 同步；audit 通过。
+
 ### W5：L2-04 证据与程序法修订 + law 指纹约定（2026-12-15）
 
 - L2-04 修订（revision 4，status pending-review）：JD2 三指纹绑定与过期；JD3 证据独立性/失效；JD6 复核与过期重判；JD7 记录含三指纹/过期/不擦除。

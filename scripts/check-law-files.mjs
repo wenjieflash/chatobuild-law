@@ -96,6 +96,14 @@ function validateLawFile(rel, d, category) {
   }
   if (category === "corpus" && !["L2", "L3"].includes(String(d.layer))) fail(`${rel}: corpus 法条 layer 须为 L2 或 L3（实为 ${d.layer}）`);
   if (category === "meta" && d.layer !== "L1") fail(`${rel}: corpus/meta 元法须有 layer: L1`);
+  if (category === "corpus" && String(d.status) === "accepted") {
+    const rat = d.ratification && typeof d.ratification === "object" ? d.ratification : null;
+    const approver = String(rat?.countersignedBy ?? rat?.decidedBy ?? "");
+    const ratOk = approver.includes("所有者");
+    const note = String(d.status_note ?? "");
+    const noteOk = /所有者/u.test(note) && /(通过|追认|裁定|批准)/u.test(note);
+    if (!ratOk && !noteOk) fail(`${rel}: status=accepted 但缺 owner 批准证据（ratification.countersignedBy 或 status_note 中所有者批准记录）`);
+  }
   if (category === "meta") {
     for (const [i, rule] of rules.entries()) {
       if (rule?.testable === undefined || rule?.testable === null || String(rule.testable).trim() === "") fail(`${rel}: 第 ${i + 1} 条缺少 testable`);

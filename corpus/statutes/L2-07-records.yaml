@@ -40,34 +40,66 @@ rules:
   - id: RC1
     name: 记录对象
     statement: "每条记录须覆盖「谁做了什么、何时、结果如何、依据什么」；只记与决定有关的事实，不为穷尽而记。"
+    testable: >-
+      记录须含谁做了什么、何时、结果、依据；缺任一项即 FAIL。
+    consequence: >-
+      记录不全视为无记录；须补记。
     coversCells: [E1/Q1]
   - id: RC2
     name: 归属
     statement: "每条记录须可归属到唯一主体（人或有授权的块）；归属主体变更须留痕。"
+    testable: >-
+      记录可归属到唯一主体；归属变更留痕。无归属或多主体即 FAIL。
+    consequence: >-
+      无归属记录不得作为证据；须补归属。
     coversCells: [E2/Q1, E2/Q3]
   - id: RC3
     name: 时序
     statement: "记录须带可信时间戳，同一事件链内先后可判；时钟来源须声明，且可校验。"
+    testable: >-
+      可信时间戳、时钟来源声明且可校验；缺时间戳/来源即 FAIL。
+    consequence: >-
+      时序不可判的记录不得作为证据。
     coversCells: [E3/Q1, E3/Q3, E3/Q4, E3/Q5]
   - id: RC4
     name: 完整性
     statement: "记录须可校验未被篡改（哈希或链式），校验方式须公开、可被外部复算。"
+    testable: >-
+      记录以哈希或链式校验；校验方式公开且可外部复算。无校验或不可复算即 FAIL。
+    consequence: >-
+      完整性未证明的记录不得作为权威记录。
     coversCells: [E1/Q5, E4/Q1, E4/Q2, E4/Q3, E4/Q5]
   - id: RC5
     name: 唯一性
     statement: "同一事只有一份权威记录；副本与权威冲突时以权威为准，副本须标注；变更不改权威版本，只追加。"
+    testable: >-
+      同一事有唯一权威记录；副本标注；变更只追加。多权威或副本未标即 FAIL。
+    consequence: >-
+      多权威视为冲突；以唯一权威为准并修正。
     coversCells: [E1/Q3, E5/Q1, E5/Q3, E5/Q4, E5/Q5]
   - id: RC6
     name: 可读取
     statement: "记录须对受其影响的方可达，并可被外部独立复算；访问范围按最小必要；取不到的网络位置等同于不存在。"
+    testable: >-
+      受影响方可读取并外部复算；访问按最小必要；网络不可达视为不存在。不可达/不可复算即 FAIL。
+    consequence: >-
+      不可读/不可复算的记录视为不存在。
     coversCells: [E1/Q2, E2/Q2, E2/Q5, E3/Q2, E5/Q2, E6/Q1, E6/Q2, E6/Q3, E6/Q4, E6/Q5, E6/Q7]
   - id: RC7
     name: 处置
     statement: "记录不擦除，错误以追加更正处理；保留期须声明且有界；到期删除须留下删除记录。"
+    testable: >-
+      记录不擦除、错误追加更正、保留期有界并声明、到期删除留记录。擦除或无删除记录即 FAIL。
+    consequence: >-
+      违反处置规则视为记录无效；须恢复/追责。
     coversCells: [E7/Q1, E7/Q2, E7/Q3, E7/Q4, E7/Q5, E7/Q7]
   - id: RC8
     name: 变更留痕
     statement: "任何对既有状态、方法、结论、归属的变更，须留下可归属的变更记录（谁、何时、为什么、从什么到什么）。"
+    testable: >-
+      状态/方法/结论/归属变更须有变更记录（谁/何时/为何/从什么到什么）。缺记录即 FAIL。
+    consequence: >-
+      无变更记录视为未发生；须补留痕。
     coversCells: [E1/Q4, E2/Q4, E4/Q4]
 
 grid:
