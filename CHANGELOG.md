@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### L3-02 窄化保留（第二轮复核后，2026-12-15）
+
+- L3-02 从完全退役改为「判定与证据补充法」：仅保留 L2-04 未覆盖的 EV3（覆盖/抽样）、EV4（负例/对抗）、EV6（记录/公开/失败）。
+- EV1/EV2/EV5/EV7 由 L2-04 权威覆盖，不再复制；status=pending-review，revision 3；21 格网格；mandate 试点加回 L3-02（R2）。
+- CR-2026-12-15-LAW-CONVERGENCE 追加修订说明；corpus/index L3 summary 恢复 proposed 7。
+- 当前 ruleCount 204（145 accepted + 59 pending）；audit 通过。
+
 ### L3-03 发现/报告与 owner 决定记录（2026-12-15）
 
 - L3-03 增加 CH8 事件发现与报告（内部/外部通道、受理、分级、反馈、不得压制/报复；高风险按 LF19 + owner 批准）；CH2 高风险映射 LF19 R2/R3。
