@@ -111,6 +111,7 @@ export function validateAcceptance({ mandate, law, acceptance, task = "acceptanc
     if (String(r.author ?? author) !== author) m(`review[${i}] author 不一致`);
     if (Number(r.reviewedRevision) !== Number(law.revision)) m(`review[${i}] reviewedRevision 不匹配：${r.reviewedRevision} vs ${law.revision}`);
     if (String(r.reviewer) === author) m(`review[${i}] 作者自审`);
+    if (String(r.conclusion) === "fail") m(`review[${i}] conclusion 为 fail`);
     const ev = Array.isArray(r.evidence) ? r.evidence : [];
     if (!ev.length) m(`review[${i}] 缺 evidence`);
     for (const p of ev) if (!evidenceExists(String(p))) m(`review[${i}] evidence 文件不存在：${p}`);
@@ -269,6 +270,7 @@ function selftest() {
     ["r2-no-card", { ...base, risk: "R2" }, { ...mandate, pilot: [{ law: "LT-1", risk: "R2" }] }, 1],
     ["r3-no-explicit", { ...base, risk: "R3" }, { ...mandate, pilot: [{ law: "LT-1", risk: "R3" }] }, 1],
     ["r2-bad-card", { ...base, risk: "R2", decisionCard: "governance/decision-cards/README.md" }, { ...mandate, pilot: [{ law: "LT-1", risk: "R2" }] }, 1, { decisionCardValid: () => false }],
+    ["review-conclusion-fail", { ...base, reviews: [{ ...base.reviews[0], conclusion: "fail" }, base.reviews[1]] }, mandate, 1],
     ["evidence-missing", base, mandate, 1, { evidenceExists: () => false }],
   ];
   let bad = 0;
