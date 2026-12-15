@@ -197,6 +197,14 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### 降低人工覆盖：release 规则接 judge 自动门（2026-12-15）
+
+- 新增 law 侧委托适配器 `scripts/judge-oss.mjs`、`judge-release.mjs`、`judge-bootstrap.mjs`（判定仍在 chatobuild-judge，不搬实现）。
+- `law-coverage`：release.open-source OS1–OS7/OS9–OS17（16 条）→ judge-oss；release.channels CH0–CH5（6 条）→ judge-release；release.bootstrap BOOT-1（1 条）→ judge-bootstrap。
+- 保留人工：OS0、OS8、BOOT-2/3、L2-08 BO1/2/4/5/7、L1-02 LF10/12/14/15/16，共 14 条。
+- 结果：141 条 accepted 规则中自动 127 条、仅人工 14 条（原为 104/37）。
+- `gates.lock.yaml` 重生成；audit 通过。
+
 ### 结构网格债务清偿（2026-12-15）
 
 - 为 L2-08 块与组织法、L2-10 AI 行为与授权法、L3-01 生成与产物法补 49 格结构网格：

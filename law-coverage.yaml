@@ -1,7 +1,7 @@
 apiVersion: chatobuild-law/v1
 kind: LawCoverage
 version: 1
-note: W8：accepted 规则逐条覆盖映射。verifiers 指向 law 仓检查器；manual 为 owner 复核程序。不声称自动判定语义正确性；语义项由 owner-law-review 复核。
+note: W8/后续：accepted 规则逐条覆盖映射。verifiers 指向 law 仓检查器，或经 law 侧适配器委托 judge 的自动门（release.* 的 OS/CH/BOOT）；manual 为 owner 复核程序。不声称自动判定语义正确性；语义项由 owner-law-review 复核。
 manualProcedures:
   owner-law-review:
     owner: wenjie
@@ -36,11 +36,20 @@ verifiers:
   check-law-coverage:
     type: auto
     script: scripts/check-law-coverage.mjs
+  judge-bootstrap:
+    type: auto
+    script: scripts/judge-bootstrap.mjs
+  judge-oss:
+    type: auto
+    script: scripts/judge-oss.mjs
+  judge-release:
+    type: auto
+    script: scripts/judge-release.mjs
   owner-law-review:
     type: manual
     procedure: owner-law-review
 entries:
-  - { law: "release.bootstrap", rule: "BOOT-1", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.bootstrap", rule: "BOOT-1", verifiers: ["judge-bootstrap"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
   - { law: "release.bootstrap", rule: "BOOT-2", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
   - { law: "release.bootstrap", rule: "BOOT-3", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
   - { law: "release.gates", rule: "GATE-LOCK", verifiers: ["check-gates", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
@@ -48,29 +57,29 @@ entries:
   - { law: "release.gates", rule: "GATE-FIXTURE", verifiers: ["check-gates", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
   - { law: "release.gates", rule: "GATE-PIN", verifiers: ["check-gates", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
   - { law: "release.open-source", rule: "OS0", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS1", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS2", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS3", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS4", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS5", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS6", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS7", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS1", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS2", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS3", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS4", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS5", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS6", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS7", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
   - { law: "release.open-source", rule: "OS8", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS9", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS10", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS11", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS12", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS13", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS14", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS15", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS16", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.open-source", rule: "OS17", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.channels", rule: "CH0", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.channels", rule: "CH1", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.channels", rule: "CH2", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.channels", rule: "CH3", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.channels", rule: "CH4", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
-  - { law: "release.channels", rule: "CH5", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS9", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS10", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS11", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS12", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS13", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS14", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS15", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS16", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS17", verifiers: ["judge-oss"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.channels", rule: "CH0", verifiers: ["judge-release"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.channels", rule: "CH1", verifiers: ["judge-release"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.channels", rule: "CH2", verifiers: ["judge-release"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.channels", rule: "CH3", verifiers: ["judge-release"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.channels", rule: "CH4", verifiers: ["judge-release"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.channels", rule: "CH5", verifiers: ["judge-release"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
   - { law: "L2-01", rule: "S1", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
   - { law: "L2-01", rule: "S2", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
   - { law: "L2-01", rule: "S3", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }

@@ -16,6 +16,10 @@ entries:
   - { path: scripts/check-local-paths.mjs, sha256: e4a14be3c383ba2817bd9d86bddab25325a563aeea91a3576e9c8aad687eb4d7 }
   - { path: scripts/check-statute-grid.mjs, sha256: 0e4a77a82b6e6ad60969b00d0c41374ce9c5c5507562f58247dd37109e996bb6 }
   - { path: scripts/check-version.mjs, sha256: dc999784dbdac7af2d771b10a0c667c8cde44026e9d1b51f1dccb23f6c75d219 }
+  - { path: scripts/judge-bootstrap.mjs, sha256: 8ba9604bf42439b245c578e7c569497d09b480981377f251e28509f72544e346 }
+  - { path: scripts/judge-oss.mjs, sha256: 53dfdf00620a1e5e659024d24a978d05068ddbb45292fddc47fc2f1820881d58 }
+  - { path: scripts/judge-release.mjs, sha256: f70481b6e933c12c9eb2299c681e4095f697dc8fc052f0bdc99752dfc55deac3 }
+  - { path: scripts/lib/judge-delegate.mjs, sha256: 2b31fb83dbc2fa9db90d5bed4d4de56eac24bdb8b97f6872ba529db8e7172ffd }
   - { path: scripts/lib/law-version.mjs, sha256: 6f1d45322a25282c8a86805196f179bc59a04151732c271687956180324d1334 }
   - { path: scripts/lib/yaml-lite.mjs, sha256: 967acb944065c182c26b9a0b2e85bf593fe123303e42fe32ebff491c936805a5 }
   - { path: scripts/make-gates-lock.mjs, sha256: 71f89f9d88263ed1930cbe61add0a9578603bdb3bfa9f2becc32871bba9b1fcc }
