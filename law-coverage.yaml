@@ -36,6 +36,9 @@ verifiers:
   check-law-coverage:
     type: auto
     script: scripts/check-law-coverage.mjs
+  check-delegation:
+    type: auto
+    script: scripts/check-delegation.mjs
   judge-bootstrap:
     type: auto
     script: scripts/judge-bootstrap.mjs
@@ -190,3 +193,7 @@ entries:
   - { law: "L1-02", rule: "LF14", verifiers: ["owner-law-review"], consequence: "失效清理不合格不得发布新法典版本；发现静默删除须恢复并追责。" }
   - { law: "L1-02", rule: "LF15", verifiers: ["owner-law-review"], consequence: "未经批准的溯及适用无效；过渡缺失导致的操作须回滚或按旧法处理。" }
   - { law: "L1-02", rule: "LF16", verifiers: ["owner-law-review"], consequence: "未登记的块规则/外部规则不得作为法定依据；冲突规则以上位法为准；须补登记或修订。" }
+  - { law: "L1-02", rule: "LF17", verifiers: ["check-delegation", "owner-law-review"], consequence: "无有效批准依据不得标 accepted；越权/过期/自签的接受无效；须回滚并补批准。" }
+  - { law: "L1-02", rule: "LF18", verifiers: ["check-delegation", "owner-law-review"], consequence: "复核不满足不得 accepted；已有 accepted 的须退回 pending-review 并重审。" }
+  - { law: "L1-02", rule: "LF19", verifiers: ["check-delegation", "owner-law-review"], consequence: "越级通过无效；须退回按对应等级处理；R3 未经 owner 明示不得执行。" }
+  - { law: "L1-02", rule: "LF20", verifiers: ["check-delegation", "owner-law-review"], consequence: "缺决策卡的接受无效；owner 撤回/否决后相关接受不得继续生效；须回滚/重审。" }

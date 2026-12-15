@@ -32,3 +32,19 @@ jobs:
 
       - name: 法条草案网格完整性
         run: node scripts/check-statute-grid.mjs
+
+  full-audit-with-judge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: law
+      - uses: actions/checkout@v4
+        with:
+          repository: wenjieflash/chatobuild-judge
+          path: judge
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 完整审计（含授权、覆盖、版本与 lawIdentity）
+        run: cd law && JUDGE_DIR="$GITHUB_WORKSPACE/judge" npm run audit

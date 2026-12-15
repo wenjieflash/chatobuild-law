@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chatobuild.dev/schema/review-record.v1.json",
+  "title": "Independent Review Record v1",
+  "type": "object",
+  "required": ["id", "role", "reviewer", "author", "independent", "findings", "conclusion", "evidence"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "role": { "enum": ["red-team", "verifier", "resolver"] },
+    "reviewer": { "type": "string", "minLength": 1 },
+    "author": { "type": "string", "minLength": 1 },
+    "independent": { "const": true },
+    "model": { "type": "string" },
+    "prompt": { "type": "string" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "text", "disposition"],
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "enum": ["critical", "major", "minor"] },
+          "text": { "type": "string" },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "disposition": { "enum": ["open", "closed", "accepted-risk"] }
+        }
+      }
+    },
+    "conclusion": { "enum": ["pass", "fail", "conditional"] },
+    "evidence": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+  }
+}

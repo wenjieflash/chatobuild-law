@@ -9,6 +9,10 @@ status: pending-review
 owner: wenjie
 revision: 1
 reviewDue: "2027-06-30"
+effectiveAt: "2027-01-01"
+effectiveCondition: "owner 批准并公布后生效"
+transition: >-
+  与 L2-04 同步适用；生效前既有门不追溯；生效后 180 日内补负例与复核记录；与 L2-04 冲突按 LF13 裁决。
 derivesFrom: [A2, A3, A4, A5, A7, P2, P6, C1]
 
 purpose: >-

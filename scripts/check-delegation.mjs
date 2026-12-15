@@ -1,0 +1,227 @@
+#!/usr/bin/env node
+/**
+ * 授权与独立复核门（L1-02 LF17–LF20）。
+ *
+ * 检查：授权书有效、owner 记录、风险等级与授权书一致、两轮以上独立复核、
+ * 作者不自审、复核者不重复、证据文件存在、critical finding 关闭、
+ * R2/R3 决策卡路径/内容合规、R3 owner 明示、legacy 基线之外的 accepted 必须有 acceptance。
+ * 负向自测覆盖缺复核、单轮、自审、同人双角色、AI 签名、关键未闭合、过期授权、缺决策卡等。
+ * 判定在 judge，批准权在 owner；本门只验证授权与复核是否真实存在。
+ */
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, isAbsolute, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parse as parseYaml } from "./lib/yaml-lite.mjs";
+
+const HERE = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ARGS = process.argv.slice(2);
+const RAW = ARGS.find((a) => !a.startsWith("--"));
+const ROOT = RAW ? (isAbsolute(RAW) ? RAW : resolve(process.cwd(), RAW)) : HERE;
+const MANIFEST = "governance/owner-mandate.yaml";
+const LEGACY = "governance/legacy-accepted.yaml";
+const fails = [];
+const oks = [];
+const fail = (m) => fails.push(m);
+const ok = (m) => oks.push(m);
+const today = new Date().toISOString().slice(0, 10);
+
+function readYaml(rel) { return parseYaml(readFileSync(join(ROOT, rel), "utf8")); }
+
+function validateMandate(m, task = "mandate") {
+  const e = [];
+  const m0 = (...xs) => e.push(`${task}: ${xs.join(" ")}`);
+  if (!m || typeof m !== "object") { m0("缺失"); return e; }
+  if (m.apiVersion !== "chatobuild-law/v1" || m.kind !== "OwnerMandate") m0("类型非法");
+  if (!m.id) m0("缺 id");
+  if (!m.owner) m0("缺 owner");
+  if (!m.expiresAt) m0("缺 expiresAt");
+  if (m.status !== "active") m0(`状态不是 active：${m.status}`);
+  if (!m.issuedAt) m0("缺 issuedAt");
+  if (!m.scope?.laws?.length) m0("scope.laws 为空");
+  if (!m.review || Number(m.review.minIndependentReviews ?? 0) < 2) m0("独立复核要求不足 2 轮");
+  if (m.review?.authorMayReview !== false) m0("authorMayReview 必须为 false");
+  if (m.acceptance?.aiMayApprove !== false) m0("aiMayApprove 必须为 false");
+  if (!Array.isArray(m.reserved) || m.reserved.length === 0) m0("reserved 为空");
+  if (!m.sampling || typeof m.sampling.ownerSampleRate !== "number" || m.sampling.ownerSampleRate < 0 || m.sampling.ownerSampleRate > 1) m0("sampling.ownerSampleRate 非法");
+  if (m.revocation?.revocable !== true) m0("revocation.revocable 必须为 true");
+  const want = { R0: "auto", R1: "delegated-accept", R2: "owner-decision-card", R3: "owner-explicit" };
+  for (const [k, v] of Object.entries(want)) {
+    if (m.riskPolicy?.[k]?.mode !== v) m0(`riskPolicy.${k}.mode 应为 ${v}`);
+    if ((k === "R2" || k === "R3") && m.riskPolicy?.[k]?.ownerDecisionCard !== true) m0(`riskPolicy.${k} 必须要求决策卡`);
+  }
+  return e;
+}
+
+export function validateAcceptance({ mandate, law, acceptance, task = "acceptance", decisionCardValid = () => true, evidenceExists = () => true, now = today }) {
+  const errors = [];
+  const m = (...xs) => errors.push(`${task}: ${xs.join(" ")}`);
+  if (!mandate) { m("缺少 owner mandate"); return errors; }
+  if (mandate.status !== "active") m(`mandate 状态不是 active：${mandate.status}`);
+  if (mandate.expiresAt && String(now) > String(mandate.expiresAt)) m(`mandate 已过期：${mandate.expiresAt}`);
+  if (!acceptance || typeof acceptance !== "object") { m("acceptance 缺失"); return errors; }
+  if (String(acceptance.basis ?? "") !== String(mandate.id)) m(`basis 不匹配 mandate：${acceptance.basis || "(空)"}`);
+  const expectedApprover = `${mandate.owner}（所有者）`;
+  const approvedBy = String(acceptance.approvedBy ?? "");
+  if (approvedBy !== expectedApprover) m(`approvedBy 必须严格等于 ${expectedApprover}`);
+  const lawId = String(law.id ?? "");
+  if (!(mandate.scope?.laws ?? []).map(String).includes(lawId)) m(`法案不在授权范围：${lawId}`);
+  const pilot = (mandate.pilot ?? []).find((x) => String(x.law) === lawId);
+  if (!pilot) m(`法案不在试点风险表：${lawId}`);
+  else if (String(pilot.risk) !== String(acceptance.risk)) m(`风险等级不匹配：acceptance=${acceptance.risk}，mandate=${pilot.risk}`);
+  if (String(acceptance.acceptedAt ?? "") < String(mandate.issuedAt ?? "")) m("acceptedAt 早于 mandate 签发日");
+  if (Number(acceptance.unresolvedCritical ?? 0) !== 0) m("unresolvedCritical 必须为 0");
+  const reviews = Array.isArray(acceptance.reviews) ? acceptance.reviews : [];
+  const minReviews = Number(mandate.review?.minIndependentReviews ?? 2);
+  if (reviews.length < minReviews) m(`独立复核不足 ${minReviews} 轮：${reviews.length}`);
+  const roles = new Set(reviews.map((r) => String(r.role ?? "")));
+  if (!roles.has("red-team")) m("缺少 red-team 复核");
+  if (!roles.has("verifier")) m("缺少 verifier 复核");
+  const reviewerIds = new Set(reviews.map((r) => String(r.reviewer ?? "")));
+  if (reviewerIds.size < 2) m("复核者必须至少 2 个不同 reviewer（不能同一人换角色）");
+  const author = String(acceptance.author ?? "");
+  for (const [i, r] of reviews.entries()) {
+    if (r.independent !== true) m(`review[${i}] 未声明独立`);
+    if (!r.reviewer) m(`review[${i}] 缺 reviewer`);
+    if (String(r.author ?? author) !== author) m(`review[${i}] author 不一致`);
+    if (String(r.reviewer) === author) m(`review[${i}] 作者自审`);
+    const ev = Array.isArray(r.evidence) ? r.evidence : [];
+    if (!ev.length) m(`review[${i}] 缺 evidence`);
+    for (const p of ev) if (!evidenceExists(String(p))) m(`review[${i}] evidence 文件不存在：${p}`);
+    const findings = Array.isArray(r.findings) ? r.findings : [];
+    for (const f of findings) {
+      if (f.severity === "critical" && f.disposition !== "closed") m(`review[${i}] critical finding 未关闭：${f.id ?? "?"}`);
+      if (f.severity !== "critical" && !["closed", "accepted-risk"].includes(String(f.disposition))) m(`review[${i}] finding 未处置：${f.id ?? "?"}`);
+    }
+    // 不强制每个复核 conclusion=pass；通过与否由“critical 全部关闭 + unresolvedCritical=0”判定，
+    // 原始红队报告可保留 fail/conditional，避免激励橡皮图章。
+  }
+  const accEv = Array.isArray(acceptance.evidence) ? acceptance.evidence : [];
+  if (!accEv.length) m("acceptance 缺 evidence");
+  for (const p of accEv) if (!evidenceExists(String(p))) m(`acceptance evidence 文件不存在：${p}`);
+  if (["R2", "R3"].includes(String(acceptance.risk))) {
+    if (!acceptance.decisionCard) m("R2/R3 缺 decisionCard");
+    else if (!/^governance\/decision-cards\//.test(String(acceptance.decisionCard))) m(`decisionCard 必须位于 governance/decision-cards/：${acceptance.decisionCard}`);
+    else if (!decisionCardValid(String(acceptance.decisionCard))) m(`decisionCard 不存在或缺 owner 决定：${acceptance.decisionCard}`);
+  }
+  if (acceptance.risk === "R3" && acceptance.ownerExplicit !== true) m("R3 需要 ownerExplicit: true（owner 明示批准）");
+  return errors;
+}
+
+function loadMandate() {
+  if (!existsSync(join(ROOT, MANIFEST))) { fail(`缺授权书 ${MANIFEST}`); return null; }
+  try {
+    const m = readYaml(MANIFEST);
+    for (const e of validateMandate(m)) fail(e);
+    return m;
+  } catch (e) { fail(`授权书解析失败：${e.message}`); return null; }
+}
+
+function loadLegacy() {
+  if (!existsSync(join(ROOT, LEGACY))) { fail(`缺 legacy 基线 ${LEGACY}`); return new Set(); }
+  const d = readYaml(LEGACY);
+  return new Set((d.acceptedLegacy ?? []).map(String));
+}
+
+function decisionCardValid(rel) {
+  const p = join(ROOT, rel);
+  if (!existsSync(p)) return false;
+  const text = readFileSync(p, "utf8");
+  return /owner 决定[：:][ \t]*(接受推荐|接受|批准)/u.test(text) && !/owner 决定[：:][ \t]*(待定|拒绝|修改)/u.test(text);
+}
+
+function scanLaws() {
+  const out = [];
+  for (const dir of ["statutes", "corpus/statutes", "corpus/meta"]) {
+    const full = join(ROOT, dir);
+    if (!existsSync(full)) continue;
+    for (const f of readdirSync(full).filter((x) => x.endsWith(".yaml")).sort()) {
+      const d = parseYaml(readFileSync(join(full, f), "utf8"));
+      out.push({ ...d, _file: `${dir}/${f}` });
+    }
+  }
+  return out;
+}
+
+function main() {
+  const mandate = loadMandate();
+  const legacy = loadLegacy();
+  if (!mandate) { print(); return; }
+  if (!existsSync(join(ROOT, "governance/decision-cards"))) fail("缺 governance/decision-cards 目录");
+  let checked = 0, legacySkipped = 0;
+  for (const law of scanLaws()) {
+    if (!law.acceptance) {
+      if (law.status === "accepted") {
+        if (legacy.has(String(law.id))) legacySkipped++;
+        else fail(`${law.id}: accepted 但不在 legacy 基线且无 acceptance`);
+      }
+      continue;
+    }
+    const errors = validateAcceptance({
+      mandate, law, acceptance: law.acceptance, task: law.id,
+      decisionCardValid,
+      evidenceExists: (p) => existsSync(join(ROOT, String(p))),
+    });
+    for (const e of errors) fail(e);
+    checked++;
+  }
+  if (!fails.length) {
+    ok(`授权书 ${mandate.id} 有效（owner=${mandate.owner}，到期=${mandate.expiresAt}）`);
+    ok(`校验 ${checked} 份 acceptance；legacy 基线 ${legacySkipped} 份 grandfather；新 accepted 必须带 acceptance`);
+    ok("独立复核/风险/决策卡/证据约束满足");
+  }
+  print();
+}
+
+function print() {
+  for (const x of oks) console.log(`PASS  DELEGATION  ${x}`);
+  for (const x of fails) console.log(`FAIL  DELEGATION  ${x}`);
+  if (!fails.length) console.log("PASS  DELEGATION  检查通过");
+  else console.log(`FAIL  DELEGATION  共 ${fails.length} 项失败`);
+  process.exit(fails.length ? 1 : 0);
+}
+
+function selftest() {
+  const mandate = {
+    apiVersion: "chatobuild-law/v1", kind: "OwnerMandate", id: "OM-TEST",
+    owner: "wenjie", issuedAt: "2026-12-15", expiresAt: "2099-12-31", status: "active",
+    scope: { laws: ["LT-1"] }, pilot: [{ law: "LT-1", risk: "R1" }],
+    review: { minIndependentReviews: 2, roles: ["red-team", "verifier"], authorMayReview: false, requireEvidence: true, requireNoOpenCritical: true },
+    acceptance: { requireOwnerOnRecord: true, aiMayApprove: false, requireBasis: true, requireReview: true, requireEvidence: true },
+    reserved: ["x"], sampling: { ownerSampleRate: 0.1 }, revocation: { revocable: true },
+    riskPolicy: { R0: { mode: "auto", ownerDecisionCard: false }, R1: { mode: "delegated-accept", ownerDecisionCard: false }, R2: { mode: "owner-decision-card", ownerDecisionCard: true }, R3: { mode: "owner-explicit", ownerDecisionCard: true } },
+  };
+  const review = (role, reviewer, extra = {}) => ({
+    id: `RV-${role}-${reviewer}`, role, reviewer, author: "author-ai", independent: true,
+    findings: [], conclusion: "conditional", evidence: ["test/evidence.txt"], ...extra,
+  });
+  const base = {
+    basis: "OM-TEST", approvedBy: "wenjie（所有者）", acceptedAt: "2026-12-15",
+    risk: "R1", author: "author-ai", reviews: [review("red-team", "rev-red"), review("verifier", "rev-ver")],
+    evidence: ["test/evidence.txt"], unresolvedCritical: 0,
+  };
+  const cases = [
+    ["valid", base, mandate, 0],
+    ["missing-review", { ...base, reviews: [base.reviews[0]] }, mandate, 1],
+    ["author-self-review", { ...base, reviews: [review("red-team", "author-ai"), base.reviews[1]] }, mandate, 1],
+    ["same-reviewer", { ...base, reviews: [review("red-team", "rev-same"), review("verifier", "rev-same")] }, mandate, 1],
+    ["ai-approver", { ...base, approvedBy: "AI assistant" }, mandate, 1],
+    ["ai-suffix", { ...base, approvedBy: "wenjieAI" }, mandate, 1],
+    ["open-critical", { ...base, reviews: [review("red-team", "rev-red", { findings: [{ id: "F1", severity: "critical", text: "x", disposition: "open" }] }), base.reviews[1]] }, mandate, 1],
+    ["expired-mandate", base, { ...mandate, expiresAt: "2020-01-01" }, 1],
+    ["r2-no-card", { ...base, risk: "R2" }, { ...mandate, pilot: [{ law: "LT-1", risk: "R2" }] }, 1],
+    ["r3-no-explicit", { ...base, risk: "R3" }, { ...mandate, pilot: [{ law: "LT-1", risk: "R3" }] }, 1],
+    ["evidence-missing", base, mandate, 1, { evidenceExists: () => false }],
+  ];
+  let bad = 0;
+  for (const [name, acceptance, mnd, expectFail, opts = {}] of cases) {
+    const errs = validateAcceptance({ mandate: mnd, law: { id: "LT-1" }, acceptance, task: name, now: "2026-12-15", ...opts });
+    const failed = errs.length > 0;
+    if (failed !== Boolean(expectFail)) { bad++; console.log(`FAIL  DELEGATION-SELFTEST  ${name}：期望${expectFail ? "FAIL" : "PASS"}，实际${failed ? "FAIL" : "PASS"}（${errs.join("；")}）`); }
+    else console.log(`PASS  DELEGATION-SELFTEST  ${name}`);
+  }
+  console.log(`授权门负向自测：${cases.length - bad}/${cases.length} 符合预期`);
+  process.exit(bad ? 1 : 0);
+}
+
+if (ARGS.includes("--self-test")) selftest();
+else main();

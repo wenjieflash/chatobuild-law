@@ -9,6 +9,10 @@ status: pending-review
 owner: wenjie
 revision: 1
 reviewDue: "2027-06-30"
+effectiveAt: "2027-01-01"
+effectiveCondition: "owner 批准并公布后生效"
+transition: >-
+  与 L2-09/L3-08 同步生效；供应商/模型须 180 日内登记；未登记的不得新增接入。
 derivesFrom: [A1, A2, A3, A5, A6, A7, P5, P6, P7, C1]
 
 purpose: >-

@@ -197,6 +197,24 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### 治理机制修复第一轮（独立复核后，2026-12-15）
+
+- 试点风险分级统一为 R2（L3-02–L3-05 原 R1 与 LF19 冲突），全部需 owner 决策卡。
+- 8 份草案补 `effectiveAt` / `effectiveCondition` / `transition`，修复 LF11/LF15 缺失。
+- check-delegation 强化：legacy 基线（存量 15 部 grandfather，新 accepted 必须有 acceptance）、严格 owner 签名、复核者去重、证据文件存在、R2/R3 decisionCard 路径+owner 决定内容、R3 ownerExplicit、读取 mandate 字段；负向自测 11/11。
+- 独立复核记录入 `governance/reviews/`（red-team fail / verifier conditional）；**未接受任何草案**。
+- CI 新增 `full-audit-with-judge` 作业，检出 judge 后运行完整 audit。
+- 仍待修：L3 结构网格、跨法冲突/重复、schema 接线、pending 进入 lawIdentity、evidence 旧快照等。
+
+### 人机治理固化：owner 授权 + 独立复核 + 决策卡（2026-12-15）
+
+- L1-02 立法法 revision 3，新增 LF17–LF20：授权批准、独立复核、风险分级、决策卡/抽样/撤回；owner 批准记录已写入。
+- 新增 `governance/owner-mandate.yaml`（OM-2026-12-15-LAW-GOV-01，owner=wenjie，active；试点 L2-09/L3-02–L3-08）。
+- 新增 schema：`schema/owner-mandate.schema.json`、`review-record.schema.json`、`acceptance-record.schema.json`。
+- 新增 `scripts/check-delegation.mjs`：校验授权书、owner 记录、风险等级、两轮独立复核、作者不自审、关键 finding 关闭、R2/R3 决策卡；含 7 项负向自测。
+- 新增 `docs/REVIEW-PROTOCOL.md`、`docs/DECISION-CARD.md`；`package.json` 包含 `governance/`；`gates.lock` 已重生成。
+- law-coverage 增补 LF17–LF20；当前 145 条 accepted 规则，自动 131 / 仅人工 14（试点法未 accepted，不计入）。
+
 ### 降低人工覆盖：release 规则接 judge 自动门（2026-12-15）
 
 - 新增 law 侧委托适配器 `scripts/judge-oss.mjs`、`judge-release.mjs`、`judge-bootstrap.mjs`（判定仍在 chatobuild-judge，不搬实现）。
