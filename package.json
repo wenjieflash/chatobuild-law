@@ -35,8 +35,8 @@
   "description": "vibe coding constitution as a DSH plugin: cite statutes, verify conformance, guard amendment.",
   "license": "MIT",
   "scripts": {
-    "check": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-law-files.mjs && node scripts/check-ai-authority.mjs && node scripts/check-law-fingerprint.mjs && node scripts/check-gates.mjs --tamper-test",
-    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test && node scripts/render-corpus.mjs --check && node scripts/check-law-files.mjs && node scripts/check-ai-authority.mjs && node scripts/check-law-fingerprint.mjs && node scripts/check-statute-grid.mjs && node scripts/check-local-paths.mjs && node scripts/check-grid.mjs && node scripts/render-stage.mjs --check && node scripts/check-version.mjs",
+    "check": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-law-files.mjs && node scripts/check-ai-authority.mjs && node scripts/check-law-fingerprint.mjs && node scripts/check-generation-law.mjs && node scripts/check-gates.mjs --tamper-test",
+    "audit": "node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test && node scripts/render-corpus.mjs --check && node scripts/check-law-files.mjs && node scripts/check-ai-authority.mjs && node scripts/check-law-fingerprint.mjs && node scripts/check-generation-law.mjs && node scripts/check-statute-grid.mjs && node scripts/check-local-paths.mjs && node scripts/check-grid.mjs && node scripts/render-stage.mjs --check && node scripts/check-version.mjs",
     "gates:lock": "node scripts/make-gates-lock.mjs",
     "gates:check": "node scripts/check-gates.mjs --tamper-test",
     "corpus": "node scripts/render-corpus.mjs",
@@ -47,6 +47,7 @@
     "version": "node scripts/check-version.mjs",
     "law-files": "node scripts/check-law-files.mjs",
     "ai-authority": "node scripts/check-ai-authority.mjs",
-    "law-fingerprint": "node scripts/check-law-fingerprint.mjs"
+    "law-fingerprint": "node scripts/check-law-fingerprint.mjs",
+    "generation-law": "node scripts/check-generation-law.mjs"
   }
 }

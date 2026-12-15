@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### W7：L3-01 生成与产物法（2026-12-15）
+
+- 新增 `corpus/statutes/L3-01-generation-and-artifacts.yaml`：GEN1–GEN8（确定性/可复现、产物指纹与身份、来源与谱系、spec→artifact 映射、不可变与版本、契约兼容、独立验证与证据、失败/未知/例外）；status pending-review，待 G1。
+- 新增 `scripts/check-generation-law.mjs`：校验 GEN1–GEN8、testable/consequence、关键义务词，拒绝指纹可选/静默丢弃类表述；纳入 check/audit。
+- 旧 L3-04 的通用内容由本法定性承接；Engine/块专属细则留 L4（不预写未成立块的规章）。
+- `gates.lock.yaml` 同步；audit 通过。
+
 ### W6：L2-06/L2-07 审定材料（2026-12-15）
 
 - L2-06 责任与救济法、L2-07 记录与留痕法：为规则补 `testable` / `consequence`；状态保持 proposed，待 G1 owner 批准后转 accepted。

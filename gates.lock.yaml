@@ -8,6 +8,7 @@ entries:
   - { path: scripts/check-decomposition.mjs, sha256: 84c6717c9edf479a2178b516b646cc20569c5dfb4d06675c661c05511c9e32fc }
   - { path: scripts/check-disposition-templates.mjs, sha256: 02338e44e1b398a629073b6c007b944818f8877f98ea00c5f9a478363398098e }
   - { path: scripts/check-gates.mjs, sha256: 6aa7ea5150e799b1349beca85492a7f939f37bc81c186b33ef8013109796ecb8 }
+  - { path: scripts/check-generation-law.mjs, sha256: 01875ec253181c4b3254fc87ce684389a28fe010f092934d7998d8096a2380db }
   - { path: scripts/check-grid.mjs, sha256: 1bae8467582e50c8bd0f550178307a89b4aea084e9cd6724220edcd95a4054f6 }
   - { path: scripts/check-law-files.mjs, sha256: 36f941d67149d99b50ba81a4cedd8caae026691db20b43b502aace2f356dfd47 }
   - { path: scripts/check-law-fingerprint.mjs, sha256: 586d1e6b400e32a1b7cee4cc1eb1f07c35022fad51d134758205ebe0c054bca7 }
