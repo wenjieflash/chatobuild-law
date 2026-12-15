@@ -40,6 +40,10 @@ rules:
   - id: JD1
     name: 判定者
     statement: "判定者须与被判者分离（P2）；须是已授权的派生主体（L2-01 S2）；同一判定只有一名主责判定者，可被撤换但须留痕。"
+    testable: >-
+      判定者与被判者分离、同一判定唯一主责；判定记录可查。自判、多主责或不可归属即 FAIL。
+    consequence: >-
+      自判判定无效；须由独立判定者重判。
     coversCells: [E1/Q1, E1/Q3, E1/Q4, E1/Q6]
   - id: JD2
     name: 依据
@@ -67,10 +71,18 @@ rules:
   - id: JD4
     name: 方法
     statement: "判定方法须公开可读、可复算，且有数量预算（检查项不得无限增长）；方法变更须留痕并重锁。"
+    testable: >-
+      方法须公开可读、可复算、有数量预算、变更留痕并重锁。缺一即 FAIL。
+    consequence: >-
+      方法不公开/不可复算/未重锁的判定无效；须补证并重判。
     coversCells: [E4/Q1, E4/Q2, E4/Q3, E4/Q4, E4/Q5, E4/Q7]
   - id: JD5
     name: 结论
     statement: "结论须为单一明确判定（通过/不通过 + 失败项清单），且可由第三方按同一方法复现。"
+    testable: >-
+      结论须为单一明确判定（pass/fail）并附失败项清单，第三方可按同一方法复现。缺失或模糊即 FAIL。
+    consequence: >-
+      结论不明确或不可复现的判定无效；须重判。
     coversCells: [E3/Q5, E5/Q1, E5/Q3, E5/Q5]
   - id: JD6
     name: 复核
@@ -91,6 +103,10 @@ rules:
       （a）枚举完整性：独立重算基数，与判据读到的数量比对；
       （b）解析完整性：解析器必须逐行交代——任何非空、非注释的行不得被丢弃或被静默忽略，违者拒；
       （c）测试覆盖：每个门必须有测试手段——fixtures 用例，或内置自测（--self-test / --tamper-test）。
+    testable: >-
+      枚举/解析/计数三环各有独立判据，且不与被检查实现共用同一实现；任一环缺独立判据即 FAIL。
+    consequence: >-
+      覆盖自检不通过则判定无效；须修复检查器后重判。
     coversCells: [E4/Q5]
     derivation: >-
       真实发生两次：lawIdentity 只读 statutes/（漏一个法条根，54 条），

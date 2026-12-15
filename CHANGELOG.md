@@ -197,6 +197,12 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### G1 前一致性补齐（2026-12-15）
+
+- L2-04 的 JD1/JD4/JD5/JD8 补 `testable` / `consequence`；L2-08 的 D1–D8 补 `consequence`。
+- 首批全部法条（L1-02、L2-04、L2-06、L2-07、L2-08、L2-10、L3-01）现有每条规则均含 `testable` 与 `consequence`。
+- 状态未变：pending-review / proposed；审计通过。
+
 ### W7：L3-01 生成与产物法（2026-12-15）
 
 - 新增 `corpus/statutes/L3-01-generation-and-artifacts.yaml`：GEN1–GEN8（确定性/可复现、产物指纹与身份、来源与谱系、spec→artifact 映射、不可变与版本、契约兼容、独立验证与证据、失败/未知/例外）；status pending-review，待 G1。
