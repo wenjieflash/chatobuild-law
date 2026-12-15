@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### owner 决定与第四轮后修复（2026-12-15）
+
+- 落地 owner 边界：`governanceModel.mode=declaration`；`governance/owner-ledger.yaml`+schema（手工抽样/撤回台账）；L1-02 加入 mandate scope/pilot（仍暂留 legacy 待复核后接受）。
+- decisionCard 真正校验：`适用法案` 精确单法、`适用 revision` 匹配、owner 决定精确行；`r2-bad-card` 自测。
+- CI full-audit 增加 fetch-depth/fetch-tags，避免 V6 因缺 tag 失败。
+- 第四轮独立复核：red-team fail / verifier fail（详见 governance/reviews 之后的记录）；未接受任何法。
+
 ### 第三轮复核后修复（2026-12-15）
 
 - decision card 必须 acceptance、单法案、revision 匹配、owner 决定精确行；process 卡不可复用；自测 12/12。

@@ -1,0 +1,14 @@
+apiVersion: chatobuild-law/v1
+kind: OwnerLedger
+version: 1
+owner: wenjie
+note: >-
+  owner 人工台账：抽样复核与撤回/否决记录。governanceModel=declaration；
+  门只校验记录结构，不能证明 owner 本人签署；由 owner 维护。
+sampling:
+  mode: manual
+  ownerSampleRate: 0.1
+  samples: []
+revocations:
+  mode: manual
+  records: []

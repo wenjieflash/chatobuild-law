@@ -131,11 +131,12 @@ function decisionCardValid(rel, lawId, lawRevision) {
   if (!existsSync(p)) return false;
   const text = readFileSync(p, "utf8");
   const typeOk = /^-\s*卡片类型[：:]\s*acceptance\s*$/mu.test(text);
-  const lawEsc = String(lawId).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const lawOk = new RegExp(`^-\\s*适用法案[：:][^\\n]*${lawEsc}(?:[^\\n]*)$`, "mu").test(text);
-  const ownerOk = /^-\s*owner 决定[：:][ \t]*(接受推荐|接受|批准)/mu.test(text)
-    && !/^-\s*owner 决定[：:][ \t]*(待定|拒绝|修改)/mu.test(text);
-  return typeOk && lawOk && ownerOk;
+  const lawLine = (text.match(/^\s*-\s*适用法案[：:]\s*(.+)$/mu) || [])[1]?.trim() ?? "";
+  const lawOk = lawLine === String(lawId);
+  const revLine = (text.match(/^\s*-\s*适用 revision[：:]\s*(.+)$/mu) || [])[1]?.trim() ?? "";
+  const revOk = revLine === String(lawRevision);
+  const ownerOk = /^\s*-\s*owner 决定[：:]\s*(?:接受推荐|接受本卡|接受|批准)\s*$/mu.test(text);
+  return typeOk && lawOk && revOk && ownerOk;
 }
 
 function scanLaws() {
@@ -156,6 +157,15 @@ function main() {
   const legacy = loadLegacy();
   if (!mandate) { print(); return; }
   if (!existsSync(join(ROOT, "governance/decision-cards"))) fail("缺 governance/decision-cards 目录");
+  if (!existsSync(join(ROOT, "governance/owner-ledger.yaml"))) fail("缺 governance/owner-ledger.yaml（owner 手工台账）");
+  else {
+    const ledger = readYaml("governance/owner-ledger.yaml");
+    for (const e of schemas.validate("owner-ledger.schema.json", ledger)) fail(`ledger schema: ${e}`);
+    if (ledger.owner !== mandate.owner) fail("owner-ledger.owner 与 mandate.owner 不一致");
+    if (ledger.sampling?.mode !== "manual" || ledger.revocations?.mode !== "manual") fail("owner-ledger 必须声明 manual 抽样/撤回");
+    if (Number(ledger.sampling?.ownerSampleRate) !== Number(mandate.sampling?.ownerSampleRate)) fail("sampling.ownerSampleRate 与 mandate 不一致");
+    ok("owner 手工台账：declaration 治理；抽样/撤回由 owner 记录（门只验证结构）");
+  }
   let checked = 0, legacySkipped = 0;
   for (const law of scanLaws()) {
     if (!law.acceptance) {

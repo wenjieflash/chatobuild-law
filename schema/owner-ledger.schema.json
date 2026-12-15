@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chatobuild.dev/schema/owner-ledger.v1.json",
+  "title": "Owner Manual Ledger v1",
+  "type": "object",
+  "required": ["apiVersion", "kind", "version", "owner", "sampling", "revocations"],
+  "properties": {
+    "apiVersion": { "const": "chatobuild-law/v1" },
+    "kind": { "const": "OwnerLedger" },
+    "version": { "type": "integer" },
+    "owner": { "type": "string", "minLength": 1 },
+    "note": { "type": "string" },
+    "sampling": {
+      "type": "object",
+      "required": ["mode", "ownerSampleRate", "samples"],
+      "properties": {
+        "mode": { "const": "manual" },
+        "ownerSampleRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "samples": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "revocations": {
+      "type": "object",
+      "required": ["mode", "records"],
+      "properties": {
+        "mode": { "const": "manual" },
+        "records": { "type": "array", "items": { "type": "object" } }
+      }
+    }
+  }
+}
