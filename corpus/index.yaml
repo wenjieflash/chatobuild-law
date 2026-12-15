@@ -49,7 +49,7 @@ layers:
     governs: 跨块适用的行业法（面向一类对象或活动，比基本法具体）；L3-01 已立；L3-02 已并入 L2-04 退役；L3-03–L3-08 为草案
     parts:
       - { id: L3-01, name: 生成与产物法, status: present, source: "corpus/statutes/L3-01-generation-and-artifacts.yaml", note: "GEN1–GEN8；W7；G1 accepted；结构网格已补（49 格）" }
-      - { id: L3-03, name: 变更、事故与恢复法, status: proposed, source: "corpus/statutes/L3-03-change-incident-recovery.yaml", note: "CH1–CH7；pending-review，待 owner 批准；49 格网格已补" }
+      - { id: L3-03, name: 变更、事故与恢复法, status: proposed, source: "corpus/statutes/L3-03-change-incident-recovery.yaml", note: "CH1–CH8；pending-review，待 owner 批准；49 格网格已补" }
       - { id: L3-04, name: 环境、发布与回读法, status: proposed, source: "corpus/statutes/L3-04-environment-release-readback.yaml", note: "EN1–EN7；pending-review，待 owner 批准；49 格网格已补" }
       - { id: L3-05, name: 质量与运行法, status: proposed, source: "corpus/statutes/L3-05-quality-and-operations.yaml", note: "QU1–QU7；pending-review，待 owner 批准；49 格网格已补" }
       - { id: L3-06, name: 模型、供应商与 AI 资产法, status: proposed, source: "corpus/statutes/L3-06-model-supplier-ai-assets.yaml", note: "MI1–MI7；pending-review，待 owner 批准；49 格网格已补" }

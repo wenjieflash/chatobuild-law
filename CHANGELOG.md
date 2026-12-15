@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### L3-03 发现/报告与 owner 决定记录（2026-12-15）
+
+- L3-03 增加 CH8 事件发现与报告（内部/外部通道、受理、分级、反馈、不得压制/报复；高风险按 LF19 + owner 批准）；CH2 高风险映射 LF19 R2/R3。
+- CH8 映射到现有网格 E3/Q4（clauses: [CH3, CH8]）；revision 3。
+- `request.md` / owner-governance-instruction 追加 owner 第二条决定（不按现稿接受；先收敛 + 补网格；再复核）。
+- 当前 ruleCount 201（L3-02 仍 superseded；待 owner 决定是否窄化保留 EV3/EV4/EV6）。
+
 ### 第二轮复核后修复续（2026-12-15）
 
 - L2-09 增加 DT13 数据地域/跨境；openQuestions 清零；规则 13 条（pending）。
