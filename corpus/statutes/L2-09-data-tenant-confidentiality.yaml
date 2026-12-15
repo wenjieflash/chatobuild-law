@@ -7,7 +7,7 @@ kindOfLaw: relational
 relations: [R1, R2, R3, R6]
 status: pending-review
 owner: wenjie
-revision: 3
+revision: 4
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -148,8 +148,9 @@ rules:
   - id: DT12
     name: 数据泄露通知
     statement: >-
-      确认数据泄露后，须在约定期限或 72 小时（以较短者为准）内通知 owner、受影响数据主体或
-      合同约定方；记录发现/确认/通知时间、范围、影响与补救；高风险后续处理须人工批准；不得隐瞒。
+      数据泄露通知的一般程序按 L3-03 CH9；数据类事件须在约定期限或 72 小时（以较短者为准）内
+      通知 owner、受影响数据主体或合同约定方；记录发现/确认/通知时间、范围、影响与补救；
+      高风险后续处理须人工批准；不得隐瞒。
     testable: >-
       事件记录含发现/确认/通知时间、对象、范围与补救；未在时限内通知或隐瞒即 FAIL；
       按 L3-03/L2-06 联动。

@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### L3-03 CH9 与 judge 自动门实跑（2026-12-15）
+
+- L3-03 增加 CH9 事件通知（适用期限、owner/受影响方/合同相对方、记录、高风险人工批准、不得隐瞒）。
+- L2-09 DT12 引用 L3-03 CH9 的一般通知程序；L3-07 SC6 引用 L3-03（登记/分级/通知）。
+- `npm run audit` 增跑 `judge-bootstrap.mjs`、`judge-release.mjs`、`judge-oss.mjs`（law 块），23 条 release 映射规则不再是“只映射未执行”。
+- 当前 lawIdentity `rules ef1d3caae4ec` / `gates 42d3d7047064` / `governance eede3a1c4cd9` / 205 rules / 26 executors；accepted 145 / pending 60。
+
 ### 治理文件纳入 lawIdentity（2026-12-15）
 
 - law/judge `law-version` 增加 `governance` 指纹（governance/**/*.yaml|md：mandate、decision cards、reviews、CR 等）。
