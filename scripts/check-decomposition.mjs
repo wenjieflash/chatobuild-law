@@ -16,7 +16,7 @@ console.log(versionLine());
 const t = (n, fn) => { try { const d = fn(); oks.push([n, typeof d === "string" ? d : "ok"]); } catch (e) { fails.push([n, e.message]); } };
 const assert = (c, m) => { if (!c) throw new Error(m); };
 
-const statute = parseYaml(read("statutes/decomposition.statute.yaml"));
+const statute = parseYaml(read("corpus/statutes/L2-08-block-organization.yaml"));
 const index = parseYaml(read("blocks.index.yaml"));
 const DRIVERS = new Set(statute.drivers.items.map((d) => d.id));
 const STATUTE_DRIVERS = statute.drivers.items.length;
@@ -142,6 +142,14 @@ t("K8 模块候选（由 map 生成）内部一致", () => {
   const byDriver = {};
   for (const r of rows) byDriver[r.driver] = (byDriver[r.driver] ?? 0) + 1;
   return `${rows.length} 个模块候选 · ${Object.entries(byDriver).map(([k, v]) => k + ":" + v).join(" ")}`;
+});
+
+t("K9 L2-08 必备规则齐全（D1–D8 + BO1–BO7）", () => {
+  const ids = new Set((statute.rules ?? []).map((r) => String(r.id)));
+  const required = ["D1","D2","D3","D4","D5","D6","D7","D8","BO1","BO2","BO3","BO4","BO5","BO6","BO7"];
+  const missing = required.filter((id) => !ids.has(id));
+  assert(missing.length === 0, `L2-08 缺规则：${missing.join(", ")}`);
+  return `D1–D8 + BO1–BO7 齐全（${required.length} 条）`;
 });
 
 const w = Math.max(...[...oks, ...fails].map(([n]) => n.length));

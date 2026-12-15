@@ -1,0 +1,194 @@
+apiVersion: chatobuild-law/v1
+kind: Statute
+id: L2-08
+title: 块与组织法
+status: pending-review
+owner: wenjie
+covers: [A1, A4, A5, A7]
+layer: L2
+kindOfLaw: organizational
+relations: [R1, R2, R5]
+revision: 1
+reviewDue: "2027-06-30"
+derivesFrom: [P1, P2, P3, P5, P6, P7, C1]
+purpose: >-
+  回答「什么该做成独立块、什么不该」。插件化是理念不是强制：
+  只写"怎么长成插件"而不写"该不该"，会诱发与单体相反的失败——碎片化。
+note: >-
+  W3：由既有 pluginization.decomposition（pending-review，D1–D8）升格为 L2-08。
+  除 D1–D8 外，补块判据（独立重大问题、高内聚低耦合、独立开源、所有权/单写者、契约边界、
+  身份/索引、独立验收），明确「块 = 独立问题 + 独立变更 + 可独立开源」；
+  旧 decomposition 法保留为历史并标记 superseded。
+derivation: >-
+  块存在的唯一理由是"让某个东西能独立地变，而不迫使别的变"。
+  因此块 = 一个独立的变更驱动力。块的数量是它的推论，不是设定。
+  （本律由结构演绎得出，不是列举得出；列举会漏掉"没想到的那些"。）
+
+drivers:
+  closedSet: true
+  note: >-
+    每个驱动名必须来自本表；新增驱动名等于修法条，需举证。
+    本表登记的只是「横向类型」（变更从哪来）。业务域用 domain:<id> 表示，
+    是同一类型的不同实例，不扩展本表——否则每个业务域都要修法。
+  items:
+    - { id: law,          question: 我们的规范/价值观变了,   example: 修宪不必改任何实现 }
+    - { id: verification, question: 判定方法论变了,          example: 换一种取证方式，产物不用重做 }
+    - { id: platform,     question: 通用机制/技术栈变了,      example: 换运行时或编译器实现，业务域与判定规则不变 }
+    - { id: inventory,    question: 项目集合/存量变了,        example: 加一个项目，不需要改门禁 }
+    - { id: continuity,   question: 宿主/会话机制变了,        example: 换 harness，产物与门禁不动 }
+    - { id: intent,       question: 人表达意图的方式变了,      example: 换 PRD 模板，生成器不动 }
+    - { id: release,      question: 交付/托管实践变了,          example: 换托管平台或加镜像，产物与判定都不变 }
+
+rules:
+  - id: D1
+    statement: 块 = 一个独立的变更驱动力；每个块必须声明且仅声明一个 driver（来自闭集）。
+    covers: [A1]
+    testable: 块清单缺 driver、driver 不在闭集、或两个块声明同一 driver → 违规。
+  - id: D2
+    statement: 分离判据——两个关注点属于同一块，当且仅当它们总是同时变更。
+    covers: [A7]
+    testable: 两两比对时若找不到「一变另一不必变」的真实情形，则必须合并。
+  - id: D3
+    statement: >-
+      驱动名是闭集。闭集由两类构成：
+      （a）**横向类型**——law / verification / platform / inventory / intent / continuity / release，
+           它们描述「变更从哪来」，与做什么业务无关；
+      （b）**领域实例**——domain:<id>，每个业务域一个实例（如 domain:map）。
+      新增横向类型须举证「一个真实发生且现有类型都无法吸收的变化」；
+      新增领域实例不需要举证，因为它不扩展类型集，只是同一类型的另一个实例。
+    domainNote: >-
+      为什么必须有领域这一类：没有它，「做某个业务」的变化无处可去，
+      只能塞进 capability，于是 capability 变成汇（engine 即此）。
+    covers: [A7]
+    testable: 闭集外出现 driver → 拒绝，除非同一提交附带举证记录。
+  - id: D4
+    statement: 以下六类不计为块——编排/装配（宿主配置层）、skill（块内能力单元）、视图/文档（投影）、适配器（块内文件）、schema/契约（块的 provides）、测试与 CI（块内）。
+    covers: [A4]
+    testable: 出现与此六类平级的"独立块" → 违规（应下沉为块内产物）。
+  - id: D5
+    statement: >-
+      新增一块必须说明它替代或合并了什么；净增块数不得为正，直到块数低于驱动力数。
+      **拆分既有块不计入净增**：拆分不是新增，而是把混装的内容按变更源重排。
+      拆分须在块清单声明 splits: <原块 id>，并给出「它们总是一起变更吗」的反证（D2）。
+    covers: [A7]
+    testable: >-
+      新增块且无 supersedes/merges 声明 → 拒绝；
+      声明 splits 但缺 D2 反证（一段真实发生的「一变另一不必变」情形）→ 拒绝。
+    rationale: >-
+      D5 的本意是防止为小事造块，不是禁止拆开混装。
+      实测：engine 的 41 个顶层目录跨了 6 类变更源；若 D5 禁止拆分，
+      低聚合的结构会被永久锁死——那是把防滥用规则用成了防改进规则。
+
+  - id: D6
+    statement: 若两块连续两个发布周期总是同时变更，强制合并（分离判据的对称面）。
+    covers: [A7]
+    testable: 两次 release 的变更集合重叠超过阈值且无合并记录 → 违规。
+  - id: D7
+    statement: 拆分理由只能是变更驱动力；「职责更纯」「更清晰」「单一职责」不得作为拆块依据。
+    covers: [A1]
+    testable: 拆分说明命中禁用理由词表 → 拒绝。
+
+  - id: D8
+    name: 互益性准入（2+1 > 3）
+    statement: >-
+      新增一块必须声明互益性：它消耗哪些存量块的哪些**具体产物**，
+      以及它使哪些存量块的哪个产物从「人工维护」变为「生成或判定」。
+      至少一处应为**产物替换**（而不是口头更好）。
+      若确实无法给出产物替换，必须显式标注 mutual.weak=true 并说明理由——
+      独立痛点可以是立项理由，但不能被当成互益。
+    covers: [A1, A7]
+    testable: >-
+      新块清单缺 mutual.consumes / mutual.improves → 拒绝；
+      improves 每一项须指向存量块中真实存在的产物路径 → 否则拒绝；
+      无产物替换却未标 weak=true → 拒绝（不得默默占位）。
+    derivation: >-
+      单独立项只带来「+1」；只有替换掉存量块中的人工环节，才会产生 2+1>3。
+      判据必须落在「哪个产物从人工变生成」，否则「互益」会退化为口号。
+    evidence: >-
+      实测：blocks.index.yaml 由人手维护（K1–K6 判的是人手填的表）；
+      这正是 map 块可以替换的产物——把索引从手工变成生成物，law 的判据随之从「信任」变「验证」。
+
+  - id: BO1
+    name: 独立重大问题
+    statement: >-
+      每个块必须解决一个独立重大问题：能用一句话说明其独立用户/结果，以及没有它系统缺什么。
+      不能说明者不是块，只是层、视图或块内单元（D4）。
+    covers: [A1]
+    testable: >-
+      块登记/owner 评审：blocks.index 条目或块卡须有独立问题陈述；
+      无法说明即拒绝登记/退回 D4。
+    consequence: 不是块；不得占用 driver/块位；归入现有块或 L4 产品。
+  - id: BO2
+    name: 高内聚低耦合
+    statement: >-
+      块边界须有内聚/耦合证据：块内 import、契约边或变更共变高于跨块；跨块接口少且窄。
+      不得以目录名、职责更纯（D7）或口头印象作为边界依据。
+    covers: [A1, A7]
+    testable: >-
+      评审/测绘：提供 import 图、契约边、git 共变或独立问题证据；
+      无法提供证据的拆分按 D2 拒绝。
+    consequence: 边界不成立，合并或重拆；不得声称高内聚低耦合。
+  - id: BO3
+    name: 独立安装与独立开源
+    statement: >-
+      块必须可独立安装/运行/开源：有 standalone 入口、README、LICENSE、版本声明，
+      且无私有路径、无隐藏密钥、无内部依赖。未达成的成熟度必须在 maturity/openSourceStatus 如实声明；
+      不得以「库类块被调用」为免安装理由。
+    covers: [A1, A4, A6]
+    testable: >-
+      check-block B1–B9 与 standalone 入口实测；权限/路径/密钥检查；
+      不通过者不得称块合格或可开源。
+    consequence: 只能标胚胎/embedded，不得发布；补件或合并。
+  - id: BO4
+    name: 所有权与单写者
+    statement: >-
+      每个对象、状态、契约、证据须有唯一权威块与 owner；单写者。
+      跨块写入只能通过授权契约进行；禁止隐藏写入、共享可变状态与私有路径。
+    covers: [A1, P1, P3]
+    testable: >-
+      契约/ownership 声明 + 人工评审 + 接口检查；发现多写者/隐藏写入即违规。
+    consequence: 违规接口禁用；写入回滚/阻断；须显式授权与契约变更。
+  - id: BO5
+    name: 契约边界
+    statement: >-
+      块间通过 provides/consumes 的版本化契约协作，不靠 import、内部路径或共享文件；
+      依赖方向与边须可解释；跨块变更先改契约/法，再改实现。
+    covers: [A1, P5]
+    testable: >-
+      契约声明/接口测试/依赖图检查（map/law-coverage）；出现跨块 import 或内部路径共享即违规。
+    consequence: 禁止合并跨块实现；必须拆出契约；相关判定/发布阻断。
+  - id: BO6
+    name: 身份、状态与索引
+    statement: >-
+      块必须有 id、driver、owner、version、status、provides 与独立入口，
+      并与 law 块清单、map 索引一致；未满足身份条件者只是目录/胚胎块，不得当作正式块；
+      退役须留档并给出替代。
+    covers: [A1, A5]
+    testable: >-
+      check-block、blocks.index、map 生成物一致性与 owner 评审；
+      未登记或未成块者不得标为正式块。
+    consequence: 不得作为块发布/被引用；修正登记或退回嵌入。
+  - id: BO7
+    name: 独立验收与失败归属
+    statement: >-
+      每个块须能独立运行自检/契约测试；块级判定由 judge 执行，块不得自签；
+      失败须可定位到块、版本、接口与责任 owner，并可回滚/替代。
+    covers: [A3, A6, P2, P7]
+    testable: >-
+      块 self-check/契约测试 + judge 输出 + 失败记录（L2-06/L2-07）；
+      不能独立验收或自签者不得声称合格。
+    consequence: 不通过则阻断发布/降级；失败记录与修复/回滚责任清楚。
+
+driverAdmissions:
+  - id: release
+    at: "2026-12-13"
+    evidence: >-
+      真实情形：把仓库从单一托管改为「一主一镜像」（GitHub + Gitee）时，
+      法律、判定方法、产物内容、存量、上下文、意图表达六者全都不变，只有交付方式变。
+      现有 6 个驱动无一能吸收它，故构成新驱动。
+    consequence: >-
+      块数由 6 变 7；按 D5 必须是搬移而非新增：
+      OS/CH 法条与判定器从 constitution 移入新块，constitution 的 provides 相应减少，净增块数 = 0。
+limits:
+  blockCountDerived: 7
+  statement: 块数 = 横向驱动类型数 = 7，是推论而非上限；驱动力增减，块数随之增减。

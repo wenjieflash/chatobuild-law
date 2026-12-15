@@ -2,7 +2,7 @@
 apiVersion: chatobuild-law/v1
 kind: BlockIndex
 version: 1
-statute: pluginization.decomposition
+statute: L2-08
 
 blocks:
   - id: chatobuild-law
@@ -39,7 +39,7 @@ blocks:
     driver: inventory
     mutual:
       consumes:
-        - { block: chatobuild-law, artifact: "statutes/decomposition.statute.yaml（D1–D7 块定义）", kind: 法条 }
+        - { block: chatobuild-law, artifact: "corpus/statutes/L2-08-block-organization.yaml（D1–D8 + 块组织规则）", kind: 法条 }
         - { block: chatobuild-law, artifact: "schema/block-manifest.schema.json", kind: schema }
         - { block: chatobuild-judge, artifact: "scripts/check-*.mjs（17 门）", kind: 判定器 }
       improves:

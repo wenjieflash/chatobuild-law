@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### W3：L2-08 块与组织法（2026-12-15）
+
+- 新增 `corpus/statutes/L2-08-block-organization.yaml`：D1–D8 升格 + BO1–BO7（独立重大问题、高内聚低耦合、独立安装/开源、所有权/单写者、契约边界、身份/索引、独立验收）；状态 pending-review，待 G1。
+- 旧 `statutes/decomposition.statute.yaml` 标记 superseded（supersededBy: L2-08），保留历史；`statutes.index`、`blocks.index` 引用同步。
+- `check-decomposition.mjs` 改读 L2-08，并新增 K9 校验 D1–D8 + BO1–BO7 齐全；`law-version.mjs` 跳过 superseded 法条。
+- `gates.lock.yaml` 同步；audit 通过。
+
 ### W2：L1-02 法源与立法程序元法（2026-12-15）
 
 - 新增 `corpus/meta/law-framework.yaml`：法源位阶/冲突规则、法的生命周期与版本、先立法后执法、修法/废止、日落/复审、法与判定三指纹绑定、反死条文、例外与自豁免禁止。

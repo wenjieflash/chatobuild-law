@@ -22,9 +22,9 @@ statutes:
     note: 自举条款（BOOT-1..3），本块提供
   - id: pluginization.decomposition
     location: statutes/decomposition.statute.yaml
-    status: pending-review
+    status: superseded
     covers: [A1, A4, A7]
-    note: 本块自带法条（D1–D8；W3 待升为 L2-08）
+    note: 已升为 L2-08（W3）；本文件保留为历史版本
   - id: release.gates
     location: statutes/gates.statute.yaml
     status: accepted
