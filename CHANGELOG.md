@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### W9：索引/corpus/审计与指纹同步（2026-12-15）
+
+- `corpus/index.yaml`：L1 增 L1-P5（L1-02）；L2 增 L2-08/L2-10；L3 增 L3-01 并登记待立目录 L3-02..08；L4-04 注明通用规则迁 L3-01。
+- 完备性矩阵新增 L2-08/L2-10（结构完备性网格未建，记 none 债务）；summary 更新为 9 部 × 两类。
+- `docs/CORPUS.md` 由 `render-corpus.mjs` 重生成；`npm run audit` PASS。
+- 未改 release/版本发布：保持 `[未发布]`；未发布、未改 judge/engine。
+
 ### W8：law-coverage 约定与校验器（2026-12-15）
 
 - 新增 `law-coverage.yaml`：133 条 accepted 规则逐条映射到 verifier 与 consequence；自动检查 101 条、仅人工复核 32 条（语义项由 owner-law-review 复核）。
