@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### 治理文件纳入 lawIdentity（2026-12-15）
+
+- law/judge `law-version` 增加 `governance` 指纹（governance/**/*.yaml|md：mandate、decision cards、reviews、CR 等）。
+- lawIdentity 现为 `law/rules/gates/governance` 四指纹；judge V1 对旧清单向后兼容：仅当清单声明 governance 时比较；新清单可启用。
+- `check-law-identity-parity` 比对四指纹；judge audit 通过。
+- 当前 `rules 41238ca44409` / `gates 42d3d7047064` / `governance eede3a1c4cd9` / 204 rules / 26 executors。
+
 ### L3-02 窄化保留（第二轮复核后，2026-12-15）
 
 - L3-02 从完全退役改为「判定与证据补充法」：仅保留 L2-04 未覆盖的 EV3（覆盖/抽样）、EV4（负例/对抗）、EV6（记录/公开/失败）。

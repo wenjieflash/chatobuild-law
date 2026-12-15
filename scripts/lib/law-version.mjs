@@ -29,6 +29,16 @@ function walk(dir, out = []) {
   return out;
 }
 
+function govWalk(dir, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, e.name);
+    if (e.isDirectory()) govWalk(full, out);
+    else if (/\.(ya?ml|md)$/u.test(e.name)) out.push(full);
+  }
+  return out;
+}
+
 export function lawIdentity(at = ROOT) {
   const constitution = parseYaml(readFileSync(join(at, "constitution.v1.yaml"), "utf8"));
   // 法条可能分处多个根：领域法条在 statutes/，基本法在 corpus/statutes/。
@@ -58,10 +68,13 @@ export function lawIdentity(at = ROOT) {
   } catch { /* 无清单则用 unknown */ }
   const executorFiles = walk(join(at, "scripts")).sort();
   const executorSource = executorFiles.map((f) => readFileSync(f, "utf8")).join("\n");
+  const governanceFiles = govWalk(join(at, "governance")).sort();
+  const governanceSource = governanceFiles.map((f) => readFileSync(f, "utf8")).join("\n");
   return {
     law: String(constitution.revision ?? "unknown"),
     rules: sha(blockAnchor + "\n" + ruleLines.join("\n")),
     gates: sha(executorSource),
+    governance: sha(blockAnchor + "\n" + governanceSource),
     ruleCount: ruleLines.length,
     executorCount: executorFiles.length,
   };

@@ -26,7 +26,7 @@ if (!judge) {
 const judgeMod = await import(pathToFileURL(join(judge, "scripts", "lib", "law-version.mjs")).href);
 const a = lawSide(ROOT);
 const b = judgeMod.lawIdentity(ROOT);
-const keys = ["law", "rules", "gates", "ruleCount", "executorCount"];
+const keys = ["law", "rules", "gates", "governance", "ruleCount", "executorCount"];
 const diffs = keys.filter((k) => a[k] !== b[k]);
 console.log(JSON.stringify({ law: a, judge: b }, null, 2));
 if (diffs.length) {
