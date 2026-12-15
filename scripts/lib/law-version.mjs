@@ -39,6 +39,16 @@ function govWalk(dir, out = []) {
   return out;
 }
 
+function stable(v) {
+  if (Array.isArray(v)) return v.map(stable);
+  if (v && typeof v === "object") {
+    const o = {};
+    for (const k of Object.keys(v).sort()) o[k] = stable(v[k]);
+    return o;
+  }
+  return v;
+}
+
 export function lawIdentity(at = ROOT) {
   const constitution = parseYaml(readFileSync(join(at, "constitution.v1.yaml"), "utf8"));
   // 法条可能分处多个根：领域法条在 statutes/，基本法在 corpus/statutes/。
@@ -52,12 +62,14 @@ export function lawIdentity(at = ROOT) {
     for (const f of readdirSync(full).filter((x) => x.endsWith(".yaml")).sort()) statuteFiles.push({ dir, name: f });
   }
   const ruleLines = [];
+  const metaLines = [];
   for (const { dir, name } of statuteFiles) {
     const st = parseYaml(readFileSync(join(at, dir, name), "utf8"));
     if (String(st.status ?? "") === "superseded") continue;
+    metaLines.push(`${st.id}:meta:${JSON.stringify(stable({ status: st.status ?? null, revision: st.revision ?? null, grid: st.grid ?? null, acceptance: st.acceptance ?? null }))}`);
     // 两种形态都计入：rules（领域法条）与 clauses（基本法）
     for (const r of [...(st.rules ?? []), ...(st.clauses ?? [])].slice().sort((a, b) => String(a.id).localeCompare(String(b.id)))) {
-      ruleLines.push(`${st.id}:${r.id}:${r.statement}`);
+      ruleLines.push(`${st.id}:${r.id}:${st.status ?? ""}:${st.revision ?? ""}:${r.statement}:${r.testable ?? ""}:${r.consequence ?? ""}`);
     }
   }
   // 空规则集的哈希会与任何无法条的块相同（sha256("") = e3b0c442…）：
@@ -72,7 +84,7 @@ export function lawIdentity(at = ROOT) {
   const governanceSource = governanceFiles.map((f) => readFileSync(f, "utf8")).join("\n");
   return {
     law: String(constitution.revision ?? "unknown"),
-    rules: sha(blockAnchor + "\n" + ruleLines.join("\n")),
+    rules: sha(blockAnchor + "\n" + [...metaLines, ...ruleLines].join("\n")),
     gates: sha(executorSource),
     governance: sha(blockAnchor + "\n" + governanceSource),
     ruleCount: ruleLines.length,
@@ -81,7 +93,7 @@ export function lawIdentity(at = ROOT) {
 }
 
 /** 一行归属声明，门输出的首行。 */
-export function versionLine() {
-  const v = lawIdentity();
+export function versionLine(at = ROOT) {
+  const v = lawIdentity(at);
   return `law ${v.law} · rules ${v.rules} (${v.ruleCount} 条) · gates ${v.gates} (${v.executorCount} 个执行器)`;
 }

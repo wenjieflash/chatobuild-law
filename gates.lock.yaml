@@ -6,7 +6,7 @@ entries:
   - { path: scripts/check-ai-authority.mjs, sha256: df22f09fcc75c71dc97f054a7d8aa209de584480b10376770062316cc196d7ae }
   - { path: scripts/check-block.mjs, sha256: 7f25e23ce80369820c431f8c587366e1ee2197aafe1457c9d4815fd3d44154a7 }
   - { path: scripts/check-decomposition.mjs, sha256: 84c6717c9edf479a2178b516b646cc20569c5dfb4d06675c661c05511c9e32fc }
-  - { path: scripts/check-delegation.mjs, sha256: a156aff87308077bb48d9233cd110d78fc1a9f4648cde08f799a9a92dddbd057 }
+  - { path: scripts/check-delegation.mjs, sha256: 156162c55ef7cf1c66af02c8d84e8ea5b97bc0d9f5aa6aa25ce44c9570fe8354 }
   - { path: scripts/check-disposition-templates.mjs, sha256: 02338e44e1b398a629073b6c007b944818f8877f98ea00c5f9a478363398098e }
   - { path: scripts/check-gates.mjs, sha256: 6aa7ea5150e799b1349beca85492a7f939f37bc81c186b33ef8013109796ecb8 }
   - { path: scripts/check-generation-law.mjs, sha256: 01875ec253181c4b3254fc87ce684389a28fe010f092934d7998d8096a2380db }
@@ -23,7 +23,7 @@ entries:
   - { path: scripts/judge-release.mjs, sha256: f70481b6e933c12c9eb2299c681e4095f697dc8fc052f0bdc99752dfc55deac3 }
   - { path: scripts/lib/json-schema-lite.mjs, sha256: 53dbbc615c136aeced7d3076ee4df13a6cb6a1bb2f91c9fa9f9c37ff978435b7 }
   - { path: scripts/lib/judge-delegate.mjs, sha256: 2b31fb83dbc2fa9db90d5bed4d4de56eac24bdb8b97f6872ba529db8e7172ffd }
-  - { path: scripts/lib/law-version.mjs, sha256: 81cbbb51fa2b9f9568b69cc997f2b1c846370530da5d240652b7938aeae9f8db }
+  - { path: scripts/lib/law-version.mjs, sha256: 52142290f77f2ff9c6cb5408dc6643908ad4fea2b2e19cdd1cc300fe6aff4d58 }
   - { path: scripts/lib/yaml-lite.mjs, sha256: 967acb944065c182c26b9a0b2e85bf593fe123303e42fe32ebff491c936805a5 }
   - { path: scripts/make-gates-lock.mjs, sha256: 71f89f9d88263ed1930cbe61add0a9578603bdb3bfa9f2becc32871bba9b1fcc }
   - { path: scripts/plan-roadmap.mjs, sha256: c82bd52802fe33f049f2bd826091a1482834c16ea7d6e34790495d2042571146 }

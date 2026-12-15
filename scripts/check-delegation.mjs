@@ -105,7 +105,7 @@ export function validateAcceptance({ mandate, law, acceptance, task = "acceptanc
   if (["R2", "R3"].includes(String(acceptance.risk))) {
     if (!acceptance.decisionCard) m("R2/R3 缺 decisionCard");
     else if (!/^governance\/decision-cards\//.test(String(acceptance.decisionCard))) m(`decisionCard 必须位于 governance/decision-cards/：${acceptance.decisionCard}`);
-    else if (!decisionCardValid(String(acceptance.decisionCard), lawId)) m(`decisionCard 不存在或缺 owner 决定：${acceptance.decisionCard}`);
+    else if (!decisionCardValid(String(acceptance.decisionCard), lawId, law.revision)) m(`decisionCard 不存在或缺 owner 决定：${acceptance.decisionCard}`);
   }
   if (acceptance.risk === "R3" && acceptance.ownerExplicit !== true) m("R3 需要 ownerExplicit: true（owner 明示批准）");
   return errors;
@@ -126,7 +126,7 @@ function loadLegacy() {
   return LEGACY_IDS;
 }
 
-function decisionCardValid(rel, lawId) {
+function decisionCardValid(rel, lawId, lawRevision) {
   const p = join(ROOT, rel);
   if (!existsSync(p)) return false;
   const text = readFileSync(p, "utf8");
@@ -171,7 +171,7 @@ function main() {
     }
     const errors = validateAcceptance({
       mandate, law, acceptance: law.acceptance, task: law.id,
-      decisionCardValid: (p, lid) => decisionCardValid(p, lid),
+      decisionCardValid: (p, lid, rev) => decisionCardValid(p, lid, rev),
       evidenceExists: (p) => existsSync(join(ROOT, String(p))),
     });
     for (const e of errors) fail(e);
@@ -223,6 +223,7 @@ function selftest() {
     ["expired-mandate", base, { ...mandate, expiresAt: "2020-01-01" }, 1],
     ["r2-no-card", { ...base, risk: "R2" }, { ...mandate, pilot: [{ law: "LT-1", risk: "R2" }] }, 1],
     ["r3-no-explicit", { ...base, risk: "R3" }, { ...mandate, pilot: [{ law: "LT-1", risk: "R3" }] }, 1],
+    ["r2-bad-card", { ...base, risk: "R2", decisionCard: "governance/decision-cards/README.md" }, { ...mandate, pilot: [{ law: "LT-1", risk: "R2" }] }, 1, { decisionCardValid: () => false }],
     ["evidence-missing", base, mandate, 1, { evidenceExists: () => false }],
   ];
   let bad = 0;

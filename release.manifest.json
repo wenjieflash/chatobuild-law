@@ -282,6 +282,7 @@
     "rules": "5556654b3891",
     "gates": "d1629bdacf07",
     "ruleCount": 102,
-    "executorCount": 14
+    "executorCount": 14,
+    "governance": "7e95d9bf6e54"
   }
 }

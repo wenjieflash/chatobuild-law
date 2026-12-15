@@ -10,7 +10,7 @@ vibe coding 的宪法，做成一个可安装的块：**7 条必要条件 + 1 �
 
 **这是自用的治理工具，开源的理由是可审计，不是承诺开箱价值。**
 
-我们用它约束「人 + AI 协作写代码」这件事本身——规则写在 law，判定由另一个块（`chatobuild-release`）执行。
+我们用它约束「人 + AI 协作写代码」这件事本身——规则写在 law，判定由另一个块（`chatobuild-judge`）执行。
 把它公开，是为了**任何人都能检查我们是否遵守了自己立的规矩**（可审计），
 而不是因为我们相信它能解决你的问题。
 
@@ -57,7 +57,7 @@ npm run check      # 块自检：清单一致性 + 分解律 + 门锁（共 16 �
 
 本块只带自检（`check-block` / `check-decomposition` / `check-gates`）。
 
-「够不够格开源」的判定器（OS / CH / GRID / BOOT）**不在本块**，位于 `chatobuild-release` 块。
+「够不够格开源」的判定器（OS / CH / GRID / BOOT）**不在本块**，位于 `chatobuild-judge` 块。
 判定器与被告分开，是为了让外部能分辨「规则错了」还是「判定器错了」。
 
 ## 如何被规范判定
@@ -71,7 +71,7 @@ cd chatobuild-law
 npm run audit
 
 # 2) 用已发布的规范判定本块（判定器在 release 块）
-git clone https://github.com/wenjieflash/chatobuild-release.git ../chatobuild-release
+git clone https://github.com/wenjieflash/chatobuild-judge.git ../chatobuild-judge
 node ../chatobuild-judge/scripts/check-oss.mjs .
 node ../chatobuild-judge/scripts/check-release.mjs .
 node ../chatobuild-judge/scripts/check-bootstrap.mjs .
