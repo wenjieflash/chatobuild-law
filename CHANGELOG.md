@@ -197,6 +197,16 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### 第三轮复核后修复（2026-12-15）
+
+- decision card 必须 acceptance、单法案、revision 匹配、owner 决定精确行；process 卡不可复用；自测 12/12。
+- lawIdentity.rules 纳入 status/revision/testable/consequence/grid/acceptance；当前内容指纹变化可被 V1 观察到。
+- release.manifest 记录 governance 基线；V1 可比较（旧清单兼容）。
+- CI judge 检出为同级 chatobuild-judge；README 判定器指向 judge；judge 适配器 versionLine 绑定目标块。
+- L3 网格：修正 CH2/CH5/CH6/CH7、EN3/EN4/EN5、QU3/QU7、SC3/SC7 等矛盾 n/a；asks 改为基于规则实质的验证问句；revision 递增。
+- CR/index/L2-09 transition/decision card 更新为 L3-02 窄化保留；旧 release readiness 事实修正；第三轮复核记录入 governance/reviews。
+- 当前 lawIdentity 以实跑为准；audit/parity/judge audit 通过。
+
 ### L3-03 CH9 与 judge 自动门实跑（2026-12-15）
 
 - L3-03 增加 CH9 事件通知（适用期限、owner/受影响方/合同相对方、记录、高风险人工批准、不得隐瞒）。

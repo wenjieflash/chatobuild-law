@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R2, R3, R6]
 status: pending-review
 owner: wenjie
-revision: 3
+revision: 4
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -26,13 +26,13 @@ derivation:
   method: 7 要素 × 7 问
   object: 本法所规范的对象
   elements:
-    - { id: E1, name: 威胁建模, asks: "围绕威胁建模的定义、覆盖、归属与验证" }
-    - { id: E2, name: 供应链清单, asks: "围绕供应链清单的定义、覆盖、归属与验证" }
-    - { id: E3, name: 漏洞与补丁, asks: "围绕漏洞与补丁的定义、覆盖、归属与验证" }
-    - { id: E4, name: 安全测试与负例, asks: "围绕安全测试与负例的定义、覆盖、归属与验证" }
-    - { id: E5, name: 构建与发布完整性, asks: "围绕构建与发布完整性的定义、覆盖、归属与验证" }
-    - { id: E6, name: 安全事件响应, asks: "围绕安全事件响应的定义、覆盖、归属与验证" }
-    - { id: E7, name: 安全例外, asks: "围绕安全例外的定义、覆盖、归属与验证" }
+    - { id: E1, name: 威胁建模, asks: "如何证明满足：每个块/系统须有威胁模型（资产、边界、攻击面、缓解）？" }
+    - { id: E2, name: 供应链清单, asks: "如何证明满足：依赖、镜像、构建工具与来源须登记，含版本、哈希与许可证？" }
+    - { id: E3, name: 漏洞与补丁, asks: "如何证明满足：漏洞须登记、评级、处置与验证？" }
+    - { id: E4, name: 安全测试与负例, asks: "如何证明满足：安全门须含负例、对抗、滥用或渗透测试？" }
+    - { id: E5, name: 构建与发布完整性, asks: "如何证明满足：构建须可复现、签名或来源可验证？" }
+    - { id: E6, name: 安全事件响应, asks: "如何证明满足：安全事件按 L3-03（登记/分级/通知）与 L2-09 DT12（数据泄露通知）处置？" }
+    - { id: E7, name: 安全例外, asks: "如何证明满足：安全例外按 L1-02 LF8？" }
 
 rules:
   - id: SC1
@@ -99,7 +99,7 @@ rules:
 
 grid:
   size: 49
-  baseline: { covered: 35, pending: 0, na: 14 }
+  baseline: { covered: 37, pending: 0, na: 12 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: SC1 }
     - { elem: E1, q: Q2, status: covered, clause: SC1 }
@@ -121,7 +121,7 @@ grid:
     - { elem: E3, q: Q4, status: covered, clause: SC3 }
     - { elem: E3, q: Q5, status: covered, clause: SC3 }
     - { elem: E3, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC3 处理" }
-    - { elem: E3, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E3, q: Q7, status: covered, clause: SC3 }
     - { elem: E4, q: Q1, status: covered, clause: SC4 }
     - { elem: E4, q: Q2, status: covered, clause: SC4 }
     - { elem: E4, q: Q3, status: covered, clause: SC4 }
@@ -149,4 +149,4 @@ grid:
     - { elem: E7, q: Q4, status: covered, clause: SC7 }
     - { elem: E7, q: Q5, status: covered, clause: SC7 }
     - { elem: E7, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC7 处理" }
-    - { elem: E7, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
+    - { elem: E7, q: Q7, status: covered, clause: SC7 }

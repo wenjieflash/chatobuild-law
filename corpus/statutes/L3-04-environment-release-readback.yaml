@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R2, R3, R5]
 status: pending-review
 owner: wenjie
-revision: 2
+revision: 3
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -26,13 +26,13 @@ derivation:
   method: 7 要素 × 7 问
   object: 本法所规范的对象
   elements:
-    - { id: E1, name: 环境声明与隔离, asks: "围绕环境声明与隔离的定义、覆盖、归属与验证" }
-    - { id: E2, name: 发布单元身份, asks: "围绕发布单元身份的定义、覆盖、归属与验证" }
-    - { id: E3, name: 发布前检查与审批, asks: "围绕发布前检查与审批的定义、覆盖、归属与验证" }
-    - { id: E4, name: 迁移与兼容, asks: "围绕迁移与兼容的定义、覆盖、归属与验证" }
-    - { id: E5, name: 回读与验证, asks: "围绕回读与验证的定义、覆盖、归属与验证" }
-    - { id: E6, name: 回滚与恢复, asks: "围绕回滚与恢复的定义、覆盖、归属与验证" }
-    - { id: E7, name: 渠道与发布证据, asks: "围绕渠道与发布证据的定义、覆盖、归属与验证" }
+    - { id: E1, name: 环境声明与隔离, asks: "如何证明满足：开发/测试/预发/生产等环境须声明用途、配置、数据与访问边界？" }
+    - { id: E2, name: 发布单元身份, asks: "如何证明满足：发布单元须有不透明 id、版本、产物指纹、变更集、审批与回读计划？" }
+    - { id: E3, name: 发布前检查与审批, asks: "如何证明满足：发布前须通过门与证据，高风险发布须 owner/人工 Gate 批准？" }
+    - { id: E4, name: 迁移与兼容, asks: "如何证明满足：数据、契约与环境迁移须有兼容、回滚与回读方案？" }
+    - { id: E5, name: 回读与验证, asks: "如何证明满足：发布后须回读实际版本、配置、健康与关键指标，与清单一致？" }
+    - { id: E6, name: 回滚与恢复, asks: "如何证明满足：失败发布须能回滚到已确认版本？" }
+    - { id: E7, name: 渠道与发布证据, asks: "如何证明满足：发布渠道、镜像、签名与发布记录须可查？" }
 
 rules:
   - id: EN1
@@ -101,7 +101,7 @@ rules:
 
 grid:
   size: 49
-  baseline: { covered: 36, pending: 0, na: 13 }
+  baseline: { covered: 39, pending: 0, na: 10 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: EN1 }
     - { elem: E1, q: Q2, status: covered, clause: EN1 }
@@ -122,21 +122,21 @@ grid:
     - { elem: E3, q: Q3, status: covered, clause: EN3 }
     - { elem: E3, q: Q4, status: covered, clause: EN3 }
     - { elem: E3, q: Q5, status: covered, clause: EN3 }
-    - { elem: E3, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 EN3 处理" }
+    - { elem: E3, q: Q6, status: covered, clause: EN3 }
     - { elem: E3, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
     - { elem: E4, q: Q1, status: covered, clause: EN4 }
     - { elem: E4, q: Q2, status: covered, clause: EN4 }
     - { elem: E4, q: Q3, status: covered, clause: EN4 }
     - { elem: E4, q: Q4, status: covered, clause: EN4 }
     - { elem: E4, q: Q5, status: covered, clause: EN4 }
-    - { elem: E4, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 EN4 处理" }
+    - { elem: E4, q: Q6, status: covered, clause: EN4 }
     - { elem: E4, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
     - { elem: E5, q: Q1, status: covered, clause: EN5 }
     - { elem: E5, q: Q2, status: covered, clause: EN5 }
     - { elem: E5, q: Q3, status: covered, clause: EN5 }
     - { elem: E5, q: Q4, status: covered, clause: EN5 }
     - { elem: E5, q: Q5, status: covered, clause: EN5 }
-    - { elem: E5, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 EN5 处理" }
+    - { elem: E5, q: Q6, status: covered, clause: EN5 }
     - { elem: E5, q: Q7, status: n/a, reason: "本要素不设数量上限，按范围/责任控制" }
     - { elem: E6, q: Q1, status: covered, clause: EN6 }
     - { elem: E6, q: Q2, status: covered, clause: EN6 }

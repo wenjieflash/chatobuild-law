@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R1, R3, R5]
 status: pending-review
 owner: wenjie
-revision: 2
+revision: 3
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -26,13 +26,13 @@ derivation:
   method: 7 要素 × 7 问
   object: 本法所规范的对象
   elements:
-    - { id: E1, name: 知识成果归属, asks: "围绕知识成果归属的定义、覆盖、归属与验证" }
-    - { id: E2, name: 开源就绪与发布, asks: "围绕开源就绪与发布的定义、覆盖、归属与验证" }
-    - { id: E3, name: 第三方许可合规, asks: "围绕第三方许可合规的定义、覆盖、归属与验证" }
-    - { id: E4, name: 署名与声明, asks: "围绕署名与声明的定义、覆盖、归属与验证" }
-    - { id: E5, name: 发布、撤回与退役, asks: "围绕发布、撤回与退役的定义、覆盖、归属与验证" }
-    - { id: E6, name: 社区贡献与外部复用, asks: "围绕社区贡献与外部复用的定义、覆盖、归属与验证" }
-    - { id: E7, name: 商业与开放边界, asks: "围绕商业与开放边界的定义、覆盖、归属与验证" }
+    - { id: E1, name: 知识成果归属, asks: "如何证明满足：代码、文档、模型、数据、提示、评测集与证据的归属与许可须明确？" }
+    - { id: E2, name: 开源就绪与发布, asks: "如何证明满足：开源前须按 release.open-source / release.channels / release.bootstrap 评估？" }
+    - { id: E3, name: 第三方许可合规, asks: "如何证明满足：依赖、素材、模型与数据的许可证须登记与校验？" }
+    - { id: E4, name: 署名与声明, asks: "如何证明满足：发布物须保留必要的版权、署名、许可证与来源声明？" }
+    - { id: E5, name: 发布、撤回与退役, asks: "如何证明满足：对外发布按 L3-04 的发布程序？" }
+    - { id: E6, name: 社区贡献与外部复用, asks: "如何证明满足：外部贡献与复用时须有贡献者许可、归属、安全与行为规范？" }
+    - { id: E7, name: 商业与开放边界, asks: "如何证明满足：商业/专有、开源、评测与数据授权的边界须明确？" }
 
 rules:
   - id: OP1
