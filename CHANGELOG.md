@@ -197,6 +197,12 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### W8：law-coverage 约定与校验器（2026-12-15）
+
+- 新增 `law-coverage.yaml`：133 条 accepted 规则逐条映射到 verifier 与 consequence；自动检查 101 条、仅人工复核 32 条（语义项由 owner-law-review 复核）。
+- 新增 `schema/law-coverage.schema.json` 与 `scripts/check-law-coverage.mjs`：校验 accepted 规则全覆盖、无多余/重复、verifier 可解析、manual 程序有 owner/trigger/record、consequence 非空；纳入 check/audit。
+- `gates.lock.yaml` 同步；audit 通过。
+
 ### G1：owner 批准第一批法条（2026-12-15）
 
 - owner 指示继续 W8–W10 并记录 G1 批准；七部首批法条状态转 `accepted`（L1-02、L2-04 rev4、L2-06、L2-07、L2-08、L2-10、L3-01），每部加 `g1Approval`。

@@ -1,0 +1,175 @@
+apiVersion: chatobuild-law/v1
+kind: LawCoverage
+version: 1
+note: W8：accepted 规则逐条覆盖映射。verifiers 指向 law 仓检查器；manual 为 owner 复核程序。不声称自动判定语义正确性；语义项由 owner-law-review 复核。
+manualProcedures:
+  owner-law-review:
+    owner: wenjie
+    trigger: 每次 law 修订、G1/G2 审阅、reviewDue 到期、及出现新证据时
+    record: law-coverage review note / commit；必要时按 L2-06 处置
+    description: owner 按规则逐条核对实现/检查器/证据；不能自动判定的语义项由 owner 复核并留记录
+verifiers:
+  check-law-files:
+    type: auto
+    script: scripts/check-law-files.mjs
+  check-decomposition:
+    type: auto
+    script: scripts/check-decomposition.mjs
+  check-ai-authority:
+    type: auto
+    script: scripts/check-ai-authority.mjs
+  check-law-fingerprint:
+    type: auto
+    script: scripts/check-law-fingerprint.mjs
+  check-generation-law:
+    type: auto
+    script: scripts/check-generation-law.mjs
+  check-statute-grid:
+    type: auto
+    script: scripts/check-statute-grid.mjs
+  check-block:
+    type: auto
+    script: scripts/check-block.mjs
+  check-gates:
+    type: auto
+    script: scripts/check-gates.mjs
+  check-law-coverage:
+    type: auto
+    script: scripts/check-law-coverage.mjs
+  owner-law-review:
+    type: manual
+    procedure: owner-law-review
+entries:
+  - { law: "release.bootstrap", rule: "BOOT-1", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.bootstrap", rule: "BOOT-2", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.bootstrap", rule: "BOOT-3", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.gates", rule: "GATE-LOCK", verifiers: ["check-gates", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "release.gates", rule: "GATE-CI", verifiers: ["check-gates", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "release.gates", rule: "GATE-FIXTURE", verifiers: ["check-gates", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "release.gates", rule: "GATE-PIN", verifiers: ["check-gates", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "release.open-source", rule: "OS0", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS1", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS2", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS3", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS4", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS5", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS6", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS7", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS8", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS9", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS10", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS11", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS12", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS13", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS14", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS15", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS16", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.open-source", rule: "OS17", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.channels", rule: "CH0", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.channels", rule: "CH1", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.channels", rule: "CH2", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.channels", rule: "CH3", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.channels", rule: "CH4", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "release.channels", rule: "CH5", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
+  - { law: "L2-01", rule: "S1", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S2", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S3", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S4", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S5", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S6", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S7", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S8", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S9", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S10", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S11", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S12", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S13", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S14", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S15", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-01", rule: "S16", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-02", rule: "CT1", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-02", rule: "CT2", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-02", rule: "CT3", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-02", rule: "CT4", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-02", rule: "CT5", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-02", rule: "CT6", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-02", rule: "CT7", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-02", rule: "CT8", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-03", rule: "DL1", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-03", rule: "DL2", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-03", rule: "DL3", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-03", rule: "DL4", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-03", rule: "DL5", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-03", rule: "DL6", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-03", rule: "DL7", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-04", rule: "JD1", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "自判判定无效；须由独立判定者重判。" }
+  - { law: "L2-04", rule: "JD2", verifiers: ["check-statute-grid", "owner-law-review", "check-law-fingerprint"], consequence: "缺任一指纹或过期的判定无效，必须重跑；相关批准须重新审定。" }
+  - { law: "L2-04", rule: "JD3", verifiers: ["check-statute-grid", "owner-law-review", "check-law-fingerprint"], consequence: "未独立或过期证据不得作为判定依据；须补采/重判。" }
+  - { law: "L2-04", rule: "JD4", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "方法不公开/不可复算/未重锁的判定无效；须补证并重判。" }
+  - { law: "L2-04", rule: "JD5", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "结论不明确或不可复现的判定无效；须重判。" }
+  - { law: "L2-04", rule: "JD6", verifiers: ["check-statute-grid", "owner-law-review", "check-law-fingerprint"], consequence: "拒绝复核或沿用过期判决的结论无效；须重判并留痕。" }
+  - { law: "L2-04", rule: "JD8", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "覆盖自检不通过则判定无效；须修复检查器后重判。" }
+  - { law: "L2-04", rule: "JD7", verifiers: ["check-statute-grid", "owner-law-review", "check-law-fingerprint"], consequence: "记录不合规的判定不得作为当前结论；须补记录或重判。" }
+  - { law: "L2-05", rule: "V1", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-05", rule: "V2", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-05", rule: "V3", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-05", rule: "V4", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-05", rule: "V5", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-05", rule: "V6", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-05", rule: "V7", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-05", rule: "V8", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-05", rule: "V9", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反者按 L2-06 责任与救济法处置并留痕；相关判定/发布阻断或退回，owner 复审。" }
+  - { law: "L2-06", rule: "RM1", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "未记录/未更新的损害不得作为已处理；须补记并按 L2-06 追责。" }
+  - { law: "L2-06", rule: "RM2", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "无因果/旧结论无效；须重审并留痕。" }
+  - { law: "L2-06", rule: "RM3", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "责任不明不得结案；按 P7 归属并留痕。" }
+  - { law: "L2-06", rule: "RM4", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "未执行救济无效；须执行并留痕。" }
+  - { law: "L2-06", rule: "RM5", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "超范围救济无效；按比例修正。" }
+  - { law: "L2-06", rule: "RM6", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "超期不再受理；记录保留。" }
+  - { law: "L2-06", rule: "RM7", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "记录不全不得结案；补记或重做。" }
+  - { law: "L2-07", rule: "RC1", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "记录不全视为无记录；须补记。" }
+  - { law: "L2-07", rule: "RC2", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "无归属记录不得作为证据；须补归属。" }
+  - { law: "L2-07", rule: "RC3", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "时序不可判的记录不得作为证据。" }
+  - { law: "L2-07", rule: "RC4", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "完整性未证明的记录不得作为权威记录。" }
+  - { law: "L2-07", rule: "RC5", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "多权威视为冲突；以唯一权威为准并修正。" }
+  - { law: "L2-07", rule: "RC6", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "不可读/不可复算的记录视为不存在。" }
+  - { law: "L2-07", rule: "RC7", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违反处置规则视为记录无效；须恢复/追责。" }
+  - { law: "L2-07", rule: "RC8", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "无变更记录视为未发生；须补留痕。" }
+  - { law: "L2-08", rule: "D1", verifiers: ["check-decomposition", "owner-law-review"], consequence: "违反 driver 唯一性/闭集：块不得登记，须合并或按 D3 举证后重拆。" }
+  - { law: "L2-08", rule: "D2", verifiers: ["check-decomposition", "owner-law-review"], consequence: "拿不出「一变另一不必变」反证：关注点必须合并，拆分被拒。" }
+  - { law: "L2-08", rule: "D3", verifiers: ["check-decomposition", "owner-law-review"], consequence: "闭集外 driver 未修法/未举证：拒绝；领域实例须显式命名。" }
+  - { law: "L2-08", rule: "D4", verifiers: ["check-decomposition", "owner-law-review"], consequence: "把六类平级造块：违规，应下沉为块内产物，不得占块位。" }
+  - { law: "L2-08", rule: "D5", verifiers: ["check-decomposition", "owner-law-review"], consequence: "无 splits/supersedes 说明或 D2 反证：新增/拆分拒绝。" }
+  - { law: "L2-08", rule: "D6", verifiers: ["check-decomposition", "owner-law-review"], consequence: "连续变更集重叠且无合并记录：强制合并。" }
+  - { law: "L2-08", rule: "D7", verifiers: ["check-decomposition", "owner-law-review"], consequence: "拆分说明命中禁用理由：拒绝。" }
+  - { law: "L2-08", rule: "D8", verifiers: ["check-decomposition", "owner-law-review"], consequence: "缺互益声明/weak 理由：新块拒绝，不得占用块位。" }
+  - { law: "L2-08", rule: "BO1", verifiers: ["owner-law-review"], consequence: "不是块；不得占用 driver/块位；归入现有块或 L4 产品。" }
+  - { law: "L2-08", rule: "BO2", verifiers: ["owner-law-review"], consequence: "边界不成立，合并或重拆；不得声称高内聚低耦合。" }
+  - { law: "L2-08", rule: "BO3", verifiers: ["check-block", "owner-law-review"], consequence: "只能标胚胎/embedded，不得发布；补件或合并。" }
+  - { law: "L2-08", rule: "BO4", verifiers: ["owner-law-review"], consequence: "违规接口禁用；写入回滚/阻断；须显式授权与契约变更。" }
+  - { law: "L2-08", rule: "BO5", verifiers: ["owner-law-review"], consequence: "禁止合并跨块实现；必须拆出契约；相关判定/发布阻断。" }
+  - { law: "L2-08", rule: "BO6", verifiers: ["check-block", "owner-law-review"], consequence: "不得作为块发布/被引用；修正登记或退回嵌入。" }
+  - { law: "L2-08", rule: "BO7", verifiers: ["owner-law-review"], consequence: "不通过则阻断发布/降级；失败记录与修复/回滚责任清楚。" }
+  - { law: "L2-10", rule: "AI1", verifiers: ["check-ai-authority", "owner-law-review"], consequence: "未经人批准的对外决定不生效；相关发布/判定阻断；须补批准或撤销。" }
+  - { law: "L2-10", rule: "AI2", verifiers: ["check-ai-authority", "owner-law-review"], consequence: "自签结果无效；判定作废；须独立重判。" }
+  - { law: "L2-10", rule: "AI3", verifiers: ["check-ai-authority", "owner-law-review"], consequence: "越权/无授权动作无效；记录并阻断；须重新授权。" }
+  - { law: "L2-10", rule: "AI4", verifiers: ["check-ai-authority", "owner-law-review"], consequence: "访问/替换无效；阻断发布；事件按 L2-06/L2-07 处理。" }
+  - { law: "L2-10", rule: "AI5", verifiers: ["check-ai-authority", "owner-law-review"], consequence: "未确认的假设不得作为批准依据；相关结论退回/重做。" }
+  - { law: "L2-10", rule: "AI6", verifiers: ["check-ai-authority", "owner-law-review"], consequence: "无证据或证据不合规的执行不得作为批准依据；补证或作废。" }
+  - { law: "L2-10", rule: "AI7", verifiers: ["check-ai-authority", "owner-law-review"], consequence: "立即停止相关动作；阻断发布；交由人决定修复/回滚。" }
+  - { law: "L2-10", rule: "AI8", verifiers: ["check-ai-authority", "owner-law-review"], consequence: "失败须按 L2-06 救济并留痕；不得把责任转嫁给被授权方而不留记录。" }
+  - { law: "L3-01", rule: "GEN1", verifiers: ["check-generation-law", "owner-law-review"], consequence: "不可复现的产物不得作为已生成/已发布产物；须修复生成器或重跑并留痕。" }
+  - { law: "L3-01", rule: "GEN2", verifiers: ["check-generation-law", "owner-law-review"], consequence: "无身份/指纹的产物不得发布或被引用；须重新生成。" }
+  - { law: "L3-01", rule: "GEN3", verifiers: ["check-generation-law", "owner-law-review"], consequence: "无法追溯来源的产物不得发布；须补谱系或重建。" }
+  - { law: "L3-01", rule: "GEN4", verifiers: ["check-generation-law", "owner-law-review"], consequence: "映射不完整/有隐藏字段的产物不得通过；须补映射或显式登记差异。" }
+  - { law: "L3-01", rule: "GEN5", verifiers: ["check-generation-law", "owner-law-review"], consequence: "原地修改无效/视为未发布；须发布新版本并留痕。" }
+  - { law: "L3-01", rule: "GEN6", verifiers: ["check-generation-law", "owner-law-review"], consequence: "未声明兼容性的变更不得发布；须补声明或回滚。" }
+  - { law: "L3-01", rule: "GEN7", verifiers: ["check-generation-law", "owner-law-review"], consequence: "无独立验证/证据的产物不得发布；补验或作废。" }
+  - { law: "L3-01", rule: "GEN8", verifiers: ["check-generation-law", "owner-law-review"], consequence: "失败/未知不得被当成功；静默产物作废；例外无效。" }
+  - { law: "L1-02", rule: "LF1", verifiers: ["check-law-files", "owner-law-review"], consequence: "无法源依据的条款不生效；未裁决的冲突阻塞合并/判定/发布；违反上位法的条款可被撤销。" }
+  - { law: "L1-02", rule: "LF2", verifiers: ["check-law-files", "owner-law-review"], consequence: "缺字段、无来源或静默改动的法条视为未批准；旧结论不可作为当前依据；须回滚或重新批准。" }
+  - { law: "L1-02", rule: "LF3", verifiers: ["check-law-files", "owner-law-review"], consequence: "未先立法的行为视为未授权，不得作为当前能力或对外承诺；阻塞发布；补立法或撤销。" }
+  - { law: "L1-02", rule: "LF4", verifiers: ["check-law-files", "owner-law-review"], consequence: "未经批准的修改不生效；已发布内容被静默改动视为违规；须回滚或补批准。" }
+  - { law: "L1-02", rule: "LF5", verifiers: ["check-law-files", "owner-law-review"], consequence: "过期条款不得作为批准/阻断/判定依据；依赖过期条款的结论须重判。" }
+  - { law: "L1-02", rule: "LF6", verifiers: ["check-law-files", "owner-law-review", "check-law-fingerprint"], consequence: "缺指纹或过期的判定不得作为当前结论；必须重跑判定；相关批准须重新审定。" }
+  - { law: "L1-02", rule: "LF7", verifiers: ["check-law-files", "owner-law-review", "check-law-coverage"], consequence: "无覆盖规则不得 accepted；已 accepted 的退回 pending-review；不得据其作出判定。" }
+  - { law: "L1-02", rule: "LF8", verifiers: ["check-law-files", "owner-law-review"], consequence: "未经法律明示的例外无效；越权例外视为未授权；可被阻断/撤销。" }

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chatobuild.dev/schema/law-coverage.v1.json",
+  "title": "Law Coverage Map v1",
+  "description": "accepted 法条规则到自动检查器/判定门/人工复核程序的逐条覆盖映射。",
+  "type": "object",
+  "required": ["apiVersion", "kind", "version", "manualProcedures", "verifiers", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": { "const": "chatobuild-law/v1" },
+    "kind": { "const": "LawCoverage" },
+    "version": { "type": "integer" },
+    "note": { "type": "string" },
+    "manualProcedures": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["owner", "trigger", "record"],
+        "properties": {
+          "owner": { "type": "string", "minLength": 1 },
+          "trigger": { "type": "string", "minLength": 1 },
+          "record": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "verifiers": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string", "enum": ["auto", "manual"] },
+          "script": { "type": "string" },
+          "procedure": { "type": "string" }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["law", "rule", "verifiers", "consequence"],
+        "additionalProperties": false,
+        "properties": {
+          "law": { "type": "string", "minLength": 1 },
+          "rule": { "type": "string", "minLength": 1 },
+          "verifiers": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "consequence": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
