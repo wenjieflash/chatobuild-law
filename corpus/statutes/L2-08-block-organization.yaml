@@ -24,10 +24,21 @@ note: >-
   除 D1–D8 外，补块判据（独立重大问题、高内聚低耦合、独立开源、所有权/单写者、契约边界、
   身份/索引、独立验收），明确「块 = 独立问题 + 独立变更 + 可独立开源」；
   旧 decomposition 法保留为历史并标记 superseded。
-derivation: >-
-  块存在的唯一理由是"让某个东西能独立地变，而不迫使别的变"。
-  因此块 = 一个独立的变更驱动力。块的数量是它的推论，不是设定。
-  （本律由结构演绎得出，不是列举得出；列举会漏掉"没想到的那些"。）
+derivation:
+  method: 结构演绎
+  object: 一个块
+  note: >-
+    块存在的唯一理由是"让某个东西能独立地变，而不迫使别的变"。
+    因此块 = 一个独立的变更驱动力。块的数量是它的推论，不是设定。
+    （本律由结构演绎得出，不是列举得出；列举会漏掉"没想到的那些"。）
+  elements:
+    - { id: E1, name: 块的身份与边界, asks: "是不是独立块、边界在哪" }
+    - { id: E2, name: 变更驱动力与闭集, asks: "它由什么变化驱动" }
+    - { id: E3, name: 拆分、合并与重组, asks: "何时拆、何时合、如何重组" }
+    - { id: E4, name: 自治、独立安装与开源, asks: "能否独立安装、独立开源" }
+    - { id: E5, name: 所有权、单写者与契约, asks: "谁拥有、谁写、边界契约在哪" }
+    - { id: E6, name: 身份、状态与索引, asks: "如何被登记、识别与索引" }
+    - { id: E7, name: 互益与独立验收失败归属, asks: "是否互益、如何独立验收" }
 
 drivers:
   closedSet: true
@@ -205,3 +216,57 @@ driverAdmissions:
 limits:
   blockCountDerived: 7
   statement: 块数 = 横向驱动类型数 = 7，是推论而非上限；驱动力增减，块数随之增减。
+
+grid:
+  size: 49
+  baseline: { covered: 40, pending: 0, na: 9 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: D4 }
+    - { elem: E1, q: Q2, status: covered, clause: BO1 }
+    - { elem: E1, q: Q3, status: covered, clause: D4 }
+    - { elem: E1, q: Q4, status: covered, clause: BO1 }
+    - { elem: E1, q: Q5, status: covered, clause: BO1 }
+    - { elem: E1, q: Q6, status: n/a, reason: "块边界不以撤销处理；退出/合并按 E3 与 E7 处理" }
+    - { elem: E1, q: Q7, status: n/a, reason: "块数量不设上限，但受驱动力闭集约束" }
+    - { elem: E2, q: Q1, status: covered, clause: D1 }
+    - { elem: E2, q: Q2, status: covered, clause: D3 }
+    - { elem: E2, q: Q3, status: covered, clause: D1 }
+    - { elem: E2, q: Q4, status: covered, clause: D7 }
+    - { elem: E2, q: Q5, status: covered, clause: D3 }
+    - { elem: E2, q: Q6, status: n/a, reason: "驱动力不可事后撤销；变更须重新登记 driver 依据" }
+    - { elem: E2, q: Q7, status: covered, clause: D1 }
+    - { elem: E3, q: Q1, status: covered, clause: D2 }
+    - { elem: E3, q: Q2, status: covered, clause: D5 }
+    - { elem: E3, q: Q3, status: covered, clause: D2 }
+    - { elem: E3, q: Q4, status: covered, clause: D6 }
+    - { elem: E3, q: Q5, status: covered, clause: D6 }
+    - { elem: E3, q: Q6, status: n/a, reason: "合并/拆分不可逆，只能以新变更记录回退或重组" }
+    - { elem: E3, q: Q7, status: covered, clause: D5 }
+    - { elem: E4, q: Q1, status: covered, clause: BO2 }
+    - { elem: E4, q: Q2, status: covered, clause: BO3 }
+    - { elem: E4, q: Q3, status: covered, clause: BO2 }
+    - { elem: E4, q: Q4, status: covered, clause: BO3 }
+    - { elem: E4, q: Q5, status: covered, clause: BO3 }
+    - { elem: E4, q: Q6, status: n/a, reason: "独立安装不可撤销：退出按块生命周期处理" }
+    - { elem: E4, q: Q7, status: n/a, reason: "安装/开源范围不设数量上限，按块清单审计" }
+    - { elem: E5, q: Q1, status: covered, clause: BO4 }
+    - { elem: E5, q: Q2, status: covered, clause: BO5 }
+    - { elem: E5, q: Q3, status: covered, clause: BO4 }
+    - { elem: E5, q: Q4, status: covered, clause: BO5 }
+    - { elem: E5, q: Q5, status: covered, clause: BO5 }
+    - { elem: E5, q: Q6, status: covered, clause: BO4 }
+    - { elem: E5, q: Q7, status: covered, clause: BO4 }
+    - { elem: E6, q: Q1, status: covered, clause: BO6 }
+    - { elem: E6, q: Q2, status: covered, clause: BO6 }
+    - { elem: E6, q: Q3, status: covered, clause: BO6 }
+    - { elem: E6, q: Q4, status: covered, clause: BO6 }
+    - { elem: E6, q: Q5, status: covered, clause: BO6 }
+    - { elem: E6, q: Q6, status: n/a, reason: "身份/索引不可撤销，旧索引须留档" }
+    - { elem: E6, q: Q7, status: n/a, reason: "索引规模不设上限，按块清单" }
+    - { elem: E7, q: Q1, status: covered, clause: D8 }
+    - { elem: E7, q: Q2, status: covered, clause: BO7 }
+    - { elem: E7, q: Q3, status: covered, clause: D8 }
+    - { elem: E7, q: Q4, status: covered, clause: BO7 }
+    - { elem: E7, q: Q5, status: covered, clause: BO7 }
+    - { elem: E7, q: Q6, status: n/a, reason: "互益/验收记录不可撤销，失败须留档" }
+    - { elem: E7, q: Q7, status: covered, clause: D8 }

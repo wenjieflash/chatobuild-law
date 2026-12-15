@@ -24,6 +24,18 @@ note: >-
   不新增人的权力，待 G1 owner 批准。
 scope: 所有 AI 执行者、宿主适配器、模型/工具调用与自动化流程
 
+derivation:
+  method: 角色—授权—边界—举证
+  object: 一次 AI 行为/一次授权
+  elements:
+    - { id: E1, name: AI 角色与批准边界, asks: "AI 能做什么、谁批准" }
+    - { id: E2, name: 自签禁止与分离, asks: "是否自签、是否分离" }
+    - { id: E3, name: 授权范围与可撤销, asks: "授权给谁、范围/期限/撤销" }
+    - { id: E4, name: 工具、模型与数据边界, asks: "能碰哪些工具/模型/数据" }
+    - { id: E5, name: 意图、不确定性与人确认, asks: "意图不清时如何确认" }
+    - { id: E6, name: 举证、追溯与停止升级, asks: "如何举证、追溯、停止/升级" }
+    - { id: E7, name: 责任、救济与接续, asks: "谁负责、如何救济、如何接续" }
+
 rules:
   - id: AI1
     name: 角色与批准权
@@ -99,3 +111,57 @@ rules:
       失败记录含责任主体、模型/工具/版本、动作、后果与救济；
       无法定位或记录缺失即 FAIL；按 L2-06 执行回滚/阻断等。
     consequence: 失败须按 L2-06 救济并留痕；不得把责任转嫁给被授权方而不留记录。
+
+grid:
+  size: 49
+  baseline: { covered: 45, pending: 0, na: 4 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: AI1 }
+    - { elem: E1, q: Q2, status: covered, clause: AI1 }
+    - { elem: E1, q: Q3, status: covered, clause: AI1 }
+    - { elem: E1, q: Q4, status: covered, clause: AI1 }
+    - { elem: E1, q: Q5, status: covered, clause: AI1 }
+    - { elem: E1, q: Q6, status: covered, clause: AI1 }
+    - { elem: E1, q: Q7, status: n/a, reason: "AI 执行者数量不设上限，按授权与分离约束" }
+    - { elem: E2, q: Q1, status: covered, clause: AI2 }
+    - { elem: E2, q: Q2, status: covered, clause: AI2 }
+    - { elem: E2, q: Q3, status: covered, clause: AI2 }
+    - { elem: E2, q: Q4, status: covered, clause: AI2 }
+    - { elem: E2, q: Q5, status: covered, clause: AI2 }
+    - { elem: E2, q: Q6, status: n/a, reason: "禁止自签不可撤销，任何变更须重新审查" }
+    - { elem: E2, q: Q7, status: n/a, reason: "分离要求不设数量上限，按角色清单" }
+    - { elem: E3, q: Q1, status: covered, clause: AI3 }
+    - { elem: E3, q: Q2, status: covered, clause: AI3 }
+    - { elem: E3, q: Q3, status: covered, clause: AI3 }
+    - { elem: E3, q: Q4, status: covered, clause: AI3 }
+    - { elem: E3, q: Q5, status: covered, clause: AI3 }
+    - { elem: E3, q: Q6, status: covered, clause: AI3 }
+    - { elem: E3, q: Q7, status: covered, clause: AI3 }
+    - { elem: E4, q: Q1, status: covered, clause: AI4 }
+    - { elem: E4, q: Q2, status: covered, clause: AI4 }
+    - { elem: E4, q: Q3, status: covered, clause: AI4 }
+    - { elem: E4, q: Q4, status: covered, clause: AI4 }
+    - { elem: E4, q: Q5, status: covered, clause: AI4 }
+    - { elem: E4, q: Q6, status: covered, clause: AI4 }
+    - { elem: E4, q: Q7, status: covered, clause: AI4 }
+    - { elem: E5, q: Q1, status: covered, clause: AI5 }
+    - { elem: E5, q: Q2, status: covered, clause: AI5 }
+    - { elem: E5, q: Q3, status: covered, clause: AI5 }
+    - { elem: E5, q: Q4, status: covered, clause: AI5 }
+    - { elem: E5, q: Q5, status: covered, clause: AI5 }
+    - { elem: E5, q: Q6, status: n/a, reason: "意图不确定不能事后撤销，须重新确认" }
+    - { elem: E5, q: Q7, status: covered, clause: AI5 }
+    - { elem: E6, q: Q1, status: covered, clause: AI6 }
+    - { elem: E6, q: Q2, status: covered, clause: AI6 }
+    - { elem: E6, q: Q3, status: covered, clause: AI6 }
+    - { elem: E6, q: Q4, status: covered, clause: AI7 }
+    - { elem: E6, q: Q5, status: covered, clause: AI6 }
+    - { elem: E6, q: Q6, status: covered, clause: AI7 }
+    - { elem: E6, q: Q7, status: covered, clause: AI7 }
+    - { elem: E7, q: Q1, status: covered, clause: AI8 }
+    - { elem: E7, q: Q2, status: covered, clause: AI8 }
+    - { elem: E7, q: Q3, status: covered, clause: AI8 }
+    - { elem: E7, q: Q4, status: covered, clause: AI8 }
+    - { elem: E7, q: Q5, status: covered, clause: AI8 }
+    - { elem: E7, q: Q6, status: covered, clause: AI8 }
+    - { elem: E7, q: Q7, status: covered, clause: AI8 }

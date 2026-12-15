@@ -23,6 +23,18 @@ note: >-
   不预写未成立块的规章；待 G1 owner 批准。
 scope: 所有生成器/编译器/模板/转换器及其产物；不替代具体块的 L4 生成细则
 
+derivation:
+  method: 生成与产物治理
+  object: 一次生成产物
+  elements:
+    - { id: E1, name: 输入契约与 spec→artifact 映射, asks: "输入契约与映射是什么" }
+    - { id: E2, name: 确定性与可复现, asks: "是否可复现" }
+    - { id: E3, name: 产物指纹与身份, asks: "产物如何识别" }
+    - { id: E4, name: 来源与谱系, asks: "来源和谱系是否可追" }
+    - { id: E5, name: 不可变与变更留痕, asks: "如何不可变、如何留痕" }
+    - { id: E6, name: 契约与版本兼容, asks: "版本/契约是否兼容" }
+    - { id: E7, name: 验证、证据、失败与例外, asks: "如何验证/失败/例外" }
+
 rules:
   - id: GEN1
     name: 确定性与可复现
@@ -96,3 +108,57 @@ rules:
       失败/未知路径有显式输出与记录；静默空/假产物即 FAIL；
       无法律依据的例外即 FAIL。
     consequence: 失败/未知不得被当成功；静默产物作废；例外无效。
+
+grid:
+  size: 49
+  baseline: { covered: 43, pending: 0, na: 6 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: GEN4 }
+    - { elem: E1, q: Q2, status: covered, clause: GEN4 }
+    - { elem: E1, q: Q3, status: covered, clause: GEN4 }
+    - { elem: E1, q: Q4, status: covered, clause: GEN4 }
+    - { elem: E1, q: Q5, status: covered, clause: GEN4 }
+    - { elem: E1, q: Q6, status: n/a, reason: "spec→artifact 映射不可撤销，变更须重生成并留痕" }
+    - { elem: E1, q: Q7, status: covered, clause: GEN4 }
+    - { elem: E2, q: Q1, status: covered, clause: GEN1 }
+    - { elem: E2, q: Q2, status: covered, clause: GEN1 }
+    - { elem: E2, q: Q3, status: covered, clause: GEN1 }
+    - { elem: E2, q: Q4, status: covered, clause: GEN1 }
+    - { elem: E2, q: Q5, status: covered, clause: GEN1 }
+    - { elem: E2, q: Q6, status: n/a, reason: "确定性不可撤销，差异须重跑或声明" }
+    - { elem: E2, q: Q7, status: covered, clause: GEN1 }
+    - { elem: E3, q: Q1, status: covered, clause: GEN2 }
+    - { elem: E3, q: Q2, status: covered, clause: GEN2 }
+    - { elem: E3, q: Q3, status: covered, clause: GEN2 }
+    - { elem: E3, q: Q4, status: covered, clause: GEN2 }
+    - { elem: E3, q: Q5, status: covered, clause: GEN2 }
+    - { elem: E3, q: Q6, status: n/a, reason: "产物身份不可撤销，旧版本须留档" }
+    - { elem: E3, q: Q7, status: covered, clause: GEN2 }
+    - { elem: E4, q: Q1, status: covered, clause: GEN3 }
+    - { elem: E4, q: Q2, status: covered, clause: GEN3 }
+    - { elem: E4, q: Q3, status: covered, clause: GEN3 }
+    - { elem: E4, q: Q4, status: covered, clause: GEN3 }
+    - { elem: E4, q: Q5, status: covered, clause: GEN3 }
+    - { elem: E4, q: Q6, status: n/a, reason: "来源/谱系不可撤销，须保留历史" }
+    - { elem: E4, q: Q7, status: covered, clause: GEN3 }
+    - { elem: E5, q: Q1, status: covered, clause: GEN5 }
+    - { elem: E5, q: Q2, status: covered, clause: GEN5 }
+    - { elem: E5, q: Q3, status: covered, clause: GEN5 }
+    - { elem: E5, q: Q4, status: covered, clause: GEN5 }
+    - { elem: E5, q: Q5, status: covered, clause: GEN5 }
+    - { elem: E5, q: Q6, status: n/a, reason: "不可变/留痕不可撤销，只能追加变更" }
+    - { elem: E5, q: Q7, status: covered, clause: GEN5 }
+    - { elem: E6, q: Q1, status: covered, clause: GEN6 }
+    - { elem: E6, q: Q2, status: covered, clause: GEN6 }
+    - { elem: E6, q: Q3, status: covered, clause: GEN6 }
+    - { elem: E6, q: Q4, status: covered, clause: GEN6 }
+    - { elem: E6, q: Q5, status: covered, clause: GEN6 }
+    - { elem: E6, q: Q6, status: covered, clause: GEN6 }
+    - { elem: E6, q: Q7, status: covered, clause: GEN6 }
+    - { elem: E7, q: Q1, status: covered, clause: GEN7 }
+    - { elem: E7, q: Q2, status: covered, clause: GEN8 }
+    - { elem: E7, q: Q3, status: covered, clause: GEN7 }
+    - { elem: E7, q: Q4, status: covered, clause: GEN8 }
+    - { elem: E7, q: Q5, status: covered, clause: GEN7 }
+    - { elem: E7, q: Q6, status: n/a, reason: "失败/例外不等于可撤销产物，须显式标记" }
+    - { elem: E7, q: Q7, status: covered, clause: GEN7 }

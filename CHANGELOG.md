@@ -197,6 +197,15 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### 结构网格债务清偿（2026-12-15）
+
+- 为 L2-08 块与组织法、L2-10 AI 行为与授权法、L3-01 生成与产物法补 49 格结构网格：
+  - L2-08：covered 40 / pending 0 / n/a 9
+  - L2-10：covered 45 / pending 0 / n/a 4
+  - L3-01：covered 43 / pending 0 / n/a 6
+- `corpus/index.yaml` 完备性矩阵同步；L2-08/L2-10 债务关闭；L3-02–L3-08 草案网格债务保留。
+- `docs/CORPUS.md` 重生成；audit 通过。
+
 ### L3-02–L3-08 一般性法律草案（2026-12-15）
 
 - 新增 L3-02 判定与证据法、L3-03 变更/事故/恢复法、L3-04 环境/发布/回读法、L3-05 质量与运行法、L3-06 模型/供应商/AI 资产法、L3-07 安全与供应链法、L3-08 开放/许可/知识成果法；均为 pending-review，未 accepted。
