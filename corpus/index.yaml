@@ -41,6 +41,7 @@ layers:
       - { id: L2-06, name: 责任与救济法, relations: [R1], status: present, source: "corpus/statutes/L2-06-liability-and-remedy.yaml", note: "49 格（40/1/8）· 救济手段由系统能力倒推；G1 accepted（1 pending）" }
       - { id: L2-07, name: 记录与留痕法, relations: [R1,R2,R3,R5,R6], kindOfLaw: thematic, status: present, source: "corpus/statutes/L2-07-records.yaml", note: "主题法（横跨全部关系）：49 格（37/1/11）；G1 accepted（1 pending）" }
       - { id: L2-08, name: 块与组织法, relations: [R1, R2, R5], status: present, source: "corpus/statutes/L2-08-block-organization.yaml", note: "D1–D8 + BO1–BO7；W3；G1 accepted；结构完备性网格待补" }
+      - { id: L2-09, name: 数据、租户与保密法, relations: [R1, R2, R3, R6], status: proposed, source: "corpus/statutes/L2-09-data-tenant-confidentiality.yaml", note: "DT1–DT10；pending-review，待 owner 批准；49 格网格已建" }
       - { id: L2-10, name: AI 行为与授权法, relations: [R1, R4], status: present, source: "corpus/statutes/L2-10-ai-authority.yaml", note: "AI1–AI8；W4；G1 accepted；结构完备性网格待补" }
 
   - id: L3
@@ -67,10 +68,10 @@ layers:
 
 summary:
   L1: { present: 5, missing: 0 }
-  L2: { present: 9, partial: 0, missing: 0 }
+  L2: { present: 9, partial: 0, missing: 0, proposed: 1 }
   L3: { present: 1, partial: 0, missing: 7 }
   L4: { present: 0, partial: 0, unanchored: 2, missing: 2 }
-  verdict: 宪法五部齐全；九部基本法已立（L2-06/L2-07 仍各有 1 个 pending 格）；L3-01 已立、其余 7 部待立；旧 L3 领域规章已迁为 L4 块/领域规章
+  verdict: 宪法五部齐全；九部基本法 accepted（L2-06/L2-07 仍各有 1 个 pending 格）；L2-09 数据/租户/保密法草案（pending-review）待 owner 批准；L3-01 已立、其余 7 部待立；旧 L3 领域规章已迁为 L4 块/领域规章
 
 # ── 统一完备性矩阵：两类完备性 × 五部法 ──────────────────────────────
 # 结构完备性 = 对象的「所有要素」是否都被规制（要素 × 7 提问 = 网格）
@@ -205,12 +206,26 @@ completeness:
         mapped: [A1, A2, A3, A4, P2, P4]
         note: 见 corpus/index.yaml#conformance
 
+    - id: L2-09
+      name: 数据、租户与保密法
+      object: 一次数据/租户/保密处理
+      structural:
+        status: grid
+        axis: [数据对象与分类, 权属与授权, 租户隔离, 保密与密钥, 生命周期与留存, 产物与证据, 第三方与模型供应商]
+        cells: { covered: 43, pending: 0, na: 6, total: 49 }
+        source: corpus/statutes/L2-09-data-tenant-confidentiality.yaml
+        note: 草案 pending-review；49 格网格已建
+      constitutional:
+        status: matrix
+        mapped: [A1, A2, A3, A5, A6, A7, P1, P3, P4, P7]
+        note: 见 corpus/index.yaml#conformance
+
   summary:
-    cells: { done: 15, partial: 1, none: 2, total: 18 }
+    cells: { done: 17, partial: 1, none: 2, total: 20 }
     verdict: >-
-      九部 × 两类 = 18 格：15 完成、1 部分（L2-06/L2-07 各 1 个 pending）、2 未做（L2-08/L2-10 结构完备性网格待补）。
-      结构完备性：L2-01～L2-07 已建网格；L2-08/L2-10 未建网格（债务）。
-      宪法一致性：L2-03 用 A1–A7 网格，其余八部用逐条覆盖/矩阵；
+      十部 × 两类 = 20 格：17 完成、1 部分（L2-06/L2-07 各 1 个 pending）、2 未做（L2-08/L2-10 结构完备性网格待补）。
+      结构完备性：L2-01～L2-07、L2-09 已建网格；L2-08/L2-10 未建网格（债务）。
+      宪法一致性：L2-03 用 A1–A7 网格，其余九部用逐条覆盖/矩阵；
       A1–A7 + P1–P7 + C1 共 15 条，每条至少被一部覆盖（见 conformance）。
     nextByGapAndCost:
       - { id: L2-08/L2-10, why: 结构完备性网格待补（49 格）；规则已由 law-coverage 覆盖}
@@ -233,6 +248,7 @@ completeness:
       L2-06: [A6, A7, P2, P7]
       L2-07: [A1, A5, P7]
       L2-08: [A1, A4, A5, A7]
+      L2-09: [A1, A2, A3, A5, A6, A7, P1, P3, P4, P7]
       L2-10: [A1, A2, A3, A4, P2, P4]
     uncovered: []
 

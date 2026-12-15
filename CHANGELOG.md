@@ -197,6 +197,12 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### L2-09 数据、租户与保密法（草案，2026-12-15）
+
+- 新增 `corpus/statutes/L2-09-data-tenant-confidentiality.yaml`（DT1–DT10；49 格：covered 43 / pending 0 / n/a 6）；状态 `pending-review`，待 owner 按立法法批准。
+- `corpus/index.yaml` 增加 L2-09（proposed）、完备性矩阵加入 L2-09；缺口汇总新增“草案”列。
+- `law-coverage` 保持 141 条 accepted 规则；L2-09 未 accepted，不纳入覆盖。audit 通过。
+
 ### 立法法：L1-02 正名并补全（2026-12-15）
 
 - `corpus/meta/law-framework.yaml` 正名为「立法法」，revision 2；保留 LF1–LF8，新增 LF9–LF16：立法主体与提案权、审议与公开、批准/公布/生效、法律解释、冲突裁决与法律审查、法律清理与法典编纂、过渡与溯及、块规章与外部规则接入。

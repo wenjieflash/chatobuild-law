@@ -48,11 +48,11 @@ for (const layer of corpus.layers) {
 
 L.push("## 缺口汇总", "");
 const s = corpus.summary;
-L.push("| 层 | 已有 | 部分 | 空白 / 未挂靠 |");
-L.push("|---|---|---|---|");
+L.push("| 层 | 已有 | 部分 | 空白 / 未挂靠 | 草案 |");
+L.push("|---|---|---|---|---|");
 for (const id of ["L1", "L2", "L3", "L4"]) {
   const v = s[id];
-  L.push(`| ${id} | ${v.present ?? 0} | ${v.partial ?? 0} | ${(v.missing ?? 0) + (v.unanchored ?? 0)} |`);
+  L.push(`| ${id} | ${v.present ?? 0} | ${v.partial ?? 0} | ${(v.missing ?? 0) + (v.unanchored ?? 0)} | ${v.proposed ?? 0} |`);
 }
 L.push("");
 L.push(`**判定**：${s.verdict}`, "");

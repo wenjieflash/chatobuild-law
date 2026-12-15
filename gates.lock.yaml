@@ -20,5 +20,5 @@ entries:
   - { path: scripts/lib/yaml-lite.mjs, sha256: 967acb944065c182c26b9a0b2e85bf593fe123303e42fe32ebff491c936805a5 }
   - { path: scripts/make-gates-lock.mjs, sha256: 71f89f9d88263ed1930cbe61add0a9578603bdb3bfa9f2becc32871bba9b1fcc }
   - { path: scripts/plan-roadmap.mjs, sha256: c82bd52802fe33f049f2bd826091a1482834c16ea7d6e34790495d2042571146 }
-  - { path: scripts/render-corpus.mjs, sha256: 949e074afb504da91609da5b7b6d61596309f1067de4591ec9bc5d2893d2d4a7 }
+  - { path: scripts/render-corpus.mjs, sha256: 0e082977f9abaae4bfe488eee227c55031e989f76624f44043128bcbd19fdcab }
   - { path: scripts/render-stage.mjs, sha256: a1df08b1d71d9aee03f72639e53eaec7a251a0586bf9b22130f4322f64a6de3c }

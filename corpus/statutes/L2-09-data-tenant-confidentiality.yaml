@@ -1,0 +1,191 @@
+apiVersion: chatobuild-law/v1
+kind: Statute
+id: L2-09
+title: 数据、租户与保密法
+layer: L2
+kindOfLaw: relational
+relations: [R1, R2, R3, R6]
+status: pending-review
+owner: wenjie
+revision: 1
+reviewDue: "2027-06-30"
+derivesFrom: [A1, A2, A3, A5, A6, A7, P1, P3, P4, P7, C1]
+note: >-
+  L2-09 草案：补数据分类/权属、租户隔离、保密与密钥、最小必要访问、生命周期、产物与证据脱敏、
+  第三方/模型供应商、数据事件与审计。当前为 pending-review，待 owner 按立法法批准。
+purpose: >-
+  规定软件工厂处理数据、租户与机密时的基本关系：谁拥有和授权、如何隔离与保密、
+  如何访问和留存、产物与证据如何脱敏、第三方/模型供应商如何进入、事件如何处置。
+scope: 所有块、所有数据/租户处理、所有生成/运行/证据/交接流程
+
+derivation:
+  method: 三路径交叉（功能性问句 / 数据治理通行标准 / 证伪）
+  object: 一次数据/租户/保密处理
+  paths:
+    - { id: A, name: 功能性问句, note: "受影响方必须能问：这是什么数据/谁拥有/属于哪个租户/如何保密/谁能访问/保存多久/是否进入产物或第三方/出事了怎么办" }
+    - { id: B, name: 数据治理通行标准, mapping: "分类分级→E1 · 权属与授权→E2 · 租户隔离→E3 · 保密与密钥→E4 · 生命周期→E5 · 产物/证据→E6 · 第三方/模型供应商→E7" }
+    - { id: C, name: 证伪, result: "「数据事件与通知」不单列为独立要素：它是 E3/E4/E5/E6 的救济/记录行为，由 DT9 与 L2-06/L2-07 接续" }
+  elements:
+    - { id: E1, name: 数据对象与分类, asks: "数据是什么、如何分类" }
+    - { id: E2, name: 权属与授权, asks: "谁拥有、谁可授权使用" }
+    - { id: E3, name: 租户隔离, asks: "不同租户如何隔离" }
+    - { id: E4, name: 保密、密钥与访问, asks: "如何保密、谁能访问" }
+    - { id: E5, name: 生命周期与留存, asks: "保存多久、如何删除" }
+    - { id: E6, name: 产物、证据与日志, asks: "数据是否进入产物/证据/日志" }
+    - { id: E7, name: 第三方与模型供应商, asks: "谁还会接触数据" }
+  falsifiable: "只要能举出一个真实的数据/租户/保密情形，不落在这 7 要素任何一项上，则轴不完备"
+
+rules:
+  - id: DT1
+    name: 数据分类与清单
+    statement: >-
+      进入系统的数据须先分类（公开/内部/机密/受限；个人数据、租户数据、密钥单列），登记数据清单
+      （数据项、来源、用途、所属租户/owner、留存期）；无分类、无 owner 或无用途的数据不得进入生产。
+    testable: >-
+      数据清单与分类字段可查，每项有 owner/用途/留存期；缺项不得进入生产；审计或人工抽查复核。
+    consequence: >-
+      未分类/未登记数据不得用于生成、训练或服务；阻断相关处理；补登记或删除。
+  - id: DT2
+    name: 权属与授权
+    statement: >-
+      数据权属须明确：个人/租户/平台/第三方各自权利与授权链；只有权属人或被授权者可授权使用；
+      授权须有范围、用途、时效且可撤销；AI 不得代行授权（接 L2-01/L2-10）。
+    testable: >-
+      权属/授权记录含授权人、范围、用途、到期与撤销方式；无授权使用即 FAIL；按 L2-01/L2-10 边界复核。
+    consequence: >-
+      无授权/越权使用无效；停止处理、删除或返还；按 L2-06 追责。
+  - id: DT3
+    name: 租户隔离
+    statement: >-
+      不同租户的数据、密钥、配置、制品、运行任务与索引须隔离；租户标识在存储/传输/处理全链可验证；
+      默认拒绝跨租户访问；共享基础设施不得导致数据混用。
+    testable: >-
+      隔离策略、租户标识与访问日志可查；跨租户读取或写混用即 FAIL；隔离测试或审计复核。
+    consequence: >-
+      跨租户泄露按数据事件处理；阻断、隔离、回滚/删除；按 L2-06 救济。
+  - id: DT4
+    name: 保密与密钥
+    statement: >-
+      密钥、令牌、凭据、对称/非对称私钥不得写入代码、法条、日志、证据、handoff 包或制品；
+      须由密钥管理/环境变量/秘密存储提供，最小权限、定期轮换、可撤销；泄露须立即吊销。
+    testable: >-
+      密钥扫描制品、日志、证据与交接包；发现硬编码或泄露即 FAIL；密钥生命周期记录可查。
+    consequence: >-
+      泄露密钥立即吊销/轮换；相关制品/证据按事件处理；阻断发布。
+  - id: DT5
+    name: 最小必要访问
+    statement: >-
+      数据与工具访问按最小必要原则，按角色/用途/租户授权；默认拒绝；访问须记录（谁/何时/什么/用途），
+      定期复核；人员与 AI 的权限变更须可追溯、可撤销。
+    testable: >-
+      权限矩阵、访问日志与复核记录可查；宽权限或未授权访问即 FAIL。
+    consequence: >-
+      越权访问阻断并调查；权限回收；按 L2-06/L2-07 处理。
+  - id: DT6
+    name: 生命周期、留存与删除
+    statement: >-
+      数据须声明采集/生成用途、留存期、删除/匿名化方式与触发条件；到期或目的完成后删除或匿名化；
+      删除须验证并留删除记录；不得无限期保留；备份与副本同步处置。
+    testable: >-
+      留存期、删除记录与验证结果可查；超期未删或删除无验证即 FAIL；定期审计。
+    consequence: >-
+      超期数据不得继续使用；补删除/匿名化；无法删除的隔离并记录。
+  - id: DT7
+    name: 产物、证据与日志
+    statement: >-
+      代码、配置、测试数据、构建产物、日志、证据与交接包不得包含未脱敏的密钥、个人数据或租户机密；
+      生成/采集前脱敏，证据只保留最小必要字段，脱敏方式须可验证；测试与演示须用合成或脱敏数据。
+    testable: >-
+      脱敏扫描与证据字段检查；发现机密进入产物/日志/证据即 FAIL；生产数据进入测试即 FAIL。
+    consequence: >-
+      含机密产物/证据作废；重新生成或脱敏；按数据事件处理。
+  - id: DT8
+    name: 第三方与模型供应商
+    statement: >-
+      模型/API/云/外包/数据供应等第三方须登记（身份、用途、数据流向、地域、合约、版本/模型）；
+      数据不得在未授权下用于供应商训练；供应商变更须通知并评估；替换须保持数据/租户/保密要求。
+    testable: >-
+      第三方清单、数据流图、合约/授权与模型/版本记录可查；
+      未登记、未授权数据流向或供应商训练即 FAIL。
+    consequence: >-
+      未登记供应商不得接入；违规数据流向阻断、追回/删除；按事件处理。
+  - id: DT9
+    name: 数据事件与通知
+    statement: >-
+      发现泄露、误用、越权、丢失或供应商违规时，须立即限制传播、记录事件、通知 owner/受影响方、
+      评估范围并补救；受影响数据/产物/证据须标记、隔离或删除；不得隐瞒；高风险后续处理须人工批准。
+    testable: >-
+      事件记录、通知/处置记录与时间线可查；隐瞒、未通知或未处置即 FAIL；按 L2-06/L2-07 留痕。
+    consequence: >-
+      按 L2-06 责任与救济处置；阻断相关服务/发布；补通知与补救。
+  - id: DT10
+    name: 审计与可验证
+    statement: >-
+      数据/租户/保密控制须可被独立审计与复算：清单、权限、密钥、隔离、留存、脱敏、第三方与事件记录均可查；
+      控制变更须留痕；审计结果用于修订规则。
+    testable: >-
+      审计记录/复算结果可查；缺少控制证据或无法复算即 FAIL；owner 或独立审计复核。
+    consequence: >-
+      无法证明合规的数据处理不得上线/发布；补证或停止；按 L2-06 处理。
+
+grid:
+  size: 49
+  baseline: { covered: 43, pending: 0, na: 6 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: DT1 }
+    - { elem: E1, q: Q2, status: covered, clause: DT1 }
+    - { elem: E1, q: Q3, status: covered, clause: DT1 }
+    - { elem: E1, q: Q4, status: covered, clause: DT1 }
+    - { elem: E1, q: Q5, status: covered, clause: DT10 }
+    - { elem: E1, q: Q6, status: n/a, reason: "分类不适用撤销：变更以新分类或追加记录处理" }
+    - { elem: E1, q: Q7, status: n/a, reason: "数据项数量不设上限，按数据清单管理" }
+    - { elem: E2, q: Q1, status: covered, clause: DT2 }
+    - { elem: E2, q: Q2, status: covered, clause: DT2 }
+    - { elem: E2, q: Q3, status: covered, clause: DT2 }
+    - { elem: E2, q: Q4, status: covered, clause: DT2 }
+    - { elem: E2, q: Q5, status: covered, clause: DT10 }
+    - { elem: E2, q: Q6, status: covered, clause: DT2 }
+    - { elem: E2, q: Q7, status: covered, clause: DT2 }
+    - { elem: E3, q: Q1, status: covered, clause: DT3 }
+    - { elem: E3, q: Q2, status: covered, clause: DT3 }
+    - { elem: E3, q: Q3, status: covered, clause: DT3 }
+    - { elem: E3, q: Q4, status: covered, clause: DT3 }
+    - { elem: E3, q: Q5, status: covered, clause: DT10 }
+    - { elem: E3, q: Q6, status: n/a, reason: "租户隔离不可撤销：租户退出须删除/返还数据（DT6）" }
+    - { elem: E3, q: Q7, status: n/a, reason: "租户数量不设上限，按租户策略隔离" }
+    - { elem: E4, q: Q1, status: covered, clause: DT4 }
+    - { elem: E4, q: Q2, status: covered, clause: DT5 }
+    - { elem: E4, q: Q3, status: covered, clause: DT4 }
+    - { elem: E4, q: Q4, status: covered, clause: DT4 }
+    - { elem: E4, q: Q5, status: covered, clause: DT10 }
+    - { elem: E4, q: Q6, status: covered, clause: DT4 }
+    - { elem: E4, q: Q7, status: covered, clause: DT5 }
+    - { elem: E5, q: Q1, status: covered, clause: DT6 }
+    - { elem: E5, q: Q2, status: covered, clause: DT6 }
+    - { elem: E5, q: Q3, status: covered, clause: DT6 }
+    - { elem: E5, q: Q4, status: covered, clause: DT6 }
+    - { elem: E5, q: Q5, status: covered, clause: DT10 }
+    - { elem: E5, q: Q6, status: n/a, reason: "删除/匿名化不可逆：只能以新数据或备份恢复策略处理" }
+    - { elem: E5, q: Q7, status: covered, clause: DT6 }
+    - { elem: E6, q: Q1, status: covered, clause: DT7 }
+    - { elem: E6, q: Q2, status: covered, clause: DT7 }
+    - { elem: E6, q: Q3, status: covered, clause: DT7 }
+    - { elem: E6, q: Q4, status: covered, clause: DT9 }
+    - { elem: E6, q: Q5, status: covered, clause: DT10 }
+    - { elem: E6, q: Q6, status: n/a, reason: "脱敏不可逆，错误以重建/替换处理" }
+    - { elem: E6, q: Q7, status: covered, clause: DT7 }
+    - { elem: E7, q: Q1, status: covered, clause: DT8 }
+    - { elem: E7, q: Q2, status: covered, clause: DT8 }
+    - { elem: E7, q: Q3, status: covered, clause: DT8 }
+    - { elem: E7, q: Q4, status: covered, clause: DT8 }
+    - { elem: E7, q: Q5, status: covered, clause: DT10 }
+    - { elem: E7, q: Q6, status: covered, clause: DT8 }
+    - { elem: E7, q: Q7, status: covered, clause: DT8 }
+
+openQuestions:
+  - { id: Q1, question: "数据地域/跨境驻留是否纳入 L2 还是交给 L3 行业法", tension: "纳入则法条较重；不纳入则具体部署可能漏管" }
+  - { id: Q2, question: "AI 模型供应商是否默认禁止用客户数据训练", tension: "默认禁止最安全但限制服务；默认允许则须强审计与开关" }
+
+status_note: >-
+  草案：49 格 covered 43 · pending 0 · n/a 6。
+  状态 pending-review，待 owner 按立法法批准；未标 accepted。
