@@ -7,12 +7,12 @@ kindOfLaw: general
 relations: [R2, R3, R5]
 status: pending-review
 owner: wenjie
-revision: 1
+revision: 2
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
 transition: >-
-  与 L3-01/L3-08 同步生效；生效前发布按现行 release 规则；对外发布仍须 release 门与 owner 批准。
+  与 L2-09/L3-01/L3-03/L3-08 同步生效；生效前发布按现行 release 规则；对外发布仍须 release 门与 owner 批准。
 derivesFrom: [A1, A5, A6, A7, P3, P6, C1]
 
 purpose: >-

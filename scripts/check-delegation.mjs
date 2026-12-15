@@ -19,7 +19,7 @@ const ARGS = process.argv.slice(2);
 const RAW = ARGS.find((a) => !a.startsWith("--"));
 const ROOT = RAW ? (isAbsolute(RAW) ? RAW : resolve(process.cwd(), RAW)) : HERE;
 const MANIFEST = "governance/owner-mandate.yaml";
-const LEGACY = "governance/legacy-accepted.yaml";
+const LEGACY_IDS = new Set(["release.bootstrap","release.gates","release.open-source","release.channels","L2-01","L2-02","L2-03","L2-04","L2-05","L2-06","L2-07","L2-08","L2-10","L3-01","L1-02"]);
 const fails = [];
 const oks = [];
 const fail = (m) => fails.push(m);
@@ -105,7 +105,7 @@ export function validateAcceptance({ mandate, law, acceptance, task = "acceptanc
   if (["R2", "R3"].includes(String(acceptance.risk))) {
     if (!acceptance.decisionCard) m("R2/R3 缺 decisionCard");
     else if (!/^governance\/decision-cards\//.test(String(acceptance.decisionCard))) m(`decisionCard 必须位于 governance/decision-cards/：${acceptance.decisionCard}`);
-    else if (!decisionCardValid(String(acceptance.decisionCard))) m(`decisionCard 不存在或缺 owner 决定：${acceptance.decisionCard}`);
+    else if (!decisionCardValid(String(acceptance.decisionCard), lawId)) m(`decisionCard 不存在或缺 owner 决定：${acceptance.decisionCard}`);
   }
   if (acceptance.risk === "R3" && acceptance.ownerExplicit !== true) m("R3 需要 ownerExplicit: true（owner 明示批准）");
   return errors;
@@ -122,16 +122,20 @@ function loadMandate() {
 }
 
 function loadLegacy() {
-  if (!existsSync(join(ROOT, LEGACY))) { fail(`缺 legacy 基线 ${LEGACY}`); return new Set(); }
-  const d = readYaml(LEGACY);
-  return new Set((d.acceptedLegacy ?? []).map(String));
+  // legacy 清单固定在受 gates.lock/lawIdentity 保护的门脚本内，禁止通过改 YAML 扩充豁免。
+  return LEGACY_IDS;
 }
 
-function decisionCardValid(rel) {
+function decisionCardValid(rel, lawId) {
   const p = join(ROOT, rel);
   if (!existsSync(p)) return false;
   const text = readFileSync(p, "utf8");
-  return /owner 决定[：:][ \t]*(接受推荐|接受|批准)/u.test(text) && !/owner 决定[：:][ \t]*(待定|拒绝|修改)/u.test(text);
+  const typeOk = /^-\s*卡片类型[：:]\s*acceptance\s*$/mu.test(text);
+  const lawEsc = String(lawId).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const lawOk = new RegExp(`^-\\s*适用法案[：:][^\\n]*${lawEsc}(?:[^\\n]*)$`, "mu").test(text);
+  const ownerOk = /^-\s*owner 决定[：:][ \t]*(接受推荐|接受|批准)/mu.test(text)
+    && !/^-\s*owner 决定[：:][ \t]*(待定|拒绝|修改)/mu.test(text);
+  return typeOk && lawOk && ownerOk;
 }
 
 function scanLaws() {
@@ -167,7 +171,7 @@ function main() {
     }
     const errors = validateAcceptance({
       mandate, law, acceptance: law.acceptance, task: law.id,
-      decisionCardValid,
+      decisionCardValid: (p, lid) => decisionCardValid(p, lid),
       evidenceExists: (p) => existsSync(join(ROOT, String(p))),
     });
     for (const e of errors) fail(e);

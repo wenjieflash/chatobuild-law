@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R2, R5, R6]
 status: pending-review
 owner: wenjie
-revision: 1
+revision: 2
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"

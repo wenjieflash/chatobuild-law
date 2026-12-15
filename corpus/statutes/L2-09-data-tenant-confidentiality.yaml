@@ -7,7 +7,7 @@ kindOfLaw: relational
 relations: [R1, R2, R3, R6]
 status: pending-review
 owner: wenjie
-revision: 1
+revision: 2
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -116,7 +116,7 @@ rules:
   - id: DT9
     name: 数据事件与通知
     statement:     >-
-      数据泄露、误用、越权、丢失或供应商违规时，事件登记、分级与通知按 L3-03；
+      数据泄露、误用、越权、丢失或供应商违规时，事件登记、分级按 L3-03；通知按 DT12；
       本条补充：立即限制传播、受影响数据/产物标记、隔离或删除；评估范围并补救；
       判定/证据记录按 L2-04/L2-07 只追加、不擦除，过期标记 expired；不得隐瞒；
       高风险后续处理须人工批准。

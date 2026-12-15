@@ -38,13 +38,13 @@ reserved:
   - 对外发布
   - owner 否决/撤回
 pilot:
-  - { law: L2-09, risk: R2 }
+  - { law: L2-09, risk: R3 }
   - { law: L3-03, risk: R2 }
-  - { law: L3-04, risk: R2 }
+  - { law: L3-04, risk: R3 }
   - { law: L3-05, risk: R2 }
   - { law: L3-06, risk: R2 }
-  - { law: L3-07, risk: R2 }
-  - { law: L3-08, risk: R2 }
+  - { law: L3-07, risk: R3 }
+  - { law: L3-08, risk: R3 }
 sampling:
   ownerSampleRate: 0.1
   note: owner samples acceptance/review records; any finding -> rollback/re-review
