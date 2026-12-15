@@ -1,0 +1,19 @@
+{
+  "law": {
+    "law": "0.3.0",
+    "rules": "37189845116a",
+    "gates": "ebf94fb83a2d",
+    "governance": "30b37131e58f",
+    "ruleCount": 205,
+    "executorCount": 26
+  },
+  "judge": {
+    "law": "0.3.0",
+    "rules": "37189845116a",
+    "gates": "ebf94fb83a2d",
+    "governance": "30b37131e58f",
+    "ruleCount": 205,
+    "executorCount": 26
+  }
+}
+PASS  LAW-IDENTITY-PARITY  law/judge lawIdentity 完全一致

@@ -197,6 +197,12 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### M7 证据入仓与指纹口径说明（2026-12-15）
+
+- 新增 law 仓内 `evidence/`（law-files/statute-grid/law-coverage/delegation/law-identity-parity/audit/judge-audit），acceptance/review 可直接引用仓内路径。
+- 新增 `docs/IDENTITY.md`：明确三指纹（law/rules/gates）用于判定，governance 为发布/审计辅助指纹；四字段 lawIdentity 与 versionLine 三字段的差异显式记录。
+- 当前仍未接受任何法；M2（L1-02 rev3 legacy）、M6（口径同步）、schema 接线仍待处理。
+
 ### owner 决定与第四轮后修复（2026-12-15）
 
 - 落地 owner 边界：`governanceModel.mode=declaration`；`governance/owner-ledger.yaml`+schema（手工抽样/撤回台账）；L1-02 加入 mandate scope/pilot（仍暂留 legacy 待复核后接受）。

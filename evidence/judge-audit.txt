@@ -1,0 +1,57 @@
+
+> @chatobuild/dsh-judge@0.5.7 audit
+> node scripts/run-audit.mjs && node scripts/check-authority.mjs && node scripts/check-version.mjs && node scripts/check-compat.mjs && node scripts/check-coverage.mjs --self-test && node scripts/check-single-source.mjs && node scripts/check-limits.mjs && node scripts/selftest-version.mjs
+
+law 0.3.0 · rules 52dadbe896b3 (0 条) · gates 9a8751ff0b90 (19 个执行器)
+
+PASS  自举条款                     PASS 1
+PASS  开源就绪                     PASS 16
+PASS  发布渠道                     PASS 6
+PASS  门自身的测试                   PASS 34
+PASS  门锁与篡改                    PASS 3
+PASS  主体与授权                    PASS 4
+PASS  契约级兼容（V5）                PASS 1
+PASS  判据覆盖（JD8）                PASS 4
+PASS  单一来源                     PASS 0 · SKIP 1
+PASS  版本递增（V1）                 PASS 2 · SKIP 2
+PASS  边界声明（M4）                 PASS 4
+PASS  版本门自测（临时仓库回归）            PASS 8
+PASS  版本字面量陈旧（自称当前版本必须等于当前版本）  PASS 1 · SKIP 1
+PASS  陈旧版本门自测（四情形）             PASS 4
+
+VERDICT: PASS
+注意：本结论只产证据，不产批准（OS0）；发布批准只能由外部给出（BOOT-2）。
+law 0.3.0 · rules 52dadbe896b3 (0 条) · gates 9a8751ff0b90 (19 个执行器)
+PASS  S13  1 条授权的依据均可解析且锚到宪法
+PASS  S14  1 条授权均在重确认期内
+PASS  S15  发言人 wenjie
+PASS  S16  v0.5.7 · 1/180 天
+
+主体与授权：4/4 通过
+SKIP  V1  无发布清单
+PASS  V2  v0.5.7 有外部复核记录
+PASS  V6  v0.5.7 有 tag
+SKIP  V7  无发布清单
+PASS  V5  契约面相对 v0.5.6 无删除（新增不算破坏）
+PASS  JD8a  规则覆盖完整：指纹读到 0 条 = 磁盘 0 条
+PASS  JD8c  3 个 YAML 文件逐行交代完整，零丢弃零忽略
+PASS  JD8b  11 个门均有测试手段（fixtures 9 · 内置自测 2）
+PASS  JD8-self  自测：伪造差 7 条可被检出
+SKIP  SS  无法条
+PASS  LIM1 文档存在   1922 字符
+PASS  LIM2 四类齐备   9 条边界条目
+PASS  LIM3 替代手段   9/9 条有替代手段
+PASS  LIM4 不对称声明  3 条
+
+边界声明：完整
+注意：本门只产证据，不产批准（OS0）。
+PASS  纯文档 + reason → V2 PASS     符合预期
+PASS  改代码 + doc-only → V2 FAIL   符合预期
+PASS  纯文档缺 reason → V2 FAIL      符合预期
+PASS  嵌套字段夹带 → V2 FAIL           符合预期
+PASS  清单滞后 → V7 FAIL             符合预期
+PASS  清单==最近 tag → V7 PASS       符合预期
+PASS  published 缺 tag → V6 FAIL  符合预期
+PASS  缺 package.json → SKIP 不崩   符合预期
+
+版本门自测：8/8 符合预期

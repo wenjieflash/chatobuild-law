@@ -1,0 +1,3 @@
+PASS  LAW-COVERAGE  accepted 规则 145 条，覆盖 145 条，无缺漏/多余
+PASS  LAW-COVERAGE  有自动检查 131 条；仅人工复核 14 条；每条均有 verifier 与 consequence
+PASS  LAW-COVERAGE  检查通过

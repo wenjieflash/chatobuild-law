@@ -1,0 +1,27 @@
+PASS  LAW-FILES  statutes/bootstrap.statute.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  statutes/decomposition.statute.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  statutes/gates.statute.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  statutes/open-source.statute.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  statutes/release-channels.statute.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-01-subjects-and-authority.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-02-contract.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-03-delivery.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-04-evidence-and-procedure.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-05-versioning-and-retirement.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-06-liability-and-remedy.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-07-records.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-08-block-organization.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-09-data-tenant-confidentiality.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-10-ai-authority.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-01-generation-and-artifacts.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-02-evidence-and-judgment.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-03-change-incident-recovery.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-04-environment-release-readback.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-05-quality-and-operations.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-06-model-supplier-ai-assets.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-07-security-and-supply-chain.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-08-open-licensing-and-knowledge.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/meta/law-framework.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  statutes.index 与 statutes/*.yaml 的 id/status/covers 一致（本地文件 5 份）
+PASS  LAW-FILES  corpus/index.yaml L3=一般性法律、旧块级规章已迁 L4
+PASS  LAW-FILES  共有 24 份法文件通过解析/字段/状态/owner/索引/层级校验

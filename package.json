@@ -26,7 +26,8 @@
     "stages",
     "statutes",
     "statutes.index.yaml",
-    "governance"
+    "governance",
+    "evidence"
   ],
   "dsh": {
     "bundle": {

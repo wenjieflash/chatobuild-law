@@ -1,0 +1,182 @@
+
+> @chatobuild/dsh-law@0.15.2 audit
+> node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-gates.mjs --tamper-test && node scripts/render-corpus.mjs --check && node scripts/check-law-files.mjs && node scripts/check-ai-authority.mjs && node scripts/check-law-fingerprint.mjs && node scripts/check-generation-law.mjs && node scripts/check-law-coverage.mjs && node scripts/check-delegation.mjs && node scripts/check-delegation.mjs --self-test && node scripts/check-statute-grid.mjs && node scripts/check-local-paths.mjs && node scripts/check-grid.mjs && node scripts/render-stage.mjs --check && node scripts/check-version.mjs && node scripts/judge-bootstrap.mjs . && node scripts/judge-release.mjs . && node scripts/judge-oss.mjs . && node scripts/check-law-identity-parity.mjs
+
+law 0.3.0 · rules 37189845116a (205 条) · gates ebf94fb83a2d (26 个执行器)
+PASS  B1 id ↔ package name 可机械互转              chatobuild-law ↔ @chatobuild/dsh-law
+PASS  B2 版本三处一致                               0.15.2
+PASS  B3 作者/许可证一致                             wenjie · MIT
+PASS  B4 法规层必须只读（A3/A6 在安装层面成立）               fs.read（法规层：只读）
+PASS  B5 requires 与 skill.requires.skills 一致  无依赖（法规层正确）
+PASS  B6 DSH 补丁可解析且指向本包                       @chatobuild/dsh-law
+PASS  B7 不得声明尚未交付的入口（M0）                      planned：bin/cons-law.mjs（尚未交付，符合声明）
+PASS  B9 插件入口真能加载（apply 可调用且注册出东西）            加载成功，注册 1 项（skills:provider）
+PASS  B8 成熟度与开源状态自洽                           L1-independently-installable · published
+
+9/9 通过
+law 0.3.0 · rules 37189845116a (205 条) · gates ebf94fb83a2d (26 个执行器)
+PASS  K1 驱动闭集与块数一致（块数 = 驱动力数）           8 块 / 6 横向类型 / 1 领域实例 / 1 待定
+PASS  K2 每个块声明唯一且合法的 driver（D1/D3）      law→law domain:converge→converge unresolved→engine inventory→map continuity→handoff verification→judge release→release intent→intent
+PASS  K3 每个块有 driver 且无块缺位（闭集全覆盖）       缺位：platform（已登记 knownIssue）
+PASS  K4 每个 skill 必须落到某块，或是显式非块（D4）     错位 0 · 无家 9 · 非块 3
+PASS  K5 存量问题必须已登记（owner + due），未登记即违规  4 条已承认
+PASS  K6 不得以「更纯/更清晰」为拆块理由（D7）           禁用理由 5 个均未出现
+PASS  K7 新块须声明互益性（D8）                   根 1 · 有产物替换 2 · 显式 weak 5
+PASS  K8 模块候选（由 map 生成）内部一致             8 个模块候选 · domain:generator:1 domain:web-backend:1 release:1 verification:1 domain:pipeline:1 platform:1 domain:manufacturing:1 domain:engine-spec:1
+PASS  K9 L2-08 必备规则齐全（D1–D8 + BO1–BO7）  D1–D8 + BO1–BO7 齐全（15 条）
+
+9/9 通过
+PASS  GATE-LOCK  26 个门脚本与锁一致，无未登记脚本
+PASS  GATE-TAMPER  篡改 scripts/check-ai-authority.mjs 首字节被检出
+PASS  CORPUS  法典骨架视图与源一致
+PASS  LAW-FILES  statutes/bootstrap.statute.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  statutes/decomposition.statute.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  statutes/gates.statute.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  statutes/open-source.statute.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  statutes/release-channels.statute.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-01-subjects-and-authority.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-02-contract.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-03-delivery.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-04-evidence-and-procedure.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-05-versioning-and-retirement.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-06-liability-and-remedy.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-07-records.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-08-block-organization.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-09-data-tenant-confidentiality.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L2-10-ai-authority.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-01-generation-and-artifacts.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-02-evidence-and-judgment.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-03-change-incident-recovery.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-04-environment-release-readback.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-05-quality-and-operations.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-06-model-supplier-ai-assets.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-07-security-and-supply-chain.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/statutes/L3-08-open-licensing-and-knowledge.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  corpus/meta/law-framework.yaml 解析/字段/状态/owner 通过
+PASS  LAW-FILES  statutes.index 与 statutes/*.yaml 的 id/status/covers 一致（本地文件 5 份）
+PASS  LAW-FILES  corpus/index.yaml L3=一般性法律、旧块级规章已迁 L4
+PASS  LAW-FILES  共有 24 份法文件通过解析/字段/状态/owner/索引/层级校验
+PASS  AI-AUTHORITY  id/layer/owner/status 字段通过
+PASS  AI-AUTHORITY  规则 AI1–AI8 齐全，statement/testable/consequence 齐全
+PASS  AI-AUTHORITY  未出现 AI 自批/自越权/绕过人批准条款
+PASS  AI-AUTHORITY  检查通过
+PASS  LAW-FINGERPRINT  schema 要求 law/rules/gates 三指纹，status=current|expired，verdict=pass|fail
+PASS  LAW-FINGERPRINT  L2-04 JD2/JD3/JD6/JD7 含三指纹/过期/独立证据/复核要求
+PASS  LAW-FINGERPRINT  未出现无指纹或过期判定继续有效的条款
+PASS  LAW-FINGERPRINT  检查通过
+PASS  GENERATION-LAW  L3-01 字段通过；GEN1–GEN8 齐全且含 testable/consequence
+PASS  GENERATION-LAW  确定性与可复现/产物指纹/来源/映射/不可变/契约兼容/独立验证/失败例外均覆盖
+PASS  GENERATION-LAW  未出现指纹可选/静默丢弃等条款
+PASS  GENERATION-LAW  检查通过
+PASS  LAW-COVERAGE  accepted 规则 145 条，覆盖 145 条，无缺漏/多余
+PASS  LAW-COVERAGE  有自动检查 131 条；仅人工复核 14 条；每条均有 verifier 与 consequence
+PASS  LAW-COVERAGE  检查通过
+PASS  DELEGATION  owner 手工台账：declaration 治理；抽样/撤回由 owner 记录（门只验证结构）
+PASS  DELEGATION  授权书 OM-2026-12-15-LAW-GOV-01 有效（owner=wenjie，到期=2027-06-30）
+PASS  DELEGATION  校验 0 份 acceptance；legacy 基线 15 份 grandfather；新 accepted 必须带 acceptance
+PASS  DELEGATION  独立复核/风险/决策卡/证据约束满足
+PASS  DELEGATION  检查通过
+PASS  DELEGATION-SELFTEST  valid
+PASS  DELEGATION-SELFTEST  missing-review
+PASS  DELEGATION-SELFTEST  author-self-review
+PASS  DELEGATION-SELFTEST  same-reviewer
+PASS  DELEGATION-SELFTEST  ai-approver
+PASS  DELEGATION-SELFTEST  ai-suffix
+PASS  DELEGATION-SELFTEST  open-critical
+PASS  DELEGATION-SELFTEST  expired-mandate
+PASS  DELEGATION-SELFTEST  r2-no-card
+PASS  DELEGATION-SELFTEST  r3-no-explicit
+PASS  DELEGATION-SELFTEST  r2-bad-card
+PASS  DELEGATION-SELFTEST  evidence-missing
+授权门负向自测：12/12 符合预期
+PASS  STATUTE-GRID  L2-01-subjects-and-authority.yaml · 49/49 格 · covered 38 · pending 0 · n/a 11
+PASS  STATUTE-GRID  L2-02-contract.yaml · 56/56 格 · covered 49 · pending 0 · n/a 7
+PASS  STATUTE-GRID  L2-03-delivery.yaml · 49/49 格 · covered 41 · pending 0 · n/a 8
+PASS  STATUTE-GRID  L2-04-evidence-and-procedure.yaml · 49/49 格 · covered 41 · pending 0 · n/a 8
+PASS  STATUTE-GRID  L2-05-versioning-and-retirement.yaml · 49/49 格 · covered 42 · pending 0 · n/a 7
+PASS  STATUTE-GRID  L2-06-liability-and-remedy.yaml · 49/49 格 · covered 40 · pending 1 · n/a 8
+PASS  STATUTE-GRID  L2-07-records.yaml · 49/49 格 · covered 37 · pending 1 · n/a 11
+PASS  STATUTE-GRID  L2-08-block-organization.yaml · 49/49 格 · covered 40 · pending 0 · n/a 9
+PASS  STATUTE-GRID  L2-09-data-tenant-confidentiality.yaml · 49/49 格 · covered 43 · pending 0 · n/a 6
+PASS  STATUTE-GRID  L2-10-ai-authority.yaml · 49/49 格 · covered 45 · pending 0 · n/a 4
+PASS  STATUTE-GRID  L3-01-generation-and-artifacts.yaml · 49/49 格 · covered 43 · pending 0 · n/a 6
+PASS  STATUTE-GRID  L3-02-evidence-and-judgment.yaml · 21/21 格 · covered 15 · pending 0 · n/a 6
+PASS  STATUTE-GRID  L3-03-change-incident-recovery.yaml · 49/49 格 · covered 42 · pending 0 · n/a 7
+PASS  STATUTE-GRID  L3-04-environment-release-readback.yaml · 49/49 格 · covered 40 · pending 0 · n/a 9
+PASS  STATUTE-GRID  L3-05-quality-and-operations.yaml · 49/49 格 · covered 40 · pending 0 · n/a 9
+PASS  STATUTE-GRID  L3-06-model-supplier-ai-assets.yaml · 49/49 格 · covered 41 · pending 0 · n/a 8
+PASS  STATUTE-GRID  L3-07-security-and-supply-chain.yaml · 49/49 格 · covered 39 · pending 0 · n/a 10
+PASS  STATUTE-GRID  L3-08-open-licensing-and-knowledge.yaml · 49/49 格 · covered 39 · pending 0 · n/a 10
+PASS  LOCAL-PATH  未发现本机绝对路径（扫描 114 个文本文件）
+law 0.3.0 · rules 37189845116a (205 条) · gates ebf94fb83a2d (26 个执行器)
+| 不变量 | Q1 存在 | Q2 可达 | Q3 唯一 | Q4 现行 | Q5 可验 | Q6 可逆 | Q7 有界 |
+|---|---|---|---|---|---|---|---|
+| **A1** | ✓ OS1 | ✓ CH1 | ✓ CH2 | ✓ OS9 | N/A | N/A | ✓ OS10 |
+| **A2** | ✓ OS2 | ✓ OS11 | N/A | ✓ OS12 | N/A | N/A | N/A |
+| **A3** | ✓ OS3 | ✓ OS7 | N/A | ✓ GATE-CI | ✓ GATE-LOCK | N/A | N/A |
+| **A4** | ✓ OS4 | N/A | N/A | ✓ OS13 | N/A | N/A | ✓ OS4 |
+| **A5** | ✓ OS5 | N/A | N/A | ✓ OS14 | N/A | N/A | N/A |
+| **A6** | ✓ OS6 | N/A | N/A | N/A | N/A | ✓ OS15 | N/A |
+| **A7** | ✓ OS7 | N/A | N/A | ✓ OS16 | N/A | N/A | ✓ CH3 |
+
+格数 49/49 · covered 22 · pending 0 · n/a 27
+覆盖率（适用格）= 22/22 = 100%
+PASS  GRID  49/49 格齐全、三态合法、pending 未超基线
+阶段视图与源一致（1 个）。
+PASS  V1  指纹已变但已标注「未发布」（rules 5556654b3891→37189845116a · gates d1629bdacf07→ebf94fb83a2d）
+PASS  V2  v0.15.2 有外部复核记录
+PASS  V6  v0.15.2 有 tag
+PASS  V7  清单与当前版本一致（0.15.2）
+PASS  BOOT-1  本块未为自身定义例外（扫描 111 个文件）
+law 0.3.0 · rules 37189845116a (205 条) · gates ebf94fb83a2d (26 个执行器)
+PASS  CH0 发布单元与平台解耦（未发布→N/A）      v0.15.2 · tarball 7bc633209dce… · 64 文件
+PASS  CH1 渠道可达 + 安装指令平台无关         https://github.com/wenjieflash/chatobuild-law.git · 1 个分支可达（匿名 HTTPS）
+PASS  CH2 跨渠道同源一致（无法本地比对时必须显式声明）  单渠道：github-wenjieflash 声明哈希与清单一致（7bc633209dce…）
+PASS  CH3 渠道数量上限与责任人              1 个渠道
+PASS  CH4 未验证渠道显式，已验证渠道有证据        未验证 1 项
+PASS  CH5 提供 sha256 清单供外部独立校验     64 个文件有 sha256
+
+发布渠道就绪：6/6
+注意：本门只产证据，不产批准（OS0）。
+law 0.3.0 · rules 37189845116a (205 条) · gates ebf94fb83a2d (26 个执行器)
+PASS  OS1 有公开契约与版本号            0.15.2 · 契约 32 份 · MIT
+PASS  OS2 环境矩阵已声明且未验证项非空（A2）   已验证 1 · 未验证 4
+PASS  OS3 自检命令可复现（A3）          node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-law-files.mjs && node scripts/check-ai-authority.mjs && node scripts/check-law-fingerprint.mjs && node scripts/check-generation-law.mjs && node scripts/check-law-coverage.mjs && node scripts/check-delegation.mjs && node scripts/check-delegation.mjs --self-test && node scripts/check-gates.mjs --tamper-test
+PASS  OS4 README 5 分钟跑通（A4）    8 行
+PASS  OS5 兼容承诺与变更记录（A5）        v0.15.2 · 未承诺兼容
+PASS  OS6 不伤害使用者（A6）           发售物 103 个 · 无密钥 · 无本机路径 · 权限最小
+PASS  OS7 依赖有界且全公开（A7）         零依赖
+PASS  OS9 契约声明的每一项都在实现中存在（A1）  12 项契约全部存在
+PASS  OS10 契约数量不超预算（A1）        12/12 · 无余量
+PASS  OS11 未验证项必须展示给读者（A2）     展示 4 项未验证环境
+PASS  OS12 环境矩阵未过期（A2）         2026-12-13 · 2/180 天
+PASS  OS13 README 命令与实现一致（A4）  6 条命令均可解析
+PASS  OS14 废弃状态显式且指向继任者（A5）    显式声明无废弃版本
+PASS  OS15 可干净卸载/回滚（A6）        卸载段有命令 · 无残留状态文件
+PASS  OS16 依赖有下界与安全策略（A7）      零依赖 · 策略已声明
+PASS  OS17 声明 ⊆ 授权（A3）         未声明任何权限能力 · 授权记录 0 条
+
+开源就绪：16/16
+  通用（任何软件都该满足）  8/8 条
+  契约（对外承诺是否讲清）  4/4 条
+  清单（块载体是否存在）    4/4 条
+注意：本门只产证据，不产批准（OS0）。发布决定必须由人给出。
+{
+  "law": {
+    "law": "0.3.0",
+    "rules": "37189845116a",
+    "gates": "ebf94fb83a2d",
+    "governance": "30b37131e58f",
+    "ruleCount": 205,
+    "executorCount": 26
+  },
+  "judge": {
+    "law": "0.3.0",
+    "rules": "37189845116a",
+    "gates": "ebf94fb83a2d",
+    "governance": "30b37131e58f",
+    "ruleCount": 205,
+    "executorCount": 26
+  }
+}
+PASS  LAW-IDENTITY-PARITY  law/judge lawIdentity 完全一致
