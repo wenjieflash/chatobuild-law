@@ -1,5 +1,5 @@
 PASS  DELEGATION  owner 手工台账：declaration 治理；抽样/撤回由 owner 记录（门只验证结构）
 PASS  DELEGATION  授权书 OM-2026-12-15-LAW-GOV-01 有效（owner=wenjie，到期=2027-06-30）
-PASS  DELEGATION  校验 0 份 acceptance；legacy 基线 15 份 grandfather；新 accepted 必须带 acceptance
+PASS  DELEGATION  校验 0 份 acceptance；legacy 基线 14 份 grandfather；新 accepted 必须带 acceptance
 PASS  DELEGATION  独立复核/风险/决策卡/证据约束满足
 PASS  DELEGATION  检查通过

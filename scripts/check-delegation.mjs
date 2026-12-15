@@ -20,7 +20,7 @@ const ARGS = process.argv.slice(2);
 const RAW = ARGS.find((a) => !a.startsWith("--"));
 const ROOT = RAW ? (isAbsolute(RAW) ? RAW : resolve(process.cwd(), RAW)) : HERE;
 const MANIFEST = "governance/owner-mandate.yaml";
-const LEGACY_IDS = new Set(["release.bootstrap","release.gates","release.open-source","release.channels","L2-01","L2-02","L2-03","L2-04","L2-05","L2-06","L2-07","L2-08","L2-10","L3-01","L1-02"]);
+const LEGACY_IDS = new Set(["release.bootstrap","release.gates","release.open-source","release.channels","L2-01","L2-02","L2-03","L2-04","L2-05","L2-06","L2-07","L2-08","L2-10","L3-01"]);
 const fails = [];
 const oks = [];
 const fail = (m) => fails.push(m);

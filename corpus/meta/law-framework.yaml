@@ -3,7 +3,7 @@ kind: Statute
 id: L1-02
 title: 立法法
 layer: L1
-status: accepted
+status: pending-review
 owner: wenjie
 g1Approval:
   decidedBy: wenjie（所有者）
@@ -101,7 +101,7 @@ rules:
       既有法在过渡期内补齐复审字段。
     testable: >-
       owner 复审记录 + 定期人工审计；检查 reviewDue 与当前日期；
-      到期未复审的条目在索引中标 expired/pending-review（后续自动检查接入）。
+      到期未复审的条目在索引中标 pending-review（人工/后续自动检查接入）。
     consequence: >-
       过期条款不得作为批准/阻断/判定依据；依赖过期条款的结论须重判。
   - id: LF6
