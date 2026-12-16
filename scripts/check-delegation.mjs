@@ -180,10 +180,11 @@ function decisionCardValid(rel, lawId, lawRevision) {
 
 function expectedLegacyTransitionUntil(mandate) {
   const l102 = scanLaws().find((l) => String(l.id) === "L1-02");
-  const eff = String(l102?.effectiveAt ?? "");
+  // 生效日 = owner 批准并公布日与 2027-01-01 较晚者；接受记录未产生前按 2027-01-01 预期。
+  const acceptedAt = String(l102?.acceptance?.acceptedAt ?? "2027-01-01");
+  const eff = acceptedAt > "2027-01-01" ? acceptedAt : "2027-01-01";
   const base = "2027-06-30";
   const cap = String(mandate?.expiresAt ?? "2028-06-30");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(eff)) return base;
   const d = new Date(`${eff}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + 180);
   const add = d.toISOString().slice(0, 10);
@@ -253,8 +254,11 @@ function main() {
     if (!law.acceptance) {
       if (law.status === "accepted") {
         if (legacy.has(String(law.id)) && !legacyExpired) legacySkipped++;
-        else if (legacy.has(String(law.id)) && legacyExpired) fail(`${law.id}: legacy 过渡期已届满且无 acceptance`);
-        else fail(`${law.id}: accepted 但不在 legacy 基线且无 acceptance`);
+        else if (legacy.has(String(law.id)) && legacyExpired) {
+          fail(`${law.id}: legacy 过渡期已届满且无 acceptance`);
+          if (!law.reviewDue) fail(`${law.id}: legacy 过渡期届满但缺 reviewDue`);
+          if (!law.revision) fail(`${law.id}: legacy 过渡期届满但缺 revision`);
+        } else fail(`${law.id}: accepted 但不在 legacy 基线且无 acceptance`);
       }
       continue;
     }
