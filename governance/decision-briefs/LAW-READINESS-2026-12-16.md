@@ -12,7 +12,7 @@
 
 ## 仍需 owner/复核
 
-- L1-02 rev10 与 W1 最新 revision 都缺少落盘的独立复核记录；
+- L1-02 rev10 与 W1 的最新复核记录已落盘，但结论均为 fail/conditional；仍不满足 acceptance。
 - acceptance 前置件：R3 决策卡、acceptance 记录、ownerExplicit、正式 coverage；
 - legacy 14 部仍需 reviewDue/revision/acceptance 补齐；
 - rendered 文档需按最新 revision 再刷新；
