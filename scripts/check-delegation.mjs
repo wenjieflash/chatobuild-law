@@ -69,8 +69,18 @@ function lawContentFingerprint(law) {
   const rules = Array.isArray(law?.rules) ? law.rules : Array.isArray(law?.clauses) ? law.clauses : [];
   const content = {
     id: law?.id ?? null,
+    title: law?.title ?? null,
+    owner: law?.owner ?? null,
+    covers: law?.covers ?? null,
+    derivesFrom: law?.derivesFrom ?? null,
     revision: law?.revision ?? null,
     grid: law?.grid ?? null,
+    effectiveAt: law?.effectiveAt ?? null,
+    effectiveCondition: law?.effectiveCondition ?? null,
+    transition: law?.transition ?? null,
+    reviewDue: law?.reviewDue ?? null,
+    amendment: law?.amendment ?? null,
+    amendments: law?.amendments ?? null,
     rules: rules.map((r) => ({ id: r.id, statement: r.statement, testable: r.testable ?? null, consequence: r.consequence ?? null })),
   };
   return "sha256:" + createHash("sha256").update(JSON.stringify(stable(content))).digest("hex");
@@ -117,10 +127,10 @@ export function validateAcceptance({ mandate, law, acceptance, task = "acceptanc
     for (const p of ev) if (!evidenceExists(String(p))) m(`review[${i}] evidence 文件不存在：${p}`);
     const findings = Array.isArray(r.findings) ? r.findings : [];
     for (const f of findings) {
-      if (f.severity === "critical" && f.disposition !== "closed") m(`review[${i}] critical finding 未关闭：${f.id ?? "?"}`);
-      if (f.severity !== "critical" && !["closed", "accepted-risk"].includes(String(f.disposition))) m(`review[${i}] finding 未处置：${f.id ?? "?"}`);
+      if (["critical", "major"].includes(String(f.severity)) && f.disposition !== "closed") m(`review[${i}] ${f.severity} finding 未关闭：${f.id ?? "?"}`);
+      if (f.severity === "minor" && !["closed", "accepted-risk"].includes(String(f.disposition))) m(`review[${i}] finding 未处置：${f.id ?? "?"}`);
     }
-    // 不强制每个复核 conclusion=pass；通过与否由“critical 全部关闭 + unresolvedCritical=0”判定，
+    // 不强制每个复核 conclusion=pass；通过与否由“critical/major 全部关闭 + unresolvedCritical=0”判定，
     // 原始红队报告可保留 fail/conditional，避免激励橡皮图章。
   }
   const accEv = Array.isArray(acceptance.evidence) ? acceptance.evidence : [];
@@ -271,6 +281,7 @@ function selftest() {
     ["r3-no-explicit", { ...base, risk: "R3" }, { ...mandate, pilot: [{ law: "LT-1", risk: "R3" }] }, 1],
     ["r2-bad-card", { ...base, risk: "R2", decisionCard: "governance/decision-cards/README.md" }, { ...mandate, pilot: [{ law: "LT-1", risk: "R2" }] }, 1, { decisionCardValid: () => false }],
     ["review-conclusion-fail", { ...base, reviews: [{ ...base.reviews[0], conclusion: "fail" }, base.reviews[1]] }, mandate, 1],
+    ["major-accepted-risk", { ...base, reviews: [review("red-team", "rev-red", { findings: [{ id: "F1", severity: "major", text: "x", disposition: "accepted-risk" }] }), base.reviews[1]] }, mandate, 1],
     ["evidence-missing", base, mandate, 1, { evidenceExists: () => false }],
   ];
   let bad = 0;

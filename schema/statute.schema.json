@@ -213,11 +213,52 @@
         }
       }
     },
-    "amendmentRev3": {
-      "type": "object"
-    },
-    "amendmentRev4": {
-      "type": "object"
+    "amendments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "revision",
+          "decidedBy",
+          "at",
+          "reason",
+          "affected",
+          "migration",
+          "effectiveAt",
+          "counterexample",
+          "impact"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer"
+          },
+          "decidedBy": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "affected": {
+            "type": "array"
+          },
+          "migration": {
+            "type": "string"
+          },
+          "effectiveAt": {
+            "type": "string"
+          },
+          "counterexample": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

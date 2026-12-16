@@ -197,6 +197,14 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### owner 全选 A 落地（2026-12-15）
+
+- L1-02 rev5：新增 LF21 存量法过渡（14 部 legacy 至 2027-06-30）；LF9 澄清 owner 授权标准执行不构成 AI 批准；LF1 加“同层内”与 P5 细化说明；LF2 增 accepted→pending-review；LF6 引用 L2-04 JD2/JD7；LF18 存量过渡例外。
+- 修订记录改为 amendments[]（schema 化，含 counterexample/impact/effectiveAt）；移除一次性 amendmentRev3/Rev4。
+- check-delegation：critical/major 均须 closed；仅 minor 可 accepted-risk；自测 14/14。
+- 内容指纹扩展：title/owner/covers/derivesFrom/effective/transition/reviewDue/amendment(s) 纳入 rules 与 acceptance contentFingerprint。
+- L1-02 仍 pending-review，尚无 R3 acceptance；L2-09/L3 仍 pending；不发布。
+
 ### L1-02 rev4 文本修复（2026-12-15）
 
 - LF1 改为与宪法 P5 一致：同层特别法优先；以新替旧必须显式声明，未声明并存。

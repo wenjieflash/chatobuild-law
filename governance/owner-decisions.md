@@ -11,3 +11,12 @@
 
 - 声明级治理：governanceModel.mode=declaration；门只验证 owner 文本声明与复核记录，不能证明密码学签名/复核者真实独立。
 - 手工台账：governance/owner-ledger.yaml（sampling/revocations）。
+
+## 2026-12-15 四项治理问题（全部选 A）
+
+> 全部选A
+
+- 14 部 legacy 存量法：在 L1-02 增加明示存量过渡条款（LF21），过渡至 2027-06-30，到期前补齐 owner 批准/acceptance/复核。
+- LF9/P4 委托接受：owner 授权书下的标准执行视为 owner 预先批准标准的适用，AI 只执行，不构成 AI 批准。
+- major 问题：也阻断，必须关闭；只有 minor 可 accepted-risk。
+- L1-02 rev4 文本：继续修自洽问题，再重新独立复核。

@@ -2,7 +2,7 @@
 > @chatobuild/dsh-judge@0.5.7 audit
 > node scripts/run-audit.mjs && node scripts/check-authority.mjs && node scripts/check-version.mjs && node scripts/check-compat.mjs && node scripts/check-coverage.mjs --self-test && node scripts/check-single-source.mjs && node scripts/check-limits.mjs && node scripts/selftest-version.mjs
 
-law 0.3.0 · rules 52dadbe896b3 (0 条) · gates 9a8751ff0b90 (19 个执行器)
+law 0.3.0 · rules 52dadbe896b3 (0 条) · gates 4a779fbe1e56 (19 个执行器)
 
 PASS  自举条款                     PASS 1
 PASS  开源就绪                     PASS 16
@@ -21,7 +21,7 @@ PASS  陈旧版本门自测（四情形）             PASS 4
 
 VERDICT: PASS
 注意：本结论只产证据，不产批准（OS0）；发布批准只能由外部给出（BOOT-2）。
-law 0.3.0 · rules 52dadbe896b3 (0 条) · gates 9a8751ff0b90 (19 个执行器)
+law 0.3.0 · rules 52dadbe896b3 (0 条) · gates 4a779fbe1e56 (19 个执行器)
 PASS  S13  1 条授权的依据均可解析且锚到宪法
 PASS  S14  1 条授权均在重确认期内
 PASS  S15  发言人 wenjie

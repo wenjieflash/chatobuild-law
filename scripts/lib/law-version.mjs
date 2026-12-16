@@ -66,7 +66,7 @@ export function lawIdentity(at = ROOT) {
   for (const { dir, name } of statuteFiles) {
     const st = parseYaml(readFileSync(join(at, dir, name), "utf8"));
     if (String(st.status ?? "") === "superseded") continue;
-    metaLines.push(`${st.id}:meta:${JSON.stringify(stable({ revision: st.revision ?? null, grid: st.grid ?? null }))}`);
+    metaLines.push(`${st.id}:meta:${JSON.stringify(stable({ title: st.title ?? null, owner: st.owner ?? null, covers: st.covers ?? null, derivesFrom: st.derivesFrom ?? null, revision: st.revision ?? null, grid: st.grid ?? null, effectiveAt: st.effectiveAt ?? null, effectiveCondition: st.effectiveCondition ?? null, transition: st.transition ?? null, reviewDue: st.reviewDue ?? null, amendment: st.amendment ?? null, amendments: st.amendments ?? null }))}`);
     // 两种形态都计入：rules（领域法条）与 clauses（基本法）
     for (const r of [...(st.rules ?? []), ...(st.clauses ?? [])].slice().sort((a, b) => String(a.id).localeCompare(String(b.id)))) {
       ruleLines.push(`${st.id}:${r.id}:${st.revision ?? ""}:${r.statement}:${r.testable ?? ""}:${r.consequence ?? ""}`);
