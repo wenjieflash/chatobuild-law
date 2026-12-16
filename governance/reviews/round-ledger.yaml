@@ -13,3 +13,5 @@ rounds:
   - { id: L102-R6, date: "2026-12-15", target: "L1-02 rev6", reviewers: [red-team, verifier], verdicts: { red-team: fail, verifier: conditional }, record: REV-2026-12-15-l102-r6-*.md }
   - { id: L102-R7, date: "2026-12-15", target: "L1-02 rev7", reviewers: [red-team, verifier], verdicts: { red-team: fail, verifier: conditional }, record: REV-2026-12-15-l102-r7-*.md }
   - { id: W1-DRY1, date: "2026-12-16", target: "L2-09/L3-02–08", reviewers: [red-team, verifier], verdicts: { red-team: conditional, verifier: conditional }, record: evidence/l2-l3/w1-*.md }
+  - { id: L102-REOPEN, date: "2026-12-16", target: "L1-02 rev10", reviewers: [red-team, verifier], verdicts: { red-team: fail, verifier: conditional }, record: REV-2026-12-16-l102-reopen.md }
+  - { id: W1-FINAL, date: "2026-12-16", target: "L2-09/L3-02–08", reviewers: [red-team, verifier], verdicts: { red-team: conditional, verifier: conditional }, record: REV-2026-12-16-w1-final.md }
