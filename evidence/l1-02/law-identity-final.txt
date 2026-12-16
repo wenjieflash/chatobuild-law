@@ -1,0 +1,1 @@
+{"law":"0.3.0","rules":"d472871f4700","gates":"0122d4af71a0","governance":"bfbe754a2805","ruleCount":206,"executorCount":27}

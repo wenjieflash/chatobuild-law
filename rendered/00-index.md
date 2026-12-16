@@ -1,6 +1,6 @@
 # Chatobuild Law · 渲染文档包
 
-生成日期：2026-12-16；当前 lawIdentity：`{"law":"0.3.0","rules":"b3e89b2b5030","gates":"0122d4af71a0","governance":"43b027e1e98a","ruleCount":206,"executorCount":27}`。
+生成日期：2026-12-16；当前 lawIdentity：`{"law":"0.3.0","rules":"d472871f4700","gates":"0122d4af71a0","governance":"bfbe754a2805","ruleCount":206,"executorCount":27}`。
 
 - [01 宪法](01-constitution.md)
 - [02 立法法 L1-02（rev10，pending-review）](02-legislation-law.md)
@@ -21,7 +21,7 @@
 | L2-06 | 责任与救济法 | accepted | 1 | 7 | [L2-06](statutes/L2-06.md) |
 | L2-07 | 记录与留痕法 | accepted | 1 | 8 | [L2-07](statutes/L2-07.md) |
 | L2-08 | 块与组织法 | accepted | 1 | 15 | [L2-08](statutes/L2-08.md) |
-| L2-09 | 数据、租户与保密法 | pending-review | 7 | 13 | [L2-09](statutes/L2-09.md) |
+| L2-09 | 数据、租户与保密法 | pending-review | 8 | 13 | [L2-09](statutes/L2-09.md) |
 | L2-10 | AI 行为与授权法 | accepted | 1 | 8 | [L2-10](statutes/L2-10.md) |
 
 ## 一般性法律（L3）
