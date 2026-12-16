@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R1, R3, R5]
 status: pending-review
 owner: wenjie
-revision: 7
+revision: 8
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -73,6 +73,15 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: OP5 指向不存在的 L3-04 撤回程序
     impact: W1 复核
+  - revision: 8
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: E1/Q6 可逆性改由 OP5 发布/撤回/退役支持，去掉用 OP1 归属覆盖的语义错配
+    affected: [grid E1/Q6]
+    migration: 待 owner 复核
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 可逆性被归属条款覆盖、实际无可逆语义
+    impact: W1 网格复核
 rules:
   - id: OP1
     name: 知识成果归属
@@ -144,7 +153,7 @@ grid:
     - { elem: E1, q: Q3, status: covered, clause: OP1 }
     - { elem: E1, q: Q4, status: covered, clause: OP1 }
     - { elem: E1, q: Q5, status: covered, clause: OP1 }
-    - { elem: E1, q: Q6, status: covered, clause: OP1 }
+    - { elem: E1, q: Q6, status: covered, clause: OP5 }
     - { elem: E1, q: Q7, status: n/a, reason: "知识成果归属：数量/成本无统一上限，边界由 OP1 的适用范围与责任主体约束" }
     - { elem: E2, q: Q1, status: covered, clause: OP2 }
     - { elem: E2, q: Q2, status: covered, clause: OP2 }
