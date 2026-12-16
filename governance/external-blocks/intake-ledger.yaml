@@ -1,0 +1,76 @@
+version: 1
+kind: ExternalBlockIntakeLedger
+status: draft
+note: external block rules are not yet enacted; this ledger only inventories intake
+  state. No new law created.
+L1Authority: L1-02 LF16 / LF1
+blocks:
+- block: chatobuild-law
+  status: exists
+  driver: law
+  path: ~/Projects/chatobuild-law
+  externalRules: none-recorded
+  l4Status: none
+- block: chatobuild-converge
+  status: exists
+  driver: domain:converge
+  path: ~/Projects/chatobuild-converge
+  externalRules: none-recorded
+  l4Status: unanchored
+- block: chatobuild-engine
+  status: embedded
+  driver: unresolved
+  path: Personal/Chatobuild/engine
+  externalRules: none-recorded
+  l4Status: missing
+- block: chatobuild-map
+  status: embedded
+  driver: inventory
+  path: Personal/Chatobuild/chatobuild-map
+  externalRules: none-recorded
+  l4Status: unanchored
+- block: chatobuild-handoff
+  status: exists
+  driver: continuity
+  path: ~/Projects/chatobuild-handoff
+  externalRules: none-recorded
+  l4Status: none
+- block: chatobuild-judge
+  status: local
+  driver: verification
+  path: ~/Projects/chatobuild-judge
+  externalRules: none-recorded
+  l4Status: none
+- block: chatobuild-release
+  status: local
+  driver: release
+  path: ~/Projects/chatobuild-release
+  externalRules: none-recorded
+  l4Status: none
+- block: chatobuild-intent
+  status: missing
+  driver: intent
+  path: null
+  externalRules: none-recorded
+  l4Status: missing
+l4:
+- id: L4-01
+  name: 编排与交付编排
+  block: chatobuild-converge
+  status: unanchored
+  migratedFrom: L3-01
+- id: L4-02
+  name: 空间与文件布局
+  block: chatobuild-map
+  status: unanchored
+  migratedFrom: L3-02
+- id: L4-03
+  name: 需求与文档
+  block: chatobuild-intent
+  status: missing
+  migratedFrom: L3-03
+- id: L4-04
+  name: 生成与产物形态
+  block: chatobuild-engine
+  status: missing
+  migratedFrom: L3-04
