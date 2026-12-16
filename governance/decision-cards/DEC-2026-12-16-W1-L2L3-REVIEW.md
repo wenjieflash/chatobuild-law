@@ -19,7 +19,7 @@
 
 ## 仍阻断（未再复核）
 
-1. 最新 revision 的独立复核记录尚未落盘；
+1. 最新 revision 的独立复核记录已补：W1-FINAL 为 conditional，仍不满足 acceptance；
 2. acceptance 前置件（acceptance 卡/记录、coverage 迁移）未完成；
 3. rendered 文档需按最新 L3 revision 再刷新。
 
