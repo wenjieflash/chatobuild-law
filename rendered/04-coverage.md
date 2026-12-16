@@ -1,27 +1,6 @@
-# 覆盖映射（law-coverage）
+# 覆盖映射
 
-accepted 规则覆盖条目：125 条；verifiers：14 个；manualProcedures：1 个。
-
-## 按法统计
-
-| 法 | 条数 |
-|---|---|
-| L2-01 | 16 |
-| L2-02 | 8 |
-| L2-03 | 7 |
-| L2-04 | 8 |
-| L2-05 | 9 |
-| L2-06 | 7 |
-| L2-07 | 8 |
-| L2-08 | 15 |
-| L2-10 | 8 |
-| L3-01 | 8 |
-| release.bootstrap | 3 |
-| release.channels | 6 |
-| release.gates | 4 |
-| release.open-source | 18 |
-
-## 条目
+accepted 规则覆盖：125 条；verifiers 14；manualProcedures 1。
 
 | 法 | 规则 | verifiers | consequence |
 |---|---|---|---|
