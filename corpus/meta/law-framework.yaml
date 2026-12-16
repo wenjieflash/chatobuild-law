@@ -53,8 +53,8 @@ effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
 effectiveCondition: "owner 批准并公布后生效"
 transition: >-
   本修订（rev4）自 owner 批准并公布后生效；生效前按已公布旧版执行；旧版可读；不溯及既往。
-covers: [A5, C1]
-derivesFrom: [P3, P5, P6, P7]
+covers: [A3, A5, C1]
+derivesFrom: [P1, P2, P3, P4, P5, P6, P7]
 purpose: >-
   确立法的层级、法源位阶与冲突规则、立法/修法/生效/日落程序，以及判定必须绑定法指纹的元规则。
   它不新增人的权力，只把既有的 P3/P5/P6/P7 与 A5/C1 落到可执行的立法与判定流程上。
