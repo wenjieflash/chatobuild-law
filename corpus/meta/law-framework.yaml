@@ -38,7 +38,7 @@ amendments:
     effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
     counterexample: 旧法把未声明替代的新法当作优先
     impact: L1-02/L2-04/L3 草案与判定指纹
-  - revision: 5
+  - revision: 6
     decidedBy: wenjie（所有者）
     at: "2026-12-15"
     reason: owner 全选 A：增 LF21 存量过渡；澄清 LF9/P4 委托接受；LF1/LF2/LF6 自洽
@@ -52,7 +52,8 @@ reviewDue: "2027-06-30"
 effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
 effectiveCondition: "owner 批准并公布后生效"
 transition: >-
-  本修订（rev4）自 owner 批准并公布后生效；生效前按已公布旧版执行；旧版可读；不溯及既往。
+  本修订（rev6）自 owner 批准并公布日与 2027-01-01 较晚者生效；生效前按已公布旧版执行；
+  旧版可读；不溯及既往。
 covers: [A3, A5, C1]
 derivesFrom: [P1, P2, P3, P4, P5, P6, P7]
 purpose: >-
@@ -260,8 +261,8 @@ rules:
     name: 独立复核
     statement: >-
       起草者与复核者、验证者须分离；至少两轮独立复核（反方/红队 + 可执行验证/复算），
-      复核者不得是唯一作者；关键问题未关闭不得通过；发现须带反例、证据或测试；
-      无法独立复核时升级给 owner。不同模型/提示/上下文优先，以降低同错同对。
+      复核者不得是唯一作者；critical/major finding 必须 closed，仅 minor 可 accepted-risk；
+      发现须带反例、证据或测试；无法独立复核时升级给 owner。不同模型/提示/上下文优先，以降低同错同对。
     testable: >-
       check-delegation 校验复核记录：至少两轮、角色分离、作者未兼唯一复核、
       关键 finding 已关闭、引用证据可查；缺轮次/作者自审/关键未闭合即 FAIL。
@@ -297,7 +298,8 @@ rules:
       本法生效前已 accepted 的以下 14 部存量法（release.bootstrap、release.gates、release.open-source、
       release.channels、L2-01、L2-02、L2-03、L2-04、L2-05、L2-06、L2-07、L2-08、L2-10、L3-01）
       自本法生效之日起至 2027-06-30 为存量过渡期。过渡期内继续有效，但须在到期前由 owner 确认
-      补齐 owner 批准、acceptance 或独立复核；逾期未补者退回 pending-review；过渡期不得扩充到其他法。
+      并补齐 owner 批准、acceptance 与独立复核（两轮），同时补齐 reviewDue 与 revision 字段；
+      逾期未补者退回 pending-review；过渡期不得扩充到其他法。
     testable: >-
       check-delegation/owner-law-review 核对 14 部过渡清单、到期日与补齐记录；
       到期未补或清单被扩充即 FAIL。

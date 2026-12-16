@@ -197,6 +197,15 @@ function main() {
   const mandate = loadMandate();
   const legacy = loadLegacy();
   let ledger = null;
+  let legacyDoc = null;
+  try { legacyDoc = readYaml("governance/legacy-accepted.yaml"); } catch { /* optional */ }
+  if (legacyDoc) {
+    const yamlLegacy = new Set(Array.isArray(legacyDoc.acceptedLegacy) ? legacyDoc.acceptedLegacy : []);
+    if (yamlLegacy.size !== legacy.size || [...legacy].some((id) => !yamlLegacy.has(id))) fail("legacy-accepted.yaml 与 check-delegation LEGACY_IDS 不一致");
+    const until = Date.parse(`${legacyDoc.transitionUntil ?? ""}T23:59:59Z`);
+    if (Number.isFinite(until) && Date.now() > until) fail("legacy 过渡期已届满，存量法必须补 acceptance");
+    ok("legacy 清单与硬编码一致；过渡到期检查生效");
+  }
   if (!mandate) { print(); return; }
   if (!existsSync(join(ROOT, "governance/decision-cards"))) fail("缺 governance/decision-cards 目录");
   if (!existsSync(join(ROOT, "governance/owner-ledger.yaml"))) fail("缺 governance/owner-ledger.yaml（owner 手工台账）");
