@@ -6,30 +6,20 @@
 | layer | L1 |
 | kind | Statute |
 | status | pending-review |
-| revision | 6 |
+| revision | 7 |
 | owner | wenjie |
-| reviewDue | 2027-06-30 |
+| reviewDue | 2028-06-30 |
 | effectiveAt | 以 owner 批准并公布日与 2027-01-01 较晚者为准 |
 | effectiveCondition | owner 批准并公布后生效 |
-| transition | 本修订（rev6）自 owner 批准并公布日与 2027-01-01 较晚者生效；生效前按已公布旧版执行； 旧版可读；不溯及既往。 |
+| transition | 本修订（rev7）自 owner 批准并公布日与 2027-01-01 较晚者生效；生效前按已公布旧版执行； 旧版可读；不溯及既往。 |
 | covers | A3、A5、C1 |
 | derivesFrom | P1、P2、P3、P4、P5、P6、P7 |
+| interpretations | INT-2026-12-15-P5-L3 |
 | scope | 所有块、所有执行者与所有判定/证据输出 |
 
 **目的**：确立法的层级、法源位阶与冲突规则、立法/修法/生效/日落程序，以及判定必须绑定法指纹的元规则。 它不新增人的权力，只把既有的 P3/P5/P6/P7 与 A5/C1 落到可执行的立法与判定流程上。
 
 **说明**：本文件在 G1 批准后按 owner 指示正名为「立法法」并补全：原 L1 元法职责保留， 增加立法主体/提案、审议公开、批准公布生效、法律解释与冲突裁决、法律清理与法典编纂、 过渡与溯及、块规章与外部规则接入；2026-12-15 再按 owner 指示增补 LF17–LF20： owner 授权批准标准、独立复核、风险分级与保留事项、决策卡/抽样/撤回；不修改宪法。
-
-**生效条件**：owner 批准并公布后生效
-
-
-## amendment
-
-```yaml
-decidedBy: wenjie（所有者）
-at: '2026-12-15'
-reason: 按 owner 指示补全立法法（正名、立法主体/程序、解释/冲突、修废清理/过渡溯及、指纹绑定/复审、外部块规章接入）
-```
 
 ## ownerApproval
 
@@ -59,12 +49,13 @@ evidence: converge/law-architecture-first-batch/evidence/G1-approval.md
 | 4 | wenjie（所有者） | 2026-12-15 | 修 LF1 与宪法 P5 冲突；LF5 expired 状态统一为 pending-review；补生效/过渡与修订记录 | LF1、LF5 |
 | 5 | wenjie（所有者） | 2026-12-15 | owner 全选 A：增 LF21 存量过渡；澄清 LF9/P4 委托接受；LF1/LF2/LF6 自洽 | LF1、LF2、LF6、LF9、LF18、LF21 |
 | 6 | wenjie（所有者） | 2026-12-15 | 修 LF21 到期检查/补齐口径、rev6 生效日期、major 写入 LF18 | LF18、LF21、effectiveAt、transition |
+| 7 | wenjie（所有者） | 2026-12-15 | F3 owner 解释（P5/L3 位阶细化）；F4 过渡期 max(2027-06-30,生效日+180天) 并延长 mandate/reviewDue | LF1、LF21、reviewDue、effectiveAt、transition、mandate |
 
 ## 规则（21 条）
 
 ### LF1 法源位阶与冲突规则
 
-- **条文**：法的位阶为：宪法 > 基本法 > 一般性法律 > 块/领域规章。下位法不得违反上位法。 同一事项多法并存时，同层内特别法优先于一般法（一般性法律为基本法下的下位层级，属对宪法 P5 的细化）； 以新替旧必须显式声明替代，未声明即两法并存、按一般规定处理；冲突须有显式裁决记录， 不得由实现、测试、fixture 或口头约定静默覆盖。
+- **条文**：法的位阶为：宪法 > 基本法 > 一般性法律 > 块/领域规章。下位法不得违反上位法。 同一事项多法并存时，同层内特别法优先于一般法（一般性法律为基本法下的下位层级，属对宪法 P5 的细化（owner 解释记录 INT-2026-12-15-P5-L3））； 以新替旧必须显式声明替代，未声明即两法并存、按一般规定处理；冲突须有显式裁决记录， 不得由实现、测试、fixture 或口头约定静默覆盖。
 - **可判定性**：人工法源审查 + 后续 law-coverage 映射：任一条款能指向上位依据； 冲突事项有裁决记录（依据、结论、日期、owner）；不能指出依据的条款不得 accepted。
 - **后果**：无法源依据的条款不生效；未裁决的冲突阻塞合并/判定/发布；违反上位法的条款可被撤销。
 
@@ -184,9 +175,10 @@ evidence: converge/law-architecture-first-batch/evidence/G1-approval.md
 
 ### LF21 存量法过渡
 
-- **条文**：本法生效前已 accepted 的以下 14 部存量法（release.bootstrap、release.gates、release.open-source、 release.channels、L2-01、L2-02、L2-03、L2-04、L2-05、L2-06、L2-07、L2-08、L2-10、L3-01） 自本法生效之日起至 2027-06-30 为存量过渡期。过渡期内继续有效，但须在到期前由 owner 确认 并补齐 owner 批准、acceptance 与独立复核（两轮），同时补齐 reviewDue 与 revision 字段； 逾期未补者退回 pending-review；过渡期不得扩充到其他法。
+- **条文**：本法生效前已 accepted 的以下 14 部存量法（release.bootstrap、release.gates、release.open-source、 release.channels、L2-01、L2-02、L2-03、L2-04、L2-05、L2-06、L2-07、L2-08、L2-10、L3-01） 自本法生效之日起至 max(2027-06-30, 生效日+180天) 为存量过渡期，且不得晚于 mandate 到期日 2028-06-30。过渡期内继续有效，但须在到期前由 owner 确认并补齐 owner 批准、acceptance 与独立复核（两轮）， 同时补齐 reviewDue 与 revision 字段；逾期未补者退回 pending-review；过渡期不得扩充到其他法。
 - **可判定性**：check-delegation/owner-law-review 核对 14 部过渡清单、到期日与补齐记录； 到期未补或清单被扩充即 FAIL。
 - **后果**：过渡期届满仍未补齐的法退回 pending-review，不得作为当前裁定依据；过渡期外的存量法不豁免。
+
 
 ---
 

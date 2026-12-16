@@ -109,6 +109,17 @@ function validateLawFile(rel, d, category) {
     const g1Ok = /所有者/u.test(String(g1?.decidedBy ?? ""));
     if (!ratOk && !noteOk && !g1Ok) fail(`${rel}: status=accepted 但缺 owner 批准证据（ratification/g1Approval 含所有者，或 status_note 中所有者批准记录）`);
   }
+  if (Array.isArray(d.interpretations)) {
+    for (const id of d.interpretations) {
+      const ip = join(ROOT, "governance", "interpretations", `${id}.md`);
+      if (!existsSync(ip)) { fail(`${rel}: interpretations 文件不存在：governance/interpretations/${id}.md`); continue; }
+      const it = readFileSync(ip, "utf8");
+      for (const key of ["解释人", "依据", "生效日", "影响范围"]) {
+        if (!it.includes(key)) fail(`${rel}: 解释记录 ${id} 缺字段 ${key}`);
+      }
+      if (!/wenjie|所有者/u.test(it)) fail(`${rel}: 解释记录 ${id} 缺 owner/解释人`);
+    }
+  }
   if (category === "meta") {
     for (const [i, rule] of rules.entries()) {
       if (rule?.testable === undefined || rule?.testable === null || String(rule.testable).trim() === "") fail(`${rel}: 第 ${i + 1} 条缺少 testable`);

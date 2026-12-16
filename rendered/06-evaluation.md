@@ -9,13 +9,13 @@
 | 项 | 状态 |
 |---|---|
 | 宪法 | `vibe-coding-constitution` 0.3.0；7 条 + C1 |
-| L1-02 立法法 | pending-review，revision 6，21 条（LF1–LF21）；未接受 |
+| L1-02 立法法 | pending-review，revision 7，21 条（LF1–LF21）；未接受 |
 | accepted | 14 部 / 125 条规则，全部是 legacy（无 acceptance） |
 | pending-review | 9 部 / 81 条规则（L1-02 + L2-09 + L3-02–L3-08） |
 | legacy | 14 部；mandate scope/pilot 已覆盖，期限 2027-06-30 |
 | acceptance 记录 | 0 |
 | 覆盖 | accepted 125/125；自动 116 / 仅人工 9 |
-| lawIdentity | `rules adfbe5758792` / `gates ddf27fdc238b` / `governance dcc6306ea358`；206 rules / 26 executors |
+| lawIdentity | `rules 57011ce2b807` / `gates 2d61ddb4e362` / `governance 5a77ca467f75`；206 rules / 26 executors |
 | 发布 | 0.15.2 `[未发布]`；未 bump/tag/发布 |
 
 ## 做得好的地方
@@ -46,9 +46,9 @@
    - `reviewDue` 自动转 pending-review 仍没有人/自动检查器；LF5 的自动性依赖人工；
    - LF6 与 L2-04 JD2/JD7 存在规则复述，尚未彻底单一来源化；
    - `g1Approval` 等历史批准未标适用 revision。
-5. **法律位阶与生效边界存在未决冲突**
-   - F3：L1-02 四层位阶 vs 宪法 P5 三层；
-   - F4：L1-02 过渡期固定 2027-06-30，而生效日取批准/公布日与 2027-01-01 较晚者；mandate 到期日与过渡期同日，批准晚于 2027-06-30 会倒挂。
+5. **F3/F4 已按 owner 决定落地**
+   - F3：owner 解释记录 INT-2026-12-15-P5-L3 确认 L3 是基本法下位细化；
+   - F4：LF21 过渡期改为 max(2027-06-30, 生效日+180天)，mandate/reviewDue 延至 2028-06-30；rev7 复核仍发现过渡日期动态计算与门校验残留，需继续收口。
 6. **发布链路未闭环**
    - release manifest 仍是 0.15.2 旧发布快照与当前 governance 的混合；
    - 当前 `[未发布]` 下 V1 放行；发布前必须重生成 `lawIdentity`/`files`/`tarball` 并 bump/tag；

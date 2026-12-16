@@ -11,12 +11,14 @@ governanceModel:
   mode: declaration
   limitation: 门只验证 owner 文本声明与复核记录，不能证明密码学签名或复核者真实独立；owner 人工确认与 commit 历史作为信任锚。
 issuedAt: '2026-12-15'
-expiresAt: '2027-06-30'
+expiresAt: '2028-06-30'
 status: active
 source: owner instruction 2026-12-15：按这个方案固化，并以当前 L2-09/L3-02–L3-08 为试点； 常规项走授权流程，重大、不可逆、对外发布给
   owner 决策卡。 2026-12-15 owner 确认 B2：把 14 部 legacy 加入 mandate scope；L2-01..08、L2-10、L3-01
   定 R2； release.open-source、release.channels 定 R3；release.bootstrap、release.gates
-  定 R1； 允许 2027-06-30 前按 owner 决定补 acceptance。
+  定 R1； 允许 2027-06-30 前按 owner 决定补 acceptance。 2026-12-15 owner 决定 F3=A、F4=A：LF1 位阶按
+  owner 解释记录 INT-2026-12-15-P5-L3 确认； LF21 过渡期改为 max(2027-06-30, 生效日+180天) 且不晚于 2028-06-30；mandate
+  同步延至 2028-06-30。
 scope:
   programs:
   - law-governance-pilot
@@ -173,6 +175,11 @@ revocation:
 > 把 14 部 legacy 法加入 mandate scope；L2-01..08、L2-10、L3-01 定 R2；release.open-source、release.channels 定 R3；release.bootstrap、release.gates 定 R1；允许 2027-06-30 前按 owner 决定补 acceptance。
 
 
+## 2026-12-15 F3/F4（owner）
+
+> F3 选 A（owner 按 LF12 出解释记录）；F4 选 A（max(2027-06-30, 生效日+180天)，并延长 mandate 至 2028-06-30）。
+
+
 ## 决策卡
 
 # 决策卡：Law 治理试点（2026-12-15）
@@ -225,6 +232,31 @@ revocation:
 L3-02 pending-review（窄化）；L2-09、L3-03–L3-08 仍 pending-review；未接受任何法。
 
 
+## 法律解释
+
+# 法律解释：P5 位阶与 L3 一般性法律（INT-2026-12-15-P5-L3）
+
+- 解释编号：INT-2026-12-15-P5-L3
+- 解释人：wenjie（所有者）
+- 依据：宪法 P5、L1-02 LF1/LF12
+- 生效日：2026-12-15
+- 影响范围：L1-02、L2-04、L3-02–L3-08、L1-02 LF21 存量过渡
+- owner 决定：F3 选 A
+
+## 争议
+
+宪法 P5 写明位阶主干为「宪法 > 基本法 > 领域规章」；L1-02 LF1 写作
+「宪法 > 基本法 > 一般性法律 > 块/领域规章」。需要确认 L3 一般性法律是否构成对上位法的扩展。
+
+## 解释结论
+
+1. P5 的「宪法 > 基本法 > 领域规章」是位阶主干；L3 一般性法律是基本法之下的下位细化，
+   L4 块/领域规章仍是更低一层。该细化不改变 P5 的位阶裁定，也不得使下位法越过上位法。
+2. LF1 中的「同层内特别法优先」「以新替旧须显式声明」仍按 P5 原意执行；本解释不创设新义务、
+   不追溯、不替代修法。
+3. 若后续要更改 P5 的文本或增加正式位阶，应走修宪程序；本条仅为 LF12 法律解释记录。
+
+
 ## 手工抽样/撤回台账
 
 ```yaml
@@ -251,6 +283,8 @@ revocations:
 - [REV-2026-12-15-l102-r5-verifier.md](../governance/reviews/REV-2026-12-15-l102-r5-verifier.md)
 - [REV-2026-12-15-l102-r6-red-team.md](../governance/reviews/REV-2026-12-15-l102-r6-red-team.md)
 - [REV-2026-12-15-l102-r6-verifier.md](../governance/reviews/REV-2026-12-15-l102-r6-verifier.md)
+- [REV-2026-12-15-l102-r7-red-team.md](../governance/reviews/REV-2026-12-15-l102-r7-red-team.md)
+- [REV-2026-12-15-l102-r7-verifier.md](../governance/reviews/REV-2026-12-15-l102-r7-verifier.md)
 - [REV-2026-12-15-l102-red-team.md](../governance/reviews/REV-2026-12-15-l102-red-team.md)
 - [REV-2026-12-15-l102-verifier.md](../governance/reviews/REV-2026-12-15-l102-verifier.md)
 - [REV-2026-12-15-red-team-round2.md](../governance/reviews/REV-2026-12-15-red-team-round2.md)

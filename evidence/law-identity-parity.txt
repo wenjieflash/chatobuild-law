@@ -2,7 +2,7 @@
   "law": {
     "law": "0.3.0",
     "rules": "57011ce2b807",
-    "gates": "2d61ddb4e362",
+    "gates": "42cffef25d73",
     "governance": "5a77ca467f75",
     "ruleCount": 206,
     "executorCount": 26
@@ -10,7 +10,7 @@
   "judge": {
     "law": "0.3.0",
     "rules": "57011ce2b807",
-    "gates": "2d61ddb4e362",
+    "gates": "42cffef25d73",
     "governance": "5a77ca467f75",
     "ruleCount": 206,
     "executorCount": 26

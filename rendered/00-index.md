@@ -5,7 +5,7 @@
 ## 先看这三份
 
 - [01 宪法](01-constitution.md)
-- [02 立法法 L1-02（当前 rev6，pending-review）](02-legislation-law.md)
+- [02 立法法 L1-02（当前 rev7，pending-review）](02-legislation-law.md)
 - [03 治理文件（mandate/决策卡/复核/台账）](03-governance.md)
 - [04 覆盖映射](04-coverage.md)
 - [05 当前状态与审计证据](05-audit.md)

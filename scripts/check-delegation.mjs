@@ -227,6 +227,7 @@ function main() {
     if (legacyDoc.transitionUntil !== expectedUntil) fail(`legacy transitionUntil 必须为 ${expectedUntil}（按 LF21 公式）`);
     legacyUntil = Date.parse(`${legacyDoc.transitionUntil ?? ""}T23:59:59Z`);
     legacyExpired = Number.isFinite(legacyUntil) && Date.now() > legacyUntil;
+    if (String(legacyDoc.transitionUntil) > String(mandate.expiresAt)) fail("legacy transitionUntil 晚于 mandate 到期日");
     const l102 = scanLaws().find((l) => String(l.id) === "L1-02");
     const lf21 = (l102?.rules ?? []).find((r) => String(r.id) === "LF21");
     if (!lf21) fail("L1-02 缺 LF21 存量过渡条款");
