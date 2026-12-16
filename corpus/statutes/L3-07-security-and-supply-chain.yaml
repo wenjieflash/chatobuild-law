@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R2, R3, R6]
 status: pending-review
 owner: wenjie
-revision: 7
+revision: 8
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -62,6 +62,15 @@ amendments:
     migration: 待 owner 复核
     effectiveAt: "待 owner 批准并公布"
     counterexample: 七个要素共用同一句式、只替换要素名
+    impact: W1 复核
+  - revision: 8
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 逐格改写 Q6/Q7 的 n/a 理由，去模板化并写明具体边界
+    affected: [grid Q6/Q7]
+    migration: 待 owner 复核
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 所有要素共用“数量/成本无统一上限”的模板理由
     impact: W1 复核
 rules:
   - id: SC1
@@ -135,15 +144,15 @@ grid:
     - { elem: E1, q: Q3, status: covered, clause: SC1 }
     - { elem: E1, q: Q4, status: covered, clause: SC1 }
     - { elem: E1, q: Q5, status: covered, clause: SC1 }
-    - { elem: E1, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC1 处理" }
-    - { elem: E1, q: Q7, status: n/a, reason: "威胁建模：数量/成本无统一上限，边界由 SC1 的适用范围与责任主体约束" }
+    - { elem: E1, q: Q6, status: n/a, reason: "威胁建模不是可撤销动作；威胁/攻击面按 SC1 更新" }
+    - { elem: E1, q: Q7, status: n/a, reason: "威胁建模不设数量上限；以 SC1 的资产/威胁范围与 SC4 测试为界" }
     - { elem: E2, q: Q1, status: covered, clause: SC2 }
     - { elem: E2, q: Q2, status: covered, clause: SC2 }
     - { elem: E2, q: Q3, status: covered, clause: SC2 }
     - { elem: E2, q: Q4, status: covered, clause: SC2 }
     - { elem: E2, q: Q5, status: covered, clause: SC2 }
     - { elem: E2, q: Q6, status: covered, clause: SC2 }
-    - { elem: E2, q: Q7, status: n/a, reason: "供应链清单：数量/成本无统一上限，边界由 SC2 的适用范围与责任主体约束" }
+    - { elem: E2, q: Q7, status: n/a, reason: "供应链清单不设数量上限；以 SC2 的版本/来源/许可证/哈希边界为界" }
     - { elem: E3, q: Q1, status: covered, clause: SC3 }
     - { elem: E3, q: Q2, status: covered, clause: SC3 }
     - { elem: E3, q: Q3, status: covered, clause: SC3 }
@@ -156,22 +165,22 @@ grid:
     - { elem: E4, q: Q3, status: covered, clause: SC4 }
     - { elem: E4, q: Q4, status: covered, clause: SC4 }
     - { elem: E4, q: Q5, status: covered, clause: SC4 }
-    - { elem: E4, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC4 处理" }
-    - { elem: E4, q: Q7, status: n/a, reason: "安全测试与负例：数量/成本无统一上限，边界由 SC4 的适用范围与责任主体约束" }
+    - { elem: E4, q: Q6, status: n/a, reason: "安全测试/负例不是可撤销动作；测试范围按 SC4 更新" }
+    - { elem: E4, q: Q7, status: n/a, reason: "安全测试不设数量上限；以 SC4 的攻击/越权/滥用范围与 SC6 事件响应为界" }
     - { elem: E5, q: Q1, status: covered, clause: SC5 }
     - { elem: E5, q: Q2, status: covered, clause: SC5 }
     - { elem: E5, q: Q3, status: covered, clause: SC5 }
     - { elem: E5, q: Q4, status: covered, clause: SC5 }
     - { elem: E5, q: Q5, status: covered, clause: SC5 }
     - { elem: E5, q: Q6, status: covered, clause: SC5 }
-    - { elem: E5, q: Q7, status: n/a, reason: "构建与发布完整性：数量/成本无统一上限，边界由 SC5 的适用范围与责任主体约束" }
+    - { elem: E5, q: Q7, status: n/a, reason: "构建完整性不设数量上限；以 SC5 的防篡改/签名/验证边界为界" }
     - { elem: E6, q: Q1, status: covered, clause: SC6 }
     - { elem: E6, q: Q2, status: covered, clause: SC6 }
     - { elem: E6, q: Q3, status: covered, clause: SC6 }
     - { elem: E6, q: Q4, status: covered, clause: SC6 }
     - { elem: E6, q: Q5, status: covered, clause: SC6 }
-    - { elem: E6, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC6 处理" }
-    - { elem: E6, q: Q7, status: n/a, reason: "安全事件响应：数量/成本无统一上限，边界由 SC6 的适用范围与责任主体约束" }
+    - { elem: E6, q: Q6, status: n/a, reason: "安全事件响应不是可撤销动作；恢复/复盘按 SC6 与 L3-03" }
+    - { elem: E6, q: Q7, status: n/a, reason: "安全事件不设数量上限；以 SC6 的发现/隔离/通知/恢复边界为界" }
     - { elem: E7, q: Q1, status: covered, clause: SC7 }
     - { elem: E7, q: Q2, status: covered, clause: SC7 }
     - { elem: E7, q: Q3, status: covered, clause: SC7 }

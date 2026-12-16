@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R1, R3, R5]
 status: pending-review
 owner: wenjie
-revision: 9
+revision: 10
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -91,6 +91,15 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 七个要素共用同一句式、只替换要素名
     impact: W1 复核
+  - revision: 10
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 逐格改写 Q6/Q7 的 n/a 理由，去模板化并写明具体边界
+    affected: [grid Q6/Q7]
+    migration: 待 owner 复核
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 所有要素共用“数量/成本无统一上限”的模板理由
+    impact: W1 复核
 rules:
   - id: OP1
     name: 知识成果归属
@@ -163,46 +172,46 @@ grid:
     - { elem: E1, q: Q4, status: covered, clause: OP1 }
     - { elem: E1, q: Q5, status: covered, clause: OP1 }
     - { elem: E1, q: Q6, status: covered, clause: OP5 }
-    - { elem: E1, q: Q7, status: n/a, reason: "知识成果归属：数量/成本无统一上限，边界由 OP1 的适用范围与责任主体约束" }
+    - { elem: E1, q: Q7, status: n/a, reason: "知识成果归属不设数量上限；以 OP1 的归属/权利边界为界" }
     - { elem: E2, q: Q1, status: covered, clause: OP2 }
     - { elem: E2, q: Q2, status: covered, clause: OP2 }
     - { elem: E2, q: Q3, status: covered, clause: OP2 }
     - { elem: E2, q: Q4, status: covered, clause: OP2 }
     - { elem: E2, q: Q5, status: covered, clause: OP2 }
     - { elem: E2, q: Q6, status: covered, clause: OP2 }
-    - { elem: E2, q: Q7, status: n/a, reason: "开源就绪与发布：数量/成本无统一上限，边界由 OP2 的适用范围与责任主体约束" }
+    - { elem: E2, q: Q7, status: n/a, reason: "开源发布不设数量上限；以 OP2 的 README/LICENSE/许可检查为界" }
     - { elem: E3, q: Q1, status: covered, clause: OP3 }
     - { elem: E3, q: Q2, status: covered, clause: OP3 }
     - { elem: E3, q: Q3, status: covered, clause: OP3 }
     - { elem: E3, q: Q4, status: covered, clause: OP3 }
     - { elem: E3, q: Q5, status: covered, clause: OP3 }
     - { elem: E3, q: Q6, status: covered, clause: OP3 }
-    - { elem: E3, q: Q7, status: n/a, reason: "第三方许可合规：数量/成本无统一上限，边界由 OP3 的适用范围与责任主体约束" }
+    - { elem: E3, q: Q7, status: n/a, reason: "第三方许可不设数量上限；以 OP3 的许可核对/冲突处理为界" }
     - { elem: E4, q: Q1, status: covered, clause: OP4 }
     - { elem: E4, q: Q2, status: covered, clause: OP4 }
     - { elem: E4, q: Q3, status: covered, clause: OP4 }
     - { elem: E4, q: Q4, status: covered, clause: OP4 }
     - { elem: E4, q: Q5, status: covered, clause: OP4 }
     - { elem: E4, q: Q6, status: covered, clause: OP4 }
-    - { elem: E4, q: Q7, status: n/a, reason: "署名与声明：数量/成本无统一上限，边界由 OP4 的适用范围与责任主体约束" }
+    - { elem: E4, q: Q7, status: n/a, reason: "署名/声明不设数量上限；以 OP4 的来源/许可/变更边界为界" }
     - { elem: E5, q: Q1, status: covered, clause: OP5 }
     - { elem: E5, q: Q2, status: covered, clause: OP5 }
     - { elem: E5, q: Q3, status: covered, clause: OP5 }
     - { elem: E5, q: Q4, status: covered, clause: OP5 }
     - { elem: E5, q: Q5, status: covered, clause: OP5 }
     - { elem: E5, q: Q6, status: covered, clause: OP5 }
-    - { elem: E5, q: Q7, status: n/a, reason: "发布、撤回与退役：数量/成本无统一上限，边界由 OP5 的适用范围与责任主体约束" }
+    - { elem: E5, q: Q7, status: n/a, reason: "发布/撤回/退役不设数量上限；以 OP5 的不可逆/替代/退役边界为界" }
     - { elem: E6, q: Q1, status: covered, clause: OP6 }
     - { elem: E6, q: Q2, status: covered, clause: OP6 }
     - { elem: E6, q: Q3, status: covered, clause: OP6 }
     - { elem: E6, q: Q4, status: covered, clause: OP6 }
     - { elem: E6, q: Q5, status: covered, clause: OP6 }
-    - { elem: E6, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 OP6 处理" }
-    - { elem: E6, q: Q7, status: n/a, reason: "社区贡献与外部复用：数量/成本无统一上限，边界由 OP6 的适用范围与责任主体约束" }
+    - { elem: E6, q: Q6, status: n/a, reason: "社区贡献不是可撤销动作；违规按 OP6/OP7 处理" }
+    - { elem: E6, q: Q7, status: n/a, reason: "社区贡献不设数量上限；以 OP6 的审查/署名/许可确认边界为界" }
     - { elem: E7, q: Q1, status: covered, clause: OP7 }
     - { elem: E7, q: Q2, status: covered, clause: OP7 }
     - { elem: E7, q: Q3, status: covered, clause: OP7 }
     - { elem: E7, q: Q4, status: covered, clause: OP7 }
     - { elem: E7, q: Q5, status: covered, clause: OP7 }
     - { elem: E7, q: Q6, status: covered, clause: OP7 }
-    - { elem: E7, q: Q7, status: n/a, reason: "商业与开放边界：数量/成本无统一上限，边界由 OP7 的适用范围与责任主体约束" }
+    - { elem: E7, q: Q7, status: n/a, reason: "商业/开放边界不设数量上限；以 OP7 的商业/闭源/付费边界为界" }

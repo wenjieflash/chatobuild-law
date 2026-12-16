@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R2, R3, R5]
 status: pending-review
 owner: wenjie
-revision: 7
+revision: 8
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -72,6 +72,15 @@ amendments:
     migration: 待 owner 复核
     effectiveAt: "待 owner 批准并公布"
     counterexample: 七个要素共用同一句式、只替换要素名
+    impact: W1 复核
+  - revision: 8
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 逐格改写 Q6/Q7 的 n/a 理由，去模板化并写明具体边界
+    affected: [grid Q6/Q7]
+    migration: 待 owner 复核
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 所有要素共用“数量/成本无统一上限”的模板理由
     impact: W1 复核
 rules:
   - id: EN1
@@ -147,47 +156,47 @@ grid:
     - { elem: E1, q: Q3, status: covered, clause: EN1 }
     - { elem: E1, q: Q4, status: covered, clause: EN1 }
     - { elem: E1, q: Q5, status: covered, clause: EN1 }
-    - { elem: E1, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 EN1 处理" }
-    - { elem: E1, q: Q7, status: n/a, reason: "环境声明与隔离：数量/成本无统一上限，边界由 EN1 的适用范围与责任主体约束" }
+    - { elem: E1, q: Q6, status: n/a, reason: "环境声明/隔离不是可撤销动作；变更按 EN1/EN7 重新发布" }
+    - { elem: E1, q: Q7, status: n/a, reason: "环境不设数量上限；以 EN1 的边界/隔离与 EN3 发布门为界" }
     - { elem: E2, q: Q1, status: covered, clause: EN2 }
     - { elem: E2, q: Q2, status: covered, clause: EN2 }
     - { elem: E2, q: Q3, status: covered, clause: EN2 }
     - { elem: E2, q: Q4, status: covered, clause: EN2 }
     - { elem: E2, q: Q5, status: covered, clause: EN2 }
-    - { elem: E2, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 EN2 处理" }
-    - { elem: E2, q: Q7, status: n/a, reason: "发布单元身份：数量/成本无统一上限，边界由 EN2 的适用范围与责任主体约束" }
+    - { elem: E2, q: Q6, status: n/a, reason: "发布单元身份是版本标识、不是可撤销动作；撤回按 EN3" }
+    - { elem: E2, q: Q7, status: n/a, reason: "发布单元不设数量上限；以 EN2 身份与 EN3 审批为界" }
     - { elem: E3, q: Q1, status: covered, clause: EN3 }
     - { elem: E3, q: Q2, status: covered, clause: EN3 }
     - { elem: E3, q: Q3, status: covered, clause: EN3 }
     - { elem: E3, q: Q4, status: covered, clause: EN3 }
     - { elem: E3, q: Q5, status: covered, clause: EN3 }
     - { elem: E3, q: Q6, status: covered, clause: EN3 }
-    - { elem: E3, q: Q7, status: n/a, reason: "发布前检查与审批：数量/成本无统一上限，边界由 EN3 的适用范围与责任主体约束" }
+    - { elem: E3, q: Q7, status: n/a, reason: "发布检查不设数量上限；以 EN3 的门/证据/高风险审批为界" }
     - { elem: E4, q: Q1, status: covered, clause: EN4 }
     - { elem: E4, q: Q2, status: covered, clause: EN4 }
     - { elem: E4, q: Q3, status: covered, clause: EN4 }
     - { elem: E4, q: Q4, status: covered, clause: EN4 }
     - { elem: E4, q: Q5, status: covered, clause: EN4 }
     - { elem: E4, q: Q6, status: covered, clause: EN4 }
-    - { elem: E4, q: Q7, status: n/a, reason: "迁移与兼容：数量/成本无统一上限，边界由 EN4 的适用范围与责任主体约束" }
+    - { elem: E4, q: Q7, status: n/a, reason: "迁移不设数量上限；以 EN4 的兼容/回滚/版本化边界为界" }
     - { elem: E5, q: Q1, status: covered, clause: EN5 }
     - { elem: E5, q: Q2, status: covered, clause: EN5 }
     - { elem: E5, q: Q3, status: covered, clause: EN5 }
     - { elem: E5, q: Q4, status: covered, clause: EN5 }
     - { elem: E5, q: Q5, status: covered, clause: EN5 }
     - { elem: E5, q: Q6, status: covered, clause: EN5 }
-    - { elem: E5, q: Q7, status: n/a, reason: "回读与验证：数量/成本无统一上限，边界由 EN5 的适用范围与责任主体约束" }
+    - { elem: E5, q: Q7, status: n/a, reason: "回读不设数量上限；以 EN5 的比对/失败处置为界" }
     - { elem: E6, q: Q1, status: covered, clause: EN6 }
     - { elem: E6, q: Q2, status: covered, clause: EN6 }
     - { elem: E6, q: Q3, status: covered, clause: EN6 }
     - { elem: E6, q: Q4, status: covered, clause: EN6 }
     - { elem: E6, q: Q5, status: covered, clause: EN6 }
     - { elem: E6, q: Q6, status: covered, clause: EN6 }
-    - { elem: E6, q: Q7, status: n/a, reason: "回滚与恢复：数量/成本无统一上限，边界由 EN6 的适用范围与责任主体约束" }
+    - { elem: E6, q: Q7, status: n/a, reason: "回滚不设数量上限；以 EN6 的前置声明/补偿/验证为界" }
     - { elem: E7, q: Q1, status: covered, clause: EN7 }
     - { elem: E7, q: Q2, status: covered, clause: EN7 }
     - { elem: E7, q: Q3, status: covered, clause: EN7 }
     - { elem: E7, q: Q4, status: covered, clause: EN7 }
     - { elem: E7, q: Q5, status: covered, clause: EN7 }
     - { elem: E7, q: Q6, status: covered, clause: EN7 }
-    - { elem: E7, q: Q7, status: n/a, reason: "渠道与发布证据：数量/成本无统一上限，边界由 EN7 的适用范围与责任主体约束" }
+    - { elem: E7, q: Q7, status: n/a, reason: "渠道不设数量上限；以 EN7 的渠道/证据/撤回边界为界" }
