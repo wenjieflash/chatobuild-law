@@ -111,6 +111,7 @@ export function validateAcceptance({ mandate, law, acceptance, task = "acceptanc
   if (String(acceptance.acceptedAt ?? "") < String(mandate.issuedAt ?? "")) m("acceptedAt 早于 mandate 签发日");
   if (String(acceptance.acceptedAt ?? "") > String(mandate.expiresAt ?? "")) m("acceptedAt 晚于 mandate 到期日");
   if (String(acceptance.acceptedAt ?? "") > String(now)) m("acceptedAt 不能是未来日期");
+  if (!law.effectiveAt && !LEGACY_IDS.has(lawId)) m("acceptance 法缺 effectiveAt（非 legacy）");
   if (!law.reviewDue) m("acceptance 法缺 reviewDue");
   else if (String(law.reviewDue) <= String(acceptance.acceptedAt ?? "")) m("reviewDue 不晚于 acceptedAt");
   if (Number(acceptance.lawRevision) !== Number(law.revision)) m(`lawRevision 不匹配：acceptance=${acceptance.lawRevision}，law=${law.revision}`);

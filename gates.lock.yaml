@@ -6,7 +6,7 @@ entries:
   - { path: scripts/check-ai-authority.mjs, sha256: df22f09fcc75c71dc97f054a7d8aa209de584480b10376770062316cc196d7ae }
   - { path: scripts/check-block.mjs, sha256: 7f25e23ce80369820c431f8c587366e1ee2197aafe1457c9d4815fd3d44154a7 }
   - { path: scripts/check-decomposition.mjs, sha256: 84c6717c9edf479a2178b516b646cc20569c5dfb4d06675c661c05511c9e32fc }
-  - { path: scripts/check-delegation.mjs, sha256: 8b86171351201bd338956dc0abbe3a4a62159999d746559de7294619c81c9428 }
+  - { path: scripts/check-delegation.mjs, sha256: 5eff8f57928103b3df490ec4dc68b4a8ef0d141f172d400b52dfe5f0c39cf491 }
   - { path: scripts/check-disposition-templates.mjs, sha256: 02338e44e1b398a629073b6c007b944818f8877f98ea00c5f9a478363398098e }
   - { path: scripts/check-gates.mjs, sha256: 6aa7ea5150e799b1349beca85492a7f939f37bc81c186b33ef8013109796ecb8 }
   - { path: scripts/check-generation-law.mjs, sha256: 01875ec253181c4b3254fc87ce684389a28fe010f092934d7998d8096a2380db }
