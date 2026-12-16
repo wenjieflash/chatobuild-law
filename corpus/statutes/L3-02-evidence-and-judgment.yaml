@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R6]
 status: pending-review
 owner: wenjie
-revision: 6
+revision: 7
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -62,6 +62,15 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 推导结构只有要素没有可证伪说明
     impact: W1 复核/网格
+  - revision: 7
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: EV6 去掉悬空的“对外公开按 L3-08”，改为按 OP1–OP7 许可/归属规则；只保留失败项可追溯
+    affected: [EV6]
+    migration: 待 owner 复核
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 失败项公开规则被指到不存在的 L3-08 条款
+    impact: W1 复核
 rules:
   - id: EV3
     name: 覆盖与抽样
@@ -83,8 +92,8 @@ rules:
   - id: EV6
     name: 记录与公开
     statement: >-
-      判定记录字段与保存按 L2-04 JD7 / L2-07；本条只补：失败项须可追溯，对外公开按 L3-08，
-      不得隐藏失败；记录不全不重复规定，按 L2-04 处理。
+      判定记录字段与保存按 L2-04 JD7 / L2-07；本条只补：失败项须可追溯、不得隐藏；
+      对外公开不另设规则，按 L3-08 OP1–OP7 的许可/归属规则执行；记录不全按 L2-04 处理。
     testable: >-
       记录字段齐全、可查；关键失败项可追溯；缺失败项/隐藏即 FAIL。
     consequence: >-
