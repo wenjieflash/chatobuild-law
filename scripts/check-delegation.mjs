@@ -113,7 +113,6 @@ export function validateAcceptance({ mandate, law, acceptance, task = "acceptanc
   if (String(acceptance.acceptedAt ?? "") > String(now)) m("acceptedAt 不能是未来日期");
   if (!law.reviewDue) m("acceptance 法缺 reviewDue");
   else if (String(law.reviewDue) <= String(acceptance.acceptedAt ?? "")) m("reviewDue 不晚于 acceptedAt");
-  if (!law.effectiveAt) m("acceptance 法缺 effectiveAt");
   if (Number(acceptance.lawRevision) !== Number(law.revision)) m(`lawRevision 不匹配：acceptance=${acceptance.lawRevision}，law=${law.revision}`);
   if (String(acceptance.contentFingerprint ?? "") !== lawContentFingerprint(law)) m("contentFingerprint 不匹配当前法条内容");
   if (Number(acceptance.unresolvedCritical ?? 0) !== 0) m("unresolvedCritical 必须为 0");

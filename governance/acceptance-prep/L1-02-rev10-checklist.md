@@ -3,12 +3,12 @@
 - 法：L1-02 · 立法法
 - revision：10
 - status：pending-review
-- lawIdentity.rules 当前：5243d63ef5cf（待最终复核后重算）
-- contentFingerprint 当前：`sha256:d9e2c790526fed9f2f47f2ed17192b87e6a7f64ea71d4f9f15add17f08f38922`
+- lawIdentity.rules 当前：8b3e2d227472（待最终复核后重算）
+- contentFingerprint 当前：`sha256:0b224213ce93c812f9e85110aaf15fe313d0bab4830fe456668dab6c4b8446b4`
 
 ## 接受前必须补齐
 
-- [ ] rev7 两轮独立复核（red-team + verifier，`reviewedRevision=7`）
+- [ ] rev10 两轮独立复核（red-team + verifier，`reviewedRevision=10`）
 - [ ] critical/major 全部关闭（当前 r7 复核仍 fail/conditional）
 - [ ] acceptance 决策卡（必须由 owner 签；当前只是草稿）
 - [ ] acceptance 记录、`ownerExplicit: true`

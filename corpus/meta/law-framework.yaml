@@ -83,6 +83,15 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 元法只有整体 covers，单条规则无法指向上位依据
     impact: L1-02 逐条上位依据、acceptance prep、contentFingerprint
+  - revision: 10
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: transition 更新为 rev10；补 LF15 生效范围/期限/旧判定；逐条 covers 入指纹与门校验
+    affected: [transition, rules.covers, acceptance prep]
+    migration: 旧版可读；旧判定需重判；过渡按 LF21
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: transition 写错版本、covers 可静默改写、旧判定不处理
+    impact: lawIdentity.rules / contentFingerprint / acceptance prep
 revision: 10
 reviewDue: "2028-06-30"
 effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
