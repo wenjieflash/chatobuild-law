@@ -7,6 +7,37 @@ status_note: "owner（所有者）wenjie 于 2026-12-16 批准接受（legacy �
 revision: 1
 reviewDue: "2027-06-30"
 owner: wenjie
+acceptance:
+  basis: OM-2026-12-15-LAW-GOV-01
+  approvedBy: "wenjie（所有者）"
+  acceptedAt: "2026-12-16"
+  risk: R3
+  author: lead
+  lawRevision: 1
+  contentFingerprint: sha256:a778e246b6a5feabbb220bd1e52b43eb32db3a076d629b6ca8d1444098cc36d8
+  decisionCard: governance/decision-cards/DEC-2026-12-16-release.open-source-R3.md
+  ownerExplicit: true
+  unresolvedCritical: 0
+  evidence: [governance/reviews/REV-2026-12-16-legacy-red-team.md, governance/reviews/REV-2026-12-16-legacy-verifier.md, governance/owner-decisions.md, evidence/legacy/G1-approval.md]
+  reviews:
+    - id: RV-LEGACY-RED
+      role: red-team
+      reviewer: legacy-14-red2
+      author: lead
+      independent: true
+      reviewedRevision: 1
+      findings: []
+      conclusion: pass
+      evidence: [governance/reviews/REV-2026-12-16-legacy-red-team.md]
+    - id: RV-LEGACY-VER
+      role: verifier
+      reviewer: legacy-14-ver2
+      author: lead
+      independent: true
+      reviewedRevision: 1
+      findings: []
+      conclusion: conditional
+      evidence: [governance/reviews/REV-2026-12-16-legacy-verifier.md]
 covers: [A1, A2, A3, A4, A5, A6, A7]
 purpose: >-
   「成熟一个、开源一个」的可执行定义：不是清单，而是 7 条宪法在

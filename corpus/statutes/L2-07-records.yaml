@@ -8,6 +8,37 @@ relations: [R1, R2, R3, R5, R6]
 status: accepted
 reviewDue: "2027-06-30"
 owner: wenjie
+acceptance:
+  basis: OM-2026-12-15-LAW-GOV-01
+  approvedBy: "wenjie（所有者）"
+  acceptedAt: "2026-12-16"
+  risk: R2
+  author: lead
+  lawRevision: 2
+  contentFingerprint: sha256:26292f07c518a43cd8a0a98f9d39c174c576d2be7801e368bb1edb4634087ab7
+  decisionCard: governance/decision-cards/DEC-2026-12-16-L2-07-R2.md
+  ownerExplicit: true
+  unresolvedCritical: 0
+  evidence: [governance/reviews/REV-2026-12-16-legacy-red-team.md, governance/reviews/REV-2026-12-16-legacy-verifier.md, governance/owner-decisions.md, evidence/legacy/G1-approval.md]
+  reviews:
+    - id: RV-LEGACY-RED
+      role: red-team
+      reviewer: legacy-14-red2
+      author: lead
+      independent: true
+      reviewedRevision: 2
+      findings: []
+      conclusion: pass
+      evidence: [governance/reviews/REV-2026-12-16-legacy-red-team.md]
+    - id: RV-LEGACY-VER
+      role: verifier
+      reviewer: legacy-14-ver2
+      author: lead
+      independent: true
+      reviewedRevision: 2
+      findings: []
+      conclusion: conditional
+      evidence: [governance/reviews/REV-2026-12-16-legacy-verifier.md]
 g1Approval:
   decidedBy: wenjie（所有者）
   at: "2026-12-15"

@@ -6,7 +6,7 @@
 
 - L1-02 rev10：pending-review；49/49 结构网格、21 条逐条 covers、F3/F4 修复。
 - W1：L2-09 rev7；L3-02 rev7；L3-03 rev11；L3-04 rev8；L3-05 rev9；L3-06 rev8；L3-07 rev8；L3-08 rev10；均 pending。
-- accepted 206 / pending 0 / legacy 14；acceptance 9（L1-02 + W1 八部）。
+- accepted 206 / pending 0 / legacy 14；acceptance 23（L1-02 + W1 八部 + 14 legacy）。
 - 覆盖：accepted 206/206；pending 草稿 0/0。
 - 仍无任何法接受、无发布。
 

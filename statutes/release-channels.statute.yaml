@@ -7,6 +7,37 @@ status_note: "owner（所有者）wenjie 于 2026-12-16 批准接受（legacy �
 revision: 1
 reviewDue: "2027-06-30"
 owner: wenjie
+acceptance:
+  basis: OM-2026-12-15-LAW-GOV-01
+  approvedBy: "wenjie（所有者）"
+  acceptedAt: "2026-12-16"
+  risk: R3
+  author: lead
+  lawRevision: 1
+  contentFingerprint: sha256:543f26334324b02c3a12be5012ef60b72f666f6ef02f8ed439dbb084079ee602
+  decisionCard: governance/decision-cards/DEC-2026-12-16-release.channels-R3.md
+  ownerExplicit: true
+  unresolvedCritical: 0
+  evidence: [governance/reviews/REV-2026-12-16-legacy-red-team.md, governance/reviews/REV-2026-12-16-legacy-verifier.md, governance/owner-decisions.md, evidence/legacy/G1-approval.md]
+  reviews:
+    - id: RV-LEGACY-RED
+      role: red-team
+      reviewer: legacy-14-red2
+      author: lead
+      independent: true
+      reviewedRevision: 1
+      findings: []
+      conclusion: pass
+      evidence: [governance/reviews/REV-2026-12-16-legacy-red-team.md]
+    - id: RV-LEGACY-VER
+      role: verifier
+      reviewer: legacy-14-ver2
+      author: lead
+      independent: true
+      reviewedRevision: 1
+      findings: []
+      conclusion: conditional
+      evidence: [governance/reviews/REV-2026-12-16-legacy-verifier.md]
 covers: [A1, A2, A3, A5, A7]
 purpose: >-
   回答「交到哪里、怎么交、怎么证明交对了」。与 release.open-source（够不够格）互补：
