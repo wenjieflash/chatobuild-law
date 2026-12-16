@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R3, R6]
 status: pending-review
 owner: wenjie
-revision: 4
+revision: 5
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -80,7 +80,7 @@ rules:
   - id: QU5
     name: 质量门与回归
     statement: >-
-      发布前须跑质量、回归与性能门；阈值与失败处置明确；不得以跳过代替失败。
+      发布前须跑质量、回归与性能门；发布前的通用发布门按 L3-04 EN3，本条补充质量/回归/性能门；阈值与失败处置明确；不得以跳过代替失败。
     testable: >-
       门输出与阈值记录可查；跳过失败即 FAIL。
     consequence: >-

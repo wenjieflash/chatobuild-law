@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R2, R3, R5, R6]
 status: pending-review
 owner: wenjie
-revision: 4
+revision: 5
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -18,7 +18,7 @@ derivesFrom: [A1, A2, A3, A5, A6, A7, P5, P6, P7, C1]
 purpose: >-
   跨块适用的模型/供应商/AI 资产规则：清单、版本来源、数据与提示谱系、评测门、替换退出、资产归属。
 note: >-
-  L3-06 草案（pending-review）：与 L2-09 L2-10、L3-07 接续；尚未 accepted。
+  L3-06 草案（pending-review）：与 L2-09 / L2-10、L3-07 接续；尚未 accepted。
 scope: >-
   所有模型、API/云/外包/数据供应商、提示/评测/微调资产
 
@@ -78,7 +78,7 @@ rules:
   - id: MI4
     name: 评测与门
     statement: >-
-      模型/供应商变更须通过质量、安全与回归评测；评测须绑定版本并留证据；不得只凭厂商自述。
+      模型/供应商变更须通过质量、安全与回归评测；评测须绑定版本、通过阈值/失败判据与证据；不得只凭厂商自述。
     testable: >-
       评测报告/门结果/版本绑定可查；缺评测或自述代替即 FAIL。
     consequence: >-

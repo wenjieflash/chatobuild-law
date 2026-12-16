@@ -7,7 +7,7 @@ kindOfLaw: relational
 relations: [R1, R2, R3, R6]
 status: pending-review
 owner: wenjie
-revision: 5
+revision: 6
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -49,6 +49,15 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 维护者把数据主体权利/跨境误当作无推导依据
     impact: 审核 L2-09 推导与覆盖
+  - revision: 6
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: DT9 明确数据事件权威/位阶：数据要素以 L2-09 为准，程序按 L3-03
+    affected: [DT9]
+    migration: 事件登记/通知按 L3-03/L2-09；冲突以 L2-09 为准
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: L2 数据法把数据事件定义交给 L3，位阶倒置
+    impact: L2-09/L3-03 事件引用
 rules:
   - id: DT1
     name: 数据分类与清单
@@ -126,7 +135,7 @@ rules:
   - id: DT9
     name: 数据事件与通知
     statement:     >-
-      数据泄露、误用、越权、丢失或供应商违规时，事件登记、分级按 L3-03；通知按 DT12；
+      数据泄露、误用、越权、丢失或供应商违规时，事件登记、分级程序按 L3-03；数据事件的定义、分类、租户与保密要素以本 L2-09 为准，冲突时以 L2-09 为准；通知按 DT12；
       本条补充：立即限制传播、受影响数据/产物标记、隔离或删除；评估范围并补救；
       判定/证据记录按 L2-04/L2-07 只追加、不擦除，过期标记 expired；不得隐瞒；
       高风险后续处理须人工批准。
