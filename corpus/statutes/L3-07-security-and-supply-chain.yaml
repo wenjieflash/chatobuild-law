@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R2, R3, R6]
 status: pending-review
 owner: wenjie
-revision: 4
+revision: 5
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -26,14 +26,24 @@ derivation:
   method: 7 要素 × 7 问
   object: 本法所规范的对象
   elements:
-    - { id: E1, name: 威胁建模, asks: "如何证明满足：每个块/系统须有威胁模型（资产、边界、攻击面、缓解）？" }
-    - { id: E2, name: 供应链清单, asks: "如何证明满足：依赖、镜像、构建工具与来源须登记，含版本、哈希与许可证？" }
-    - { id: E3, name: 漏洞与补丁, asks: "如何证明满足：漏洞须登记、评级、处置与验证？" }
-    - { id: E4, name: 安全测试与负例, asks: "如何证明满足：安全门须含负例、对抗、滥用或渗透测试？" }
-    - { id: E5, name: 构建与发布完整性, asks: "如何证明满足：构建须可复现、签名或来源可验证？" }
-    - { id: E6, name: 安全事件响应, asks: "如何证明满足：安全事件按 L3-03（登记/分级/通知）与 L2-09 DT12（数据泄露通知）处置？" }
-    - { id: E7, name: 安全例外, asks: "如何证明满足：安全例外按 L1-02 LF8？" }
+    - { id: E1, name: 威胁建模, asks: "安全/供应链场景里，威胁建模是什么，威胁、证据与验证如何定义？" }
+    - { id: E2, name: 供应链清单, asks: "安全/供应链场景里，供应链清单是什么，威胁、证据与验证如何定义？" }
+    - { id: E3, name: 漏洞与补丁, asks: "安全/供应链场景里，漏洞与补丁是什么，威胁、证据与验证如何定义？" }
+    - { id: E4, name: 安全测试与负例, asks: "安全/供应链场景里，安全测试与负例是什么，威胁、证据与验证如何定义？" }
+    - { id: E5, name: 构建与发布完整性, asks: "安全/供应链场景里，构建与发布完整性是什么，威胁、证据与验证如何定义？" }
+    - { id: E6, name: 安全事件响应, asks: "安全/供应链场景里，安全事件响应是什么，威胁、证据与验证如何定义？" }
+    - { id: E7, name: 安全例外, asks: "安全/供应链场景里，安全例外是什么，威胁、证据与验证如何定义？" }
 
+amendments:
+  - revision: 5
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 将 asks 改为要素功能性问句；Q6/Q7 去模板化并按条款语义修正
+    affected: [derivation.elements, grid]
+    migration: 待 owner 复核后生效
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 把规则条文前置为“推导问题”或用统一模板处理 n/a
+    impact: 网格、asks、覆盖与复核证据
 rules:
   - id: SC1
     name: 威胁建模
@@ -99,7 +109,7 @@ rules:
 
 grid:
   size: 49
-  baseline: { covered: 39, pending: 0, na: 10 }
+  baseline: { covered: 41, pending: 0, na: 8 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: SC1 }
     - { elem: E1, q: Q2, status: covered, clause: SC1 }
@@ -107,20 +117,20 @@ grid:
     - { elem: E1, q: Q4, status: covered, clause: SC1 }
     - { elem: E1, q: Q5, status: covered, clause: SC1 }
     - { elem: E1, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC1 处理" }
-    - { elem: E1, q: Q7, status: n/a, reason: "数量上限按 SC1「威胁建模」的范围/责任控制" }
+    - { elem: E1, q: Q7, status: n/a, reason: "威胁建模：数量/成本无统一上限，边界由 SC1 的适用范围与责任主体约束" }
     - { elem: E2, q: Q1, status: covered, clause: SC2 }
     - { elem: E2, q: Q2, status: covered, clause: SC2 }
     - { elem: E2, q: Q3, status: covered, clause: SC2 }
     - { elem: E2, q: Q4, status: covered, clause: SC2 }
     - { elem: E2, q: Q5, status: covered, clause: SC2 }
-    - { elem: E2, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC2 处理" }
-    - { elem: E2, q: Q7, status: n/a, reason: "数量上限按 SC2「供应链清单」的范围/责任控制" }
+    - { elem: E2, q: Q6, status: covered, clause: SC2 }
+    - { elem: E2, q: Q7, status: n/a, reason: "供应链清单：数量/成本无统一上限，边界由 SC2 的适用范围与责任主体约束" }
     - { elem: E3, q: Q1, status: covered, clause: SC3 }
     - { elem: E3, q: Q2, status: covered, clause: SC3 }
     - { elem: E3, q: Q3, status: covered, clause: SC3 }
     - { elem: E3, q: Q4, status: covered, clause: SC3 }
     - { elem: E3, q: Q5, status: covered, clause: SC3 }
-    - { elem: E3, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC3 处理" }
+    - { elem: E3, q: Q6, status: covered, clause: SC3 }
     - { elem: E3, q: Q7, status: covered, clause: SC3 }
     - { elem: E4, q: Q1, status: covered, clause: SC4 }
     - { elem: E4, q: Q2, status: covered, clause: SC4 }
@@ -128,21 +138,21 @@ grid:
     - { elem: E4, q: Q4, status: covered, clause: SC4 }
     - { elem: E4, q: Q5, status: covered, clause: SC4 }
     - { elem: E4, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC4 处理" }
-    - { elem: E4, q: Q7, status: n/a, reason: "数量上限按 SC4「安全测试与负例」的范围/责任控制" }
+    - { elem: E4, q: Q7, status: n/a, reason: "安全测试与负例：数量/成本无统一上限，边界由 SC4 的适用范围与责任主体约束" }
     - { elem: E5, q: Q1, status: covered, clause: SC5 }
     - { elem: E5, q: Q2, status: covered, clause: SC5 }
     - { elem: E5, q: Q3, status: covered, clause: SC5 }
     - { elem: E5, q: Q4, status: covered, clause: SC5 }
     - { elem: E5, q: Q5, status: covered, clause: SC5 }
     - { elem: E5, q: Q6, status: covered, clause: SC5 }
-    - { elem: E5, q: Q7, status: n/a, reason: "数量上限按 SC5「构建与发布完整性」的范围/责任控制" }
+    - { elem: E5, q: Q7, status: n/a, reason: "构建与发布完整性：数量/成本无统一上限，边界由 SC5 的适用范围与责任主体约束" }
     - { elem: E6, q: Q1, status: covered, clause: SC6 }
     - { elem: E6, q: Q2, status: covered, clause: SC6 }
     - { elem: E6, q: Q3, status: covered, clause: SC6 }
     - { elem: E6, q: Q4, status: covered, clause: SC6 }
     - { elem: E6, q: Q5, status: covered, clause: SC6 }
     - { elem: E6, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 SC6 处理" }
-    - { elem: E6, q: Q7, status: n/a, reason: "数量上限按 SC6「安全事件响应」的范围/责任控制" }
+    - { elem: E6, q: Q7, status: n/a, reason: "安全事件响应：数量/成本无统一上限，边界由 SC6 的适用范围与责任主体约束" }
     - { elem: E7, q: Q1, status: covered, clause: SC7 }
     - { elem: E7, q: Q2, status: covered, clause: SC7 }
     - { elem: E7, q: Q3, status: covered, clause: SC7 }

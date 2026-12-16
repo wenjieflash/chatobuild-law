@@ -1,7 +1,7 @@
 {
   "law": {
     "law": "0.3.0",
-    "rules": "e1a12074b16e",
+    "rules": "5243d63ef5cf",
     "gates": "1db1e8267dba",
     "governance": "2cdd94c46314",
     "ruleCount": 206,
@@ -9,7 +9,7 @@
   },
   "judge": {
     "law": "0.3.0",
-    "rules": "e1a12074b16e",
+    "rules": "5243d63ef5cf",
     "gates": "1db1e8267dba",
     "governance": "2cdd94c46314",
     "ruleCount": 206,

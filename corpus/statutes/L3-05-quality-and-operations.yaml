@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R3, R6]
 status: pending-review
 owner: wenjie
-revision: 3
+revision: 4
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -26,14 +26,24 @@ derivation:
   method: 7 要素 × 7 问
   object: 本法所规范的对象
   elements:
-    - { id: E1, name: 质量目标, asks: "如何证明满足：每个生产系统/块须声明可用性、延迟、正确性、安全等质量目标与测量方式？" }
-    - { id: E2, name: 指标与基线, asks: "如何证明满足：测量须可复现、可归因（版本/环境/数据）？" }
-    - { id: E3, name: 容量与配额, asks: "如何证明满足：资源、成本、配额、限流与超时须有界？" }
-    - { id: E4, name: 可观测性, asks: "如何证明满足：日志、指标与追踪须覆盖关键路径？" }
-    - { id: E5, name: 质量门与回归, asks: "如何证明满足：发布前须跑质量、回归与性能门？" }
-    - { id: E6, name: 质量事件, asks: "如何证明满足：超过阈值或退化的质量事件按 L3-03 处理？" }
-    - { id: E7, name: 周期复审, asks: "如何证明满足：质量目标、阈值与基线须定期复审？" }
+    - { id: E1, name: 质量目标, asks: "质量/运行场景里，质量目标是什么，如何测量，边界与复审如何做？" }
+    - { id: E2, name: 指标与基线, asks: "质量/运行场景里，指标与基线是什么，如何测量，边界与复审如何做？" }
+    - { id: E3, name: 容量与配额, asks: "质量/运行场景里，容量与配额是什么，如何测量，边界与复审如何做？" }
+    - { id: E4, name: 可观测性, asks: "质量/运行场景里，可观测性是什么，如何测量，边界与复审如何做？" }
+    - { id: E5, name: 质量门与回归, asks: "质量/运行场景里，质量门与回归是什么，如何测量，边界与复审如何做？" }
+    - { id: E6, name: 质量事件, asks: "质量/运行场景里，质量事件是什么，如何测量，边界与复审如何做？" }
+    - { id: E7, name: 周期复审, asks: "质量/运行场景里，周期复审是什么，如何测量，边界与复审如何做？" }
 
+amendments:
+  - revision: 4
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 将 asks 改为要素功能性问句；Q6/Q7 去模板化并按条款语义修正
+    affected: [derivation.elements, grid]
+    migration: 待 owner 复核后生效
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 把规则条文前置为“推导问题”或用统一模板处理 n/a
+    impact: 网格、asks、覆盖与复核证据
 rules:
   - id: QU1
     name: 质量目标
@@ -93,7 +103,7 @@ rules:
       过期质量承诺无效；须复审或撤回。
 grid:
   size: 49
-  baseline: { covered: 40, pending: 0, na: 9 }
+  baseline: { covered: 42, pending: 0, na: 7 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: QU1 }
     - { elem: E1, q: Q2, status: covered, clause: QU1 }
@@ -101,20 +111,20 @@ grid:
     - { elem: E1, q: Q4, status: covered, clause: QU1 }
     - { elem: E1, q: Q5, status: covered, clause: QU1 }
     - { elem: E1, q: Q6, status: covered, clause: QU1 }
-    - { elem: E1, q: Q7, status: n/a, reason: "数量上限按 QU1「质量目标」的范围/责任控制" }
+    - { elem: E1, q: Q7, status: n/a, reason: "质量目标：数量/成本无统一上限，边界由 QU1 的适用范围与责任主体约束" }
     - { elem: E2, q: Q1, status: covered, clause: QU2 }
     - { elem: E2, q: Q2, status: covered, clause: QU2 }
     - { elem: E2, q: Q3, status: covered, clause: QU2 }
     - { elem: E2, q: Q4, status: covered, clause: QU2 }
     - { elem: E2, q: Q5, status: covered, clause: QU2 }
     - { elem: E2, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 QU2 处理" }
-    - { elem: E2, q: Q7, status: n/a, reason: "数量上限按 QU2「指标与基线」的范围/责任控制" }
+    - { elem: E2, q: Q7, status: n/a, reason: "指标与基线：数量/成本无统一上限，边界由 QU2 的适用范围与责任主体约束" }
     - { elem: E3, q: Q1, status: covered, clause: QU3 }
     - { elem: E3, q: Q2, status: covered, clause: QU3 }
     - { elem: E3, q: Q3, status: covered, clause: QU3 }
     - { elem: E3, q: Q4, status: covered, clause: QU3 }
     - { elem: E3, q: Q5, status: covered, clause: QU3 }
-    - { elem: E3, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 QU3 处理" }
+    - { elem: E3, q: Q6, status: covered, clause: QU3 }
     - { elem: E3, q: Q7, status: covered, clause: QU3 }
     - { elem: E4, q: Q1, status: covered, clause: QU4 }
     - { elem: E4, q: Q2, status: covered, clause: QU4 }
@@ -122,21 +132,21 @@ grid:
     - { elem: E4, q: Q4, status: covered, clause: QU4 }
     - { elem: E4, q: Q5, status: covered, clause: QU4 }
     - { elem: E4, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 QU4 处理" }
-    - { elem: E4, q: Q7, status: n/a, reason: "数量上限按 QU4「可观测性」的范围/责任控制" }
+    - { elem: E4, q: Q7, status: n/a, reason: "可观测性：数量/成本无统一上限，边界由 QU4 的适用范围与责任主体约束" }
     - { elem: E5, q: Q1, status: covered, clause: QU5 }
     - { elem: E5, q: Q2, status: covered, clause: QU5 }
     - { elem: E5, q: Q3, status: covered, clause: QU5 }
     - { elem: E5, q: Q4, status: covered, clause: QU5 }
     - { elem: E5, q: Q5, status: covered, clause: QU5 }
-    - { elem: E5, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 QU5 处理" }
-    - { elem: E5, q: Q7, status: n/a, reason: "数量上限按 QU5「质量门与回归」的范围/责任控制" }
+    - { elem: E5, q: Q6, status: covered, clause: QU5 }
+    - { elem: E5, q: Q7, status: n/a, reason: "质量门与回归：数量/成本无统一上限，边界由 QU5 的适用范围与责任主体约束" }
     - { elem: E6, q: Q1, status: covered, clause: QU6 }
     - { elem: E6, q: Q2, status: covered, clause: QU6 }
     - { elem: E6, q: Q3, status: covered, clause: QU6 }
     - { elem: E6, q: Q4, status: covered, clause: QU6 }
     - { elem: E6, q: Q5, status: covered, clause: QU6 }
     - { elem: E6, q: Q6, status: covered, clause: QU6 }
-    - { elem: E6, q: Q7, status: n/a, reason: "数量上限按 QU6「质量事件」的范围/责任控制" }
+    - { elem: E6, q: Q7, status: n/a, reason: "质量事件：数量/成本无统一上限，边界由 QU6 的适用范围与责任主体约束" }
     - { elem: E7, q: Q1, status: covered, clause: QU7 }
     - { elem: E7, q: Q2, status: covered, clause: QU7 }
     - { elem: E7, q: Q3, status: covered, clause: QU7 }

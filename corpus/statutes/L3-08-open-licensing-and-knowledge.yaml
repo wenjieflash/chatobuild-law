@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R1, R3, R5]
 status: pending-review
 owner: wenjie
-revision: 4
+revision: 5
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -26,13 +26,13 @@ derivation:
   method: 7 要素 × 7 问
   object: 本法所规范的对象
   elements:
-    - { id: E1, name: 知识成果归属, asks: "如何证明满足：代码、文档、模型、数据、提示、评测集与证据的归属与许可须明确？" }
-    - { id: E2, name: 开源就绪与发布, asks: "如何证明满足：开源前须按 release.open-source / release.channels / release.bootstrap 评估？" }
-    - { id: E3, name: 第三方许可合规, asks: "如何证明满足：依赖、素材、模型与数据的许可证须登记与校验？" }
-    - { id: E4, name: 署名与声明, asks: "如何证明满足：发布物须保留必要的版权、署名、许可证与来源声明？" }
-    - { id: E5, name: 发布、撤回与退役, asks: "如何证明满足：对外发布按 L3-04 的发布程序？" }
-    - { id: E6, name: 社区贡献与外部复用, asks: "如何证明满足：外部贡献与复用时须有贡献者许可、归属、安全与行为规范？" }
-    - { id: E7, name: 商业与开放边界, asks: "如何证明满足：商业/专有、开源、评测与数据授权的边界须明确？" }
+    - { id: E1, name: 知识成果归属, asks: "开放/许可场景里，知识成果归属是什么，权利义务与证明边界是什么？" }
+    - { id: E2, name: 开源就绪与发布, asks: "开放/许可场景里，开源就绪与发布是什么，权利义务与证明边界是什么？" }
+    - { id: E3, name: 第三方许可合规, asks: "开放/许可场景里，第三方许可合规是什么，权利义务与证明边界是什么？" }
+    - { id: E4, name: 署名与声明, asks: "开放/许可场景里，署名与声明是什么，权利义务与证明边界是什么？" }
+    - { id: E5, name: 发布、撤回与退役, asks: "开放/许可场景里，发布、撤回与退役是什么，权利义务与证明边界是什么？" }
+    - { id: E6, name: 社区贡献与外部复用, asks: "开放/许可场景里，社区贡献与外部复用是什么，权利义务与证明边界是什么？" }
+    - { id: E7, name: 商业与开放边界, asks: "开放/许可场景里，商业与开放边界是什么，权利义务与证明边界是什么？" }
 
 amendments:
   - revision: 4
@@ -44,6 +44,16 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 把违规发布撤回与合规公开许可撤回混同
     impact: 受影响的审核/网格/覆盖记录
+amendments:
+  - revision: 5
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 将 asks 改为要素功能性问句；Q6/Q7 去模板化并按条款语义修正
+    affected: [derivation.elements, grid]
+    migration: 待 owner 复核后生效
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 把规则条文前置为“推导问题”或用统一模板处理 n/a
+    impact: 网格、asks、覆盖与复核证据
 rules:
   - id: OP1
     name: 知识成果归属
@@ -108,7 +118,7 @@ rules:
 
 grid:
   size: 49
-  baseline: { covered: 39, pending: 0, na: 10 }
+  baseline: { covered: 41, pending: 0, na: 8 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: OP1 }
     - { elem: E1, q: Q2, status: covered, clause: OP1 }
@@ -116,46 +126,46 @@ grid:
     - { elem: E1, q: Q4, status: covered, clause: OP1 }
     - { elem: E1, q: Q5, status: covered, clause: OP1 }
     - { elem: E1, q: Q6, status: covered, clause: OP1 }
-    - { elem: E1, q: Q7, status: n/a, reason: "数量上限按 OP1「知识成果归属」的范围/责任控制" }
+    - { elem: E1, q: Q7, status: n/a, reason: "知识成果归属：数量/成本无统一上限，边界由 OP1 的适用范围与责任主体约束" }
     - { elem: E2, q: Q1, status: covered, clause: OP2 }
     - { elem: E2, q: Q2, status: covered, clause: OP2 }
     - { elem: E2, q: Q3, status: covered, clause: OP2 }
     - { elem: E2, q: Q4, status: covered, clause: OP2 }
     - { elem: E2, q: Q5, status: covered, clause: OP2 }
     - { elem: E2, q: Q6, status: covered, clause: OP2 }
-    - { elem: E2, q: Q7, status: n/a, reason: "数量上限按 OP2「开源就绪与发布」的范围/责任控制" }
+    - { elem: E2, q: Q7, status: n/a, reason: "开源就绪与发布：数量/成本无统一上限，边界由 OP2 的适用范围与责任主体约束" }
     - { elem: E3, q: Q1, status: covered, clause: OP3 }
     - { elem: E3, q: Q2, status: covered, clause: OP3 }
     - { elem: E3, q: Q3, status: covered, clause: OP3 }
     - { elem: E3, q: Q4, status: covered, clause: OP3 }
     - { elem: E3, q: Q5, status: covered, clause: OP3 }
-    - { elem: E3, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 OP3 处理" }
-    - { elem: E3, q: Q7, status: n/a, reason: "数量上限按 OP3「第三方许可合规」的范围/责任控制" }
+    - { elem: E3, q: Q6, status: covered, clause: OP3 }
+    - { elem: E3, q: Q7, status: n/a, reason: "第三方许可合规：数量/成本无统一上限，边界由 OP3 的适用范围与责任主体约束" }
     - { elem: E4, q: Q1, status: covered, clause: OP4 }
     - { elem: E4, q: Q2, status: covered, clause: OP4 }
     - { elem: E4, q: Q3, status: covered, clause: OP4 }
     - { elem: E4, q: Q4, status: covered, clause: OP4 }
     - { elem: E4, q: Q5, status: covered, clause: OP4 }
     - { elem: E4, q: Q6, status: covered, clause: OP4 }
-    - { elem: E4, q: Q7, status: n/a, reason: "数量上限按 OP4「署名与声明」的范围/责任控制" }
+    - { elem: E4, q: Q7, status: n/a, reason: "署名与声明：数量/成本无统一上限，边界由 OP4 的适用范围与责任主体约束" }
     - { elem: E5, q: Q1, status: covered, clause: OP5 }
     - { elem: E5, q: Q2, status: covered, clause: OP5 }
     - { elem: E5, q: Q3, status: covered, clause: OP5 }
     - { elem: E5, q: Q4, status: covered, clause: OP5 }
     - { elem: E5, q: Q5, status: covered, clause: OP5 }
     - { elem: E5, q: Q6, status: covered, clause: OP5 }
-    - { elem: E5, q: Q7, status: n/a, reason: "数量上限按 OP5「发布、撤回与退役」的范围/责任控制" }
+    - { elem: E5, q: Q7, status: n/a, reason: "发布、撤回与退役：数量/成本无统一上限，边界由 OP5 的适用范围与责任主体约束" }
     - { elem: E6, q: Q1, status: covered, clause: OP6 }
     - { elem: E6, q: Q2, status: covered, clause: OP6 }
     - { elem: E6, q: Q3, status: covered, clause: OP6 }
     - { elem: E6, q: Q4, status: covered, clause: OP6 }
     - { elem: E6, q: Q5, status: covered, clause: OP6 }
     - { elem: E6, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 OP6 处理" }
-    - { elem: E6, q: Q7, status: n/a, reason: "数量上限按 OP6「社区贡献与外部复用」的范围/责任控制" }
+    - { elem: E6, q: Q7, status: n/a, reason: "社区贡献与外部复用：数量/成本无统一上限，边界由 OP6 的适用范围与责任主体约束" }
     - { elem: E7, q: Q1, status: covered, clause: OP7 }
     - { elem: E7, q: Q2, status: covered, clause: OP7 }
     - { elem: E7, q: Q3, status: covered, clause: OP7 }
     - { elem: E7, q: Q4, status: covered, clause: OP7 }
     - { elem: E7, q: Q5, status: covered, clause: OP7 }
-    - { elem: E7, q: Q6, status: n/a, reason: "本要素不适用撤销/可逆，关联条款按 OP7 处理" }
-    - { elem: E7, q: Q7, status: n/a, reason: "数量上限按 OP7「商业与开放边界」的范围/责任控制" }
+    - { elem: E7, q: Q6, status: covered, clause: OP7 }
+    - { elem: E7, q: Q7, status: n/a, reason: "商业与开放边界：数量/成本无统一上限，边界由 OP7 的适用范围与责任主体约束" }

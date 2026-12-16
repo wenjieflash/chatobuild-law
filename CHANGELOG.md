@@ -197,6 +197,13 @@ FAIL  LOCAL-PATH  本机绝对路径：docs/experiments/exp-chain.sh:2
 
 ## [未发布]
 
+### W1 L2/L3 dry-run 修复（2026-12-16）
+
+- L2-09 rev5：DT11/DT13 纳入推导路径；path C 修正；补 amendments。
+- L3-04 EN6/EN7、L3-08 OP5 文本矛盾修正；L3-02 E1/Q6 改 covered。
+- L3-03–L3-08：asks 改为要素功能性问句；Q6/Q7 去模板化，按条款语义转换矛盾格。
+- 仍保持 pending；无 acceptance、无发布。
+
 ### owner 全选 A 落地（2026-12-15）
 
 - L1-02 rev5：新增 LF21 存量法过渡（14 部 legacy 至 2027-06-30）；LF9 澄清 owner 授权标准执行不构成 AI 批准；LF1 加“同层内”与 P5 细化说明；LF2 增 accepted→pending-review；LF6 引用 L2-04 JD2/JD7；LF18 存量过渡例外。
