@@ -1,17 +1,17 @@
 {
   "law": {
     "law": "0.3.0",
-    "rules": "0e5348fc88cf",
-    "gates": "fea4c504ed1c",
-    "governance": "b22e4203fe2b",
+    "rules": "bee84f573ee8",
+    "gates": "3a6856e01c54",
+    "governance": "dcc6306ea358",
     "ruleCount": 206,
     "executorCount": 26
   },
   "judge": {
     "law": "0.3.0",
-    "rules": "0e5348fc88cf",
-    "gates": "fea4c504ed1c",
-    "governance": "b22e4203fe2b",
+    "rules": "bee84f573ee8",
+    "gates": "3a6856e01c54",
+    "governance": "dcc6306ea358",
     "ruleCount": 206,
     "executorCount": 26
   }

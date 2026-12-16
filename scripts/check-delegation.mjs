@@ -198,13 +198,21 @@ function main() {
   const legacy = loadLegacy();
   let ledger = null;
   let legacyDoc = null;
-  try { legacyDoc = readYaml("governance/legacy-accepted.yaml"); } catch { /* optional */ }
-  if (legacyDoc) {
+  let legacyExpired = false;
+  let legacyUntil = null;
+  if (!existsSync(join(ROOT, "governance/legacy-accepted.yaml"))) fail("缺 governance/legacy-accepted.yaml");
+  else {
+    legacyDoc = readYaml("governance/legacy-accepted.yaml");
     const yamlLegacy = new Set(Array.isArray(legacyDoc.acceptedLegacy) ? legacyDoc.acceptedLegacy : []);
     if (yamlLegacy.size !== legacy.size || [...legacy].some((id) => !yamlLegacy.has(id))) fail("legacy-accepted.yaml 与 check-delegation LEGACY_IDS 不一致");
-    const until = Date.parse(`${legacyDoc.transitionUntil ?? ""}T23:59:59Z`);
-    if (Number.isFinite(until) && Date.now() > until) fail("legacy 过渡期已届满，存量法必须补 acceptance");
-    ok("legacy 清单与硬编码一致；过渡到期检查生效");
+    if (legacyDoc.transitionUntil !== "2027-06-30") fail("legacy transitionUntil 必须为 2027-06-30（与 LF21 一致）");
+    legacyUntil = Date.parse(`${legacyDoc.transitionUntil ?? ""}T23:59:59Z`);
+    legacyExpired = Number.isFinite(legacyUntil) && Date.now() > legacyUntil;
+    const l102 = scanLaws().find((l) => String(l.id) === "L1-02");
+    const lf21 = (l102?.rules ?? []).find((r) => String(r.id) === "LF21");
+    if (!lf21) fail("L1-02 缺 LF21 存量过渡条款");
+    else for (const id of legacy) if (!String(lf21.statement ?? "").includes(String(id))) fail(`LF21 清单缺 ${id}`);
+    ok("legacy 清单/硬编码/LF21/到期日一致；到期后逐部要求补齐");
   }
   if (!mandate) { print(); return; }
   if (!existsSync(join(ROOT, "governance/decision-cards"))) fail("缺 governance/decision-cards 目录");
@@ -224,7 +232,8 @@ function main() {
     if (law.acceptance && blocks.issue) fail(`${law.id}: owner 抽样结果为 fail/issue，须重审`);
     if (!law.acceptance) {
       if (law.status === "accepted") {
-        if (legacy.has(String(law.id))) legacySkipped++;
+        if (legacy.has(String(law.id)) && !legacyExpired) legacySkipped++;
+        else if (legacy.has(String(law.id)) && legacyExpired) fail(`${law.id}: legacy 过渡期已届满且无 acceptance`);
         else fail(`${law.id}: accepted 但不在 legacy 基线且无 acceptance`);
       }
       continue;

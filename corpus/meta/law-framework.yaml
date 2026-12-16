@@ -38,7 +38,7 @@ amendments:
     effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
     counterexample: 旧法把未声明替代的新法当作优先
     impact: L1-02/L2-04/L3 草案与判定指纹
-  - revision: 6
+  - revision: 5
     decidedBy: wenjie（所有者）
     at: "2026-12-15"
     reason: owner 全选 A：增 LF21 存量过渡；澄清 LF9/P4 委托接受；LF1/LF2/LF6 自洽
@@ -47,7 +47,16 @@ amendments:
     effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
     counterexample: LF9/P4 与授权执行冲突导致 AI 自签误解
     impact: check-delegation major 阻断、legacy 14、owner-mandate
-revision: 5
+  - revision: 6
+    decidedBy: wenjie（所有者）
+    at: "2026-12-15"
+    reason: 修 LF21 到期检查/补齐口径、rev6 生效日期、major 写入 LF18
+    affected: [LF18, LF21, effectiveAt, transition]
+    migration: 14 部 legacy 过渡至 2027-06-30，须补齐批准/acceptance/两轮复核/reviewDue/revision
+    effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
+    counterexample: major accepted-risk 被放行、LF21 仅有静态豁免
+    impact: check-delegation 过渡到期/清单校验；LF18 major 规则
+revision: 6
 reviewDue: "2027-06-30"
 effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
 effectiveCondition: "owner 批准并公布后生效"
