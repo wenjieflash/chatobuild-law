@@ -926,7 +926,7 @@ $ diff <第一份 0.15.2> <第二份 0.15.2> → 逐字节相同
 **发布批准：不由本记录给出。** 本记录只产证据（OS0 / BOOT-2）；人工签核待 wenjie。
 打 tag 后请记得生成清单并同步装配仓 `BLOCKS.yaml`（当前它会因 law/judge 版本未登记而红）。
 
-## v0.16.0 发布复核（2026-12-16）
+## v0.16.0 复核（2026-12-16）
 
 - 对象：law 0.16.0；tag v0.16.0；release.manifest 0.16.0；tarball sha256 `6031a75ab3aa139f9702681967338a74f9edfa7e7cc6edad38e80de4ab5d7ae6`；files 230。
 - lawIdentity：law 0.3.0 / rules 75068e90845f / gates 0122d4af71a0 / governance 9914e92a10e4 / 206 rules / 27 executors。
