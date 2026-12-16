@@ -20,3 +20,7 @@
 - LF9/P4 委托接受：owner 授权书下的标准执行视为 owner 预先批准标准的适用，AI 只执行，不构成 AI 批准。
 - major 问题：也阻断，必须关闭；只有 minor 可 accepted-risk。
 - L1-02 rev4 文本：继续修自洽问题，再重新独立复核。
+
+## 2026-12-15 B2 legacy 授权（owner）
+
+> 把 14 部 legacy 法加入 mandate scope；L2-01..08、L2-10、L3-01 定 R2；release.open-source、release.channels 定 R3；release.bootstrap、release.gates 定 R1；允许 2027-06-30 前按 owner 决定补 acceptance。
