@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "./lib/yaml-lite.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DIR = join(ROOT, "corpus", "statutes");
+const DIRS = [join(ROOT, "corpus", "statutes"), join(ROOT, "corpus", "meta")];
 const QS = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7"];
 
 export function validateStatuteGrid(d, f, fails) {
@@ -93,18 +93,21 @@ if (process.argv.includes("--self-test")) selfTest();
 
 const fails = [];
 let checked = 0;
-if (!existsSync(DIR)) {
+if (!DIRS.some((d) => existsSync(d))) {
   console.log("SKIP  STATUTE-GRID  无法条草案目录");
   process.exit(0);
 }
-for (const f of readdirSync(DIR).filter((x) => x.endsWith(".yaml"))) {
-  const d = parseYaml(readFileSync(join(DIR, f), "utf8"));
-  if (d.status === "superseded" || d.status === "retired") continue;
-  const res = validateStatuteGrid(d, f, fails);
-  if (!res) continue;
-  checked++;
-  if (!fails.length) console.log(`PASS  STATUTE-GRID  ${f} · ${d.grid.cells.length}/${res.expected} 格 · covered ${res.counts.covered} · pending ${res.counts.pending} · n/a ${res.counts["n/a"]}`);
-  for (const u of d.unexecuted ?? []) console.log(`NOTE  STATUTE-GRID  ${f}: ${u.rule}（${u.part}）尚无检查器 · owner ${u.owner} · due ${u.due}`);
+for (const dir of DIRS) {
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".yaml"))) {
+    const d = parseYaml(readFileSync(join(dir, f), "utf8"));
+    if (d.status === "superseded" || d.status === "retired") continue;
+    const res = validateStatuteGrid(d, f, fails);
+    if (!res) continue;
+    checked++;
+    if (!fails.length) console.log(`PASS  STATUTE-GRID  ${f} · ${d.grid.cells.length}/${res.expected} 格 · covered ${res.counts.covered} · pending ${res.counts.pending} · n/a ${res.counts["n/a"]}`);
+    for (const u of d.unexecuted ?? []) console.log(`NOTE  STATUTE-GRID  ${f}: ${u.rule}（${u.part}）尚无检查器 · owner ${u.owner} · due ${u.due}`);
+  }
 }
 if (fails.length) { for (const x of fails) console.log(`FAIL  STATUTE-GRID  ${x}`); process.exit(1); }
 if (!checked) { console.log("SKIP  STATUTE-GRID  无法条草案"); process.exit(0); }

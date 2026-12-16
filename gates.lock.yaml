@@ -17,7 +17,7 @@ entries:
   - { path: scripts/check-law-identity-parity.mjs, sha256: eafb14f7a1d05221db7a9319e7a8eb62b92e77c10edaec524c5494d8338a7f8c }
   - { path: scripts/check-local-paths.mjs, sha256: e4a14be3c383ba2817bd9d86bddab25325a563aeea91a3576e9c8aad687eb4d7 }
   - { path: scripts/check-pending-coverage.mjs, sha256: ab610f7d067054a06bb3235fee0cb1405d39bdc3ef5389038be5710f969a00ff }
-  - { path: scripts/check-statute-grid.mjs, sha256: 81bebcbab99374faa5cd29d2c7295e6b105df4540261ba4ee42dd66635ad1fc8 }
+  - { path: scripts/check-statute-grid.mjs, sha256: 89181495be7a687ccda9fb47ddcf1b7fb0cad727cee81d82b8c049c550621c03 }
   - { path: scripts/check-version.mjs, sha256: dc999784dbdac7af2d771b10a0c667c8cde44026e9d1b51f1dccb23f6c75d219 }
   - { path: scripts/judge-bootstrap.mjs, sha256: 8ba9604bf42439b245c578e7c569497d09b480981377f251e28509f72544e346 }
   - { path: scripts/judge-oss.mjs, sha256: 53dfdf00620a1e5e659024d24a978d05068ddbb45292fddc47fc2f1820881d58 }

@@ -65,7 +65,16 @@ amendments:
     effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
     counterexample: L1-02 位阶无 owner 解释；批准晚于 2027-06-30 导致过渡期倒挂
     impact: governance/interpretations/INT-2026-12-15-P5-L3.md；owner-mandate expiresAt；legacy transitionUntil
-revision: 7
+  - revision: 8
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 增加结构完备性网格（7 要素 × 7 问）与推导，补 L1-02 自适用缺口
+    affected: [derivation, grid]
+    migration: 规则文本不变；网格/推导待独立复核；仍 pending
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 元法只有规则没有结构网格，无法用同一套完备性问题自检
+    impact: check-statute-grid 现在扫描 corpus/meta；L1-02 rev8
+revision: 8
 reviewDue: "2028-06-30"
 effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
 effectiveCondition: "owner 批准并公布后生效"
@@ -85,6 +94,73 @@ note: >-
   owner 授权批准标准、独立复核、风险分级与保留事项、决策卡/抽样/撤回；不修改宪法。
 
 scope: 所有块、所有执行者与所有判定/证据输出
+
+derivation:
+  method: 网格遍历（7 个构成要素 × 7 个违反性提问）
+  object: 一次立法/修法/生效/判定活动
+  elements:
+    - { id: E1, name: 法源与位阶, asks: "法律冲突时依据什么位阶与显式替代规则裁定？" }
+    - { id: E2, name: 立法主体与提案, asks: "谁可提出、批准、否决与公布法律？提案须具备什么？" }
+    - { id: E3, name: 审议、公开与公布, asks: "草案批准前向谁公开审阅、如何记录意见与发布？" }
+    - { id: E4, name: 修法、废止、清理与解释, asks: "修法/废止/清理/解释应记录什么、如何生效？" }
+    - { id: E5, name: 生效、过渡、日落与溯及, asks: "法律何时生效、对既有行为如何过渡、到期如何复审？" }
+    - { id: E6, name: 判定、指纹与覆盖, asks: "判定如何绑定法律/规则/门指纹，规则如何被检查覆盖？" }
+    - { id: E7, name: 授权、风险、复核与决策, asks: "owner 授权、风险分级、独立复核与决策卡如何约束接受？" }
+  falsifiable: "若能举出一个真实立法/修法/判定活动不落在任一要素，或哪一要素无法被七问穷尽，则网格作废。"
+grid:
+  size: 49
+  baseline: { covered: 39, pending: 0, na: 10 }
+  cells:
+    - { elem: E1, q: Q1, status: covered, clause: LF1 }
+    - { elem: E1, q: Q2, status: covered, clause: LF2 }
+    - { elem: E1, q: Q3, status: covered, clause: LF1 }
+    - { elem: E1, q: Q4, status: covered, clause: LF13 }
+    - { elem: E1, q: Q5, status: covered, clause: LF16 }
+    - { elem: E1, q: Q6, status: n/a, reason: "法源位阶不是可撤销的动作；冲突裁决按 LF13 记录" }
+    - { elem: E1, q: Q7, status: n/a, reason: "法源位阶不设数量上限；以宪法/上位法范围为界" }
+    - { elem: E2, q: Q1, status: covered, clause: LF9 }
+    - { elem: E2, q: Q2, status: covered, clause: LF9 }
+    - { elem: E2, q: Q3, status: covered, clause: LF3 }
+    - { elem: E2, q: Q4, status: covered, clause: LF9 }
+    - { elem: E2, q: Q5, status: covered, clause: LF3 }
+    - { elem: E2, q: Q6, status: n/a, reason: "立法主体与提案不是可撤销对象；否决/撤回按 LF17/LF20" }
+    - { elem: E2, q: Q7, status: n/a, reason: "提案数量不设统一上限；按 LF9 范围与责任控制" }
+    - { elem: E3, q: Q1, status: covered, clause: LF10 }
+    - { elem: E3, q: Q2, status: covered, clause: LF10 }
+    - { elem: E3, q: Q3, status: covered, clause: LF11 }
+    - { elem: E3, q: Q4, status: covered, clause: LF10 }
+    - { elem: E3, q: Q5, status: covered, clause: LF11 }
+    - { elem: E3, q: Q6, status: n/a, reason: "审议/公开不是可逆动作；已公布版本按 LF4/LF14 处理" }
+    - { elem: E3, q: Q7, status: n/a, reason: "审议/公开不设数量上限；按 LF10 程序约束" }
+    - { elem: E4, q: Q1, status: covered, clause: LF4 }
+    - { elem: E4, q: Q2, status: covered, clause: LF12 }
+    - { elem: E4, q: Q3, status: covered, clause: LF14 }
+    - { elem: E4, q: Q4, status: covered, clause: LF4 }
+    - { elem: E4, q: Q5, status: covered, clause: LF12 }
+    - { elem: E4, q: Q6, status: covered, clause: LF4 }
+    - { elem: E4, q: Q7, status: n/a, reason: "修法/废止/解释不设数量上限；按 LF4/LF12 的位阶与程序控制" }
+    - { elem: E5, q: Q1, status: covered, clause: LF5 }
+    - { elem: E5, q: Q2, status: covered, clause: LF15 }
+    - { elem: E5, q: Q3, status: covered, clause: LF21 }
+    - { elem: E5, q: Q4, status: covered, clause: LF15 }
+    - { elem: E5, q: Q5, status: covered, clause: LF5 }
+    - { elem: E5, q: Q6, status: covered, clause: LF15 }
+    - { elem: E5, q: Q7, status: covered, clause: LF21 }
+    - { elem: E6, q: Q1, status: covered, clause: LF6 }
+    - { elem: E6, q: Q2, status: covered, clause: LF7 }
+    - { elem: E6, q: Q3, status: covered, clause: LF8 }
+    - { elem: E6, q: Q4, status: covered, clause: LF6 }
+    - { elem: E6, q: Q5, status: covered, clause: LF7 }
+    - { elem: E6, q: Q6, status: n/a, reason: "指纹/覆盖/例外规则不是动作；更新指纹按 LF6" }
+    - { elem: E6, q: Q7, status: n/a, reason: "判定/覆盖/例外不设数量上限；按 LF6–LF8 范围控制" }
+    - { elem: E7, q: Q1, status: covered, clause: LF17 }
+    - { elem: E7, q: Q2, status: covered, clause: LF18 }
+    - { elem: E7, q: Q3, status: covered, clause: LF19 }
+    - { elem: E7, q: Q4, status: covered, clause: LF20 }
+    - { elem: E7, q: Q5, status: covered, clause: LF18 }
+    - { elem: E7, q: Q6, status: covered, clause: LF20 }
+    - { elem: E7, q: Q7, status: n/a, reason: "授权/复核/决策卡按 LF17–LF20 范围控制；不另设数量上限" }
+
 rules:
   - id: LF1
     name: 法源位阶与冲突规则

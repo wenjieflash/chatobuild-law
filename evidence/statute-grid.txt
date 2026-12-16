@@ -16,4 +16,5 @@ PASS  STATUTE-GRID  L3-05-quality-and-operations.yaml · 49/49 格 · covered 42
 PASS  STATUTE-GRID  L3-06-model-supplier-ai-assets.yaml · 49/49 格 · covered 42 · pending 0 · n/a 7
 PASS  STATUTE-GRID  L3-07-security-and-supply-chain.yaml · 49/49 格 · covered 41 · pending 0 · n/a 8
 PASS  STATUTE-GRID  L3-08-open-licensing-and-knowledge.yaml · 49/49 格 · covered 41 · pending 0 · n/a 8
+PASS  STATUTE-GRID  law-framework.yaml · 49/49 格 · covered 39 · pending 0 · n/a 10
 PASS  STATUTE-GRID  全部法条网格通过
