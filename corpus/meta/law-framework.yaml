@@ -74,7 +74,16 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 元法只有规则没有结构网格，无法用同一套完备性问题自检
     impact: check-statute-grid 现在扫描 corpus/meta；L1-02 rev8
-revision: 8
+  - revision: 9
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 为 L1-02 的 21 条规则补逐条 covers 上位依据（P/A/C）
+    affected: [LF1–LF21 covers]
+    migration: 规则文本不变；covers 待独立复核
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 元法只有整体 covers，单条规则无法指向上位依据
+    impact: L1-02 逐条上位依据、acceptance prep、contentFingerprint
+revision: 9
 reviewDue: "2028-06-30"
 effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
 effectiveCondition: "owner 批准并公布后生效"
@@ -164,6 +173,7 @@ grid:
 rules:
   - id: LF1
     name: 法源位阶与冲突规则
+    covers: [P5, A5]
     statement: >-
       法的位阶为：宪法 > 基本法 > 一般性法律 > 块/领域规章。下位法不得违反上位法。
       同一事项多法并存时，同层内特别法优先于一般法（一般性法律为基本法下的下位层级，属对宪法 P5 的细化（owner 解释记录 INT-2026-12-15-P5-L3））；
@@ -176,6 +186,7 @@ rules:
       无法源依据的条款不生效；未裁决的冲突阻塞合并/判定/发布；违反上位法的条款可被撤销。
   - id: LF2
     name: 法源唯一、版本与状态
+    covers: [P5, P6]
     statement: >-
       每部法必须有 id、owner、status、revision；同一规则只在权威位置出现，其他地方引用而非复制。
       生命周期为 draft / proposed → pending-review → accepted → superseded / retired；
@@ -188,6 +199,7 @@ rules:
       缺字段、无来源或静默改动的法条视为未批准；旧结论不可作为当前依据；须回滚或重新批准。
   - id: LF3
     name: 先立法，后执法
+    covers: [P3, A1]
     statement: >-
       新块、新能力、边界变更与新判定，须先提出法或契约变更，经 owner 批准并记录版本后，
       才能实现、执行、判定或发布。已在运行的事项须有过渡条款（范围、期限、owner）；
@@ -199,6 +211,7 @@ rules:
       未先立法的行为视为未授权，不得作为当前能力或对外承诺；阻塞发布；补立法或撤销。
   - id: LF4
     name: 修法与废止
+    covers: [P5, P6]
     statement: >-
       修法/废止须说明反例场景或缺口、受影响法条、迁移与生效日期；旧版本与变更记录不可删。
       未获 owner 批准的变更保持 proposed / pending-review，不得标 accepted。
@@ -209,6 +222,7 @@ rules:
       未经批准的修改不生效；已发布内容被静默改动视为违规；须回滚或补批准。
   - id: LF5
     name: 日落与复审
+    covers: [P3, P6]
     statement: >-
       每部法须声明复审到期日（reviewDue）或日落条款；到期前由 owner 复审；
       到期未复审的规范自动转为 pending-review，不得继续作为裁定依据。
@@ -220,6 +234,7 @@ rules:
       过期条款不得作为批准/阻断/判定依据；依赖过期条款的结论须重判。
   - id: LF6
     name: 法与判定绑定（三指纹）
+    covers: [P6, C1]
     statement: >-
       任何判定与证据输出必须携带本次依据的 law 版本/指纹、rules 指纹、gates 指纹；
       任一指纹变化，旧判定自动标记为过期，不得复用为当前结论。
@@ -231,6 +246,7 @@ rules:
       缺指纹或过期的判定不得作为当前结论；必须重跑判定；相关批准须重新审定。
   - id: LF7
     name: 法条可判定性与后果（反死条文）
+    covers: [A5, C1]
     statement: >-
       每条 accepted 规则必须有可判定路径（自动检查器、judge 门或明确人工复核程序之一）与后果；
       无检查器、无人工复核、无后果的条款只能是原则/建议，不得作为裁定依据。
@@ -241,6 +257,7 @@ rules:
       无覆盖规则不得 accepted；已 accepted 的退回 pending-review；不得据其作出判定。
   - id: LF8
     name: 例外与自豁免禁止
+    covers: [P4, A5]
     statement: >-
       例外只能由法律明示，并须有适用范围、到期日、owner 与批准记录；
       实现、测试、fixture、块自身不得定义例外；
@@ -252,6 +269,7 @@ rules:
       未经法律明示的例外无效；越权例外视为未授权；可被阻断/撤销。
   - id: LF9
     name: 立法主体与提案权
+    covers: [P1, P4, A3]
     statement: >-
       只有人（owner 或被明确授权的人）可以批准、否决、公布与废止法律；AI 执行者可以提出草案、
       执行分析、举证，但不得批准。owner 授权书下的标准执行视为 owner 预先批准标准的适用；
@@ -265,6 +283,7 @@ rules:
       未经人批准的规则不生效；自批/越权提案作废；须补批准或撤回。
   - id: LF10
     name: 审议与公开
+    covers: [P1, P6]
     statement: >-
       法律草案在批准前须向受影响方公开审阅，记录意见、异议与处置；草案至少包含反例/缺口、
       影响分析、迁移、可判定性与后果。紧急/实验性立法可缩短审议，但须限定范围、期限、owner、日落，
@@ -276,6 +295,7 @@ rules:
       未审阅或未公开（无合法例外）的草案不得生效；须补审议或撤回。
   - id: LF11
     name: 批准、公布与生效
+    covers: [P1, P4, P6]
     statement: >-
       法律须经 owner 批准、版本化（revision）与权威登记（statutes.index / corpus/index / law-coverage）后
       公布，公布须含生效日期、生效条件与 owner 批准记录；未公布或未登记的规则不生效；
@@ -287,6 +307,7 @@ rules:
       未公布/未登记者不得执行；须补登记与公布；已执行事项按未授权处理。
   - id: LF12
     name: 法律解释
+    covers: [P1, P5, P6]
     statement: >-
       法律解释须由 owner 或经 owner 授权的 law 解释程序作出，并按法律位阶记录；
       解释不得创设新义务、不得追溯加重、不得替代修法；解释与原文冲突时以原文/上位法为准；
@@ -298,6 +319,7 @@ rules:
       未经授权或越权的解释无效；受影响的决定须重审。
   - id: LF13
     name: 冲突裁决与法律审查
+    covers: [P5, P6]
     statement: >-
       法律冲突须按 LF1 位阶裁决，并形成可查的裁决记录（争议条款、上位依据、结论、生效日、owner）；
       judge 发现下位规范与上位法冲突时，应停止将该规范作为裁定依据并提交 owner/law 修订；
@@ -309,6 +331,7 @@ rules:
       冲突未裁决时不得执行/发布；已执行的可被撤销或重判；需修法。
   - id: LF14
     name: 法律清理与法典编纂
+    covers: [P5, P6]
     statement: >-
       owner/law 维护者须定期清理法律：识别重复、冲突、过期、未被覆盖的规则，
       标记 superseded/retired，保留旧版本与变更链；法典编纂须为版本、索引与覆盖的单一来源，
@@ -320,6 +343,7 @@ rules:
       失效清理不合格不得发布新法典版本；发现静默删除须恢复并追责。
   - id: LF15
     name: 过渡与溯及
+    covers: [P3, P6]
     statement: >-
       法律原则上不溯及既往；确需溯及的，必须由 owner 明示批准并说明理由、受影响对象与补救/补偿；
       新旧法交替须有过渡条款（生效范围、期限、旧判定处理、旧版本可读）；
@@ -331,6 +355,7 @@ rules:
       未经批准的溯及适用无效；过渡缺失导致的操作须回滚或按旧法处理。
   - id: LF16
     name: 块规章与外部规则接入
+    covers: [P1, P3, P5]
     statement: >-
       块/领域规章与外部块规则只有在其被 law 承认并登记后，才可成为可执行的规范依据；
       须声明所属块、层级、owner、版本、依据法律与覆盖；外部规则不得与法律冲突；
@@ -342,6 +367,7 @@ rules:
       未登记的块规则/外部规则不得作为法定依据；冲突规则以上位法为准；须补登记或修订。
   - id: LF17
     name: 授权批准与批准标准
+    covers: [P1, P3, P4]
     statement: >-
       owner 可发布授权书（owner-mandate），明确范围、条件、证据、复核要求、风险分级、通知窗口、
       抽样比例、有效期、撤回与保留事项。AI 只能在授权范围内按标准执行；批准来源仍须记为 owner，
@@ -354,6 +380,7 @@ rules:
       无有效批准依据不得标 accepted；越权/过期/自签的接受无效；须回滚并补批准。
   - id: LF18
     name: 独立复核
+    covers: [P2, P4, P6]
     statement: >-
       起草者与复核者、验证者须分离；至少两轮独立复核（反方/红队 + 可执行验证/复算），
       复核者不得是唯一作者；critical/major finding 必须 closed，仅 minor 可 accepted-risk；
@@ -365,6 +392,7 @@ rules:
       复核不满足不得 accepted；已有 accepted 的须退回 pending-review 并重审，LF21 存量过渡除外。
   - id: LF19
     name: 风险分级与保留事项
+    covers: [P1, P4]
     statement: >-
       授权书按风险分级：R0 机械/文档/测试/索引，R1 授权范围内常规法/契约/门禁变更，
       R2 新法/跨块契约/敏感数据或权限/安全与供应链/开放许可，R3 宪法/权限/不可逆/
@@ -377,6 +405,7 @@ rules:
       越级通过无效；须退回按对应等级处理；R3 未经 owner 明示不得执行。
   - id: LF20
     name: 决策卡、抽样与撤回
+    covers: [P1, P3, P4]
     statement: >-
       owner 可通过一页决策卡（变更、推荐、证据、风险、回滚、例外）审批；
       R2/R3 须提供决策卡；owner 可随时撤回授权或否决；授权到期自动失效；
@@ -389,6 +418,7 @@ rules:
 
   - id: LF21
     name: 存量法过渡
+    covers: [P3, P6]
     statement: >-
       本法生效前已 accepted 的以下 14 部存量法（release.bootstrap、release.gates、release.open-source、
       release.channels、L2-01、L2-02、L2-03、L2-04、L2-05、L2-06、L2-07、L2-08、L2-10、L3-01）
