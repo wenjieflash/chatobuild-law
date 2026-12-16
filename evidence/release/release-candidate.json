@@ -1,0 +1,307 @@
+{
+  "apiVersion": "chatobuild-law/v1",
+  "kind": "ReleaseCandidateRehearsal",
+  "status": "unreleased",
+  "version": "0.15.2",
+  "baseTag": "v0.15.2",
+  "currentHead": "872ee5d",
+  "gitDescribe": "v0.15.2-62-g872ee5d-dirty",
+  "lawIdentity": {
+    "law": "0.3.0",
+    "rules": "5b40462adde6",
+    "gates": "b7987946e516",
+    "governance": "5c564f0899b4",
+    "ruleCount": 206,
+    "executorCount": 27
+  },
+  "note": "Rehearsal only. Does not change release.manifest, bump, tag, or publish.",
+  "filesChanged": 27,
+  "filesTotal": 64,
+  "changedPaths": [
+    ".github/workflows/audit.yml",
+    "blocks.index.yaml",
+    "CHANGELOG.md",
+    "corpus/index.yaml",
+    "corpus/statutes/L2-01-subjects-and-authority.yaml",
+    "corpus/statutes/L2-02-contract.yaml",
+    "corpus/statutes/L2-03-delivery.yaml",
+    "corpus/statutes/L2-04-evidence-and-procedure.yaml",
+    "corpus/statutes/L2-05-versioning-and-retirement.yaml",
+    "corpus/statutes/L2-06-liability-and-remedy.yaml",
+    "corpus/statutes/L2-07-records.yaml",
+    "docs/CORPUS.md",
+    "gates.lock.yaml",
+    "package.json",
+    "README.md",
+    "release.manifest.json",
+    "schema/statute.schema.json",
+    "scripts/check-decomposition.mjs",
+    "scripts/check-statute-grid.mjs",
+    "scripts/lib/law-version.mjs",
+    "scripts/render-corpus.mjs",
+    "statutes.index.yaml",
+    "statutes/bootstrap.statute.yaml",
+    "statutes/decomposition.statute.yaml",
+    "statutes/gates.statute.yaml",
+    "statutes/open-source.statute.yaml",
+    "statutes/release-channels.statute.yaml"
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/audit.yml",
+      "current": "95a7e3225d2baa42c8f739c69bc104b2fd728950f11e2123e0e6136c55ea1089"
+    },
+    {
+      "path": ".gitignore",
+      "current": "58aea3d6b4b0f8799c1e00c3b023898516997f6369ee8e13d8d4b4215f70a62b"
+    },
+    {
+      "path": "BLOCK.md",
+      "current": "91d71515464687e209a356df29a84ccb7f44862f45f5761234ccd8d48e9cc8f3"
+    },
+    {
+      "path": "blocks.index.yaml",
+      "current": "865a93620bfde81f9f4d384486e8941d1da673c29d8b21024cc70fa837bb6374"
+    },
+    {
+      "path": "blocks.modules.yaml",
+      "current": "3f448f3e494b9146015262836257d7291ab423615a6bbed6ffcc00301b93d6d6"
+    },
+    {
+      "path": "blocks.roadmap.yaml",
+      "current": "547fe19f37181401dec4d2bf4014db5d50dafd4c09cb224bb1cb29af3f99af39"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "current": "b828521aed34279a22917ef7a6d3d317b7116832f79f84b3377ec4b96274b8ea"
+    },
+    {
+      "path": "constitution.v1.yaml",
+      "current": "f655ea200cb528e8f10a7c179fcc158f2d919ea851232dad847f4a7625ecbe13"
+    },
+    {
+      "path": "cordis.patch.yml",
+      "current": "213d3c671cb4773428e58e181969da6f124c89c2607ded61350ba6fba3fc0eed"
+    },
+    {
+      "path": "corpus/amendments/AMEND-001-power-and-authority.yaml",
+      "current": "75d2f2f0892e83efe349b069149394c670caf165d1e7325ceb5da51ba000b9e4"
+    },
+    {
+      "path": "corpus/index.yaml",
+      "current": "7bede5d3ab7bad425fb34010dcc51b290f2cdc14879a17914b4a88ece883afdb"
+    },
+    {
+      "path": "corpus/statutes/L2-01-subjects-and-authority.yaml",
+      "current": "0c5765f9b8a6891d4886a368b17082407a09367ba1e8395275c284510f906a88"
+    },
+    {
+      "path": "corpus/statutes/L2-02-contract.yaml",
+      "current": "8055f40810d2fac76428dcda6b34f7cae323f2173c418ba46735cf29bb422bac"
+    },
+    {
+      "path": "corpus/statutes/L2-03-delivery.yaml",
+      "current": "0b440f0baca02b6ca8166f2658a1dae7ffc6ac41a6384a574d08386ef6f012eb"
+    },
+    {
+      "path": "corpus/statutes/L2-04-evidence-and-procedure.yaml",
+      "current": "a643894688d50aadedb83841078112165d841a95bf1d49415786a4d29a343214"
+    },
+    {
+      "path": "corpus/statutes/L2-05-versioning-and-retirement.yaml",
+      "current": "9d29b1fd809c74930376ef2ac5499983ab14dda448bd55e1c0021d821a32a5dc"
+    },
+    {
+      "path": "corpus/statutes/L2-06-liability-and-remedy.yaml",
+      "current": "646833693db5c01e8a41b37c6358b3ee9fabce84b811a65d00d8cbb12b03340e"
+    },
+    {
+      "path": "corpus/statutes/L2-07-records.yaml",
+      "current": "e2fc63a4808fa7d363e4b93650ec381a3f788c7bcf2fe58a4cca858818ad6337"
+    },
+    {
+      "path": "docs/CORPUS.md",
+      "current": "6bb0ea2121d9a5d79b3d2da916ff20789787a17933dbe85d73c4bb3ec5b84f5a"
+    },
+    {
+      "path": "docs/EVIDENCE-20261214-review-trigger.md",
+      "current": "92fd25111fffe2284941edd116bf6af309f903143487fdd91cc42246a6fbedd5"
+    },
+    {
+      "path": "docs/experiments/exp-chain.sh",
+      "current": "b25e7d4f2896f3361e4e88ec2390e08a541716c9e0ccdcecb6d18919806df24f"
+    },
+    {
+      "path": "docs/experiments/exp-escape.sh",
+      "current": "2e83a4a3e5f26a1e950714847cb365cc5de4688506b8f8b92e155e45b22afc5b"
+    },
+    {
+      "path": "docs/experiments/exp-manifest-block.sh",
+      "current": "c423ec3967a49d33b428ca2929bd3a189d29d0ebc0ab00b3068715734a3a6ac3"
+    },
+    {
+      "path": "docs/experiments/exp-v1-forces-bump.sh",
+      "current": "cb18e1ac7de419a9f2a374462e690c433d1c6ea073d8bc9b7be035b902ff7ace"
+    },
+    {
+      "path": "docs/EXTERNAL-REVIEW.md",
+      "current": "184bdf7230971689caf0b7dc77902251740cb42b988cd4814ac7ae09b65da8ce"
+    },
+    {
+      "path": "docs/FAILURE-MODES.md",
+      "current": "578078bd4af6f27c823f5487a5d2cf44c9d3fbeccbb0f72e5a4ca0cbb840d2f8"
+    },
+    {
+      "path": "docs/FINDINGS-20261214-cross-block.md",
+      "current": "6a7a002d6dbcdd703ca921f4cb564d61f336a12bf16a8785dd0da7db610fc476"
+    },
+    {
+      "path": "docs/STAGE-open-source-spec.md",
+      "current": "177897f90f82d2299d39c6216da36ff1d84c250730ec1bc62d3878eb187674fb"
+    },
+    {
+      "path": "docs/STATUTE-REVISION-PROCEDURE-PROPOSAL-20261214.md",
+      "current": "f34519d193dd4465e1055da0ce37bf4a0df7cbf779e9dfee74000b6aca5676ae"
+    },
+    {
+      "path": "docs/STATUTE-REVISION-PROPOSAL-20261214-review-trigger.md",
+      "current": "da7bfc9a379aaee30d0ec482977ec627cc5ecbdac92471a4ade708d82bda3e99"
+    },
+    {
+      "path": "gates.lock.yaml",
+      "current": "9c29670605b38d7b7ff220598f57768af2178661b1fa1867048001159b3ae936"
+    },
+    {
+      "path": "grid.yaml",
+      "current": "6e70cc8ed6ea8d1defb84957df3cd2404409515c659c63d6979b3662132ac610"
+    },
+    {
+      "path": "index.js",
+      "current": "a5c1dfd3cb6e276329f020a730f0c19d9d60a9056edf6582141f69bc23eaf20b"
+    },
+    {
+      "path": "LICENSE",
+      "current": "e24b50ff29bf7b0dbbe7fdd3a958c867a8cd921fcfe76e56900416e0e58a7608"
+    },
+    {
+      "path": "package.json",
+      "current": "9d5812a2482cae0191e935ad285ac3ae567cb605548fd91ee507f262b5ef92a1"
+    },
+    {
+      "path": "procedures/disposition-templates.yaml",
+      "current": "cc224a2aa667a5ed9a0c1d2a0211da6dd4367e1f24fcf91ee7dc3510e7a55965"
+    },
+    {
+      "path": "PROJECT.yaml",
+      "current": "fac2ce8fd5f410a8b40c3e781b19864c2e4f0bac97fa4aa5d66fa0e043b80cf1"
+    },
+    {
+      "path": "README.md",
+      "current": "1f6fbda62911b42d4106a5323731222a6cffba9b309da82b72cbd75f3bca44a8"
+    },
+    {
+      "path": "release.manifest.json",
+      "current": "0042c90cc4806612625299b46cfb5517ccea18098bef5526650f2a837b92dd67"
+    },
+    {
+      "path": "schema/block-manifest.schema.json",
+      "current": "2b20275d8944a60fb0960c340a53cb28187fd615619984f69cdbb25aa7c9e5e9"
+    },
+    {
+      "path": "schema/statute.schema.json",
+      "current": "3e8e741cdca1ec6a71ea951e157255451cbdd74a82001d9296863afd29c7d002"
+    },
+    {
+      "path": "scripts/check-block.mjs",
+      "current": "7f25e23ce80369820c431f8c587366e1ee2197aafe1457c9d4815fd3d44154a7"
+    },
+    {
+      "path": "scripts/check-decomposition.mjs",
+      "current": "84c6717c9edf479a2178b516b646cc20569c5dfb4d06675c661c05511c9e32fc"
+    },
+    {
+      "path": "scripts/check-disposition-templates.mjs",
+      "current": "02338e44e1b398a629073b6c007b944818f8877f98ea00c5f9a478363398098e"
+    },
+    {
+      "path": "scripts/check-gates.mjs",
+      "current": "6aa7ea5150e799b1349beca85492a7f939f37bc81c186b33ef8013109796ecb8"
+    },
+    {
+      "path": "scripts/check-grid.mjs",
+      "current": "1bae8467582e50c8bd0f550178307a89b4aea084e9cd6724220edcd95a4054f6"
+    },
+    {
+      "path": "scripts/check-local-paths.mjs",
+      "current": "e4a14be3c383ba2817bd9d86bddab25325a563aeea91a3576e9c8aad687eb4d7"
+    },
+    {
+      "path": "scripts/check-statute-grid.mjs",
+      "current": "89181495be7a687ccda9fb47ddcf1b7fb0cad727cee81d82b8c049c550621c03"
+    },
+    {
+      "path": "scripts/check-version.mjs",
+      "current": "dc999784dbdac7af2d771b10a0c667c8cde44026e9d1b51f1dccb23f6c75d219"
+    },
+    {
+      "path": "scripts/lib/law-version.mjs",
+      "current": "841a94a7af4884fcf8912d8879222c89845b45f6524b95e844fd7834329d0a91"
+    },
+    {
+      "path": "scripts/lib/yaml-lite.mjs",
+      "current": "967acb944065c182c26b9a0b2e85bf593fe123303e42fe32ebff491c936805a5"
+    },
+    {
+      "path": "scripts/make-gates-lock.mjs",
+      "current": "71f89f9d88263ed1930cbe61add0a9578603bdb3bfa9f2becc32871bba9b1fcc"
+    },
+    {
+      "path": "scripts/plan-roadmap.mjs",
+      "current": "c82bd52802fe33f049f2bd826091a1482834c16ea7d6e34790495d2042571146"
+    },
+    {
+      "path": "scripts/render-corpus.mjs",
+      "current": "0e082977f9abaae4bfe488eee227c55031e989f76624f44043128bcbd19fdcab"
+    },
+    {
+      "path": "scripts/render-stage.mjs",
+      "current": "a1df08b1d71d9aee03f72639e53eaec7a251a0586bf9b22130f4322f64a6de3c"
+    },
+    {
+      "path": "skills/chatobuild-law/SKILL.md",
+      "current": "c891acacff72e2fb67228a8e91c7faea209aafed8ddbae250fecc9f55cbc9e02"
+    },
+    {
+      "path": "skills/chatobuild-law/skill.yaml",
+      "current": "38b46ba47dfa8e104de59d39b995aa479b975400708c42b59b65105c24a0fc0c"
+    },
+    {
+      "path": "stages/open-source-spec.yaml",
+      "current": "8b18a965798c98be5dabbe0921e5b5099701900910b04b4b408ce78839f14f17"
+    },
+    {
+      "path": "statutes.index.yaml",
+      "current": "49be5886443756fda0957359658018374df8ef56a8e0ccbcf3ddb9dd2f7fa9d4"
+    },
+    {
+      "path": "statutes/bootstrap.statute.yaml",
+      "current": "f6ab8f754595c305f493196d651851127ae1edf164dc5727447145ae69204680"
+    },
+    {
+      "path": "statutes/decomposition.statute.yaml",
+      "current": "146113dcbc2961d7f887b3b3058dfb2a4cdc98956e71d30d78506c85d18105c5"
+    },
+    {
+      "path": "statutes/gates.statute.yaml",
+      "current": "c9a037d802932b7f5b18ca89c057021677b2768fabf56c5f6575cccc01b19e0a"
+    },
+    {
+      "path": "statutes/open-source.statute.yaml",
+      "current": "43dbd2db7878ef5888dad1223cea56f191b2617658b6cbfe004143aa66d92378"
+    },
+    {
+      "path": "statutes/release-channels.statute.yaml",
+      "current": "211ff203dbf36f46f1512b6a4db5a69cc7626f1f0748bb5301150839679f2a1a"
+    }
+  ]
+}
