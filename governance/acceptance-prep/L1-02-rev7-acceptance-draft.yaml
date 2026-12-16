@@ -1,0 +1,14 @@
+status: draft
+note: 草案，不是 acceptance；owner 未签，不得被 check-delegation 当作已接受记录。
+law: L1-02
+lawRevision: 7
+risk: R3
+basis: OM-2026-12-15-LAW-GOV-01
+approvedBy: wenjie（所有者）
+acceptedAt: TBD
+ownerExplicit: false
+contentFingerprint: sha256:3f3ee775789dd0c0d7f6b7aa6820a993277f816782b902684fa48822c2091538
+decisionCardDraft: governance/acceptance-prep/L1-02-rev7-decision-card-draft.md
+reviews: []
+unresolvedCritical: null
+evidence: [governance/acceptance-prep/L1-02-rev7-checklist.md]
