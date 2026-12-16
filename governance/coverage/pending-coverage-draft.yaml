@@ -50,14 +50,14 @@ entries:
   - { law: "L3-03", rule: "CH5", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "复盘缺失或未闭环不得关闭事故。" }
   - { law: "L3-03", rule: "CH6", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "未演练的恢复流程不得作为承诺。" }
   - { law: "L3-03", rule: "CH7", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "无记录的冻结无效；须解除或补审批。" }
-  - { law: "L3-03", rule: "CH8", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "无报告通道或压制报告按违规处理；高风险未批准阻断并追责。" }
+  - { law: "L3-03", rule: "CH8", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "无报告通道或压制报告按违规处理；重大/严重事件未批准阻断并追责。" }
   - { law: "L3-03", rule: "CH9", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "未通知/隐瞒按事件与 L2-06 处理；阻断相关服务/发布。" }
   - { law: "L3-04", rule: "EN1", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "边界违规的环境不得发布；隔离并清理数据。" }
   - { law: "L3-04", rule: "EN2", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "无身份/指纹的发布无效；不得对外提供。" }
   - { law: "L3-04", rule: "EN3", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "未批准发布阻断；已发布须撤回/回滚。" }
   - { law: "L3-04", rule: "EN4", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "无迁移/回滚方案的变更不得执行；已执行须恢复。" }
   - { law: "L3-04", rule: "EN5", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "回读失败不得宣称发布成功；须处理或回滚。" }
-  - { law: "L3-04", rule: "EN6", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "无法回滚的发布不得上线；须补回滚或补偿。" }
+  - { law: "L3-04", rule: "EN6", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "无法回滚且未提前声明/无补偿的发布不得上线；已上线须撤回或补偿并追责。" }
   - { law: "L3-04", rule: "EN7", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违规发布无效；须撤回并追责。" }
   - { law: "L3-05", rule: "QU1", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "无目标/不可测不得对外承诺；补目标或撤回。" }
   - { law: "L3-05", rule: "QU2", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "无基线的指标不得作为质量结论；补测量。" }
@@ -84,6 +84,6 @@ entries:
   - { law: "L3-08", rule: "OP2", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "未就绪的开放发布无效；撤回或补齐。" }
   - { law: "L3-08", rule: "OP3", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "不合规资产不得使用/发布；移除或替换。" }
   - { law: "L3-08", rule: "OP4", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "声明缺失的发布无效；补声明或撤回。" }
-  - { law: "L3-08", rule: "OP5", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违规发布撤回并追责；旧版本留档。" }
+  - { law: "L3-08", rule: "OP5", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违规发布撤回并追责；合规公开许可发布不得单方撤回；旧版本留档。" }
   - { law: "L3-08", rule: "OP6", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "未合规贡献不得合入/发布；补合规或拒绝。" }
   - { law: "L3-08", rule: "OP7", verifiers: ["check-statute-grid", "owner-law-review"], consequence: "违规发布须按许可证/新版替代或退役处理；按数据/安全事件处理。" }

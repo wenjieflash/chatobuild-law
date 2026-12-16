@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R6]
 status: pending-review
 owner: wenjie
-revision: 5
+revision: 6
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -26,7 +26,8 @@ scope: 所有块的判定、证据覆盖/抽样、门负例与记录公开
 
 derivation:
   method: 3 要素 × 7 问
-  object: L2-04 未覆盖的判定证据补充要求
+  object: 一次判定/证据审查
+  falsifiable: "若一次真实判定/证据审查不落在 E1–E3 任一要素，或七问无法穷尽，则网格作废。"
   elements:
     - { id: E1, name: 覆盖与抽样, asks: "证据覆盖/抽样是否有定义、可复算、可验证且有偏置说明" }
     - { id: E2, name: 对抗与负例, asks: "每个门是否有真实可失败的负例/对抗样本" }
@@ -52,6 +53,15 @@ amendments:
     counterexample: L3-02 复述 L2-04 JD7/JD8/记录条款，造成双源
     impact: 复核/覆盖/冲突裁决
 
+  - revision: 6
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 补 derivation.object/falsifiable；L3-03 修正 9 要素与 purpose
+    affected: [derivation]
+    migration: 待 owner 复核；网格/规则文本不变
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 推导结构只有要素没有可证伪说明
+    impact: W1 复核/网格
 rules:
   - id: EV3
     name: 覆盖与抽样

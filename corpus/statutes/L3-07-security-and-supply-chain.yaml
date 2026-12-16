@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R2, R3, R6]
 status: pending-review
 owner: wenjie
-revision: 5
+revision: 6
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -24,7 +24,8 @@ scope: >-
 
 derivation:
   method: 7 要素 × 7 问
-  object: 本法所规范的对象
+  object: 一次安全/供应链变更与响应
+  falsifiable: "若一次真实安全/供应链响应不落在 E1–E7 任一要素，或七问无法穷尽，则网格作废。"
   elements:
     - { id: E1, name: 威胁建模, asks: "安全/供应链场景里，威胁建模是什么，威胁、证据与验证如何定义？" }
     - { id: E2, name: 供应链清单, asks: "安全/供应链场景里，供应链清单是什么，威胁、证据与验证如何定义？" }
@@ -44,6 +45,15 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 把规则条文前置为“推导问题”或用统一模板处理 n/a
     impact: 网格、asks、覆盖与复核证据
+  - revision: 6
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 补 derivation.object/falsifiable；L3-03 修正 9 要素与 purpose
+    affected: [derivation]
+    migration: 待 owner 复核；网格/规则文本不变
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 推导结构只有要素没有可证伪说明
+    impact: W1 复核/网格
 rules:
   - id: SC1
     name: 威胁建模

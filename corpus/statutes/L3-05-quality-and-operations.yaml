@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R3, R6]
 status: pending-review
 owner: wenjie
-revision: 5
+revision: 6
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -24,7 +24,8 @@ scope: >-
 
 derivation:
   method: 7 要素 × 7 问
-  object: 本法所规范的对象
+  object: 一次质量/运行测量与复审
+  falsifiable: "若一次真实质量测量/复审不落在 E1–E7 任一要素，或七问无法穷尽，则网格作废。"
   elements:
     - { id: E1, name: 质量目标, asks: "质量/运行场景里，质量目标是什么，如何测量，边界与复审如何做？" }
     - { id: E2, name: 指标与基线, asks: "质量/运行场景里，指标与基线是什么，如何测量，边界与复审如何做？" }
@@ -54,6 +55,15 @@ amendments:
     counterexample: QU5 与 EN3 平行发布门且互不引用
     impact: L3-04/L3-05 发布门
 
+  - revision: 6
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 补 derivation.object/falsifiable；L3-03 修正 9 要素与 purpose
+    affected: [derivation]
+    migration: 待 owner 复核；网格/规则文本不变
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 推导结构只有要素没有可证伪说明
+    impact: W1 复核/网格
 rules:
   - id: QU1
     name: 质量目标

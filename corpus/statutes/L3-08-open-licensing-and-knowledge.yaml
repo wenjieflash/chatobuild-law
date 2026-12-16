@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R1, R3, R5]
 status: pending-review
 owner: wenjie
-revision: 5
+revision: 6
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -24,7 +24,8 @@ scope: >-
 
 derivation:
   method: 7 要素 × 7 问
-  object: 本法所规范的对象
+  object: 一次开放/许可/知识成果发布
+  falsifiable: "若一次真实开放/许可发布不落在 E1–E7 任一要素，或七问无法穷尽，则网格作废。"
   elements:
     - { id: E1, name: 知识成果归属, asks: "开放/许可场景里，知识成果归属是什么，权利义务与证明边界是什么？" }
     - { id: E2, name: 开源就绪与发布, asks: "开放/许可场景里，开源就绪与发布是什么，权利义务与证明边界是什么？" }
@@ -54,6 +55,15 @@ amendments:
     counterexample: 把规则条文前置为“推导问题”或用统一模板处理 n/a
     impact: 网格、asks、覆盖与复核证据
 
+  - revision: 6
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 补 derivation.object/falsifiable；L3-03 修正 9 要素与 purpose
+    affected: [derivation]
+    migration: 待 owner 复核；网格/规则文本不变
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 推导结构只有要素没有可证伪说明
+    impact: W1 复核/网格
 rules:
   - id: OP1
     name: 知识成果归属
