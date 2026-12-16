@@ -1,0 +1,16 @@
+# legacy 补齐包索引
+
+- [L2-01](../governance/transition-packages/L2-01.md)
+- [L2-02](../governance/transition-packages/L2-02.md)
+- [L2-03](../governance/transition-packages/L2-03.md)
+- [L2-04](../governance/transition-packages/L2-04.md)
+- [L2-05](../governance/transition-packages/L2-05.md)
+- [L2-06](../governance/transition-packages/L2-06.md)
+- [L2-07](../governance/transition-packages/L2-07.md)
+- [L2-08](../governance/transition-packages/L2-08.md)
+- [L2-10](../governance/transition-packages/L2-10.md)
+- [L3-01](../governance/transition-packages/L3-01.md)
+- [release.bootstrap](../governance/transition-packages/release.bootstrap.md)
+- [release.channels](../governance/transition-packages/release.channels.md)
+- [release.gates](../governance/transition-packages/release.gates.md)
+- [release.open-source](../governance/transition-packages/release.open-source.md)
