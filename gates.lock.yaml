@@ -6,13 +6,13 @@ entries:
   - { path: scripts/check-ai-authority.mjs, sha256: df22f09fcc75c71dc97f054a7d8aa209de584480b10376770062316cc196d7ae }
   - { path: scripts/check-block.mjs, sha256: 7f25e23ce80369820c431f8c587366e1ee2197aafe1457c9d4815fd3d44154a7 }
   - { path: scripts/check-decomposition.mjs, sha256: 84c6717c9edf479a2178b516b646cc20569c5dfb4d06675c661c05511c9e32fc }
-  - { path: scripts/check-delegation.mjs, sha256: 864e0f42410e8e9999a942ea7a4950cc10184762cf1165d9b1b9f45d591b6142 }
+  - { path: scripts/check-delegation.mjs, sha256: 54e7d308378d08c808be5843957f9959286dce6258c926612998c9492be0276f }
   - { path: scripts/check-disposition-templates.mjs, sha256: 02338e44e1b398a629073b6c007b944818f8877f98ea00c5f9a478363398098e }
   - { path: scripts/check-gates.mjs, sha256: 6aa7ea5150e799b1349beca85492a7f939f37bc81c186b33ef8013109796ecb8 }
   - { path: scripts/check-generation-law.mjs, sha256: 01875ec253181c4b3254fc87ce684389a28fe010f092934d7998d8096a2380db }
   - { path: scripts/check-grid.mjs, sha256: 1bae8467582e50c8bd0f550178307a89b4aea084e9cd6724220edcd95a4054f6 }
   - { path: scripts/check-law-coverage.mjs, sha256: 023da08343aacf5be46f0314c863725f5ded058d5c2f1d36a48998e6570453ad }
-  - { path: scripts/check-law-files.mjs, sha256: 647474e2729f97fa1d78233668a6f48bca8efb1570351f09a436f393d79db824 }
+  - { path: scripts/check-law-files.mjs, sha256: 4ef2f5647052a4de31f6cb71e031a408e8333d20c66374b22639233e2d002ee9 }
   - { path: scripts/check-law-fingerprint.mjs, sha256: 586d1e6b400e32a1b7cee4cc1eb1f07c35022fad51d134758205ebe0c054bca7 }
   - { path: scripts/check-law-identity-parity.mjs, sha256: eafb14f7a1d05221db7a9319e7a8eb62b92e77c10edaec524c5494d8338a7f8c }
   - { path: scripts/check-local-paths.mjs, sha256: e4a14be3c383ba2817bd9d86bddab25325a563aeea91a3576e9c8aad687eb4d7 }

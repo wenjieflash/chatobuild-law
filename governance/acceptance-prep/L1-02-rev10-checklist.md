@@ -23,3 +23,13 @@
 - 不把 L1-02 改 accepted
 - 不把草稿卡当 acceptance 卡
 - 不写入 law-coverage 的 L1-02 条目（会造成 pending 规则覆盖失败）
+
+
+## 同批操作（acceptance 时，缺一即红门）
+
+1. 两轮 rev10 独立复核：`reviewedRevision=10`、reviewer 不同于 author、findings 全部 closed、evidence 路径可解析。
+2. owner 签 acceptance 决策卡（`governance/decision-cards/`，含精确行）。
+3. 写 acceptance：basis、approvedBy、acceptedAt、risk R3、ownerExplicit true、contentFingerprint、lawRevision 10、reviews、unresolvedCritical 0。
+4. 把 LF1–LF21 从 `governance/coverage/pending-coverage-draft.yaml` 迁入 `law-coverage.yaml`（21 条），并从草稿移除 L1-02 的 21 条（81→60）。
+5. 更新 `corpus/index.yaml`、`docs/CORPUS.md`、`rendered/`，加 round-ledger 行。
+6. 复核后重算 contentFingerprint 与 lawIdentity，`npm run audit` 全绿并留证。

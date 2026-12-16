@@ -109,6 +109,11 @@ function validateLawFile(rel, d, category) {
     const g1Ok = /所有者/u.test(String(g1?.decidedBy ?? ""));
     if (!ratOk && !noteOk && !g1Ok) fail(`${rel}: status=accepted 但缺 owner 批准证据（ratification/g1Approval 含所有者，或 status_note 中所有者批准记录）`);
   }
+  if (d.id === "L1-02") {
+    const lf1 = rules.find((r) => r.id === "LF1");
+    if (!Array.isArray(d.interpretations) || !d.interpretations.includes("INT-2026-12-15-P5-L3")) fail(`${rel}: L1-02 必须引用 owner 解释 INT-2026-12-15-P5-L3`);
+    if (!lf1 || !String(lf1.statement ?? "").includes("INT-2026-12-15-P5-L3")) fail(`${rel}: LF1 必须引用 INT-2026-12-15-P5-L3`);
+  }
   if (Array.isArray(d.interpretations)) {
     for (const id of d.interpretations) {
       const ip = join(ROOT, "governance", "interpretations", `${id}.md`);

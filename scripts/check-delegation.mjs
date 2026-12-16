@@ -111,6 +111,9 @@ export function validateAcceptance({ mandate, law, acceptance, task = "acceptanc
   if (String(acceptance.acceptedAt ?? "") < String(mandate.issuedAt ?? "")) m("acceptedAt 早于 mandate 签发日");
   if (String(acceptance.acceptedAt ?? "") > String(mandate.expiresAt ?? "")) m("acceptedAt 晚于 mandate 到期日");
   if (String(acceptance.acceptedAt ?? "") > String(now)) m("acceptedAt 不能是未来日期");
+  if (!law.reviewDue) m("acceptance 法缺 reviewDue");
+  else if (String(law.reviewDue) <= String(acceptance.acceptedAt ?? "")) m("reviewDue 不晚于 acceptedAt");
+  if (!law.effectiveAt) m("acceptance 法缺 effectiveAt");
   if (Number(acceptance.lawRevision) !== Number(law.revision)) m(`lawRevision 不匹配：acceptance=${acceptance.lawRevision}，law=${law.revision}`);
   if (String(acceptance.contentFingerprint ?? "") !== lawContentFingerprint(law)) m("contentFingerprint 不匹配当前法条内容");
   if (Number(acceptance.unresolvedCritical ?? 0) !== 0) m("unresolvedCritical 必须为 0");
@@ -306,7 +309,7 @@ function selftest() {
     id: `RV-${role}-${reviewer}`, role, reviewer, author: "author-ai", independent: true,
     reviewedRevision: 1, findings: [], conclusion: "conditional", evidence: ["test/evidence.txt"], ...extra,
   });
-  const lawObj = { id: "LT-1", revision: 1 };
+  const lawObj = { id: "LT-1", revision: 1, reviewDue: "2027-01-01", effectiveAt: "2027-01-01" };
   const base = {
     basis: "OM-TEST", approvedBy: "wenjie（所有者）", acceptedAt: "2026-12-15", contentFingerprint: lawContentFingerprint(lawObj),
     risk: "R1", author: "author-ai", reviews: [review("red-team", "rev-red"), review("verifier", "rev-ver")],
