@@ -7,7 +7,7 @@ kindOfLaw: relational
 relations: [R1, R2, R3, R6]
 status: pending-review
 owner: wenjie
-revision: 6
+revision: 7
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -58,6 +58,15 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: L2 数据法把数据事件定义交给 L3，位阶倒置
     impact: L2-09/L3-03 事件引用
+  - revision: 7
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: DT9/DT12 的“高风险”统一为 L3-03 CH3 的重大/严重事件；补 testable 人工批准判据
+    affected: [DT9, DT12, testable]
+    migration: 待 owner 复核；事件等级按 L3-03
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: L2 数据事件仍用 LF19 高风险，与 L3-03 事件等级冲突
+    impact: W1 复核/事件通知
 rules:
   - id: DT1
     name: 数据分类与清单
@@ -138,9 +147,9 @@ rules:
       数据泄露、误用、越权、丢失或供应商违规时，事件登记、分级程序按 L3-03；数据事件的定义、分类、租户与保密要素以本 L2-09 为准，冲突时以 L2-09 为准；通知按 DT12；
       本条补充：立即限制传播、受影响数据/产物标记、隔离或删除；评估范围并补救；
       判定/证据记录按 L2-04/L2-07 只追加、不擦除，过期标记 expired；不得隐瞒；
-      高风险后续处理须人工批准。
+      重大/严重事件（按 L3-03 CH3 定义）的后续处理须 owner 或人 Gate 批准；不得复用 LF19 的授权风险等级。
     testable:     >-
-      事件登记/通知记录按 L3-03 可查；数据隔离/删除与证据保留记录可查；隐瞒、未通知或未处置即 FAIL。
+      事件登记/通知记录按 L3-03 可查；数据隔离/删除与证据保留记录可查；隐瞒、未通知、未处置或重大/严重事件未批准即 FAIL。
     consequence:     >-
       按 L2-06 责任与救济处置；阻断相关服务/发布；补通知与补救。
 
@@ -171,7 +180,7 @@ rules:
       通知 owner、受影响数据主体或合同约定方；记录发现/确认/通知时间、范围、影响与补救；
       高风险后续处理须人工批准；不得隐瞒。
     testable: >-
-      事件记录含发现/确认/通知时间、对象、范围与补救；未在时限内通知或隐瞒即 FAIL；
+      事件记录含发现/确认/通知时间、对象、范围与补救；未在时限内通知、隐瞒或重大/严重事件未批准即 FAIL；
       按 L3-03/L2-06 联动。
     consequence: >-
       未通知或隐瞒按数据事件与 L2-06 处理；阻断相关服务/发布。

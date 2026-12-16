@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R2, R5, R6]
 status: pending-review
 owner: wenjie
-revision: 10
+revision: 11
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -84,6 +84,15 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 所有要素共用“数量/成本无统一上限”的模板理由
     impact: W1 复核
+  - revision: 11
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: CH3 testable 增加重大/严重事件未批准即 FAIL 的判据
+    affected: [CH3 testable]
+    migration: 待 owner 复核
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 事件登记可查但重大事件无人批准仍被放行
+    impact: W1 复核
 rules:
   - id: CH1
     name: 变更集
@@ -108,7 +117,7 @@ rules:
       事件等级按影响范围、严重度与可恢复性至少分为“一般/重大/严重”；重大/严重事件的后续处置须 owner 或人 Gate 批准。
       本条为事件登记与分级的一般权威；L2-09/L3-07 的事件条款引用本条，不另设平行登记；事件等级不得直接复用 LF19 的授权风险等级。
     testable: >-
-      事件记录可查；隐瞒或漏报即 FAIL。
+      事件记录可查；隐瞒、漏报或重大/严重事件未批准即 FAIL。
     consequence: >-
       未登记事件按违规处理；须补记、评估与追责。
   - id: CH4
