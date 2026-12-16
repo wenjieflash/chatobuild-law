@@ -6,6 +6,7 @@ layer: L2
 kindOfLaw: thematic
 relations: [R1, R2, R3, R5, R6]
 status: accepted
+reviewDue: "2027-06-30"
 owner: wenjie
 g1Approval:
   decidedBy: wenjie（所有者）

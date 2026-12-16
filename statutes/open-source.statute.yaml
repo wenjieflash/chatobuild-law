@@ -3,6 +3,8 @@ kind: Statute
 id: release.open-source
 title: 开源就绪律
 status: accepted
+revision: 1
+reviewDue: "2027-06-30"
 owner: wenjie
 covers: [A1, A2, A3, A4, A5, A6, A7]
 purpose: >-

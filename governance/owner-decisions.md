@@ -42,3 +42,10 @@
 
 - owner 选择全部接受：R2 的 L3-02/L3-03/L3-05/L3-06 与 R3 的 L2-09/L3-04/L3-07/L3-08。
 - 依据：law-freeze-final 最终复核 PASS；8 张 acceptance 决策卡与 acceptance 记录。
+
+
+### 2026-12-16 14 部 legacy 全部接受（owner 明示）
+
+- owner 选择全部接受：release.bootstrap、release.gates、release.open-source、release.channels、L2-01–L2-08、L2-10、L3-01。
+- 含 R3 的 release.open-source / release.channels 明示接受。
+- 状态：接受决定已记录；acceptance 记录待两轮独立复核补齐后写入。

@@ -6,6 +6,7 @@ layer: L2
 kindOfLaw: relational
 relations: [R5]
 status: accepted
+reviewDue: "2027-06-30"
 owner: wenjie
 derivesFrom: [A5, P6, P7]
 revision: 3   # 2026-12-14：V2 收紧（定义纯文档版本），实质修订必须递增

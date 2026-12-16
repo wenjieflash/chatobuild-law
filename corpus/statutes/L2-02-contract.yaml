@@ -6,6 +6,7 @@ layer: L2
 kindOfLaw: relational
 relations: [R2]
 status: accepted
+reviewDue: "2027-06-30"
 owner: wenjie
 derivesFrom: [A1, A5, P5, P7]
 revision: 1

@@ -6,6 +6,7 @@ layer: L2
 kindOfLaw: relational
 relations: [R1, R4]
 status: accepted
+reviewDue: "2027-06-30"
 owner: wenjie
 proposer: lead（AI 执行者）
 dependsOn: [P1, P2, P3, P4, P6, P7]

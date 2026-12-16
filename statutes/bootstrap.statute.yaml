@@ -3,6 +3,8 @@ kind: Statute
 id: release.bootstrap
 title: 自举条款
 status: accepted
+revision: 1
+reviewDue: "2027-06-30"
 owner: wenjie
 covers: [A3, A6]
 purpose: >-

@@ -3,6 +3,8 @@ kind: Statute
 id: release.gates
 title: 门可信律
 status: accepted
+revision: 1
+reviewDue: "2027-06-30"
 owner: wenjie
 covers: [A3]
 purpose: >-

@@ -6,6 +6,7 @@ layer: L2
 kindOfLaw: relational
 relations: [R6]
 status: accepted
+reviewDue: "2027-06-30"
 owner: wenjie
 g1Approval:
   decidedBy: wenjie（所有者）
