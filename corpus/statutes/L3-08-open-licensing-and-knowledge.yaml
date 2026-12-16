@@ -44,7 +44,6 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 把违规发布撤回与合规公开许可撤回混同
     impact: 受影响的审核/网格/覆盖记录
-amendments:
   - revision: 5
     decidedBy: lead（AI 执行者，草案）
     at: "2026-12-16"
@@ -54,6 +53,7 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 把规则条文前置为“推导问题”或用统一模板处理 n/a
     impact: 网格、asks、覆盖与复核证据
+
 rules:
   - id: OP1
     name: 知识成果归属

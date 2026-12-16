@@ -44,6 +44,16 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 把规则条文前置为“推导问题”或用统一模板处理 n/a
     impact: 网格、asks、覆盖与复核证据
+  - revision: 5
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: QU5 引用 L3-04 EN3 的通用发布门，避免平行发布门
+    affected: [QU5]
+    migration: 发布质量门按 L3-04 EN3 + L3-05 QU5
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: QU5 与 EN3 平行发布门且互不引用
+    impact: L3-04/L3-05 发布门
+
 rules:
   - id: QU1
     name: 质量目标

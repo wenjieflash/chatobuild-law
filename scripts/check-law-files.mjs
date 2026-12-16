@@ -66,6 +66,13 @@ const parseCache = new Map();
 function parseFile(rel) {
   if (parseCache.has(rel)) return parseCache.get(rel);
   const text = read(rel);
+  const topSeen = new Map();
+  for (const [i, line] of text.split("\n").entries()) {
+    const m = /^([A-Za-z][A-Za-z0-9_]*):/.exec(line);
+    if (!m) continue;
+    if (topSeen.has(m[1])) fail(`${rel}: 顶层键重复：${m[1]}（第 ${topSeen.get(m[1]) + 1} 行与第 ${i + 1} 行），会被解析器静默覆盖`);
+    else topSeen.set(m[1], i);
+  }
   scanStrictScalars(rel, text);
   let parsed;
   try {
@@ -92,6 +99,10 @@ function validateLawFile(rel, d, category) {
   if (d.kind && !["Statute", "StatuteProposal"].includes(String(d.kind))) fail(`${rel}: kind 非法（${d.kind}）`);
   if (d.status && !STATUSES.has(String(d.status))) fail(`${rel}: status 非法（${d.status}）`);
   if (typeof d.id === "string" && !/^[A-Za-z][A-Za-z0-9.-]*$/u.test(d.id)) fail(`${rel}: id 格式非法（${d.id}）`);
+  if (Array.isArray(d.amendments) && d.amendments.length) {
+    const max = Math.max(...d.amendments.map((a) => Number(a.revision)));
+    if (Number(d.revision) !== max) fail(`${rel}: revision 必须等于 amendments 最新 revision（revision=${d.revision}, amendments=${max}）`);
+  }
   const rules = [...(Array.isArray(d.rules) ? d.rules : []), ...(Array.isArray(d.clauses) ? d.clauses : [])];
   if (rules.length === 0) fail(`${rel}: 缺少 rules/clauses`);
   for (const [i, rule] of rules.entries()) {

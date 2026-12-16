@@ -42,7 +42,6 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 把可重跑的证据误判为不可逆
     impact: 受影响的审核/网格/覆盖记录
-amendments:
   - revision: 5
     decidedBy: lead（AI 执行者，草案）
     at: "2026-12-16"
@@ -52,6 +51,7 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: L3-02 复述 L2-04 JD7/JD8/记录条款，造成双源
     impact: 复核/覆盖/冲突裁决
+
 rules:
   - id: EV3
     name: 覆盖与抽样
