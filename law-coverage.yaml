@@ -52,6 +52,27 @@ verifiers:
     type: manual
     procedure: owner-law-review
 entries:
+  - { law: "L1-02", rule: "LF1", verifiers: ["check-law-files", "owner-law-review"], consequence: "无法源依据的条款不生效；未裁决的冲突阻塞合并/判定/发布；违反上位法的条款可被撤销。" }
+  - { law: "L1-02", rule: "LF2", verifiers: ["check-law-files", "check-law-fingerprint", "owner-law-review"], consequence: "缺字段、无来源或静默改动的法条视为未批准；旧结论不可作为当前依据；须回滚或重新批准。" }
+  - { law: "L1-02", rule: "LF3", verifiers: ["check-law-files", "owner-law-review"], consequence: "未先立法的行为视为未授权，不得作为当前能力或对外承诺；阻塞发布；补立法或撤销。" }
+  - { law: "L1-02", rule: "LF4", verifiers: ["check-law-files", "owner-law-review"], consequence: "未经批准的修改不生效；已发布内容被静默改动视为违规；须回滚或补批准。" }
+  - { law: "L1-02", rule: "LF5", verifiers: ["owner-law-review"], consequence: "过期条款不得作为批准/阻断/判定依据；依赖过期条款的结论须重判。" }
+  - { law: "L1-02", rule: "LF6", verifiers: ["check-law-fingerprint", "owner-law-review"], consequence: "缺指纹或过期的判定不得作为当前结论；必须重跑判定；相关批准须重新审定。" }
+  - { law: "L1-02", rule: "LF7", verifiers: ["check-law-coverage", "owner-law-review"], consequence: "无覆盖规则不得 accepted；已 accepted 的退回 pending-review；不得据其作出判定。" }
+  - { law: "L1-02", rule: "LF8", verifiers: ["check-law-files", "owner-law-review"], consequence: "未经法律明示的例外无效；越权例外视为未授权；可被阻断/撤销。" }
+  - { law: "L1-02", rule: "LF9", verifiers: ["check-delegation", "owner-law-review"], consequence: "未经人批准的规则不生效；自批/越权提案作废；须补批准或撤回。" }
+  - { law: "L1-02", rule: "LF10", verifiers: ["check-law-files", "owner-law-review"], consequence: "未审阅或未公开（无合法例外）的草案不得生效；须补审议或撤回。" }
+  - { law: "L1-02", rule: "LF11", verifiers: ["check-law-files", "check-law-coverage", "owner-law-review"], consequence: "未公布/未登记者不得执行；须补登记与公布；已执行事项按未授权处理。" }
+  - { law: "L1-02", rule: "LF12", verifiers: ["check-law-files", "owner-law-review"], consequence: "未经授权或越权的解释无效；受影响的决定须重审。" }
+  - { law: "L1-02", rule: "LF13", verifiers: ["owner-law-review", "check-law-files"], consequence: "冲突未裁决时不得执行/发布；已执行的可被撤销或重判；需修法。" }
+  - { law: "L1-02", rule: "LF14", verifiers: ["owner-law-review", "check-law-files"], consequence: "失效清理不合格不得发布新法典版本；发现静默删除须恢复并追责。" }
+  - { law: "L1-02", rule: "LF15", verifiers: ["check-law-files", "owner-law-review"], consequence: "未经批准的溯及适用无效；过渡缺失导致的操作须回滚或按旧法处理。" }
+  - { law: "L1-02", rule: "LF16", verifiers: ["check-law-files", "owner-law-review"], consequence: "未登记的块规则/外部规则不得作为法定依据；冲突规则以上位法为准；须补登记或修订。" }
+  - { law: "L1-02", rule: "LF17", verifiers: ["check-delegation", "owner-law-review"], consequence: "无有效批准依据不得标 accepted；越权/过期/自签的接受无效；须回滚并补批准。" }
+  - { law: "L1-02", rule: "LF18", verifiers: ["check-delegation", "owner-law-review"], consequence: "复核不满足不得 accepted；已有 accepted 的须退回 pending-review 并重审，LF21 存量过渡除外。" }
+  - { law: "L1-02", rule: "LF19", verifiers: ["check-delegation", "owner-law-review"], consequence: "越级通过无效；须退回按对应等级处理；R3 未经 owner 明示不得执行。" }
+  - { law: "L1-02", rule: "LF20", verifiers: ["check-delegation", "owner-law-review"], consequence: "缺决策卡的接受无效；owner 撤回/否决后相关接受不得继续生效；须回滚/重审。" }
+  - { law: "L1-02", rule: "LF21", verifiers: ["check-delegation", "check-law-files", "owner-law-review"], consequence: "过渡期届满仍未补齐的法退回 pending-review，不得作为当前裁定依据；过渡期外的存量法不豁免。" }
   - { law: "release.bootstrap", rule: "BOOT-1", verifiers: ["judge-bootstrap"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
   - { law: "release.bootstrap", rule: "BOOT-2", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }
   - { law: "release.bootstrap", rule: "BOOT-3", verifiers: ["owner-law-review"], consequence: "违反者按 release/judge 判定与 L2-06/L2-07 处置；阻断发布并留痕。" }

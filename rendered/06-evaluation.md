@@ -2,7 +2,7 @@
 
 ## 结论
 
-law 的骨架、门禁和治理机制已成形；当前仍是 **pending-review / acceptance 0**，不能对外发布。L1-02 rev10 与 W1 L2/L3 均已用满两轮复核并转 owner 决策卡。
+law 的骨架、门禁和治理机制已成形；当前仍是 **acceptance 1（L1-02 rev10, R3）；W1 仍 pending**，不能对外发布。L1-02 rev10 与 W1 L2/L3 均已用满两轮复核并转 owner 决策卡。
 
 ## 当前快照
 
@@ -11,9 +11,9 @@ law 的骨架、门禁和治理机制已成形；当前仍是 **pending-review /
 | 宪法 | 0.3.0 |
 | L1-02 立法法 | **rev10，pending-review**；49/49 网格；21 条逐条 covers；F3/F4 修复；rev10 transition |
 | accepted | 125 条 / 14 部（均为 legacy，无 acceptance） |
-| pending-review | 81 条 / 9 部（L1-02、L2-09、L3-02–08） |
+| pending-review | 60 条 / 8 部（L2-09、L3-02–08） |
 | legacy | 14 部；W2 补齐包；11 部缺 reviewDue、4 部 release.* 缺 revision |
-| 覆盖 | accepted 125/125；pending 草稿 81/81 |
+| 覆盖 | accepted 146/146；pending 草稿 60/60 |
 | lawIdentity | `rules 328b447082b9` / `gates a0606ca120c4` / `governance 97876628db63`；206 rules / 27 executors |
 | 发布 | 0.15.2 [未发布]；W4 已做候选预演，未 bump/tag/publish |
 

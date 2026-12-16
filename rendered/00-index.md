@@ -1,9 +1,9 @@
 # Chatobuild Law · 渲染文档包
 
-生成日期：2026-12-16；当前 lawIdentity：`{"law":"0.3.0","rules":"d472871f4700","gates":"0122d4af71a0","governance":"bfbe754a2805","ruleCount":206,"executorCount":27}`。
+生成日期：2026-12-16；当前 lawIdentity：`{"law":"0.3.0","rules":"d472871f4700","gates":"0122d4af71a0","governance":"f969171a74ad","ruleCount":206,"executorCount":27}`。
 
 - [01 宪法](01-constitution.md)
-- [02 立法法 L1-02（rev10，pending-review）](02-legislation-law.md)
+- [02 立法法 L1-02（rev10，accepted）](02-legislation-law.md)
 - [03 治理文件](03-governance.md)
 - [04 覆盖映射](04-coverage.md)
 - [05 当前状态与审计证据](05-audit.md)
