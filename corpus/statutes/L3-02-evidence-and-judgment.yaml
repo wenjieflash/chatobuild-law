@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R6]
 status: pending-review
 owner: wenjie
-revision: 4
+revision: 5
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -20,8 +20,8 @@ purpose: >-
   不复制 L2-04 的 JD1–JD8。
 note: >-
   第二轮独立复核发现：完全退役 L3-02 会使 EV3（覆盖/抽样）、EV4（负例/对抗）、EV6（记录/公开/失败）
-  失去承接；依 owner「先跨法收敛」指示，L3-02 窄化为补充法，只保留这三条，其余由 L2-04 权威覆盖；
-  仍为 pending-review，待 owner 接受。
+  失去承接；依 owner「先跨法收敛」指示，L3-02 窄化为补充法：EV3 补覆盖/抽样、EV4 补对抗/滥用负例、
+  EV6 补失败项公开；其余由 L2-04 / release.gates / L2-07 权威覆盖；仍为 pending-review，待 owner 接受。
 scope: 所有块的判定、证据覆盖/抽样、门负例与记录公开
 
 derivation:
@@ -42,6 +42,16 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 把可重跑的证据误判为不可逆
     impact: 受影响的审核/网格/覆盖记录
+amendments:
+  - revision: 5
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: EV4 收敛为“对抗/滥用/越权负例”补充；EV6 收敛为“失败项公开”补充，引用 L2-04/release.gates/L2-07
+    affected: [note, EV4, EV6]
+    migration: 待 owner 复核；与 L2-04 冲突按现有 transition 以 L2-04 为准
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: L3-02 复述 L2-04 JD7/JD8/记录条款，造成双源
+    impact: 复核/覆盖/冲突裁决
 rules:
   - id: EV3
     name: 覆盖与抽样
@@ -54,7 +64,8 @@ rules:
   - id: EV4
     name: 对抗与负例
     statement: >-
-      每个判定/门须有负例或对抗样本，证明其能把违规判为 FAIL；只测正常路径不算验证。
+      在 L2-04 JD8(c) 与 release.gates GATE-FIXTURE 的合格/不合格样本之外，每个判定/门还须有对抗、
+      滥用或越权负例，证明其能把违规判为 FAIL；只测正常路径或只测已知非法输入不算覆盖。
     testable: >-
       负例/对抗用例存在且实际 FAIL；无负例或只跑正例即 FAIL。
     consequence: >-
@@ -62,7 +73,8 @@ rules:
   - id: EV6
     name: 记录与公开
     statement: >-
-      判定记录须含证据、方法、结论、失败项与复核；按 L2-07 保存；对外公开按 L3-08；不得隐藏失败。
+      判定记录字段与保存按 L2-04 JD7 / L2-07；本条只补：失败项须可追溯，对外公开按 L3-08，
+      不得隐藏失败；记录不全不重复规定，按 L2-04 处理。
     testable: >-
       记录字段齐全、可查；关键失败项可追溯；缺失败项/隐藏即 FAIL。
     consequence: >-
