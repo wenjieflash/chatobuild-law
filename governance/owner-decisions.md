@@ -24,3 +24,8 @@
 ## 2026-12-15 B2 legacy 授权（owner）
 
 > 把 14 部 legacy 法加入 mandate scope；L2-01..08、L2-10、L3-01 定 R2；release.open-source、release.channels 定 R3；release.bootstrap、release.gates 定 R1；允许 2027-06-30 前按 owner 决定补 acceptance。
+
+
+## 2026-12-15 F3/F4（owner）
+
+> F3 选 A（owner 按 LF12 出解释记录）；F4 选 A（max(2027-06-30, 生效日+180天)，并延长 mandate 至 2028-06-30）。

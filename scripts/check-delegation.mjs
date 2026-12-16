@@ -210,7 +210,7 @@ function main() {
     legacyDoc = readYaml("governance/legacy-accepted.yaml");
     const yamlLegacy = new Set(Array.isArray(legacyDoc.acceptedLegacy) ? legacyDoc.acceptedLegacy : []);
     if (yamlLegacy.size !== legacy.size || [...legacy].some((id) => !yamlLegacy.has(id))) fail("legacy-accepted.yaml 与 check-delegation LEGACY_IDS 不一致");
-    if (legacyDoc.transitionUntil !== "2027-06-30") fail("legacy transitionUntil 必须为 2027-06-30（与 LF21 一致）");
+    if (legacyDoc.transitionUntil !== "2028-06-30") fail("legacy transitionUntil 必须为 2028-06-30（与 LF21/mandate 一致）");
     legacyUntil = Date.parse(`${legacyDoc.transitionUntil ?? ""}T23:59:59Z`);
     legacyExpired = Number.isFinite(legacyUntil) && Date.now() > legacyUntil;
     const l102 = scanLaws().find((l) => String(l.id) === "L1-02");

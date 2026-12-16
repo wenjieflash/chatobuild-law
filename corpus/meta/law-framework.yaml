@@ -56,13 +56,23 @@ amendments:
     effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
     counterexample: major accepted-risk 被放行、LF21 仅有静态豁免
     impact: check-delegation 过渡到期/清单校验；LF18 major 规则
-revision: 6
-reviewDue: "2027-06-30"
+  - revision: 7
+    decidedBy: wenjie（所有者）
+    at: "2026-12-15"
+    reason: F3 owner 解释（P5/L3 位阶细化）；F4 过渡期 max(2027-06-30,生效日+180天) 并延长 mandate/reviewDue
+    affected: [LF1, LF21, reviewDue, effectiveAt, mandate]
+    migration: L1-02 生效后存量过渡至 max(2027-06-30,生效日+180天)，不晚于 2028-06-30
+    effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
+    counterexample: L1-02 位阶无 owner 解释；批准晚于 2027-06-30 导致过渡期倒挂
+    impact: governance/interpretations/INT-2026-12-15-P5-L3.md；owner-mandate expiresAt；legacy transitionUntil
+revision: 7
+reviewDue: "2028-06-30"
 effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
 effectiveCondition: "owner 批准并公布后生效"
 transition: >-
   本修订（rev6）自 owner 批准并公布日与 2027-01-01 较晚者生效；生效前按已公布旧版执行；
   旧版可读；不溯及既往。
+interpretations: [INT-2026-12-15-P5-L3]
 covers: [A3, A5, C1]
 derivesFrom: [P1, P2, P3, P4, P5, P6, P7]
 purpose: >-
@@ -80,7 +90,7 @@ rules:
     name: 法源位阶与冲突规则
     statement: >-
       法的位阶为：宪法 > 基本法 > 一般性法律 > 块/领域规章。下位法不得违反上位法。
-      同一事项多法并存时，同层内特别法优先于一般法（一般性法律为基本法下的下位层级，属对宪法 P5 的细化）；
+      同一事项多法并存时，同层内特别法优先于一般法（一般性法律为基本法下的下位层级，属对宪法 P5 的细化（owner 解释记录 INT-2026-12-15-P5-L3））；
       以新替旧必须显式声明替代，未声明即两法并存、按一般规定处理；冲突须有显式裁决记录，
       不得由实现、测试、fixture 或口头约定静默覆盖。
     testable: >-
@@ -306,9 +316,9 @@ rules:
     statement: >-
       本法生效前已 accepted 的以下 14 部存量法（release.bootstrap、release.gates、release.open-source、
       release.channels、L2-01、L2-02、L2-03、L2-04、L2-05、L2-06、L2-07、L2-08、L2-10、L3-01）
-      自本法生效之日起至 2027-06-30 为存量过渡期。过渡期内继续有效，但须在到期前由 owner 确认
-      并补齐 owner 批准、acceptance 与独立复核（两轮），同时补齐 reviewDue 与 revision 字段；
-      逾期未补者退回 pending-review；过渡期不得扩充到其他法。
+      自本法生效之日起至 max(2027-06-30, 生效日+180天) 为存量过渡期，且不得晚于 mandate 到期日
+      2028-06-30。过渡期内继续有效，但须在到期前由 owner 确认并补齐 owner 批准、acceptance 与独立复核（两轮），
+      同时补齐 reviewDue 与 revision 字段；逾期未补者退回 pending-review；过渡期不得扩充到其他法。
     testable: >-
       check-delegation/owner-law-review 核对 14 部过渡清单、到期日与补齐记录；
       到期未补或清单被扩充即 FAIL。
