@@ -3,7 +3,7 @@
     "law": "0.3.0",
     "rules": "5b40462adde6",
     "gates": "b7987946e516",
-    "governance": "a091810c2cd9",
+    "governance": "5c564f0899b4",
     "ruleCount": 206,
     "executorCount": 27
   },
@@ -11,7 +11,7 @@
     "law": "0.3.0",
     "rules": "5b40462adde6",
     "gates": "b7987946e516",
-    "governance": "a091810c2cd9",
+    "governance": "5c564f0899b4",
     "ruleCount": 206,
     "executorCount": 27
   }

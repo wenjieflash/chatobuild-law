@@ -1,0 +1,21 @@
+version: 1
+kind: NegativeCaseLibrary
+status: draft
+note: 反例库；不改变任何法。每条必须能被门或明确人工程序阻断。
+cases:
+  - { id: NG-01, construct: 删除 pending 法的网格, expect: check-statute-grid FAIL, gate: check-statute-grid, evidence: scripts/check-statute-grid.mjs --self-test }
+  - { id: NG-02, construct: 删除任一网格格, expect: check-statute-grid FAIL, gate: check-statute-grid }
+  - { id: NG-03, construct: n/a 理由过短, expect: check-statute-grid FAIL, gate: check-statute-grid }
+  - { id: NG-04, construct: covered 未引用条款, expect: check-statute-grid FAIL, gate: check-statute-grid }
+  - { id: NG-05, construct: pending 缺 due, expect: check-statute-grid FAIL, gate: check-statute-grid }
+  - { id: NG-06, construct: 条款未覆盖任何格, expect: check-statute-grid FAIL, gate: check-statute-grid }
+  - { id: NG-07, construct: pending 超基线, expect: check-statute-grid FAIL, gate: check-statute-grid }
+  - { id: NG-08, construct: decisionCard revision 不匹配, expect: check-delegation FAIL, gate: check-delegation }
+  - { id: NG-09, construct: major 以 accepted-risk 放行, expect: check-delegation FAIL, gate: check-delegation --self-test }
+  - { id: NG-10, construct: review conclusion=fail, expect: check-delegation FAIL, gate: check-delegation --self-test }
+  - { id: NG-11, construct: contentFingerprint 不匹配, expect: check-delegation FAIL, gate: check-delegation }
+  - { id: NG-12, construct: accepted 规则缺 coverage, expect: check-law-coverage FAIL, gate: check-law-coverage }
+  - { id: NG-13, construct: pending 覆盖草稿漏规则, expect: check-pending-coverage FAIL, gate: check-pending-coverage }
+  - { id: NG-14, construct: transitionUntil 晚于 mandate, expect: check-delegation FAIL, gate: check-delegation }
+  - { id: NG-15, construct: owner 台账撤回记录, expect: check-delegation FAIL, gate: check-delegation }
+  - { id: NG-16, construct: 解释记录缺字段, expect: check-law-files FAIL, gate: check-law-files }

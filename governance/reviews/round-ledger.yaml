@@ -1,0 +1,15 @@
+version: 1
+kind: ReviewRoundLedger
+status: draft
+note: 只记录复核轮次与结论；不替代 acceptance 决策。
+rounds:
+  - { id: R1, date: "2026-12-15", target: "round1", reviewers: [red-team, verifier], verdicts: { red-team: fail, verifier: conditional }, record: REV-2026-12-15-red-team.md / REV-2026-12-15-verifier.md }
+  - { id: R2, date: "2026-12-15", target: "round2", reviewers: [red-team, verifier], verdicts: { red-team: fail, verifier: conditional }, record: REV-2026-12-15-red-team-round2.md / REV-2026-12-15-verifier-round2.md }
+  - { id: R3, date: "2026-12-15", target: "round3", reviewers: [red-team, verifier], verdicts: { red-team: fail, verifier: fail }, record: REV-2026-12-15-red-team-round3.md / REV-2026-12-15-verifier-round3.md }
+  - { id: R4, date: "2026-12-15", target: "round4", reviewers: [red-team, verifier], verdicts: { red-team: fail, verifier: fail }, record: REV-2026-12-15-red-team-round4.md / REV-2026-12-15-verifier-round4.md }
+  - { id: L102-R3, date: "2026-12-15", target: "L1-02 rev3", reviewers: [red-team, verifier], verdicts: { red-team: fail, verifier: fail }, record: REV-2026-12-15-l102-red-team.md / REV-2026-12-15-l102-verifier.md }
+  - { id: L102-R4, date: "2026-12-15", target: "L1-02 rev4", reviewers: [red-team, verifier], verdicts: { red-team: fail, verifier: conditional }, record: REV-2026-12-15-l102-r4-*.md }
+  - { id: L102-R5, date: "2026-12-15", target: "L1-02 rev5", reviewers: [red-team, verifier], verdicts: { red-team: fail, verifier: conditional }, record: REV-2026-12-15-l102-r5-*.md }
+  - { id: L102-R6, date: "2026-12-15", target: "L1-02 rev6", reviewers: [red-team, verifier], verdicts: { red-team: fail, verifier: conditional }, record: REV-2026-12-15-l102-r6-*.md }
+  - { id: L102-R7, date: "2026-12-15", target: "L1-02 rev7", reviewers: [red-team, verifier], verdicts: { red-team: fail, verifier: conditional }, record: REV-2026-12-15-l102-r7-*.md }
+  - { id: W1-DRY1, date: "2026-12-16", target: "L2-09/L3-02–08", reviewers: [red-team, verifier], verdicts: { red-team: conditional, verifier: conditional }, record: evidence/l2-l3/w1-*.md }
