@@ -10,7 +10,7 @@ PASS  STATUTE-GRID  L2-09-data-tenant-confidentiality.yaml · 49/49 格 · cover
 PASS  STATUTE-GRID  L2-10-ai-authority.yaml · 49/49 格 · covered 45 · pending 0 · n/a 4
 PASS  STATUTE-GRID  L3-01-generation-and-artifacts.yaml · 49/49 格 · covered 43 · pending 0 · n/a 6
 PASS  STATUTE-GRID  L3-02-evidence-and-judgment.yaml · 21/21 格 · covered 16 · pending 0 · n/a 5
-PASS  STATUTE-GRID  L3-03-change-incident-recovery.yaml · 49/49 格 · covered 43 · pending 0 · n/a 6
+PASS  STATUTE-GRID  L3-03-change-incident-recovery.yaml · 63/63 格 · covered 53 · pending 0 · n/a 10
 PASS  STATUTE-GRID  L3-04-environment-release-readback.yaml · 49/49 格 · covered 40 · pending 0 · n/a 9
 PASS  STATUTE-GRID  L3-05-quality-and-operations.yaml · 49/49 格 · covered 42 · pending 0 · n/a 7
 PASS  STATUTE-GRID  L3-06-model-supplier-ai-assets.yaml · 49/49 格 · covered 42 · pending 0 · n/a 7
