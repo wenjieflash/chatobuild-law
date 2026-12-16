@@ -1,6 +1,6 @@
 # 独立复核协议（Chatobuild law）
 
-依据：L1-02 立法法 LF17–LF20；授权书 `governance/owner-mandate.yaml`。
+依据：L1-02 立法法 LF17–LF21；授权书 `governance/owner-mandate.yaml`。
 
 ## 角色
 

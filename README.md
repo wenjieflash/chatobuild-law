@@ -27,7 +27,7 @@ vibe coding 的宪法，做成一个可安装的块：**7 条必要条件 + 1 �
 
 ```bash
 git clone <this-repo> && cd chatobuild-law
-npm run check      # 块自检：清单一致性 + 分解律 + 门锁（共 16 项）
+npm run check      # 本地门禁：清单/分解/法文件/覆盖/授权/门锁（以实际输出为准）
 ```
 
 不需要安装任何依赖（零外部依赖，Node ≥ 22）。
@@ -39,7 +39,7 @@ npm run check      # 块自检：清单一致性 + 分解律 + 门锁（共 16 �
 | 宪法本体 | `constitution.v1.yaml`（7 条 + 检验律 + 修宪程序） |
 | 法条挂靠表 | `statutes.index.yaml`（现有规范挂靠哪几条宪法） |
 | 块/技能归属 | `blocks.index.yaml`（分解律的可机读事实） |
-| 三份 schema | `schema/`（块清单 / 法条 / 归属） |
+| 结构契约 schema | `schema/`（法条/授权/复核/验收/覆盖/指纹等） |
 
 ## 它能判定什么
 
@@ -55,22 +55,22 @@ npm run check      # 块自检：清单一致性 + 分解律 + 门锁（共 16 �
 
 ## 判定器在哪
 
-本块只带自检（`check-block` / `check-decomposition` / `check-gates`）。
+本块自带本地法律门与审计入口；外部判定器在 `chatobuild-judge`。
 
 「够不够格开源」的判定器（OS / CH / GRID / BOOT）**不在本块**，位于 `chatobuild-judge` 块。
 判定器与被告分开，是为了让外部能分辨「规则错了」还是「判定器错了」。
 
 ## 如何被规范判定
 
-本块的 `npm run audit` 只跑**自检**（清单一致、分解律、门锁）。它证明不了「够不够格开源」——
-那要用 `chatobuild-release` 块的规范来判。外部复核请跑两步：
+本块的 `npm run audit` 跑本地门禁（清单/分解、法文件、覆盖、授权、网格、指纹、门锁），
+并调用 `chatobuild-judge` 适配器与 parity；外部独立复核另跑判定器：
 
 ```bash
-# 1) 本块自检（清单一致性 / 分解律 / 门锁）
+# 1) 本地门禁与审计
 cd chatobuild-law
 npm run audit
 
-# 2) 用已发布的规范判定本块（判定器在 release 块）
+# 2) 外部判定器（chatobuild-judge）
 git clone https://github.com/wenjieflash/chatobuild-judge.git ../chatobuild-judge
 node ../chatobuild-judge/scripts/check-oss.mjs .
 node ../chatobuild-judge/scripts/check-release.mjs .

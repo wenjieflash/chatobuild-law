@@ -49,23 +49,23 @@
 | `L2-06` | 责任与救济法 | R1 | ✅ 已有 | corpus/statutes/L2-06-liability-and-remedy.yaml |
 | `L2-07` | 记录与留痕法 | R1 R2 R3 R5 R6 | ✅ 已有 | corpus/statutes/L2-07-records.yaml |
 | `L2-08` | 块与组织法 | R1 R2 R5 | ✅ 已有 | corpus/statutes/L2-08-block-organization.yaml |
-| `L2-09` | 数据、租户与保密法 | R1 R2 R3 R6 | 📝 已出草案 | corpus/statutes/L2-09-data-tenant-confidentiality.yaml |
+| `L2-09` | 数据、租户与保密法 | R1 R2 R3 R6 | pending-review | corpus/statutes/L2-09-data-tenant-confidentiality.yaml |
 | `L2-10` | AI 行为与授权法 | R1 R4 | ✅ 已有 | corpus/statutes/L2-10-ai-authority.yaml |
 
 ### L3 · 一般性法律
 
-> 跨块适用的行业法（面向一类对象或活动，比基本法具体）；L3-01 已立；L3-02 窄化保留（EV3/EV4/EV6）；L3-03–L3-08 为草案
+> 跨块适用的行业法（面向一类对象或活动，比基本法具体）；L3-01 已立；L3-02 窄化保留（EV3/EV4/EV6）；L3-03–L3-08 为 pending-review 草案
 
 | 部 | 名称 | 关系 | 状态 | 现有条款 |
 |---|---|---|---|---|
 | `L3-01` | 生成与产物法 | — | ✅ 已有 | corpus/statutes/L3-01-generation-and-artifacts.yaml |
-| `L3-02` | 判定与证据补充法 | — | 📝 已出草案 | corpus/statutes/L3-02-evidence-and-judgment.yaml |
-| `L3-03` | 变更、事故与恢复法 | — | 📝 已出草案 | corpus/statutes/L3-03-change-incident-recovery.yaml |
-| `L3-04` | 环境、发布与回读法 | — | 📝 已出草案 | corpus/statutes/L3-04-environment-release-readback.yaml |
-| `L3-05` | 质量与运行法 | — | 📝 已出草案 | corpus/statutes/L3-05-quality-and-operations.yaml |
-| `L3-06` | 模型、供应商与 AI 资产法 | — | 📝 已出草案 | corpus/statutes/L3-06-model-supplier-ai-assets.yaml |
-| `L3-07` | 安全与供应链法 | — | 📝 已出草案 | corpus/statutes/L3-07-security-and-supply-chain.yaml |
-| `L3-08` | 开放、许可与知识成果法 | — | 📝 已出草案 | corpus/statutes/L3-08-open-licensing-and-knowledge.yaml |
+| `L3-02` | 判定与证据补充法 | — | pending-review | corpus/statutes/L3-02-evidence-and-judgment.yaml |
+| `L3-03` | 变更、事故与恢复法 | — | pending-review | corpus/statutes/L3-03-change-incident-recovery.yaml |
+| `L3-04` | 环境、发布与回读法 | — | pending-review | corpus/statutes/L3-04-environment-release-readback.yaml |
+| `L3-05` | 质量与运行法 | — | pending-review | corpus/statutes/L3-05-quality-and-operations.yaml |
+| `L3-06` | 模型、供应商与 AI 资产法 | — | pending-review | corpus/statutes/L3-06-model-supplier-ai-assets.yaml |
+| `L3-07` | 安全与供应链法 | — | pending-review | corpus/statutes/L3-07-security-and-supply-chain.yaml |
+| `L3-08` | 开放、许可与知识成果法 | — | pending-review | corpus/statutes/L3-08-open-licensing-and-knowledge.yaml |
 
 ### L4 · 块/领域规章
 

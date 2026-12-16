@@ -17,4 +17,4 @@
 - 需要 owner 决定的具体问题：
 - owner 决定：待定 / 接受推荐 / 拒绝 / 修改
 
-> 校验要求：R2/R3 的 decisionCard 必须位于 `governance/decision-cards/`，卡片类型必须是 `acceptance`、适用法案包含被接受法条、`owner 决定` 行接受本卡；`process` 流程卡（如先收敛再复核）不得复用为接受卡。
+> 校验要求：R2/R3 的 decisionCard 必须位于 `governance/decision-cards/`，卡片类型必须是 `acceptance`、适用法案必须精确为单一被接受法 ID、`owner 决定` 行接受本卡；`process` 流程卡（如先收敛再复核）不得复用为接受卡。
