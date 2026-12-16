@@ -925,3 +925,12 @@ $ diff <第一份 0.15.2> <第二份 0.15.2> → 逐字节相同
 
 **发布批准：不由本记录给出。** 本记录只产证据（OS0 / BOOT-2）；人工签核待 wenjie。
 打 tag 后请记得生成清单并同步装配仓 `BLOCKS.yaml`（当前它会因 law/judge 版本未登记而红）。
+
+## v0.16.0 发布复核（2026-12-16）
+
+- 对象：law 0.16.0；tag v0.16.0；release.manifest 0.16.0；tarball sha256 `6031a75ab3aa139f9702681967338a74f9edfa7e7cc6edad38e80de4ab5d7ae6`；files 230。
+- lawIdentity：law 0.3.0 / rules 75068e90845f / gates 0122d4af71a0 / governance 9914e92a10e4 / 206 rules / 27 executors。
+- 接受：L1-02 rev10、W1 八部、14 部 legacy 全部 acceptance，共 23 份；accepted 206/206；pending 0。
+- 复核依据：L1-02/W1 red-team PASS + verifier PASS；legacy 14 red-team PASS + verifier conditional（条件随 acceptance/证据刷新关闭）。
+- 已知 minor accepted-risk：L2-06 E1/Q5、L2-07 E1/Q7 两个 pending 网格；R1 风险理由；部分历史文案/修订记录；legacy 复核为 conditional。
+- 未 npm publish；本记录不构成 owner 之外的批准。
