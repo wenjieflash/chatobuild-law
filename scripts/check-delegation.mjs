@@ -70,6 +70,12 @@ function lawContentFingerprint(law) {
   const content = {
     id: law?.id ?? null,
     title: law?.title ?? null,
+    layer: law?.layer ?? null,
+    scope: law?.scope ?? null,
+    purpose: law?.purpose ?? null,
+    note: law?.note ?? null,
+    g1Approval: law?.g1Approval ?? null,
+    ownerApproval: law?.ownerApproval ?? null,
     owner: law?.owner ?? null,
     covers: law?.covers ?? null,
     derivesFrom: law?.derivesFrom ?? null,
@@ -130,8 +136,7 @@ export function validateAcceptance({ mandate, law, acceptance, task = "acceptanc
       if (["critical", "major"].includes(String(f.severity)) && f.disposition !== "closed") m(`review[${i}] ${f.severity} finding 未关闭：${f.id ?? "?"}`);
       if (f.severity === "minor" && !["closed", "accepted-risk"].includes(String(f.disposition))) m(`review[${i}] finding 未处置：${f.id ?? "?"}`);
     }
-    // 不强制每个复核 conclusion=pass；通过与否由“critical/major 全部关闭 + unresolvedCritical=0”判定，
-    // 原始红队报告可保留 fail/conditional，避免激励橡皮图章。
+    // conclusion=fail 不能进入 acceptance 记录；通过与否仍由“critical/major 全部关闭 + unresolvedCritical=0”判定。
   }
   const accEv = Array.isArray(acceptance.evidence) ? acceptance.evidence : [];
   if (!accEv.length) m("acceptance 缺 evidence");
