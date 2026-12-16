@@ -87,7 +87,7 @@ function lawContentFingerprint(law) {
     reviewDue: law?.reviewDue ?? null,
     amendment: law?.amendment ?? null,
     amendments: law?.amendments ?? null,
-    rules: rules.map((r) => ({ id: r.id, statement: r.statement, testable: r.testable ?? null, consequence: r.consequence ?? null })),
+    rules: rules.map((r) => ({ id: r.id, statement: r.statement, testable: r.testable ?? null, consequence: r.consequence ?? null, covers: r.covers ?? null })),
   };
   return "sha256:" + createHash("sha256").update(JSON.stringify(stable(content))).digest("hex");
 }
@@ -109,6 +109,8 @@ export function validateAcceptance({ mandate, law, acceptance, task = "acceptanc
   if (!pilot) m(`法案不在试点风险表：${lawId}`);
   else if (String(pilot.risk) !== String(acceptance.risk)) m(`风险等级不匹配：acceptance=${acceptance.risk}，mandate=${pilot.risk}`);
   if (String(acceptance.acceptedAt ?? "") < String(mandate.issuedAt ?? "")) m("acceptedAt 早于 mandate 签发日");
+  if (String(acceptance.acceptedAt ?? "") > String(mandate.expiresAt ?? "")) m("acceptedAt 晚于 mandate 到期日");
+  if (String(acceptance.acceptedAt ?? "") > String(now)) m("acceptedAt 不能是未来日期");
   if (Number(acceptance.lawRevision) !== Number(law.revision)) m(`lawRevision 不匹配：acceptance=${acceptance.lawRevision}，law=${law.revision}`);
   if (String(acceptance.contentFingerprint ?? "") !== lawContentFingerprint(law)) m("contentFingerprint 不匹配当前法条内容");
   if (Number(acceptance.unresolvedCritical ?? 0) !== 0) m("unresolvedCritical 必须为 0");

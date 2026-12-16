@@ -83,13 +83,13 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 元法只有整体 covers，单条规则无法指向上位依据
     impact: L1-02 逐条上位依据、acceptance prep、contentFingerprint
-revision: 9
+revision: 10
 reviewDue: "2028-06-30"
 effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
 effectiveCondition: "owner 批准并公布后生效"
 transition: >-
-  本修订（rev7）自 owner 批准并公布日与 2027-01-01 较晚者生效；生效前按已公布旧版执行；
-  旧版可读；不溯及既往。
+  本修订（rev10）自 owner 批准并公布日与 2027-01-01 较晚者生效；生效范围为本法全部条款；
+  过渡期限按 LF21；旧判定按旧版有效、需重判；旧版可读；不溯及既往。
 interpretations: [INT-2026-12-15-P5-L3]
 covers: [A3, A5, C1]
 derivesFrom: [P1, P2, P3, P4, P5, P6, P7]

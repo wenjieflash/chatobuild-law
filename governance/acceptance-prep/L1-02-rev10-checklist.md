@@ -1,10 +1,10 @@
-# L1-02 rev9 acceptance 准备清单
+# L1-02 rev10 acceptance 准备清单
 
 - 法：L1-02 · 立法法
-- revision：9
+- revision：10
 - status：pending-review
 - lawIdentity.rules 当前：5243d63ef5cf（待最终复核后重算）
-- contentFingerprint 当前：`sha256:cba992cbc95d6c65140c278ba5c59fcaba61b5b09b0ccd170a67c59a938f97f1`
+- contentFingerprint 当前：`sha256:d9e2c790526fed9f2f47f2ed17192b87e6a7f64ea71d4f9f15add17f08f38922`
 
 ## 接受前必须补齐
 

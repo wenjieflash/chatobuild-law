@@ -120,6 +120,10 @@ function validateLawFile(rel, d, category) {
       if (!/wenjie|所有者/u.test(it)) fail(`${rel}: 解释记录 ${id} 缺 owner/解释人`);
     }
   }
+  for (const [i, rule] of rules.entries()) {
+    if (d.id === "L1-02" && (!Array.isArray(rule.covers) || rule.covers.length === 0)) fail(`${rel}: L1-02 规则 ${rule.id} 缺 covers`);
+    if (Array.isArray(rule.covers)) for (const c of rule.covers) if (!/^(A[1-7]|P[1-7]|C1)$/.test(String(c))) fail(`${rel}: 规则 ${rule.id} covers 非法/悬空：${c}`);
+  }
   if (category === "meta") {
     for (const [i, rule] of rules.entries()) {
       if (rule?.testable === undefined || rule?.testable === null || String(rule.testable).trim() === "") fail(`${rel}: 第 ${i + 1} 条缺少 testable`);

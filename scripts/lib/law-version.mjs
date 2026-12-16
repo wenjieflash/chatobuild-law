@@ -69,7 +69,7 @@ export function lawIdentity(at = ROOT) {
     metaLines.push(`${st.id}:meta:${JSON.stringify(stable({ title: st.title ?? null, owner: st.owner ?? null, layer: st.layer ?? null, scope: st.scope ?? null, purpose: st.purpose ?? null, note: st.note ?? null, g1Approval: st.g1Approval ?? null, ownerApproval: st.ownerApproval ?? null, covers: st.covers ?? null, derivesFrom: st.derivesFrom ?? null, revision: st.revision ?? null, grid: st.grid ?? null, effectiveAt: st.effectiveAt ?? null, effectiveCondition: st.effectiveCondition ?? null, transition: st.transition ?? null, reviewDue: st.reviewDue ?? null, amendment: st.amendment ?? null, amendments: st.amendments ?? null }))}`);
     // 两种形态都计入：rules（领域法条）与 clauses（基本法）
     for (const r of [...(st.rules ?? []), ...(st.clauses ?? [])].slice().sort((a, b) => String(a.id).localeCompare(String(b.id)))) {
-      ruleLines.push(`${st.id}:${r.id}:${st.revision ?? ""}:${r.statement}:${r.testable ?? ""}:${r.consequence ?? ""}`);
+      ruleLines.push(`${st.id}:${r.id}:${st.revision ?? ""}:${r.statement}:${r.testable ?? ""}:${r.consequence ?? ""}:${(r.covers ?? []).join(",")}`);
     }
   }
   // 空规则集的哈希会与任何无法条的块相同（sha256("") = e3b0c442…）：
