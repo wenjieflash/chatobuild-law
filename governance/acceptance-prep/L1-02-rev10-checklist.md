@@ -3,7 +3,7 @@
 - 法：L1-02 · 立法法
 - revision：10
 - status：pending-review
-- lawIdentity.rules 当前：328b447082b9（待最终复核后重算）
+- lawIdentity.rules 当前：b3e89b2b5030（待最终复核后重算）
 - contentFingerprint 当前：`sha256:062a1930bbdafa26a8f0be6861cfa4395d4b9e790b730017fc71368ba5d87e1e`
 
 ## 接受前必须补齐
