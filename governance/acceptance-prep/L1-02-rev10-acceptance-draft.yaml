@@ -1,14 +1,34 @@
 status: draft
+note: 草案；未激活 acceptance。owner 未签，acceptedAt 为 TBD。
 note: 草案，不是 acceptance；owner 未签，不得被 check-delegation 当作已接受记录。
 law: L1-02
 lawRevision: 10
 risk: R3
 basis: OM-2026-12-15-LAW-GOV-01
 approvedBy: wenjie（所有者）
+author: lead
 acceptedAt: TBD
 ownerExplicit: false
 contentFingerprint: sha256:062a1930bbdafa26a8f0be6861cfa4395d4b9e790b730017fc71368ba5d87e1e
 decisionCardDraft: governance/acceptance-prep/L1-02-rev10-decision-card-draft.md
-reviews: []
-unresolvedCritical: null
+reviews:
+  - id: RV-L102-FINAL-RED
+    role: red-team
+    reviewer: law-freeze-red
+    author: lead
+    independent: true
+    reviewedRevision: 10
+    findings: []
+    conclusion: pass
+    evidence: [governance/reviews/REV-2026-12-16-law-freeze-red-team.md]
+  - id: RV-L102-FINAL-VER
+    role: verifier
+    reviewer: law-freeze-ver
+    author: lead
+    independent: true
+    reviewedRevision: 10
+    findings: []
+    conclusion: pass
+    evidence: [governance/reviews/REV-2026-12-16-law-freeze-verifier.md]
+unresolvedCritical: 0
 evidence: [governance/acceptance-prep/L1-02-rev10-checklist.md]

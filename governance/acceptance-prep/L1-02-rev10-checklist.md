@@ -3,20 +3,20 @@
 - 法：L1-02 · 立法法
 - revision：10
 - status：pending-review
-- lawIdentity.rules 当前：b3e89b2b5030（待最终复核后重算）
+- lawIdentity.rules 当前：d472871f4700（复核时快照；acceptance 以 contentFingerprint 为准）
 - contentFingerprint 当前：`sha256:062a1930bbdafa26a8f0be6861cfa4395d4b9e790b730017fc71368ba5d87e1e`
 
 ## 接受前必须补齐
 
-- [ ] rev10 两轮独立复核（red-team + verifier，`reviewedRevision=10`）
-- [ ] critical/major 全部关闭（当前 r7 复核仍 fail/conditional）
+- [x] rev10 两轮独立复核（red-team + verifier，`reviewedRevision=10`；PASS）
+- [x] critical/major 全部关闭（final review PASS；minor accepted-risk）
 - [ ] acceptance 决策卡（必须由 owner 签；当前只是草稿）
 - [ ] acceptance 记录、`ownerExplicit: true`
 - [ ] LF1–LF21 共 21 条 coverage（草稿已在 `governance/coverage/pending-coverage-draft.yaml`）
 - [ ] 结构网格与逐条上位依据（W6）
 - [ ] 复核后最终 contentFingerprint 与本清单一致
 - [ ] 证据路径全部在 law 仓内可解析
-- [ ] owner 明示接受
+- [ ] owner 明示接受（待 R3 签署）
 
 ## 当前不可做
 
