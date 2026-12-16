@@ -1,6 +1,6 @@
 # Chatobuild Law · 渲染文档包
 
-生成日期：2026-12-16；当前 lawIdentity：`{"law":"0.3.0","rules":"328b447082b9","gates":"a0606ca120c4","governance":"97876628db63","ruleCount":206,"executorCount":27}`。
+生成日期：2026-12-16；当前 lawIdentity：`{"law":"0.3.0","rules":"63271c532753","gates":"0122d4af71a0","governance":"9f515618b527","ruleCount":206,"executorCount":27}`。
 
 - [01 宪法](01-constitution.md)
 - [02 立法法 L1-02（rev10，pending-review）](02-legislation-law.md)
@@ -29,10 +29,10 @@
 | id | 标题 | 状态 | revision | 规则数 | 文档 |
 |---|---|---|---|---|---|
 | L3-01 | 生成与产物法 | accepted | 1 | 8 | [L3-01](statutes/L3-01.md) |
-| L3-02 | 判定与证据补充法 | pending-review | 5 | 3 | [L3-02](statutes/L3-02.md) |
-| L3-03 | 变更、事故与恢复法 | pending-review | 7 | 9 | [L3-03](statutes/L3-03.md) |
-| L3-04 | 环境、发布与回读法 | pending-review | 5 | 7 | [L3-04](statutes/L3-04.md) |
-| L3-05 | 质量与运行法 | pending-review | 5 | 7 | [L3-05](statutes/L3-05.md) |
-| L3-06 | 模型、供应商与 AI 资产法 | pending-review | 5 | 7 | [L3-06](statutes/L3-06.md) |
-| L3-07 | 安全与供应链法 | pending-review | 5 | 7 | [L3-07](statutes/L3-07.md) |
-| L3-08 | 开放、许可与知识成果法 | pending-review | 5 | 7 | [L3-08](statutes/L3-08.md) |
+| L3-02 | 判定与证据补充法 | pending-review | 7 | 3 | [L3-02](statutes/L3-02.md) |
+| L3-03 | 变更、事故与恢复法 | pending-review | 8 | 9 | [L3-03](statutes/L3-03.md) |
+| L3-04 | 环境、发布与回读法 | pending-review | 6 | 7 | [L3-04](statutes/L3-04.md) |
+| L3-05 | 质量与运行法 | pending-review | 6 | 7 | [L3-05](statutes/L3-05.md) |
+| L3-06 | 模型、供应商与 AI 资产法 | pending-review | 6 | 7 | [L3-06](statutes/L3-06.md) |
+| L3-07 | 安全与供应链法 | pending-review | 6 | 7 | [L3-07](statutes/L3-07.md) |
+| L3-08 | 开放、许可与知识成果法 | pending-review | 7 | 7 | [L3-08](statutes/L3-08.md) |

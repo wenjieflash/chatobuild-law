@@ -3,7 +3,7 @@
 ## lawIdentity
 
 ```json
-{"law":"0.3.0","rules":"328b447082b9","gates":"a0606ca120c4","governance":"97876628db63","ruleCount":206,"executorCount":27}
+{"law":"0.3.0","rules":"63271c532753","gates":"0122d4af71a0","governance":"9f515618b527","ruleCount":206,"executorCount":27}
 ```
 
 ## statute-grid
@@ -37,7 +37,7 @@ PASS  STATUTE-GRID  全部法条网格通过
 退出码：0
 
 ```
-yaml · 49/49 格 · covered 40 · pending 1 · n/a 8
+ · n/a 8
 PASS  STATUTE-GRID  L2-07-records.yaml · 49/49 格 · covered 37 · pending 1 · n/a 11
 PASS  STATUTE-GRID  L2-08-block-organization.yaml · 49/49 格 · covered 40 · pending 0 · n/a 9
 PASS  STATUTE-GRID  L2-09-data-tenant-confidentiality.yaml · 49/49 格 · covered 43 · pending 0 · n/a 6
@@ -62,7 +62,7 @@ PASS  STATUTE-GRID-SELFTEST  dead-clause
 PASS  STATUTE-GRID-SELFTEST  ratchet
 网格门负向自测：8/8 符合预期
 PASS  LOCAL-PATH  未发现本机绝对路径（扫描 196 个文本文件）
-law 0.3.0 · rules 328b447082b9 (206 条) · gates a0606ca120c4 (27 个执行器)
+law 0.3.0 · rules 63271c532753 (206 条) · gates 0122d4af71a0 (27 个执行器)
 | 不变量 | Q1 存在 | Q2 可达 | Q3 唯一 | Q4 现行 | Q5 可验 | Q6 可逆 | Q7 有界 |
 |---|---|---|---|---|---|---|---|
 | **A1** | ✓ OS1 | ✓ CH1 | ✓ CH2 | ✓ OS9 | N/A | N/A | ✓ OS10 |
@@ -77,12 +77,12 @@ law 0.3.0 · rules 328b447082b9 (206 条) · gates a0606ca120c4 (27 个执行器
 覆盖率（适用格）= 22/22 = 100%
 PASS  GRID  49/49 格齐全、三态合法、pending 未超基线
 阶段视图与源一致（1 个）。
-PASS  V1  指纹已变但已标注「未发布」（rules 5556654b3891→328b447082b9 · gates d1629bdacf07→a0606ca120c4）
+PASS  V1  指纹已变但已标注「未发布」（rules 5556654b3891→63271c532753 · gates d1629bdacf07→0122d4af71a0 · governance 97876628db63→9f515618b527）
 PASS  V2  v0.15.2 有外部复核记录
 PASS  V6  v0.15.2 有 tag
 PASS  V7  清单与当前版本一致（0.15.2）
 PASS  BOOT-1  本块未为自身定义例外（扫描 193 个文件）
-law 0.3.0 · rules 328b447082b9 (206 条) · gates a0606ca120c4 (27 个执行器)
+law 0.3.0 · rules 63271c532753 (206 条) · gates 0122d4af71a0 (27 个执行器)
 PASS  CH0 发布单元与平台解耦（未发布→N/A）      v0.15.2 · tarball 7bc633209dce… · 64 文件
 PASS  CH1 渠道可达 + 安装指令平台无关         https://github.com/wenjieflash/chatobuild-law.git · 1 个分支可达（匿名 HTTPS）
 PASS  CH2 跨渠道同源一致（无法本地比对时必须显式声明）  单渠道：github-wenjieflash 声明哈希与清单一致（7bc633209dce…）
@@ -92,7 +92,7 @@ PASS  CH5 提供 sha256 清单供外部独立校验     64 个文件有 sha256
 
 发布渠道就绪：6/6
 注意：本门只产证据，不产批准（OS0）。
-law 0.3.0 · rules 328b447082b9 (206 条) · gates a0606ca120c4 (27 个执行器)
+law 0.3.0 · rules 63271c532753 (206 条) · gates 0122d4af71a0 (27 个执行器)
 PASS  OS1 有公开契约与版本号            0.15.2 · 契约 32 份 · MIT
 PASS  OS2 环境矩阵已声明且未验证项非空（A2）   已验证 1 · 未验证 4
 PASS  OS3 自检命令可复现（A3）          node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-law-files.mjs && node scripts/check-ai-authority.mjs && node scripts/check-law-fingerprint.mjs && node scripts/check-generation-law.mjs && node scripts/check-law-coverage.mjs && node scripts/check-delegation.mjs && node scripts/check-delegation.mjs --self-test && node scripts/check-gates.mjs --tamper-test && node scripts/check-statute-grid.mjs --self-test && node scripts/check-pending-coverage.mjs
@@ -118,17 +118,17 @@ PASS  OS17 声明 ⊆ 授权（A3）         未声明任何权限能力 · 授�
 {
   "law": {
     "law": "0.3.0",
-    "rules": "328b447082b9",
-    "gates": "a0606ca120c4",
-    "governance": "97876628db63",
+    "rules": "63271c532753",
+    "gates": "0122d4af71a0",
+    "governance": "9f515618b527",
     "ruleCount": 206,
     "executorCount": 27
   },
   "judge": {
     "law": "0.3.0",
-    "rules": "328b447082b9",
-    "gates": "a0606ca120c4",
-    "governance": "97876628db63",
+    "rules": "63271c532753",
+    "gates": "0122d4af71a0",
+    "governance": "9f515618b527",
     "ruleCount": 206,
     "executorCount": 27
   }
