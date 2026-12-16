@@ -12,7 +12,7 @@ g1Approval:
   at: "2026-12-15"
   decision: 按 owner 指示继续 W8–W10、G2 审阅；批准第一批现有法条文本
   evidence: "converge/law-architecture-first-batch/evidence/G1-approval.md"
-revision: 1
+revision: 2
 reviewDue: "2027-06-30"
 derivesFrom: [A1, A2, A3, A4, A5, A7, P5, P6, P7, C1]
 purpose: >-
@@ -20,7 +20,7 @@ purpose: >-
   spec→artifact 映射、不可变与变更留痕、契约兼容、验证证据与失败处理。
 note: >-
   W7 草案：承接旧 L3-04「生成与产物形态」的通用内容；Engine/块专属的生成细则留给 L4 块规章，
-  不预写未成立块的规章；待 G1 owner 批准。
+  不预写未成立块的规章；G1 owner 于 2026-12-15 已批准。
 scope: 所有生成器/编译器/模板/转换器及其产物；不替代具体块的 L4 生成细则
 
 derivation:
@@ -34,6 +34,17 @@ derivation:
     - { id: E5, name: 不可变与变更留痕, asks: "如何不可变、如何留痕" }
     - { id: E6, name: 契约与版本兼容, asks: "版本/契约是否兼容" }
     - { id: E7, name: 验证、证据、失败与例外, asks: "如何验证/失败/例外" }
+
+amendments:
+  - revision: 2
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 修正 L3-01 note：G1 已于 2026-12-15 批准，移除待批准表述
+    affected: [note]
+    migration: 无规则语义变更；owner 已接受 14 部 legacy
+    effectiveAt: "2026-12-16"
+    counterexample: 文本仍自称草案/待批准或引用错的法
+    impact: legacy acceptance 前置
 
 rules:
   - id: GEN1

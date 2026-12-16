@@ -12,7 +12,7 @@ g1Approval:
   at: "2026-12-15"
   decision: 按 owner 指示继续 W8–W10、G2 审阅；批准第一批现有法条文本
   evidence: "converge/law-architecture-first-batch/evidence/G1-approval.md"
-revision: 1
+revision: 2
 reviewDue: "2027-06-30"
 covers: [A1, A2, A3, A4]
 derivesFrom: [P1, P2, P3, P4, P5, P6, P7]
@@ -21,7 +21,7 @@ purpose: >-
   把「AI 可提出、执行、举证，不可批准/否决」以及「结果可追溯、越权必拒绝」落成可判定的规则。
 note: >-
   W4 草案；依据宪法 P2（禁止自签）、P4（代行者边界）、A2（未知优先）、A4（注意力预算）立；
-  不新增人的权力，待 G1 owner 批准。
+  不新增人的权力；G1 owner 于 2026-12-15 已批准。
 scope: 所有 AI 执行者、宿主适配器、模型/工具调用与自动化流程
 
 derivation:
@@ -35,6 +35,17 @@ derivation:
     - { id: E5, name: 意图、不确定性与人确认, asks: "意图不清时如何确认" }
     - { id: E6, name: 举证、追溯与停止升级, asks: "如何举证、追溯、停止/升级" }
     - { id: E7, name: 责任、救济与接续, asks: "谁负责、如何救济、如何接续" }
+
+amendments:
+  - revision: 2
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 修正 L2-10 note：G1 已于 2026-12-15 批准，移除待批准表述
+    affected: [note]
+    migration: 无规则语义变更；owner 已接受 14 部 legacy
+    effectiveAt: "2026-12-16"
+    counterexample: 文本仍自称草案/待批准或引用错的法
+    impact: legacy acceptance 前置
 
 rules:
   - id: AI1

@@ -14,7 +14,7 @@ g1Approval:
   decision: 按 owner 指示继续 W8–W10、G2 审阅；批准第一批现有法条文本
   evidence: "converge/law-architecture-first-batch/evidence/G1-approval.md"
 derivesFrom: [A1, A5, P7]
-revision: 1
+revision: 2
 note: >-
   第一部「主题法」：它不针对某一种关系，而是横跨全部关系与领域。
   立它的依据不是想象，是重复：建立本法的实测证据是——
@@ -41,6 +41,17 @@ derivation:
     - { element: 对外通知, to: 'L2-05 V8', reason: 通知是主动告知，记录是被动可查 }
     - { element: 责任与救济, to: 'L2-06', reason: 本法只管留痕，不管后果 }
   falsifiable: 只要能举出一个真实的留痕情形，不落在这 7 要素任何一项上，则轴不完备
+
+amendments:
+  - revision: 2
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 修正 L2-07 status_note：已 accepted，保留 pending 1 债务明示
+    affected: [status_note]
+    migration: 无规则语义变更；owner 已接受 14 部 legacy
+    effectiveAt: "2026-12-16"
+    counterexample: 文本仍自称草案/待批准或引用错的法
+    impact: legacy acceptance 前置
 
 rules:
   - id: RC1
@@ -166,5 +177,5 @@ openQuestions:
   - { id: Q1, question: "记录范围是否有客观上界", tension: "记少了抓不住，记多了是噪音（A4）" }
 
 status_note: >-
-  草案：49 格 covered 37 · pending 1 · n/a 11。
+  已 accepted：49 格 covered 37 · pending 1 · n/a 11。
   下一步：把 8 部里重复的通用记录条款改为引用本法（单一来源原则）。

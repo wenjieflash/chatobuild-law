@@ -14,11 +14,11 @@ g1Approval:
   decision: 按 owner 指示继续 W8–W10、G2 审阅；批准第一批现有法条文本
   evidence: "converge/law-architecture-first-batch/evidence/G1-approval.md"
 derivesFrom: [A3, A4, C1, P2, P6]
-revision: 4
+revision: 5
 note: >-
   补齐结构完备性：7 要素 × 7 提问 = 49 格。
-  由 AI 依所有者授权代拟，随 L2-02 一并待一次性追认。
-  W5 修订：判定/证据必须携带 law/rules/gates 三指纹；旧判定过期；证据独立性；复核/救济；待 G1 批准。
+  由 AI 依所有者授权代拟，已随 L2-02 countersign。
+  W5 修订：判定/证据必须携带 law/rules/gates 三指纹；旧判定过期；证据独立性；复核/救济；G1 于 2026-12-15 已批准。
 
 derivation:
   method: 三路径交叉（功能性问句 / 通行标准 / 证伪）
@@ -41,6 +41,17 @@ derivation:
     - { element: 误判责任, to: L2-06, reason: "后果归属不属判定构成" }
     - { element: 门锁与篡改, to: GATE-LOCK/PIN, reason: "是方法的实现手段，不单列要素" }
   falsifiable: "只要能举出一个真实的判定情形，不落在这 7 要素任何一项上，则轴不完备"
+
+amendments:
+  - revision: 5
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 修正 L2-04 note：G1 已于 2026-12-15 批准，移除待批准表述
+    affected: [note]
+    migration: 无规则语义变更；owner 已接受 14 部 legacy
+    effectiveAt: "2026-12-16"
+    counterexample: 文本仍自称草案/待批准或引用错的法
+    impact: legacy acceptance 前置
 
 rules:
   - id: JD1

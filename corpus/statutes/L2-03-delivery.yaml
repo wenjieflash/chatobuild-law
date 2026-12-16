@@ -9,10 +9,10 @@ status: accepted
 reviewDue: "2027-06-30"
 owner: wenjie
 derivesFrom: [A1, A2, A5, A6, P3]
-revision: 1
+revision: 2
 note: >-
   补齐结构完备性：7 要素 × 7 提问 = 49 格。
-  由 AI 依所有者授权代拟，随 L2-02 一并待一次性追认。
+  由 AI 依所有者授权代拟，已随 L2-02 countersign。
 
 derivation:
   method: 三路径交叉（功能性问句 / 通行标准 / 证伪）
@@ -32,8 +32,19 @@ derivation:
     - { id: E7, name: 记录, asks: "交付如何留痕" }
   crossReferences:
     - { element: 版本与通知, to: L2-05, reason: "版本法管「何时可用、如何告知」，交付法管「物件如何到达」" }
-    - { element: 跨渠道一致性, to: L2-03 CH2, reason: "已由渠道律覆盖，不在结构轴重复" }
+    - { element: 跨渠道一致性, to: release.channels CH2, reason: "已由渠道律覆盖，不在结构轴重复" }
   falsifiable: "只要能举出一个真实的对外交付情形，不落在这 7 要素任何一项上，则轴不完备"
+
+amendments:
+  - revision: 2
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 修正 L2-03 交付法：note 已追认；跨渠道引用改到 release.channels
+    affected: [note, derivation.paths, DL3]
+    migration: 无规则语义变更；owner 已接受 14 部 legacy
+    effectiveAt: "2026-12-16"
+    counterexample: 文本仍自称草案/待批准或引用错的法
+    impact: legacy acceptance 前置
 
 rules:
   - id: DL1
@@ -46,7 +57,7 @@ rules:
     coversCells: [E2/Q1, E2/Q3, E2/Q4]
   - id: DL3
     name: 渠道
-    statement: "渠道规则沿用 CH0–CH5（可达性/同源一致/数量上限）；交付不得静默切换渠道。主渠道不可用时须显式声明镜像或暂停交付，不得默认降级。"
+    statement: "渠道规则沿用 release.channels CH0–CH5（可达性/同源一致/数量上限）；交付不得静默切换渠道。主渠道不可用时须显式声明镜像或暂停交付，不得默认降级。"
     coversCells: [E1/Q2, E2/Q2, E3/Q1, E3/Q2, E3/Q3, E3/Q4, E3/Q5, E3/Q7, E5/Q7]
   - id: DL4
     name: 完整性

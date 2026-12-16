@@ -9,7 +9,7 @@ status: accepted
 reviewDue: "2027-06-30"
 owner: wenjie
 derivesFrom: [A1, A5, P5, P7]
-revision: 1
+revision: 2
 note: >-
   此前只有分解律 D1–D7（管怎么切块），没有契约律（管块与块之间承诺什么）。
   本版按 L2-01/L2-05 同法：三路径交叉确认要素轴 → 8 × 7 = 56 格。
@@ -42,6 +42,17 @@ derivation:
     - { element: 担保/背书人, to: 'L2-01 S15 发言人', reason: 承诺者即背书者 }
     - { element: 契约变更的通知, to: 'L2-05 V8 通知', reason: 属版本通知 }
   falsifiable: 只要能举出一个真实的块间承诺情形，不落在这 8 要素任何一项上，则轴不完备、网格作废
+
+amendments:
+  - revision: 2
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 修正 L2-02 状态文案： ratification 已 countersigned，移除待追认表述
+    affected: [status_note]
+    migration: 无规则语义变更；owner 已接受 14 部 legacy
+    effectiveAt: "2026-12-16"
+    counterexample: 文本仍自称草案/待批准或引用错的法
+    impact: legacy acceptance 前置
 
 rules:
   - id: CT1
@@ -182,4 +193,4 @@ ratification:
 
 status_note: >-
   已定稿：56 格中 covered 49 · pending 0 · n/a 7。
-  七项裁定由 AI 代拟（所有者授权推理），状态 pending-countersign，待一次性追认。
+  七项裁定已 countersigned（2026-12-13）；本次仅修正状态文案。

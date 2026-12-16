@@ -3,6 +3,7 @@ kind: Statute
 id: release.channels
 title: 发布渠道律
 status: accepted
+status_note: "owner（所有者）wenjie 于 2026-12-16 批准接受（legacy 过渡收口）"
 revision: 1
 reviewDue: "2027-06-30"
 owner: wenjie

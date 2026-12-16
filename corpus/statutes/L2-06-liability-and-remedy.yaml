@@ -14,7 +14,7 @@ g1Approval:
   decision: 按 owner 指示继续 W8–W10、G2 审阅；批准第一批现有法条文本
   evidence: "converge/law-architecture-first-batch/evidence/G1-approval.md"
 derivesFrom: [A6, A7, P2, P7]
-revision: 1
+revision: 2
 note: >-
   六部基本法的最后一部。此前为空白的根因不是没想到，而是**本体系没有惩罚机制**：
   「追责」只能是记录、降级、回滚、阻断——所以救济手段必须先由系统的可执行能力倒推，
@@ -49,6 +49,17 @@ derivation:
       门没有撒谎，它只是没看见。机器能发现「看得见的自相矛盾」，
       发现不了「看漏了一个房间」，除非专门写一条判据去数房间。
   falsifiable: 只要能举出一个真实的损害与救济情形，不落在这 7 要素任何一项上，则轴不完备
+
+amendments:
+  - revision: 2
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 修正 L2-06 status_note：已 accepted，保留 pending 1 债务明示
+    affected: [status_note]
+    migration: 无规则语义变更；owner 已接受 14 部 legacy
+    effectiveAt: "2026-12-16"
+    counterexample: 文本仍自称草案/待批准或引用错的法
+    impact: legacy acceptance 前置
 
 rules:
   - id: RM1
@@ -167,5 +178,5 @@ openQuestions:
   - { id: Q2, question: "阻断权的行使是否需人批准", tension: "需则慢；不需则机器可自行停摆" }
 
 status_note: >-
-  草案：49 格中 covered 40 · pending 1 · n/a 8。
-  pending 一处（损害可验性）为真实缺口；knownGaps 另有发现机制缺失，二者都不假装解决。
+  已 accepted：49 格中 covered 40 · pending 1 · n/a 8。
+  pending 一处（损害可验性）为已披露的 pending 债务；knownGaps 另有发现机制缺失，二者都不假装解决。

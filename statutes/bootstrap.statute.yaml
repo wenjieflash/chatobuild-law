@@ -3,6 +3,7 @@ kind: Statute
 id: release.bootstrap
 title: 自举条款
 status: accepted
+status_note: "owner（所有者）wenjie 于 2026-12-16 批准接受（legacy 过渡收口）"
 revision: 1
 reviewDue: "2027-06-30"
 owner: wenjie

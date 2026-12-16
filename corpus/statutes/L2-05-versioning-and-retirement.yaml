@@ -9,7 +9,7 @@ status: accepted
 reviewDue: "2027-06-30"
 owner: wenjie
 derivesFrom: [A5, P6, P7]
-revision: 3   # 2026-12-14：V2 收紧（定义纯文档版本），实质修订必须递增
+revision: 4   # 2026-12-14：V2 收紧（定义纯文档版本），实质修订必须递增
 note: >-
   第一版只有 V1/V2（从「反复问要不要发版」归纳而来）。本版补上结构完备性：
   7 个构成要素 × 7 个违反性提问 = 49 格，逐格处置。
@@ -31,7 +31,7 @@ derivation:
     - { id: E7, name: 记录, asks: 拿到的是不是作者发的那份 }
   crossReferences:
     - { element: 发布者, to: 'L2-01 S15 发言人', reason: 属主体，不重复设要素 }
-    - { element: 渠道, to: 'L2-03 CH0–CH5', reason: 属交付法，版本法只要求清单与渠道一致 }
+    - { element: 渠道, to: 'release.channels CH0–CH5', reason: 属交付法，版本法只要求清单与渠道一致 }
   absorbedCandidates:
     - { item: 安全漏洞响应, reason: "= 通知 + 撤回，已覆盖" }
     - { item: 许可变更, reason: "= 内容 + 通知，已覆盖" }
@@ -48,6 +48,17 @@ currentRules:
   - { id: OS5,  location: statutes/open-source.statute.yaml, covers: 兼容承诺与变更记录（部分被 V4/V5 吸收） }
   - { id: OS12, location: statutes/open-source.statute.yaml, covers: 环境矩阵时效（属生效前置） }
   - { id: OS14, location: statutes/open-source.statute.yaml, covers: EOL 指向继任者（被 V7 并入） }
+
+amendments:
+  - revision: 4
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 修正 L2-05 渠道引用：由 L2-03 改为 release.channels CH0–CH5
+    affected: [derivation.paths, VR]
+    migration: 无规则语义变更；owner 已接受 14 部 legacy
+    effectiveAt: "2026-12-16"
+    counterexample: 文本仍自称草案/待批准或引用错的法
+    impact: legacy acceptance 前置
 
 rules:
   - id: V1
