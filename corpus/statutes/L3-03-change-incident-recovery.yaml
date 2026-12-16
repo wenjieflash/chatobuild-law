@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R2, R5, R6]
 status: pending-review
 owner: wenjie
-revision: 8
+revision: 9
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -27,15 +27,15 @@ derivation:
   object: 一次变更/事故/恢复过程
   falsifiable: "若一次真实变更/事故/恢复不落在 E1–E9 任一要素，或七问无法穷尽，则网格作废。"
   elements:
-    - { id: E1, name: 变更集, asks: "变更/事故场景里，变更集是什么，何时触发，由谁负责，证据与边界是什么？" }
-    - { id: E2, name: 影响分析与审批, asks: "变更/事故场景里，影响分析与审批是什么，何时触发，由谁负责，证据与边界是什么？" }
-    - { id: E3, name: 事故定义与分级, asks: "变更/事故场景里，事故定义与分级是什么，何时触发，由谁负责，证据与边界是什么？" }
-    - { id: E4, name: 恢复与补偿, asks: "变更/事故场景里，恢复与补偿是什么，何时触发，由谁负责，证据与边界是什么？" }
-    - { id: E5, name: 复盘与改进, asks: "变更/事故场景里，复盘与改进是什么，何时触发，由谁负责，证据与边界是什么？" }
-    - { id: E6, name: 演练, asks: "变更/事故场景里，演练是什么，何时触发，由谁负责，证据与边界是什么？" }
-    - { id: E7, name: 冻结与止损, asks: "变更/事故场景里，冻结与止损是什么，何时触发，由谁负责，证据与边界是什么？" }
-    - { id: E8, name: 发现与报告, asks: "事件/缺陷如何被发现、报告、受理、分级与反馈，如何保证不压制报告者？" }
-    - { id: E9, name: 通知, asks: "确认事件后应向谁、在多长期限内通知什么，如何记录补救与批准？" }
+    - { id: E1, name: 变更集, asks: "变更如何形成一个有界变更集：包含哪些文件/数据/配置，谁提出，何时冻结，证据在哪？" }
+    - { id: E2, name: 影响分析与审批, asks: "变更前如何识别受影响块、契约、数据、租户与证据，谁批准高风险变更？" }
+    - { id: E3, name: 事故定义与分级, asks: "什么算事故/泄露/丢失/重大回归，按什么等级登记，证据与时限是什么？" }
+    - { id: E4, name: 恢复与补偿, asks: "事故后如何定恢复目标、回滚/补偿、验证完整性，无法恢复如何声明？" }
+    - { id: E5, name: 复盘与改进, asks: "事故后如何做根因/反例/行动项/owner/到期，行动项如何闭环？" }
+    - { id: E6, name: 演练, asks: "哪些恢复/回滚/重建流程要演练，多久一次，记录与结果如何验证？" }
+    - { id: E7, name: 冻结与止损, asks: "何时冻结发布/写入，冻结范围、owner、解除条件与记录是什么？" }
+    - { id: E8, name: 发现与报告, asks: "事件/缺陷如何发现、报告、受理、分级、反馈，如何防止压制/报复报告者？" }
+    - { id: E9, name: 通知, asks: "确认事件后通知谁、在多长期限内、通知什么、如何记录补救与批准？" }
 
 amendments:
   - revision: 6
@@ -66,6 +66,15 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 推导结构只有要素没有可证伪说明
     impact: W1 复核/网格
+  - revision: 9
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 将 asks 改写为该领域的具体问题，去模板化
+    affected: [derivation.elements]
+    migration: 待 owner 复核
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 七个要素共用同一句式、只替换要素名
+    impact: W1 复核
 rules:
   - id: CH1
     name: 变更集

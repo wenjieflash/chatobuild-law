@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R2, R3, R5]
 status: pending-review
 owner: wenjie
-revision: 6
+revision: 7
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -27,13 +27,13 @@ derivation:
   object: 一次环境/发布/回读过程
   falsifiable: "若一次真实发布/回读不落在 E1–E7 任一要素，或七问无法穷尽，则网格作废。"
   elements:
-    - { id: E1, name: 环境声明与隔离, asks: "环境/发布场景里，环境声明与隔离是什么，由谁批准，证据与回读边界是什么？" }
-    - { id: E2, name: 发布单元身份, asks: "环境/发布场景里，发布单元身份是什么，由谁批准，证据与回读边界是什么？" }
-    - { id: E3, name: 发布前检查与审批, asks: "环境/发布场景里，发布前检查与审批是什么，由谁批准，证据与回读边界是什么？" }
-    - { id: E4, name: 迁移与兼容, asks: "环境/发布场景里，迁移与兼容是什么，由谁批准，证据与回读边界是什么？" }
-    - { id: E5, name: 回读与验证, asks: "环境/发布场景里，回读与验证是什么，由谁批准，证据与回读边界是什么？" }
-    - { id: E6, name: 回滚与恢复, asks: "环境/发布场景里，回滚与恢复是什么，由谁批准，证据与回读边界是什么？" }
-    - { id: E7, name: 渠道与发布证据, asks: "环境/发布场景里，渠道与发布证据是什么，由谁批准，证据与回读边界是什么？" }
+    - { id: E1, name: 环境声明与隔离, asks: "每套环境如何声明目的/边界/隔离，谁能发布到哪个环境，证据是什么？" }
+    - { id: E2, name: 发布单元身份, asks: "每次发布是否有唯一版本/来源/指纹，谁批准，如何回读确认？" }
+    - { id: E3, name: 发布前检查与审批, asks: "发布前跑哪些门与证据，高风险谁批准，未批准能否发布？" }
+    - { id: E4, name: 迁移与兼容, asks: "数据/契约/环境迁移如何保证兼容/回滚/回读，破坏性变更如何版本化？" }
+    - { id: E5, name: 回读与验证, asks: "发布后如何回读目标环境、比对版本/内容/健康，失败如何处理？" }
+    - { id: E6, name: 回滚与恢复, asks: "回滚/恢复方案、前置声明、补偿与验证是什么，不能回滚如何提前声明？" }
+    - { id: E7, name: 渠道与发布证据, asks: "发布走哪些渠道、每个渠道如何验证、证据在哪，违规发布如何撤回？" }
 
 amendments:
   - revision: 4
@@ -64,6 +64,15 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 推导结构只有要素没有可证伪说明
     impact: W1 复核/网格
+  - revision: 7
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 将 asks 改写为该领域的具体问题，去模板化
+    affected: [derivation.elements]
+    migration: 待 owner 复核
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 七个要素共用同一句式、只替换要素名
+    impact: W1 复核
 rules:
   - id: EN1
     name: 环境声明与隔离

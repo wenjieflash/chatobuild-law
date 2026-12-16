@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R3, R6]
 status: pending-review
 owner: wenjie
-revision: 7
+revision: 8
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -27,13 +27,13 @@ derivation:
   object: 一次质量/运行测量与复审
   falsifiable: "若一次真实质量测量/复审不落在 E1–E7 任一要素，或七问无法穷尽，则网格作废。"
   elements:
-    - { id: E1, name: 质量目标, asks: "质量/运行场景里，质量目标是什么，如何测量，边界与复审如何做？" }
-    - { id: E2, name: 指标与基线, asks: "质量/运行场景里，指标与基线是什么，如何测量，边界与复审如何做？" }
-    - { id: E3, name: 容量与配额, asks: "质量/运行场景里，容量与配额是什么，如何测量，边界与复审如何做？" }
-    - { id: E4, name: 可观测性, asks: "质量/运行场景里，可观测性是什么，如何测量，边界与复审如何做？" }
-    - { id: E5, name: 质量门与回归, asks: "质量/运行场景里，质量门与回归是什么，如何测量，边界与复审如何做？" }
-    - { id: E6, name: 质量事件, asks: "质量/运行场景里，质量事件是什么，如何测量，边界与复审如何做？" }
-    - { id: E7, name: 周期复审, asks: "质量/运行场景里，周期复审是什么，如何测量，边界与复审如何做？" }
+    - { id: E1, name: 质量目标, asks: "每项对外承诺的质量目标是什么，如何测量，谁批准，何时复审？" }
+    - { id: E2, name: 指标与基线, asks: "关键指标如何定义基线/阈值/复算方式，谁维护，偏离如何处理？" }
+    - { id: E3, name: 容量与配额, asks: "容量与配额如何设定/监控/扩容/限流，超限谁负责？" }
+    - { id: E4, name: 可观测性, asks: "日志/指标/追踪覆盖哪些路径，如何保证可查询，缺失如何补？" }
+    - { id: E5, name: 质量门与回归, asks: "发布前跑哪些质量/回归/性能门，阈值与失败处置是什么？" }
+    - { id: E6, name: 质量事件, asks: "超阈值/退化如何登记、恢复、复盘，行动项如何闭环？" }
+    - { id: E7, name: 周期复审, asks: "质量目标/阈值/基线多久复审一次，谁批准，过期如何处理？" }
 
 amendments:
   - revision: 4
@@ -73,6 +73,15 @@ amendments:
     effectiveAt: "待 owner 批准并公布"
     counterexample: 有界问题只写“数量无上限”的模板理由
     impact: W1 网格复核
+  - revision: 8
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 将 asks 改写为该领域的具体问题，去模板化
+    affected: [derivation.elements]
+    migration: 待 owner 复核
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 七个要素共用同一句式、只替换要素名
+    impact: W1 复核
 rules:
   - id: QU1
     name: 质量目标
