@@ -5,8 +5,39 @@ title: 数据、租户与保密法
 layer: L2
 kindOfLaw: relational
 relations: [R1, R2, R3, R6]
-status: pending-review
+status: accepted
 owner: wenjie
+acceptance:
+  basis: OM-2026-12-15-LAW-GOV-01
+  approvedBy: "wenjie（所有者）"
+  acceptedAt: "2026-12-16"
+  risk: R3
+  author: lead
+  lawRevision: 8
+  contentFingerprint: sha256:2880dbd6ea95e044c55b90ee1f8b2e3eee3bf183f9bbf874f8c4f1adb405712a
+  decisionCard: governance/decision-cards/DEC-2026-12-16-L2-09-R3.md
+  ownerExplicit: true
+  unresolvedCritical: 0
+  evidence: [governance/reviews/REV-2026-12-16-law-freeze-red-team.md, governance/reviews/REV-2026-12-16-law-freeze-verifier.md, governance/minor-accepted-risk.md]
+  reviews:
+    - id: RV-L2-09-FINAL-RED
+      role: red-team
+      reviewer: law-freeze-red
+      author: lead
+      independent: true
+      reviewedRevision: 8
+      findings: []
+      conclusion: pass
+      evidence: [governance/reviews/REV-2026-12-16-law-freeze-red-team.md]
+    - id: RV-L2-09-FINAL-VER
+      role: verifier
+      reviewer: law-freeze-ver
+      author: lead
+      independent: true
+      reviewedRevision: 8
+      findings: []
+      conclusion: pass
+      evidence: [governance/reviews/REV-2026-12-16-law-freeze-verifier.md]
 revision: 8
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
@@ -262,5 +293,5 @@ grid:
 openQuestions: []
 
 status_note: >-
-  草案：49 格 covered 43 · pending 0 · n/a 6。
-  状态 pending-review，待 owner 按立法法批准；未标 accepted。
+  owner（所有者）wenjie 于 2026-12-16 批准接受（R3）；49 格网格、49 条规则已接受。
+  本批准为 L2-09 rev8 acceptance，W1 八部法之一。

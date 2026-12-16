@@ -5,8 +5,40 @@ title: 质量与运行法
 layer: L3
 kindOfLaw: general
 relations: [R3, R6]
-status: pending-review
+status: accepted
+status_note: "owner（所有者）wenjie 于 2026-12-16 批准接受（R2）"
 owner: wenjie
+acceptance:
+  basis: OM-2026-12-15-LAW-GOV-01
+  approvedBy: "wenjie（所有者）"
+  acceptedAt: "2026-12-16"
+  risk: R2
+  author: lead
+  lawRevision: 9
+  contentFingerprint: sha256:3e8a375bd67e0478d21573f3fa4139011487d2c640e75b3165196377d24dad35
+  decisionCard: governance/decision-cards/DEC-2026-12-16-L3-05-R2.md
+  ownerExplicit: true
+  unresolvedCritical: 0
+  evidence: [governance/reviews/REV-2026-12-16-law-freeze-red-team.md, governance/reviews/REV-2026-12-16-law-freeze-verifier.md, governance/minor-accepted-risk.md]
+  reviews:
+    - id: RV-L3-05-FINAL-RED
+      role: red-team
+      reviewer: law-freeze-red
+      author: lead
+      independent: true
+      reviewedRevision: 9
+      findings: []
+      conclusion: pass
+      evidence: [governance/reviews/REV-2026-12-16-law-freeze-red-team.md]
+    - id: RV-L3-05-FINAL-VER
+      role: verifier
+      reviewer: law-freeze-ver
+      author: lead
+      independent: true
+      reviewedRevision: 9
+      findings: []
+      conclusion: pass
+      evidence: [governance/reviews/REV-2026-12-16-law-freeze-verifier.md]
 revision: 9
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
