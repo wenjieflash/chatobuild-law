@@ -178,6 +178,19 @@ function decisionCardValid(rel, lawId, lawRevision) {
   return typeOk && lawOk && revOk && ownerOk;
 }
 
+function expectedLegacyTransitionUntil(mandate) {
+  const l102 = scanLaws().find((l) => String(l.id) === "L1-02");
+  const eff = String(l102?.effectiveAt ?? "");
+  const base = "2027-06-30";
+  const cap = String(mandate?.expiresAt ?? "2028-06-30");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(eff)) return base;
+  const d = new Date(`${eff}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 180);
+  const add = d.toISOString().slice(0, 10);
+  const until = add > base ? add : base;
+  return until > cap ? cap : until;
+}
+
 function ledgerBlocks(ledger, law) {
   const rev = (ledger?.revocations?.records ?? []).some((r) => String(r.law) === String(law.id) && Number(r.revision) === Number(law.revision));
   const issue = (ledger?.sampling?.samples ?? []).some((s) =>
@@ -210,7 +223,8 @@ function main() {
     legacyDoc = readYaml("governance/legacy-accepted.yaml");
     const yamlLegacy = new Set(Array.isArray(legacyDoc.acceptedLegacy) ? legacyDoc.acceptedLegacy : []);
     if (yamlLegacy.size !== legacy.size || [...legacy].some((id) => !yamlLegacy.has(id))) fail("legacy-accepted.yaml 与 check-delegation LEGACY_IDS 不一致");
-    if (legacyDoc.transitionUntil !== "2028-06-30") fail("legacy transitionUntil 必须为 2028-06-30（与 LF21/mandate 一致）");
+    const expectedUntil = expectedLegacyTransitionUntil(mandate);
+    if (legacyDoc.transitionUntil !== expectedUntil) fail(`legacy transitionUntil 必须为 ${expectedUntil}（按 LF21 公式）`);
     legacyUntil = Date.parse(`${legacyDoc.transitionUntil ?? ""}T23:59:59Z`);
     legacyExpired = Number.isFinite(legacyUntil) && Date.now() > legacyUntil;
     const l102 = scanLaws().find((l) => String(l.id) === "L1-02");

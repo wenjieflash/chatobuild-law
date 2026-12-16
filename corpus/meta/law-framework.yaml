@@ -60,7 +60,7 @@ amendments:
     decidedBy: wenjie（所有者）
     at: "2026-12-15"
     reason: F3 owner 解释（P5/L3 位阶细化）；F4 过渡期 max(2027-06-30,生效日+180天) 并延长 mandate/reviewDue
-    affected: [LF1, LF21, reviewDue, effectiveAt, mandate]
+    affected: [LF1, LF21, reviewDue, effectiveAt, transition, mandate]
     migration: L1-02 生效后存量过渡至 max(2027-06-30,生效日+180天)，不晚于 2028-06-30
     effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
     counterexample: L1-02 位阶无 owner 解释；批准晚于 2027-06-30 导致过渡期倒挂
@@ -70,7 +70,7 @@ reviewDue: "2028-06-30"
 effectiveAt: "以 owner 批准并公布日与 2027-01-01 较晚者为准"
 effectiveCondition: "owner 批准并公布后生效"
 transition: >-
-  本修订（rev6）自 owner 批准并公布日与 2027-01-01 较晚者生效；生效前按已公布旧版执行；
+  本修订（rev7）自 owner 批准并公布日与 2027-01-01 较晚者生效；生效前按已公布旧版执行；
   旧版可读；不溯及既往。
 interpretations: [INT-2026-12-15-P5-L3]
 covers: [A3, A5, C1]

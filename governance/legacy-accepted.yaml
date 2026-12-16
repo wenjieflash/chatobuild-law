@@ -2,6 +2,6 @@ apiVersion: chatobuild-law/v1
 kind: LegacyAccepted
 version: 1
 note: 本清单为治理机制生效前已 accepted 的存量法；新增 accepted 不得靠此清单豁免，必须有 acceptance 记录。
-transitionUntil: "2028-06-30"
+transitionUntil: "2027-06-30"
 accountableOwner: wenjie
 acceptedLegacy: [release.bootstrap, release.gates, release.open-source, release.channels, L2-01, L2-02, L2-03, L2-04, L2-05, L2-06, L2-07, L2-08, L2-10, L3-01]
