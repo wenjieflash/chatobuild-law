@@ -2,25 +2,25 @@
 
 > 本页只做决策摘要，不是 acceptance 决议，不产生法律效力。
 
-## 当前可交给 owner 的成果
+## 当前状态
 
-- L1-02 rev8：49/49 结构网格，F3/F4 已落地；pending-review。
-- L2-09 rev5、L3-02–L3-08：pending 草案，W1 dry-run conditional。
-- legacy 14 部：W2 补齐包与台账，尚未补齐。
-- 覆盖：accepted 125/125；pending 81/81 草稿。
-- 门禁：audit / coverage / parity / judge audit 通过。
+- L1-02 rev10：pending-review；49/49 结构网格、21 条逐条 covers、F3/F4 修复。
+- W1：L2-09 rev7；L3-02 rev7；L3-03 rev11；L3-04 rev8；L3-05 rev9；L3-06 rev8；L3-07 rev8；L3-08 rev10；均 pending。
+- accepted 125 / pending 81 / legacy 14；acceptance 0。
+- 覆盖：accepted 125/125；pending 草稿 81/81。
+- 仍无任何法接受、无发布。
 
-## 仍未解决
+## 仍需 owner/复核
 
-- L1-02 rev8 没有新的两轮独立复核；
-- L2/L3 内部 dry-run 仍有 major（CH8/CH9 要素、EV4/EV6 重复、跨法权威、transition、风险口径）；
-- acceptance 前置件未齐：R3 决策卡、acceptance 记录、ownerExplicit、正式 coverage；
-- legacy 14 部有缺失字段（reviewDue/revision）；
+- L1-02 rev10 与 W1 最新 revision 都缺少落盘的独立复核记录；
+- acceptance 前置件：R3 决策卡、acceptance 记录、ownerExplicit、正式 coverage；
+- legacy 14 部仍需 reviewDue/revision/acceptance 补齐；
+- rendered 文档需按最新 revision 再刷新；
 - release manifest 仍是 0.15.2 旧快照 + 当前 governance 的混合基线。
 
 ## 需要 owner 的决策
 
-1. 是否接受 L1-02 rev8（R3，需 owner 明示）；
+1. 是否接受 L1-02 rev10（R3，需 owner 明示）；
 2. 是否接受 L2-09 / L3-02–L3-08（R2/R3 分别需决策卡/明示）；
 3. legacy 14 部补齐方式与期限（当前过渡至 2027-06-30）；
 4. 是否发布新版本（当前不发布）。
