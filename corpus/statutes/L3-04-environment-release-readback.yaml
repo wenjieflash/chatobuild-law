@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R2, R3, R5]
 status: pending-review
 owner: wenjie
-revision: 3
+revision: 4
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -34,6 +34,16 @@ derivation:
     - { id: E6, name: 回滚与恢复, asks: "如何证明满足：失败发布须能回滚到已确认版本？" }
     - { id: E7, name: 渠道与发布证据, asks: "如何证明满足：发布渠道、镜像、签名与发布记录须可查？" }
 
+amendments:
+  - revision: 4
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 修 EN6 回滚/补偿矛盾；EN7 明确 release 渠道规则引用
+    affected: [EN6, EN7]
+    migration: 待 owner 复核后生效
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 未声明/无补偿却上线或无法解析的 release/law 引用
+    impact: 受影响的审核/网格/覆盖记录
 rules:
   - id: EN1
     name: 环境声明与隔离
@@ -83,16 +93,16 @@ rules:
     name: 回滚与恢复
     statement:     >-
       失败发布须能回滚到已确认版本；回滚/恢复按 L3-03 CH4；回滚须验证并留痕；
-      不能回滚的须提前声明并给出补偿。
+      不能回滚的须提前声明并给出补偿，且不得静默上线。
     testable:     >-
-      回滚/恢复记录与验证可查；不能回滚且未声明即 FAIL。
+      回滚/恢复记录与验证可查；不能回滚且未声明或未给补偿即 FAIL。
     consequence:     >-
-      无法回滚的发布不得上线；须补回滚或补偿。
+      无法回滚且未提前声明/无补偿的发布不得上线；已上线须撤回或补偿并追责。
 
   - id: EN7
     name: 渠道与发布证据
     statement:     >-
-      发布渠道、镜像、签名与发布记录须可查；对外发布按 release/law 规则；
+      发布渠道、镜像、签名与发布记录须可查；对外发布按 release 块的渠道规则与 L3-08；
       L3-08 的开放许可发布也走本条渠道；不得私自发版。
     testable:     >-
       渠道/签名/发布记录可查；私自发版或记录缺失即 FAIL。

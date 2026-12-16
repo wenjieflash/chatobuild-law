@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R6]
 status: pending-review
 owner: wenjie
-revision: 3
+revision: 4
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -32,6 +32,16 @@ derivation:
     - { id: E2, name: 对抗与负例, asks: "每个门是否有真实可失败的负例/对抗样本" }
     - { id: E3, name: 记录与公开, asks: "判定记录/失败项是否可追溯且不被隐藏" }
 
+amendments:
+  - revision: 4
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: E1/Q6 从 n/a 改为 covered，修正“可重跑”与可逆矛盾
+    affected: [grid E1/Q6]
+    migration: 待 owner 复核后生效
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 把可重跑的证据误判为不可逆
+    impact: 受影响的审核/网格/覆盖记录
 rules:
   - id: EV3
     name: 覆盖与抽样
@@ -60,14 +70,14 @@ rules:
 
 grid:
   size: 21
-  baseline: { covered: 15, pending: 0, na: 6 }
+  baseline: { covered: 16, pending: 0, na: 5 }
   cells:
     - { elem: E1, q: Q1, status: covered, clause: EV3 }
     - { elem: E1, q: Q2, status: covered, clause: EV3 }
     - { elem: E1, q: Q3, status: covered, clause: EV3 }
     - { elem: E1, q: Q4, status: covered, clause: EV3 }
     - { elem: E1, q: Q5, status: covered, clause: EV3 }
-    - { elem: E1, q: Q6, status: n/a, reason: "覆盖/抽样不适用撤销/可逆，采信证据可重跑" }
+    - { elem: E1, q: Q6, status: covered, clause: EV3 }
     - { elem: E1, q: Q7, status: n/a, reason: "覆盖范围不设数量上限，以声明的规则/门为界" }
     - { elem: E2, q: Q1, status: covered, clause: EV4 }
     - { elem: E2, q: Q2, status: covered, clause: EV4 }

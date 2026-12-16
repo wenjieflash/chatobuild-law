@@ -7,7 +7,7 @@ kindOfLaw: relational
 relations: [R1, R2, R3, R6]
 status: pending-review
 owner: wenjie
-revision: 4
+revision: 5
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -26,9 +26,9 @@ derivation:
   method: 三路径交叉（功能性问句 / 数据治理通行标准 / 证伪）
   object: 一次数据/租户/保密处理
   paths:
-    - { id: A, name: 功能性问句, note: "受影响方必须能问：这是什么数据/谁拥有/属于哪个租户/如何保密/谁能访问/保存多久/是否进入产物或第三方/出事了怎么办" }
-    - { id: B, name: 数据治理通行标准, mapping: "分类分级→E1 · 权属与授权→E2 · 租户隔离→E3 · 保密与密钥→E4 · 生命周期→E5 · 产物/证据→E6 · 第三方/模型供应商→E7" }
-    - { id: C, name: 证伪, result: "「数据事件与通知」不单列为独立要素：它是 E3/E4/E5/E6 的救济/记录行为，由 DT9 与 L2-06/L2-07 接续" }
+    - { id: A, name: 功能性问句, note: "受影响方必须能问：这是什么数据/谁拥有/属于哪个租户/如何保密/谁能访问/保存多久/是否进入产物或第三方/出事了怎么办/数据主体有哪些查阅、更正、删除与导出权利/数据位于哪些地域、能否跨境" }
+    - { id: B, name: 数据治理通行标准, mapping: "分类分级→E1 · 权属与授权→E2 · 数据主体权利→E2/E5 · 租户隔离→E3 · 保密与密钥→E4 · 生命周期→E5 · 产物/证据→E6 · 第三方/模型供应商与地域/跨境→E7" }
+    - { id: C, name: 证伪, result: "「数据事件与通知」不单列为独立要素：它是 E3/E4/E5/E6 的救济/记录行为，由 DT9/DT12 与 L2-06/L2-07 接续；DT13 属于地域/跨境，不是事件与通知" }
   elements:
     - { id: E1, name: 数据对象与分类, asks: "数据是什么、如何分类" }
     - { id: E2, name: 权属与授权, asks: "谁拥有、谁可授权使用" }
@@ -39,6 +39,16 @@ derivation:
     - { id: E7, name: 第三方与模型供应商, asks: "谁还会接触数据" }
   falsifiable: "只要能举出一个真实的数据/租户/保密情形，不落在这 7 要素任何一项上，则轴不完备"
 
+amendments:
+  - revision: 5
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 修正推导记录：DT11 数据主体权利、DT13 地域/跨境纳入路径；path C 不再误把 DT13 当事件/通知
+    affected: [derivation.paths.A, derivation.paths.B, derivation.paths.C]
+    migration: 内容与网格无规则变更；待 owner 复核后生效
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 维护者把数据主体权利/跨境误当作无推导依据
+    impact: 审核 L2-09 推导与覆盖
 rules:
   - id: DT1
     name: 数据分类与清单

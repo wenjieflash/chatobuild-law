@@ -7,7 +7,7 @@ kindOfLaw: general
 relations: [R1, R3, R5]
 status: pending-review
 owner: wenjie
-revision: 3
+revision: 4
 reviewDue: "2027-06-30"
 effectiveAt: "2027-01-01"
 effectiveCondition: "owner 批准并公布后生效"
@@ -34,6 +34,16 @@ derivation:
     - { id: E6, name: 社区贡献与外部复用, asks: "如何证明满足：外部贡献与复用时须有贡献者许可、归属、安全与行为规范？" }
     - { id: E7, name: 商业与开放边界, asks: "如何证明满足：商业/专有、开源、评测与数据授权的边界须明确？" }
 
+amendments:
+  - revision: 4
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 明确合规公开许可不得单方撤回，违规发布例外按 L3-04 处理
+    affected: [OP5]
+    migration: 待 owner 复核后生效
+    effectiveAt: "待 owner 批准并公布"
+    counterexample: 把违规发布撤回与合规公开许可撤回混同
+    impact: 受影响的审核/网格/覆盖记录
 rules:
   - id: OP1
     name: 知识成果归属
@@ -72,11 +82,11 @@ rules:
     statement:     >-
       对外发布按 L3-04 的发布程序；发布前须确认许可证/下游权利与不可逆点：
       公开许可发布后不得单方撤回，只能发布新版、退役旧版或按许可证条款处理；旧版本可追溯；
-      不得私自发版。
+      不得私自发版。违规发布（未按 L3-04/私自发版）可按 L3-04 撤回程序处理并追责。
     testable:     >-
       L3-04 发布记录、许可确认与不可逆确认/替代或退役记录可查；未按 L3-04、私自发版或声称可单方撤回即 FAIL。
     consequence:     >-
-      违规发布撤回并追责；旧版本留档。
+      违规发布撤回并追责；合规公开许可发布不得单方撤回；旧版本留档。
 
   - id: OP6
     name: 社区贡献与外部复用
