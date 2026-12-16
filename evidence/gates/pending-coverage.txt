@@ -1,0 +1,1 @@
+PASS  PENDING-COVERAGE  草稿覆盖 81/81 条 pending 规则；verifier 已定义；不改变 accepted 口径

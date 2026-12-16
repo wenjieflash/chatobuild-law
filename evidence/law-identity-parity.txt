@@ -2,18 +2,18 @@
   "law": {
     "law": "0.3.0",
     "rules": "57011ce2b807",
-    "gates": "b5d725c22e87",
-    "governance": "a9b27f5b46df",
+    "gates": "1db1e8267dba",
+    "governance": "2cdd94c46314",
     "ruleCount": 206,
-    "executorCount": 26
+    "executorCount": 27
   },
   "judge": {
     "law": "0.3.0",
     "rules": "57011ce2b807",
-    "gates": "b5d725c22e87",
-    "governance": "a9b27f5b46df",
+    "gates": "1db1e8267dba",
+    "governance": "2cdd94c46314",
     "ruleCount": 206,
-    "executorCount": 26
+    "executorCount": 27
   }
 }
 PASS  LAW-IDENTITY-PARITY  law/judge lawIdentity 完全一致
