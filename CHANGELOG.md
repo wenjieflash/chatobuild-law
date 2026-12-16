@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.16.0] - 2026-12-16
+
+### 新增 / 变更
+
+- L1-02 rev10 与 W1 八部法 acceptance 完成；14 部 legacy 全部补 acceptance（23 份）。
+- accepted 206 条规则；coverage 206/206；pending 0。
+- DT12 事件等级与 L3-03 CH3 对齐；CR 事件权威 owner 确认；L2-09 rev8。
+- 14 部 legacy 修订记录/引用/owner 证据补齐；legacy 过渡完成。
+- lawIdentity 更新；release.manifest 按 0.16.0 重建。
+
+
 > 版本 0.x：**未承诺兼容（no compatibility guarantee）**。接口可能在次版本变更。
 
 ## [0.9.0] - 2026-12-14
