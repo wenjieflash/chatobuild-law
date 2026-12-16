@@ -6,14 +6,14 @@
 | layer | L1 |
 | kind | Statute |
 | status | pending-review |
-| revision | 7 |
+| revision | 8 |
 | owner | wenjie |
+| derivesFrom | P1、P2、P3、P4、P5、P6、P7 |
+| covers | A3、A5、C1 |
 | reviewDue | 2028-06-30 |
 | effectiveAt | 以 owner 批准并公布日与 2027-01-01 较晚者为准 |
 | effectiveCondition | owner 批准并公布后生效 |
 | transition | 本修订（rev7）自 owner 批准并公布日与 2027-01-01 较晚者生效；生效前按已公布旧版执行； 旧版可读；不溯及既往。 |
-| covers | A3、A5、C1 |
-| derivesFrom | P1、P2、P3、P4、P5、P6、P7 |
 | interpretations | INT-2026-12-15-P5-L3 |
 | scope | 所有块、所有执行者与所有判定/证据输出 |
 
@@ -21,25 +21,7 @@
 
 **说明**：本文件在 G1 批准后按 owner 指示正名为「立法法」并补全：原 L1 元法职责保留， 增加立法主体/提案、审议公开、批准公布生效、法律解释与冲突裁决、法律清理与法典编纂、 过渡与溯及、块规章与外部规则接入；2026-12-15 再按 owner 指示增补 LF17–LF20： owner 授权批准标准、独立复核、风险分级与保留事项、决策卡/抽样/撤回；不修改宪法。
 
-## ownerApproval
-
-```yaml
-decidedBy: wenjie（所有者）
-at: '2026-12-15'
-decision: 按方案固化 AI 治理（owner 授权/独立复核/风险分级/决策卡与抽样/撤回），新增 LF17–LF20；批准 L2-09/L3-02–L3-08
-  试点
-evidence: owner instruction 2026-12-15：按这个方案固化，并以当前 L2-09/L3-02–L3-08 为试点；常规项走授权流程，重大、不可逆、对外发布给
-  owner 决策卡。
-```
-
-## g1Approval
-
-```yaml
-decidedBy: wenjie（所有者）
-at: '2026-12-15'
-decision: 按 owner 指示继续 W8–W10、G2 审阅；批准第一批现有法条文本
-evidence: converge/law-architecture-first-batch/evidence/G1-approval.md
-```
+**生效条件**：owner 批准并公布后生效
 
 ## 修订记录
 
@@ -50,6 +32,31 @@ evidence: converge/law-architecture-first-batch/evidence/G1-approval.md
 | 5 | wenjie（所有者） | 2026-12-15 | owner 全选 A：增 LF21 存量过渡；澄清 LF9/P4 委托接受；LF1/LF2/LF6 自洽 | LF1、LF2、LF6、LF9、LF18、LF21 |
 | 6 | wenjie（所有者） | 2026-12-15 | 修 LF21 到期检查/补齐口径、rev6 生效日期、major 写入 LF18 | LF18、LF21、effectiveAt、transition |
 | 7 | wenjie（所有者） | 2026-12-15 | F3 owner 解释（P5/L3 位阶细化）；F4 过渡期 max(2027-06-30,生效日+180天) 并延长 mandate/reviewDue | LF1、LF21、reviewDue、effectiveAt、transition、mandate |
+| 8 | lead（AI 执行者，草案） | 2026-12-16 | 增加结构完备性网格（7 要素 × 7 问）与推导，补 L1-02 自适用缺口 | derivation、grid |
+
+## 推导
+
+**method**：网格遍历（7 个构成要素 × 7 个违反性提问）
+
+**object**：一次立法/修法/生效/判定活动
+
+**falsifiable**：若能举出一个真实立法/修法/判定活动不落在任一要素，或哪一要素无法被七问穷尽，则网格作废。
+
+### 构成要素
+
+| id | 名称 | 问句 |
+|---|---|---|
+| E1 | 法源与位阶 | 法律冲突时依据什么位阶与显式替代规则裁定？ |
+| E2 | 立法主体与提案 | 谁可提出、批准、否决与公布法律？提案须具备什么？ |
+| E3 | 审议、公开与公布 | 草案批准前向谁公开审阅、如何记录意见与发布？ |
+| E4 | 修法、废止、清理与解释 | 修法/废止/清理/解释应记录什么、如何生效？ |
+| E5 | 生效、过渡、日落与溯及 | 法律何时生效、对既有行为如何过渡、到期如何复审？ |
+| E6 | 判定、指纹与覆盖 | 判定如何绑定法律/规则/门指纹，规则如何被检查覆盖？ |
+| E7 | 授权、风险、复核与决策 | owner 授权、风险分级、独立复核与决策卡如何约束接受？ |
+
+### 结构网格
+
+共 49 格；covered 39 / n/a 10 / pending 0。
 
 ## 规则（21 条）
 
@@ -178,7 +185,6 @@ evidence: converge/law-architecture-first-batch/evidence/G1-approval.md
 - **条文**：本法生效前已 accepted 的以下 14 部存量法（release.bootstrap、release.gates、release.open-source、 release.channels、L2-01、L2-02、L2-03、L2-04、L2-05、L2-06、L2-07、L2-08、L2-10、L3-01） 自本法生效之日起至 max(2027-06-30, 生效日+180天) 为存量过渡期，且不得晚于 mandate 到期日 2028-06-30。过渡期内继续有效，但须在到期前由 owner 确认并补齐 owner 批准、acceptance 与独立复核（两轮）， 同时补齐 reviewDue 与 revision 字段；逾期未补者退回 pending-review；过渡期不得扩充到其他法。
 - **可判定性**：check-delegation/owner-law-review 核对 14 部过渡清单、到期日与补齐记录； 到期未补或清单被扩充即 FAIL。
 - **后果**：过渡期届满仍未补齐的法退回 pending-review，不得作为当前裁定依据；过渡期外的存量法不豁免。
-
 
 ---
 
