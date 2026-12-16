@@ -3,7 +3,7 @@
 - 决策卡 id：DEC-2026-12-16-W1-L2L3-REVIEW
 - 卡片类型：process
 - 适用法案：L2-09、L3-02–L3-08
-- 适用 revision：L2-09 rev7；L3-02 rev7；L3-03 rev11；L3-04 rev8；L3-05 rev9；L3-06 rev8；L3-07 rev8；L3-08 rev10
+- 适用 revision：L2-09 rev8；L3-02 rev7；L3-03 rev11；L3-04 rev8；L3-05 rev9；L3-06 rev8；L3-07 rev8；L3-08 rev10
 - 状态：待 owner 决定（不是 acceptance 卡）
 - 结论：W1 第二轮 dry-run 仍为 conditional；按计划“每项最多两轮独立复核”规则停止自动复核，交由 owner 决定下一步。
 
