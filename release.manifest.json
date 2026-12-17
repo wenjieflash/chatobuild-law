@@ -2,11 +2,11 @@
   "apiVersion": "chatobuild-law/v1",
   "kind": "ReleaseManifest",
   "block": "chatobuild-law",
-  "version": "0.16.0",
-  "tag": "v0.16.0",
+  "version": "0.17.0",
+  "tag": "v0.17.0",
   "tarball": {
-    "name": "dsh-law-0.16.0.tar.gz",
-    "sha256": "6031a75ab3aa139f9702681967338a74f9edfa7e7cc6edad38e80de4ab5d7ae6"
+    "name": "dsh-law-0.17.0.tar.gz",
+    "sha256": "19f67c5ccb82a1623ca3b6ae1f75cb66e27da1a621ccbeddc4164c2971db3687"
   },
   "files": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "f54288e7a1ee17927408efdfb61954c3ebb882688bf1274ccb72a5561c3f50e3"
+      "sha256": "262908e74495e3232641f80d68f737316ce2b03d556c886fde3fe6bd3651d04b"
     },
     {
       "path": "LICENSE",
@@ -31,7 +31,7 @@
     },
     {
       "path": "PROJECT.yaml",
-      "sha256": "9b31108e8a3f81bc1cbea689e114e8df45aad6e24d2817385af0fd566b4f9598"
+      "sha256": "90618cbd8f28fc0adb3a5a79991431fd0f6e5496db5386695d4b5c35a438cadd"
     },
     {
       "path": "README.md",
@@ -71,7 +71,7 @@
     },
     {
       "path": "corpus/statutes/L2-01-subjects-and-authority.yaml",
-      "sha256": "7e4b8d0ebd035e68ebc69360d8544f14b55be74ed148934a0b5d889dfa3a77c8"
+      "sha256": "b4ccc5bb29755b57d6693c366a484690fb5f63a34c4104bd4d84857010ceb756"
     },
     {
       "path": "corpus/statutes/L2-02-contract.yaml",
@@ -83,11 +83,11 @@
     },
     {
       "path": "corpus/statutes/L2-04-evidence-and-procedure.yaml",
-      "sha256": "775c383a62c25e6fa39c31d688eb300b26cd06a3ccf0a3e238a1992f9564613e"
+      "sha256": "ac1a80ace4686e70da102b067b2e320f53f929a93f8a228b10c7fc04f9bf71b1"
     },
     {
       "path": "corpus/statutes/L2-05-versioning-and-retirement.yaml",
-      "sha256": "0cf3aae655ae79c9ec15b3f8caa291b364d8faee3077b8f0edc1e5e69f0c2420"
+      "sha256": "29b2a03949620ca300b70d9fe1de1d63948646d77ea384db299b6fea0ba945e0"
     },
     {
       "path": "corpus/statutes/L2-06-liability-and-remedy.yaml",
@@ -107,11 +107,11 @@
     },
     {
       "path": "corpus/statutes/L2-10-ai-authority.yaml",
-      "sha256": "ed0dc0ebf9b78e4f8080a4912582f8402b87d92c91b9fe4181f788b4269bd8a0"
+      "sha256": "d41235fe4d0dac7ece6c0331319f07fb6a4ef3c84c18c0bfdcb12b855cfa5fc2"
     },
     {
       "path": "corpus/statutes/L3-01-generation-and-artifacts.yaml",
-      "sha256": "5d37640bb846f689a273a0e091d3305c472d389fab0a46a7fd3114597cd3a5fc"
+      "sha256": "8a322c8a94710be50f98192f9235699fcc9bfa7c0fc5b7488868886b7ba8572f"
     },
     {
       "path": "corpus/statutes/L3-02-evidence-and-judgment.yaml",
@@ -155,7 +155,7 @@
     },
     {
       "path": "docs/EXTERNAL-REVIEW.md",
-      "sha256": "184bdf7230971689caf0b7dc77902251740cb42b988cd4814ac7ae09b65da8ce"
+      "sha256": "626abc9646b9e1533284c60f8065f9868165209177c72b4cd15ff99b740b4d7f"
     },
     {
       "path": "docs/FAILURE-MODES.md",
@@ -203,7 +203,7 @@
     },
     {
       "path": "evidence/delegation.txt",
-      "sha256": "64ea2f83597c3b76cca772eee790c9158fe7d4d2b2d86cc2df150b306c5e2e71"
+      "sha256": "9800320fa7e3c188b21f3721fa338c90e1e878a687b3be4fb0ba20fcbc9ce5ba"
     },
     {
       "path": "evidence/docs/decision-briefs.md",
@@ -247,11 +247,11 @@
     },
     {
       "path": "evidence/law-audit.txt",
-      "sha256": "c639dd547aea61bbc69c0fad2298643dca298f2a94a9bdcd60d06c16071964e9"
+      "sha256": "8bb869b68b6a46945d00f9531c366d814cb3f97b94dc0e1717c2084057542b8d"
     },
     {
       "path": "evidence/law-coverage.txt",
-      "sha256": "00d7d223422983fd4283ff5ec4fd537787878ab5db1b8961c87d2bba270072bc"
+      "sha256": "12a48a1e92a1ef5bf11eebd6f9966d49bb74dfbf9e661afb3273b3571d4066a0"
     },
     {
       "path": "evidence/law-files.txt",
@@ -259,7 +259,7 @@
     },
     {
       "path": "evidence/law-identity-parity.txt",
-      "sha256": "2a4970e5219c00b022ec74013381821d75d747c2df2d4fd41a1fb5d444799a70"
+      "sha256": "e4d25c12347c71b1b892f8fcb301ac95defe42a2f9afbd2195ea72a100282990"
     },
     {
       "path": "evidence/legacy/G1-approval.md",
@@ -270,8 +270,12 @@
       "sha256": "f7bfc91502966497ab943bce5240e82ce03e9d58f74bd09c8d544461316eee41"
     },
     {
+      "path": "evidence/legacy/law-v5-checker.md",
+      "sha256": "da22bccd292921dd2b803899d6b27ea1512dfb9a697207207e006cc906863571"
+    },
+    {
       "path": "evidence/legacy/ledger.md",
-      "sha256": "2bef33d0de707e0b05e8bf0d27e351248068a5af62fb469358f6cbfbc5cdd5fa"
+      "sha256": "15410dd9875dfdf815e7c7a5f05a14bba8a853fcc4a856c31f3f48623e655f7b"
     },
     {
       "path": "evidence/legacy/packages-index.md",
@@ -346,48 +350,68 @@
       "sha256": "688f21c2396e80c6615858d4c3bbc46de42dd176d3a9eeaf5156f6c5d843c41b"
     },
     {
+      "path": "governance/decision-cards/DEC-2026-12-16-L2-01-R2-CLEAN.md",
+      "sha256": "f31f5a4bf63bff84473b43e6c27e000a0fa91b93bc276e478d6ee9de589e5191"
+    },
+    {
       "path": "governance/decision-cards/DEC-2026-12-16-L2-01-R2.md",
-      "sha256": "78b6d76e0d8eac6afae163bc40711c7b3f4a056f6579f0899054745984af0b08"
+      "sha256": "49197827bd8fc82a2e3d9d1991de1e3a448bf50608643fd5a5efe4d0abbfed0d"
     },
     {
       "path": "governance/decision-cards/DEC-2026-12-16-L2-02-R2.md",
-      "sha256": "745440883754ee3e60ea1f25e3cfe07fd4e6c18100fed6861d082cb47d82a9b6"
+      "sha256": "bca92c926034c67f1d3c00fa5df3a81e55bc7f20eaf2a59440417312eb6b3b48"
     },
     {
       "path": "governance/decision-cards/DEC-2026-12-16-L2-03-R2.md",
-      "sha256": "342502a7dd78fec6186f33f15f7beaba20d4688dae60d0c51cbf4a9c506e2b20"
+      "sha256": "b3bc3783d320c31e2a457aff8597ddc149f8883b769fed1eb2d96f3a5a7a4ae6"
+    },
+    {
+      "path": "governance/decision-cards/DEC-2026-12-16-L2-04-R2-CLEAN.md",
+      "sha256": "2b5abdb3b9457f4d3afa2b87c318b9b004aa3caa55db28557aa3b5f45309d271"
     },
     {
       "path": "governance/decision-cards/DEC-2026-12-16-L2-04-R2.md",
-      "sha256": "f3c80e0458cecaa3962bd5ac124c1a432c9d5eddd617fdc81f49913d8ac803fc"
+      "sha256": "79e85ef324a1673adc2d48dbeb8c6c2615180170268779ffd92674f1094e5d47"
+    },
+    {
+      "path": "governance/decision-cards/DEC-2026-12-16-L2-05-R2-CLEAN.md",
+      "sha256": "8fb873b71f5a83a543ddd3b968adbf5574a0ed1ca85ca8374c648cd25fc1e416"
     },
     {
       "path": "governance/decision-cards/DEC-2026-12-16-L2-05-R2.md",
-      "sha256": "4c9bc6b70ea14c36f28cc7c10acb0af8d132c23aaee211f0b106d9b348b182c2"
+      "sha256": "bb0ed1b46ef28107ad4abc39697856427d410c5a2c76aa55fe8e5bc24b477f85"
     },
     {
       "path": "governance/decision-cards/DEC-2026-12-16-L2-06-R2.md",
-      "sha256": "98007360d71b19ae603cabc34ff1cc2511a0bf734e0512af59e3fa9c509b363d"
+      "sha256": "8589b318eba4686fe28385ffe68c37cfa5313cefdc5639b79da081d5db99e4a2"
     },
     {
       "path": "governance/decision-cards/DEC-2026-12-16-L2-07-R2.md",
-      "sha256": "f19be1a1859c0ef9af33bddadea0e10dcd31702ea506e784dd82b44d4ea8a9ae"
+      "sha256": "3da7270dad9542d782ff671c86d423b3141afe50e3235742bbfe815d8632e664"
     },
     {
       "path": "governance/decision-cards/DEC-2026-12-16-L2-08-R2.md",
-      "sha256": "87ed03ffe0facc8be86ab8bdfd2dc56f3e1eda4c63286711d753aeeb4a4e4eea"
+      "sha256": "1cdc3448a95f4fea90b51025cc3f69c576881ef109de1feaaa205accdbe3630b"
     },
     {
       "path": "governance/decision-cards/DEC-2026-12-16-L2-09-R3.md",
       "sha256": "4e9054929d4de4e6ca384b9613e8d96dbbe72cc2485212e60bafcf7451df0e7f"
     },
     {
+      "path": "governance/decision-cards/DEC-2026-12-16-L2-10-R2-CLEAN.md",
+      "sha256": "31526901b1b6731089a2002c72f15496f3194f830c40d9207362e9b9073cef4c"
+    },
+    {
       "path": "governance/decision-cards/DEC-2026-12-16-L2-10-R2.md",
-      "sha256": "31d5c5d465b7f3af6c520fa2f00eaf8f9d98b3958f53ebeb5a1673ee860e055c"
+      "sha256": "942f034f2c8cf2bc6ebb7e7068fe1ee3cd8880f9a032178fa600ab3ac7b26b08"
+    },
+    {
+      "path": "governance/decision-cards/DEC-2026-12-16-L3-01-R2-CLEAN.md",
+      "sha256": "eb1724362abb934451046b3dba5f84650fdaafc9300aebbd0578a750f631a2b5"
     },
     {
       "path": "governance/decision-cards/DEC-2026-12-16-L3-01-R2.md",
-      "sha256": "a257e91c287f48b52be8ed7347f3cc4b0c4c1a32b792cf3387e0b4ca71b85eed"
+      "sha256": "13ffd95c3e7fd289c51f6f7284a1561acb24d26837e184b1e1dbfb1d7a6d1139"
     },
     {
       "path": "governance/decision-cards/DEC-2026-12-16-L3-02-R2.md",
@@ -422,12 +446,20 @@
       "sha256": "04f80236d8a8530b181eb90b5487e30ec5d1715ca32c96dbb9f4a0da65a07cc1"
     },
     {
+      "path": "governance/decision-cards/DEC-2026-12-16-release.channels-R3-CLEAN.md",
+      "sha256": "d2a914ca557aa0971786af8d1fda987e54c8d3e3c1c74b4d3301912f50143b26"
+    },
+    {
       "path": "governance/decision-cards/DEC-2026-12-16-release.channels-R3.md",
-      "sha256": "0fba1104ffc3b80459fa7f6950286a4398bcafb395885a91f46426fc1391e9ac"
+      "sha256": "ab9644f90a04f18f4fa0bc8358a1f2c26d447072be906abeced3dfb9dce86f0c"
+    },
+    {
+      "path": "governance/decision-cards/DEC-2026-12-16-release.open-source-R3-CLEAN.md",
+      "sha256": "b76898ed451eaeab16343d6785a4dade32b6725e88f1fda1ea060c7c8f910ddd"
     },
     {
       "path": "governance/decision-cards/DEC-2026-12-16-release.open-source-R3.md",
-      "sha256": "fe6271c60aed49bee4f453dddd6599d2a1c00d31c8da73ff96363a5ec4339bd6"
+      "sha256": "29845da4438849821ec2a430091758fa2dbc717fb7546413fa54bb38fdbe20dc"
     },
     {
       "path": "governance/external-blocks/README.md",
@@ -459,7 +491,7 @@
     },
     {
       "path": "governance/owner-decisions.md",
-      "sha256": "5aa132911f048a488899357e48c5752189e8c86891ca13be840a0da03a9f06bd"
+      "sha256": "b9ee3a81090105a4d68f08f4d9abcac0d3a37a67b3d3c770030fe5ab2d7ca187"
     },
     {
       "path": "governance/owner-ledger.yaml",
@@ -566,68 +598,76 @@
       "sha256": "816bee1e3d6e1337f271bb94769e3c70bd50a407bdd4dfa5b55353bf2c0548be"
     },
     {
+      "path": "governance/reviews/REV-2026-12-17-legacy-content-red-team.md",
+      "sha256": "39c27d54213393a5858048bb5585ead37d962afcef7050538c6f61c5ffaf6446"
+    },
+    {
+      "path": "governance/reviews/REV-2026-12-17-legacy-content-verifier.md",
+      "sha256": "f6f2302aa956fa94329d308ef7054c39daa6924dbaceaa63e4cacf0c819d9af6"
+    },
+    {
       "path": "governance/reviews/round-ledger.yaml",
-      "sha256": "26571aec63f5bd2f2493988d85607ce17041bc942b39f295504a2fc6a9d0635b"
+      "sha256": "6b41dd80ee6c45dc241ab7bb0fe3b3e6540f0de3475f21fa7c5f66ddc3bb4411"
     },
     {
       "path": "governance/transition-packages/L2-01.md",
-      "sha256": "07ed9cebc27b0abf42fcdf1f2046d3c0f5b60c1174b923897b30f4ed3abc2e17"
+      "sha256": "3c2eff744314ea9d97a11360ae7bf3adca702dd0024bd90094ac9dfef1330508"
     },
     {
       "path": "governance/transition-packages/L2-02.md",
-      "sha256": "aace0c987ecd35379aefa93c34794966a10413cc9019dc76ef00a6c66c343007"
+      "sha256": "f3207e3f3226d9abc4204ebe86b17040ac93dc89d555ba93f99489b6001e1e01"
     },
     {
       "path": "governance/transition-packages/L2-03.md",
-      "sha256": "e320581aa4e4b5cf1a1783df5d427dba746bcd26df72588aa99ad33b0af10245"
+      "sha256": "6f2441b6d9f29b92cdd4524dbaf8970788e2f55a01ac2834cf5891b8941f1746"
     },
     {
       "path": "governance/transition-packages/L2-04.md",
-      "sha256": "e9b67ae179fa551ec8be78eedb0551fe4835fa5df99b66f96b95b778d0720c08"
+      "sha256": "5cad003d2d546d5cc3ab8234a243c55109b5a71356403bf2735694051b3fff9e"
     },
     {
       "path": "governance/transition-packages/L2-05.md",
-      "sha256": "30ac54164b93fe2bde36398bdb853a62ffd9afd425c174105650bf100fc83f24"
+      "sha256": "18bcf866fa103edb38741c229912704439b14d1baa74d625f41c08bde10cbd33"
     },
     {
       "path": "governance/transition-packages/L2-06.md",
-      "sha256": "ca718a8a8491c8432416d1ef1c0db4ea50a0fcbb8a66cbae88c0582d8ba24377"
+      "sha256": "d413266cae2d26fd9eb54fd0b126a05cdf92955d20498273f25b68625b230b9e"
     },
     {
       "path": "governance/transition-packages/L2-07.md",
-      "sha256": "2cb32a5c1b7ddcbd7a1d4c3fa17237cd86f30494099fc7c5768b08020bfe0f14"
+      "sha256": "727c33a24e04f285e76a27fd6e4459584458558e3e6e35b5c31b6bfad30df3b6"
     },
     {
       "path": "governance/transition-packages/L2-08.md",
-      "sha256": "231442a30d4ee362ebdfaad83883fa42b5e75f8ca736c57f1d0fb6b829d8eb7b"
+      "sha256": "17f99fcd05b9492ece8caa905ffea590ac964c178a80fe6f038ab44736ef9e1c"
     },
     {
       "path": "governance/transition-packages/L2-10.md",
-      "sha256": "2cecda476e5e71e0d000d5ec71b1abcb0c334c75742c02217b389666f8332212"
+      "sha256": "6a7d3d083e6fdb62c254256db6a94080220ffc974de5c6c381af39c8a2bcfaaf"
     },
     {
       "path": "governance/transition-packages/L3-01.md",
-      "sha256": "b00cdad17245c2e296cf301cf1064705f8f4fc16173092b1689c288c7a53f812"
+      "sha256": "6f8d10a5bb751e66db46edcd98188e10765f70194a52593270c628f998483414"
     },
     {
       "path": "governance/transition-packages/legacy-transition-ledger.yaml",
-      "sha256": "2a3d2f6ddfc8c903e1c5d724eb9c9564ef5afe6b657cf1187a0f2a3237d15405"
+      "sha256": "30b90f9aaaa03d84fedd31cd82311aa33a2823b967b64b44226db53eb3314844"
     },
     {
       "path": "governance/transition-packages/release.bootstrap.md",
-      "sha256": "262f1bb9a55cb6a09d5d87faebaf2bf01f841acba80bb4ce4d1dbe8df6bcad95"
+      "sha256": "4890c61f36ba3ed99017f166f9cfcc9626ecbee0d8f83d2e2b9e0c45837a7b3f"
     },
     {
       "path": "governance/transition-packages/release.channels.md",
-      "sha256": "103f685878478e99f0143358fb4a533eb679c24c2a0145002af9b54f7663030d"
+      "sha256": "c99f4458981621196720eeafbc60bb6edbbd5da87f40c37790712c6af2e2803d"
     },
     {
       "path": "governance/transition-packages/release.gates.md",
-      "sha256": "e6322d0c576e089d2815b89a4c4a68de76d9fad05f339a2bbc06aef70c16b2d8"
+      "sha256": "6858c286d573d63313c533d3af9d44f0aa4991ce912e7f6d75c921ccb01910e6"
     },
     {
       "path": "governance/transition-packages/release.open-source.md",
-      "sha256": "d521af27032628bf9fa09e4db5b129fac9357c5fba284304a49ba9efb02e5f68"
+      "sha256": "1ff5abba2a143ae58c85c2b6c49e8458dbf4ac61df09f445071ed3e4e4a117df"
     },
     {
       "path": "grid.yaml",
@@ -643,7 +683,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "da16ec657ac8d18c5021c5beda7d55d74d2ba6abae2a40f98884a2c873830105"
+      "sha256": "ded8f4693cad15467d3596bcdb1baa9293e1bb0e049b84d017fb771b95d6ce94"
     },
     {
       "path": "procedures/disposition-templates.yaml",
@@ -651,11 +691,11 @@
     },
     {
       "path": "release.manifest.json",
-      "sha256": "27b8b0417c1bd8d2146324be2ab37c402b2e523a5607045304d1fc33ebc5f03f"
+      "sha256": "4941d3aaf0f21f1cb78c0ff4c03cf71464a80fbe936eac65153528b3425f8b19"
     },
     {
       "path": "rendered/00-index.md",
-      "sha256": "c69e4c6d54a23beb2ed996bf12fde625df4e89e9b0a41b9a485b1e170950f50f"
+      "sha256": "b9286f4b93d7756298b0ffae26a5c64b72fd7dfc18f2b88e7e9fb161fc5fbf73"
     },
     {
       "path": "rendered/01-constitution.md",
@@ -675,7 +715,7 @@
     },
     {
       "path": "rendered/05-audit.md",
-      "sha256": "8696acf52b307dfad06d2a2c9484d5913cc79875c951033b562aac044297f648"
+      "sha256": "f8c7350d4b5ac615b21cd6d1843b784749b46c4162487ac220138c67186850c2"
     },
     {
       "path": "rendered/06-evaluation.md",
@@ -683,7 +723,7 @@
     },
     {
       "path": "rendered/statutes/L2-01.md",
-      "sha256": "30a008477fcefc91383a272a6725f39449232431f993ee5021919b46973edab3"
+      "sha256": "6b0c470e4c3b248e8cf4531bdb81bf0cfef270a6007da9a53e70ba945ff6ad56"
     },
     {
       "path": "rendered/statutes/L2-02.md",
@@ -695,11 +735,11 @@
     },
     {
       "path": "rendered/statutes/L2-04.md",
-      "sha256": "cd2a9e6ca6a9add7a6be40f3f5d97f90cf5130d07677c67c58dff9221e7932eb"
+      "sha256": "1e70c248b94e71fe3634facb2407acf3a506c275ab4a1ebac0b7f83f339ab7cf"
     },
     {
       "path": "rendered/statutes/L2-05.md",
-      "sha256": "49c32d032dc86100d822fb792a85231e223726452152dc53728137710fa870e8"
+      "sha256": "42d38f7b1fc6cb761548595719bf76f59f642f33cdee2ad2f1c2e720a883d1e3"
     },
     {
       "path": "rendered/statutes/L2-06.md",
@@ -719,11 +759,11 @@
     },
     {
       "path": "rendered/statutes/L2-10.md",
-      "sha256": "7ad0af504381509dac8f8ed13f38b7ae3f31525b695dc09c745b54b6c312a089"
+      "sha256": "5845204f37df7ab76c85a5102c4832973732defa4e5d069e217170ee1b7e878a"
     },
     {
       "path": "rendered/statutes/L3-01.md",
-      "sha256": "b90824f41e8e49bdafb2337444831e89b337f04b7f6412d41ce5ac0150642cc7"
+      "sha256": "d097a396f14cdd4c95f45c60f2486f61b8d440722a6fc28fa27911cff2dae532"
     },
     {
       "path": "rendered/statutes/L3-02.md",
@@ -899,7 +939,7 @@
     },
     {
       "path": "skills/chatobuild-law/skill.yaml",
-      "sha256": "64ab4d546a62ca93d520fba51ad8a0b1b549a30a5087d0e884639cd18c4a51b2"
+      "sha256": "b1a418a10f3fd4d0177cd238776cdfbf08ba650ffead339257775c713a0103da"
     },
     {
       "path": "stages/open-source-spec.yaml",
@@ -911,7 +951,7 @@
     },
     {
       "path": "statutes/bootstrap.statute.yaml",
-      "sha256": "12e4419edbc3395834dee41e0ff78d754574aed8a6a3f16f22632a75799ab6b3"
+      "sha256": "b7ec89e2e3927906a3218a26bd52d359b9c218dc7c0652da854bf704d991792f"
     },
     {
       "path": "statutes/decomposition.statute.yaml",
@@ -919,15 +959,15 @@
     },
     {
       "path": "statutes/gates.statute.yaml",
-      "sha256": "1b38e245b80254b89b118bbc9fc97113c4273590d1bb3056affea9dad07d70af"
+      "sha256": "9ea637a6b1a427df9cad8e88db82192666a091d7c3368da6b71acaec8c7c3a49"
     },
     {
       "path": "statutes/open-source.statute.yaml",
-      "sha256": "953e7bc22b44a68e7678163b5e547a608639f6ece3f0d993c394557b11c1dfff"
+      "sha256": "f68aa407f35266dca6e6928281eea49f753eccd4ad0af34c261a23a56fd062e4"
     },
     {
       "path": "statutes/release-channels.statute.yaml",
-      "sha256": "5916e97fb1a71a58667fdfe0a9d7a342bdbf13b053cc4ed1ea7d34f417b7bd96"
+      "sha256": "8c510e8eb4f1c3b995e596e2e85d5cbced8fb51de45c07f9f986e8cc4b0ff523"
     }
   ],
   "channels": [
@@ -935,17 +975,17 @@
       "id": "github-wenjieflash",
       "role": "primary",
       "url": "git@github.com:wenjieflash/chatobuild-law.git",
-      "tag": "v0.16.0",
-      "tarballSha256": "6031a75ab3aa139f9702681967338a74f9edfa7e7cc6edad38e80de4ab5d7ae6",
+      "tag": "v0.17.0",
+      "tarballSha256": "19f67c5ccb82a1623ca3b6ae1f75cb66e27da1a621ccbeddc4164c2971db3687",
       "verified": true
     }
   ],
   "crossChannelCompare": "local-done",
   "lawIdentity": {
     "law": "0.3.0",
-    "rules": "75068e90845f",
+    "rules": "84801d4a822c",
     "gates": "0122d4af71a0",
-    "governance": "9914e92a10e4",
+    "governance": "5c6b69eb46d4",
     "ruleCount": 206,
     "executorCount": 27
   }
