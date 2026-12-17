@@ -5,7 +5,8 @@
  *   1. 注册一个 skill（告诉宿主「何时该用宪法」）
  *   2. 声明所需服务（inject），不实现任何执行逻辑
  *
- * 它不执行法律：门禁、证据、判定由 converge 等执法块负责（A3：立法与执法分离）。
+ * 它不执行、不判定、不批准：只定义规范与授权；已登记判据由 chatobuild-judge 独立执行并产
+ * evidence/verdict（不产批准），批准与否决只由人类 Owner 给出（A3：立法与判定分离）。
  * 它是只读的：不写被审对象（A6）。
  */
 import { readFileSync } from "node:fs";

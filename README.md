@@ -2,7 +2,7 @@
 
 vibe coding 的宪法，做成一个可安装的块：**7 条必要条件 + 1 条检验律 + 修宪程序**。
 
-它治理「人 + AI 协作做软件」这件事本身，因此治理对象包含所有块（converge / map / handoff / engine）。
+它治理「人 + AI 协作做软件」这件事本身，因此治理对象包含所有块（converge / judge / map / handoff / engine / release / intent / design）。
 **法律不能住在被治对象内部**，所以它是一个独立块。
 
 
@@ -45,7 +45,7 @@ npm run check      # 本地门禁：清单/分解/法文件/覆盖/授权/门锁
 | 块/技能归属 | `blocks.index.yaml`（分解律的可机读事实） |
 | 结构契约 schema | `schema/`（法条/授权/复核/验收/覆盖/指纹等） |
 
-## 它能判定什么
+## 它定义哪些判据（由 judge 执行）
 
 - **一条规则合法吗**：是否挂靠了宪法条款；挂不上即私法
 - **一个模块该做成块吗**：块 = 独立变更驱动力；不是就该下沉
@@ -53,13 +53,14 @@ npm run check      # 本地门禁：清单/分解/法文件/覆盖/授权/门锁
 
 ## 它不做什么
 
-- 不执行法律（门禁、证据、判定属 converge）
-- 不解释法律（可以判"挂不挂得上"，不能判"合不合理"）
-- 不产出发布批准（只产证据，批准只能由人给出）
+- **不执行、不判定、不批准**：law 只定义规范与授权；门禁与已登记判据由 `chatobuild-judge` 独立执行并产 evidence/verdict，不产批准；批准与否决只由人类 Owner 给出
+- **不解释法律**：可以机械检查"挂不挂得上"，不能判"合不合理"
+- **不拥有流程与设计语义**：`chatobuild-converge` 拥有 Program / Workstream / Phase / WorkUnit 与 evidence plan / proof 计划，不拥有独立 verdict；`chatobuild-design` 拥有设计语义与能力编排，不拥有 Program / WorkUnit / verdict
 
 ## 判定器在哪
 
 本块自带本地法律门与审计入口；外部判定器在 `chatobuild-judge`。
+本地门只做自检，不替代 judge 的独立判定；judge 独立执行已登记判据并产 evidence/verdict，不产批准。
 
 「够不够格开源」的判定器（OS / CH / GRID / BOOT）**不在本块**，位于 `chatobuild-judge` 块。
 判定器与被告分开，是为了让外部能分辨「规则错了」还是「判定器错了」。
@@ -81,7 +82,7 @@ node ../chatobuild-judge/scripts/check-release.mjs .
 node ../chatobuild-judge/scripts/check-bootstrap.mjs .
 ```
 
-两步都绿，才算「外部复核通过」。按 BOOT-2，发布批准仍需人明确声明。
+两步都绿，才算「外部复核通过」。按 BOOT-2，发布批准仍需人类 Owner 明确声明——Owner 是唯一批准/否决主体。
 
 ## 环境与兼容
 

@@ -7,7 +7,7 @@
 
 vibe coding 的宪法：**7 条必要条件 + 1 条检验律 + 修宪程序**。
 
-治理对象是「人 + AI 协作做软件」这件事本身 → **包含所有块**（converge / map / handoff / engine）。
+治理对象是「人 + AI 协作做软件」这件事本身 → **包含所有块**（converge / judge / map / handoff / engine / release / intent / design）。
 所以法律不能住在被治对象内部。
 
 ## 2. 块 ↔ DSH 插件的对应
@@ -49,8 +49,12 @@ cd ~/.dsh && # 把本目录链接或复制为一个插件包
 阶段作战图（`stages/` + 渲染器）已随开源规范迁至 release 块。
 
 **判定器不在本块**：开源就绪（OS）、发布渠道（CH）、合规网格（grid）、自举（BOOT）
-已迁至 `chatobuild-release` 块（G0-2）。理由：判定器的变更是 verification 驱动，不是 law 驱动；
+位于 `chatobuild-judge` 块（从 release 拆出的独立判定块）。理由：判定器的变更是 verification 驱动，不是 law 驱动；
 且判定器与被告同仓会让外部无法分辨"规则错"还是"判定错"（A3）。
+
+**权属口径**：Law 只定义规范与授权，不执行、不判定、不批准；Judge 独立执行已登记判据并产 evidence/verdict，不产批准；
+Converge 拥有 Program / Workstream / Phase / WorkUnit 与 evidence plan / proof 计划，不拥有独立 verdict；
+Design 拥有设计语义与能力编排，不拥有 Program / WorkUnit / verdict；人类 Owner 是唯一批准/否决主体。
 
 **未交付就标 planned，不许标 delivered**（B7 会拦）。
 
@@ -93,9 +97,11 @@ PASS  K1 驱动闭集与块数一致
 ```
         chatobuild-law  (L1 法规 · 治理所有块 · 只读)
                     ▲ read-only
-   ┌────────────┬───┴────────┬─────────────┐
-converge      map        handoff        engine        release
-(执法/过程)  (空间)      (上下文)      (能力)        (开源规范·判定器)
+   ┌────────────┬───┴────────┬─────────────┬──────────┬──────────┐
+converge      judge        map        handoff        engine        release
+(流程与证据)  (判定)       (空间)     (上下文)       (能力)        (交付/开源规范)
+intent        design
+(意图正源)    (设计语义/能力编排)
                     ▲
                   DSH  ← 首要宿主（一切即插件）
 ```

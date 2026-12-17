@@ -53,8 +53,8 @@ blocks:
           artifact: 待判定块清单（目前靠人工点名）
           change: 人工点名 → 由 map 提供全量清单
           why: 判定范围不再取决于谁记得叫哪个块来判。
-    path: "Personal/Chatobuild/chatobuild-map"
-    status: embedded
+    path: "~/Projects/Personal/chatobuild-map"
+    status: exists
   - id: chatobuild-handoff
     driver: continuity
     path: "~/Projects/chatobuild-handoff"
@@ -104,34 +104,76 @@ blocks:
       improves: []
       weak: true
       weakReason: >-
-        它会让 K4 的「无家 9」归零，但那是数据变化，不是产物替换——K4 仍读人手填的索引。
-    path: null
-    status: missing
-    note: 承载 PRD/术语/品牌/文案等「意图形式化」技能，当前无归属块，技能散落在 ~/.dsh/skills
+        Intent 提供用户目标正源、IntentFrame/RouteDecision 与精确动作的 ApprovalRecord；
+        当前不改写其它块的产物形态，无产物替换（blocks.index 仍由人工维护），按 D8 显式 weak。
+    path: "~/Projects/chatobuild-intent"
+    status: exists
+    note: >-
+      目录已在 ~/Projects/chatobuild-intent；index.js 注册 intent 技能，提供 IntentFrameRef 供 Design/Converge 消费。
+      未通过 Law 完整块判定：PROJECT.yaml 为 chatobuild/project/v1 kind: Project，
+      缺 id/maturity/standalone 等块清单字段；distribution.skillManifest 指向 skills/intent/SKILL.md 而非 skills/chatobuild-intent/skill.yaml；
+      node scripts/check-block.mjs ../chatobuild-intent 当前 B1/B2/B3/B4/B7/B8 FAIL（见 KI-007）。
+      pm-glossary / pm-brand-domain / ui-text-i18n / pm-package 仍未按块清单登记归属（见 KI-004）。
+  - id: chatobuild-design
+    driver: "domain:design"        # D3 领域实例；设计语义/能力编排域
+    driverNote: 设计语义域，不扩展横向类型闭集
+    mutual:
+      consumes:
+        - { block: chatobuild-law, artifact: "corpus/statutes/L2-08-block-organization.yaml（D3 domain:* 实例）", kind: 法条 }
+        - { block: chatobuild-intent, artifact: "contracts/native/intent-frame-ref.schema.json（IntentFrameRef）", kind: 契约 }
+      improves: []
+      weak: true
+      weakReason: >-
+        Design 提供设计语义与能力编排（承接 PRD/Prototype/Landingpage/Assurance 能力），并消费 Intent 的 intentFrameRef；
+        当前不改写其它块的产物形态，无产物替换，按 D8 显式 weak。
+    path: "~/Projects/chatobuild-design"
+    status: exists
+    note: >-
+      目录已在 ~/Projects/chatobuild-design；拥有 DesignBundle、DesignCoverageSpec 与能力注册表
+      （system-capability-registry.yaml / capabilities.yaml），消费 intentFrameRef；
+      不拥有 Program/WorkUnit/verdict，不产批准。
+      index.js 注册 6 个技能：chatobuild / design / chatobuild-prd / chatobuild-prototype / chatobuild-landingpage / chatobuild-assurance。
+      未通过 Law 块判定：缺 PROJECT.yaml 与 skills/chatobuild-design/skill.yaml，
+      node scripts/check-block.mjs ../chatobuild-design 在前置检查 FAIL（见 KI-006）。
 
 skills:
-  - { name: pm-prd,                   driver: intent,       target: chatobuild-intent,  status: homeless, knownIssue: KI-004 }
-  - { name: pm-glossary,              driver: intent,       target: chatobuild-intent,  status: homeless, knownIssue: KI-004 }
-  - { name: pm-brand-domain,          driver: intent,       target: chatobuild-intent,  status: homeless, knownIssue: KI-004, note: 边界存疑：品牌决策是否属意图形式化待定 }
-  - { name: ui-text-i18n,             driver: intent,       target: chatobuild-intent,  status: homeless, knownIssue: KI-004 }
-  - { name: pm-package,               driver: intent,       target: chatobuild-intent,  status: homeless, knownIssue: KI-004, note: 实为视图渲染（D4），应下沉为块内产物 }
-  - { name: pm-design,                driver: capability,   target: chatobuild-engine,  status: homeless, knownIssue: KI-004 }
-  - { name: pm-landingpage,           driver: capability,   target: chatobuild-engine,  status: homeless, knownIssue: KI-004 }
-  - { name: pm-prototype,             driver: capability,   target: chatobuild-engine,  status: homeless, knownIssue: KI-004 }
-  - { name: pm-assurance,             driver: verification, target: chatobuild-converge,status: homeless, knownIssue: KI-004 }
-  - { name: pm-tidy,                  driver: inventory,    target: chatobuild-map,     status: duplicate, knownIssue: KI-001 }
-  - { name: pm-demand,                driver: null,         target: null,               status: not-a-block, knownIssue: KI-002, note: 编排/索引（D4）→ 配置层，不是块 }
-  - { name: pm-workflow,              driver: null,         target: null,               status: not-a-block, knownIssue: KI-002, note: 流程编排（D4）→ 配置层，不是块 }
-  - { name: pm-landingpage-original-4.0.0, driver: null,    target: null,               status: obsolete,    knownIssue: KI-003, note: 已被 pm-landingpage 取代，未退役（A5） }
+  # ── chatobuild-intent：index.js 已注册 intent 技能；以下意图类技能尚未按块清单登记归属 ──
+  - { name: intent,                    driver: intent,        target: chatobuild-intent,  status: registered, note: "chatobuild-intent/index.js 注册；skills/intent/SKILL.md（内部路由方法说明书）" }
+  - { name: pm-glossary,               driver: intent,        target: chatobuild-intent,  status: homeless, knownIssue: KI-004, note: "intent 块已登记但未注册该技能；当前无块级归属" }
+  - { name: pm-brand-domain,           driver: intent,        target: chatobuild-intent,  status: homeless, knownIssue: KI-004, note: "边界存疑：品牌决策是否属意图形式化待定；当前无块级归属" }
+  - { name: ui-text-i18n,              driver: intent,        target: chatobuild-intent,  status: homeless, knownIssue: KI-004, note: "intent 块已登记但未注册该技能；当前无块级归属" }
+  - { name: pm-package,                driver: intent,        target: chatobuild-intent,  status: homeless, knownIssue: KI-004, note: "实为视图渲染（D4），应下沉为块内产物；当前无块级归属" }
+
+  # ── chatobuild-design：index.js 注册的 6 个技能（归属 domain:design） ──
+  - { name: chatobuild,                driver: "domain:design", target: chatobuild-design, status: registered, note: "Design index.js 注册的用户入口；调用 Intent 消费契约路由与 Design 能力编排" }
+  - { name: design,                    driver: "domain:design", target: chatobuild-design, status: registered, note: "Design index.js 注册的设计入口方法说明书（非用户入口）；设计语义内核" }
+  - { name: chatobuild-prd,            driver: "domain:design", target: chatobuild-design, status: registered, note: "system-capability-registry capability.prd 的 methodSkill" }
+  - { name: chatobuild-prototype,      driver: "domain:design", target: chatobuild-design, status: registered, note: "system-capability-registry capability.prototype 的 methodSkill" }
+  - { name: chatobuild-landingpage,    driver: "domain:design", target: chatobuild-design, status: registered, note: "system-capability-registry capability.landingpage 的 methodSkill" }
+  - { name: chatobuild-assurance,      driver: "domain:design", target: chatobuild-design, status: registered, note: "system-capability-registry capability.assurance 的 methodSkill" }
+
+  # ── 旧 pm-* 设计能力：按 Design 能力注册表归位（旧名 / 方法包名） ──
+  - { name: pm-prd,                    driver: "domain:design", target: chatobuild-design, status: mapped, note: "旧名；对应 capability.prd（methodPacks/prd），现役注册 skill 为 chatobuild-prd" }
+  - { name: pm-design,                 driver: "domain:design", target: chatobuild-design, status: mapped, note: "旧名；对应 Design 的 design 入口（设计语义内核）；能力注册表无独立 capability.design" }
+  - { name: pm-prototype,              driver: "domain:design", target: chatobuild-design, status: mapped, note: "旧名；对应 capability.prototype（methodPacks/prototype），现役注册 skill 为 chatobuild-prototype" }
+  - { name: pm-landingpage,            driver: "domain:design", target: chatobuild-design, status: mapped, note: "旧名；对应 capability.landingpage（methodPacks/landingpage），现役注册 skill 为 chatobuild-landingpage" }
+  - { name: pm-assurance,              driver: "domain:design", target: chatobuild-design, status: mapped, note: "旧名；对应 capability.assurance（methodPacks/assurance）；发布门禁/独立 verdict 属 chatobuild-judge（verification），本技能不自签" }
+
+  - { name: pm-tidy,                   driver: inventory,    target: chatobuild-map,     status: duplicate, knownIssue: KI-001 }
+  - { name: pm-demand,                 driver: null,         target: null,               status: not-a-block, knownIssue: KI-002, note: "编排/索引（D4）→ 配置层，不是块" }
+  - { name: pm-workflow,               driver: null,         target: null,               status: not-a-block, knownIssue: KI-002, note: "流程编排（D4）→ 配置层，不是块" }
+  - { name: pm-landingpage-original-4.0.0, driver: null,     target: null,               status: obsolete,    knownIssue: KI-003, note: "已被 pm-landingpage 取代，未退役（A5）" }
 
 knownIssues:
 
   - id: KI-004
     rule: D1
-    summary: "6 个驱动力里 intent 块缺位；9 个技能（intent 5 / capability 3 / verification 1）无归属块"
+    summary: "7 个横向驱动里 platform 仍无块（6 类已有块）；engine driver=unresolved 待拆分；4 个意图类技能（pm-glossary / pm-brand-domain / ui-text-i18n / pm-package）无块级归属"
     owner: wenjie
     due: "2027-01-31"
 
   - { id: KI-001, rule: D2, summary: "pm-tidy 与 map 争同一驱动（inventory），应合并", owner: wenjie, due: "2027-01-31" }
   - { id: KI-002, rule: D4, summary: "pm-demand / pm-workflow 是编排，按 D4 不是块，应在配置层", owner: wenjie, due: "2027-01-31" }
   - { id: KI-003, rule: A5, summary: "pm-landingpage-original-4.0.0 已被取代但未退役", owner: wenjie, due: "2027-01-31" }
+  - { id: KI-006, rule: BO6, summary: "chatobuild-design 缺 PROJECT.yaml 与 skills/chatobuild-design/skill.yaml，check-block 前置 FAIL，尚未成为合格块", owner: wenjie, due: "2027-01-31" }
+  - { id: KI-007, rule: BO6, summary: "chatobuild-intent 块清单不完整（kind: Project 缺 id/maturity/standalone；skillManifest 非 skills/<id>/skill.yaml），check-block 6 项 FAIL", owner: wenjie, due: "2027-01-31" }

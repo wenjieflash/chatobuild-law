@@ -75,7 +75,7 @@
 |---|---|---|---|---|
 | `L4-01` | 编排与交付编排 | — | ⚠️ 未挂靠 | converge.governance, converge.work-item, converge.spec-artifact |
 | `L4-02` | 空间与文件布局 | — | ⚠️ 未挂靠 | map.rules, map.failure-modes |
-| `L4-03` | 需求与文档 | — | ❌ 空白 | intent 块缺位，9 个技能无家 |
+| `L4-03` | 需求与文档 | — | ❌ 空白 | intent 块已登记（exists），但块清单未通过 check-block；pm-glossary / pm-brand-domain / ui-text-i18n / pm-package 4 个意图类技能仍无块级归属 |
 | `L4-04` | 生成与产物形态 | — | ❌ 空白 | engine 尚未成块；通用规则已迁 L3-01（W7） |
 
 ## 缺口汇总
@@ -127,7 +127,7 @@
 
 ### 建议顺序（按缺口与成本）
 
-1. **L4** — 旧领域规章已迁入（converge/map 未挂靠；intent/engine 缺位）
+1. **L4** — 旧领域规章已迁入（converge/map 未挂靠；engine 缺位；intent 已登记但块清单待补）
 1. **L3** — 一般性法律层：L3-01 已立；L3-02 窄化保留；L3-03–L3-08 草案待 owner 批准
 1. **主题法** — 已按包含度评估四个候选，仅「记录与留痕」达标并已立；其余不立
 

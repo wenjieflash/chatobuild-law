@@ -50,12 +50,12 @@ statutes:
     covers: [A1, A3, A4, A5]
     note: 产物形态 + 断言族 A–F + 视图约定。
   - id: map.rules
-    location: Personal/Chatobuild/chatobuild-map/spec/rules.json
+    location: Personal/chatobuild-map/spec/rules.json
     status: pending-review
     covers: [A1, A3, A5, A6, A7]
     note: 26 条文件系统规则；ratchet 系挂 A7，git.004 挂 A5，view.001 挂 A1。
   - id: map.failure-modes
-    location: Personal/Chatobuild/chatobuild-map/spec/failure-modes.json
+    location: Personal/chatobuild-map/spec/failure-modes.json
     status: pending-review
     covers: [C1]
     note: M1–M10 是检验律 C1 在 map 领域的具体化（尤其是 M1 假绿、M2 静默跳过）。

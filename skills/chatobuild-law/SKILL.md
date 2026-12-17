@@ -1,6 +1,6 @@
 ---
 name: chatobuild-law
-description: vibe coding 宪法（7 条必要条件 + 检验律）。当需要「立新规 / 改法条 / 判断一条规则是否合法 / 审查某项目是否声明并遵守法条 / 判断该不该修宪」时使用。不执行法律，只提供法条与判定依据。
+description: vibe coding 宪法（7 条必要条件 + 检验律）。当需要「立新规 / 改法条 / 判断一条规则是否合法 / 审查某项目是否声明并遵守法条 / 判断该不该修宪」时使用。只定义规范与授权，不执行、不判定、不批准；判定由 chatobuild-judge 独立执行，批准由人类 Owner 给出。
 ---
 
 # 宪法块（constitution）
@@ -17,9 +17,9 @@ description: vibe coding 宪法（7 条必要条件 + 检验律）。当需要�
 
 ## 我不会做什么
 
-- **不执行任何法律。** 我不跑门、不算证据、不判完成。那是 converge 的事。
-- **不解释法律。** 我可以判定"这条规则挂不挂得上"，不能判定"这条规则合不合理"——那需要人。
-- **不替你做决定。** 修宪只有你能批准。
+- **不执行、不判定、不批准。** 我只定义规范与授权；门禁与已登记判据由 `chatobuild-judge` 独立执行并产 evidence/verdict（不产批准）；批准与否决只由人类 Owner 给出。
+- **不解释法律。** 我可以机械检查"这条规则挂不挂得上"，不能判"这条规则合不合理"——那需要人。
+- **不替你做决定。** 修宪只有人类 Owner 能批准/否决。
 
 ## 三条硬约束（我自己也必须守）
 
@@ -31,7 +31,11 @@ description: vibe coding 宪法（7 条必要条件 + 检验律）。当需要�
 
 ```
 constitution (我)  ← 被所有块只读引用
-├── converge   执法：门、证据、可达性
+├── converge   流程与证据：Program/Workstream/Phase/WorkUnit 与 evidence plan/proof 计划（不拥有独立 verdict）
+├── judge      判定：独立执行已登记判据并产 evidence/verdict（不产批准）
+├── design     设计语义与能力编排（不拥有 Program/WorkUnit/verdict）
+├── intent     用户目标正源（IntentFrame / RouteDecision）
+├── release    交付 / 开源规范
 ├── map        空间：项目在哪、有没有过时
 ├── handoff    上下文：跨会话不丢
 └── engine     能力：生成产物

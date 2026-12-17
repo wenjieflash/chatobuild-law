@@ -24,9 +24,9 @@ blocks:
   externalRules: none-recorded
   l4Status: missing
 - block: chatobuild-map
-  status: embedded
+  status: exists
   driver: inventory
-  path: Personal/Chatobuild/chatobuild-map
+  path: ~/Projects/Personal/chatobuild-map
   externalRules: none-recorded
   l4Status: unanchored
 - block: chatobuild-handoff
