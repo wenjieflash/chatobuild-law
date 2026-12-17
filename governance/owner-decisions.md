@@ -49,3 +49,8 @@
 - owner 选择全部接受：release.bootstrap、release.gates、release.open-source、release.channels、L2-01–L2-08、L2-10、L3-01。
 - 含 R3 的 release.open-source / release.channels 明示接受。
 - 状态：接受决定已记录；acceptance 记录待两轮独立复核补齐后写入。
+
+
+### 2026-12-16 legacy R1 维持理由
+
+- release.bootstrap / release.gates 维持 R1：它们是治理信任根（不得自开例外、门可信），按 mandate 的常规项 R1 处理；owner 已明示接受。

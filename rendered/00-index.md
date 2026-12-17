@@ -1,6 +1,6 @@
 # Chatobuild Law · 渲染文档包
 
-生成日期：2026-12-16；当前 lawIdentity：`{"law":"0.3.0","rules":"75068e90845f","gates":"0122d4af71a0","governance":"07748472a879","ruleCount":206,"executorCount":27}`。
+生成日期：2026-12-17；当前 lawIdentity：`{"law":"0.3.0","rules":"75068e90845f","gates":"0122d4af71a0","governance":"db43efb532e8","ruleCount":206,"executorCount":27}`。
 
 - [01 宪法](01-constitution.md)
 - [02 立法法 L1-02（rev10，accepted）](02-legislation-law.md)

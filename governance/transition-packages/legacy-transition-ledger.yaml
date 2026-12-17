@@ -1,221 +1,187 @@
 version: 1
 kind: LegacyTransitionLedger
-status: draft
-note: transition packages only; no acceptance activation
+status: closed
+note: transition closed 2026-12-16; all 14 acceptances present
 laws:
+- law: release.bootstrap
+  title: 自举条款
+  file: statutes/bootstrap.statute.yaml
+  risk: R1
+  revision: 1
+  reviewDue: '2027-06-30'
+  acceptance: true
+  approvals:
+  - owner+acceptance
+  coverageEntries: 3
+  missing: []
+  transitionUntil: '2027-06-30'
+  status: closed
+- law: release.gates
+  title: 门可信律
+  file: statutes/gates.statute.yaml
+  risk: R1
+  revision: 1
+  reviewDue: '2027-06-30'
+  acceptance: true
+  approvals:
+  - owner+acceptance
+  coverageEntries: 4
+  missing: []
+  transitionUntil: '2027-06-30'
+  status: closed
+- law: release.open-source
+  title: 开源就绪律
+  file: statutes/open-source.statute.yaml
+  risk: R3
+  revision: 1
+  reviewDue: '2027-06-30'
+  acceptance: true
+  approvals:
+  - '`governance/decision-cards/DEC-2026-12-16-release.open-source-R3.md`'
+  coverageEntries: 18
+  missing: []
+  transitionUntil: '2027-06-30'
+  status: closed
+- law: release.channels
+  title: 发布渠道律
+  file: statutes/release-channels.statute.yaml
+  risk: R3
+  revision: 1
+  reviewDue: '2027-06-30'
+  acceptance: true
+  approvals:
+  - '`governance/decision-cards/DEC-2026-12-16-release.channels-R3.md`'
+  coverageEntries: 6
+  missing: []
+  transitionUntil: '2027-06-30'
+  status: closed
 - law: L2-01
   title: 主体与授权法
   file: corpus/statutes/L2-01-subjects-and-authority.yaml
   risk: R2
   revision: 4
-  reviewDue: null
-  acceptance: false
+  reviewDue: '2027-06-30'
+  acceptance: true
   approvals:
-  - status_note
+  - '`governance/decision-cards/DEC-2026-12-16-L2-01-R2.md`'
   coverageEntries: 16
-  missing:
-  - reviewDue
-  - acceptance
+  missing: []
   transitionUntil: '2027-06-30'
-  status: package-only
+  status: closed
 - law: L2-02
   title: 契约法
   file: corpus/statutes/L2-02-contract.yaml
   risk: R2
-  revision: 1
-  reviewDue: null
-  acceptance: false
+  revision: 2
+  reviewDue: '2027-06-30'
+  acceptance: true
   approvals:
-  - ratification
-  - status_note
+  - '`governance/decision-cards/DEC-2026-12-16-L2-02-R2.md`'
   coverageEntries: 8
-  missing:
-  - reviewDue
-  - acceptance
+  missing: []
   transitionUntil: '2027-06-30'
-  status: package-only
+  status: closed
 - law: L2-03
   title: 交付法
   file: corpus/statutes/L2-03-delivery.yaml
   risk: R2
-  revision: 1
-  reviewDue: null
-  acceptance: false
+  revision: 2
+  reviewDue: '2027-06-30'
+  acceptance: true
   approvals:
-  - ratification
+  - '`governance/decision-cards/DEC-2026-12-16-L2-03-R2.md`'
   coverageEntries: 7
-  missing:
-  - reviewDue
-  - acceptance
+  missing: []
   transitionUntil: '2027-06-30'
-  status: package-only
+  status: closed
 - law: L2-04
   title: 证据与程序法
   file: corpus/statutes/L2-04-evidence-and-procedure.yaml
   risk: R2
-  revision: 4
-  reviewDue: null
-  acceptance: false
+  revision: 5
+  reviewDue: '2027-06-30'
+  acceptance: true
   approvals:
-  - g1Approval
-  - ratification
+  - '`governance/decision-cards/DEC-2026-12-16-L2-04-R2.md`'
   coverageEntries: 8
-  missing:
-  - reviewDue
-  - acceptance
+  missing: []
   transitionUntil: '2027-06-30'
-  status: package-only
+  status: closed
 - law: L2-05
   title: 版本与退役法
   file: corpus/statutes/L2-05-versioning-and-retirement.yaml
   risk: R2
-  revision: 3
-  reviewDue: null
-  acceptance: false
+  revision: 4
+  reviewDue: '2027-06-30'
+  acceptance: true
   approvals:
-  - ratification
-  - status_note
+  - '`governance/decision-cards/DEC-2026-12-16-L2-05-R2.md`'
   coverageEntries: 9
-  missing:
-  - reviewDue
-  - acceptance
+  missing: []
   transitionUntil: '2027-06-30'
-  status: package-only
+  status: closed
 - law: L2-06
   title: 责任与救济法
   file: corpus/statutes/L2-06-liability-and-remedy.yaml
   risk: R2
-  revision: 1
-  reviewDue: null
-  acceptance: false
+  revision: 2
+  reviewDue: '2027-06-30'
+  acceptance: true
   approvals:
-  - g1Approval
-  - status_note
+  - '`governance/decision-cards/DEC-2026-12-16-L2-06-R2.md`'
   coverageEntries: 7
-  missing:
-  - reviewDue
-  - acceptance
+  missing: []
   transitionUntil: '2027-06-30'
-  status: package-only
+  status: closed
 - law: L2-07
   title: 记录与留痕法
   file: corpus/statutes/L2-07-records.yaml
   risk: R2
-  revision: 1
-  reviewDue: null
-  acceptance: false
+  revision: 2
+  reviewDue: '2027-06-30'
+  acceptance: true
   approvals:
-  - g1Approval
-  - status_note
+  - '`governance/decision-cards/DEC-2026-12-16-L2-07-R2.md`'
   coverageEntries: 8
-  missing:
-  - reviewDue
-  - acceptance
+  missing: []
   transitionUntil: '2027-06-30'
-  status: package-only
+  status: closed
 - law: L2-08
   title: 块与组织法
   file: corpus/statutes/L2-08-block-organization.yaml
   risk: R2
   revision: 1
   reviewDue: '2027-06-30'
-  acceptance: false
+  acceptance: true
   approvals:
-  - g1Approval
+  - '`governance/decision-cards/DEC-2026-12-16-L2-08-R2.md`'
   coverageEntries: 15
-  missing:
-  - acceptance
+  missing: []
   transitionUntil: '2027-06-30'
-  status: package-only
+  status: closed
 - law: L2-10
   title: AI 行为与授权法
   file: corpus/statutes/L2-10-ai-authority.yaml
   risk: R2
-  revision: 1
+  revision: 2
   reviewDue: '2027-06-30'
-  acceptance: false
+  acceptance: true
   approvals:
-  - g1Approval
+  - '`governance/decision-cards/DEC-2026-12-16-L2-10-R2.md`'
   coverageEntries: 8
-  missing:
-  - acceptance
+  missing: []
   transitionUntil: '2027-06-30'
-  status: package-only
+  status: closed
 - law: L3-01
   title: 生成与产物法
   file: corpus/statutes/L3-01-generation-and-artifacts.yaml
   risk: R2
-  revision: 1
+  revision: 2
   reviewDue: '2027-06-30'
-  acceptance: false
+  acceptance: true
   approvals:
-  - g1Approval
+  - '`governance/decision-cards/DEC-2026-12-16-L3-01-R2.md`'
   coverageEntries: 8
-  missing:
-  - acceptance
+  missing: []
   transitionUntil: '2027-06-30'
-  status: package-only
-- law: release.bootstrap
-  title: 自举条款
-  file: statutes/bootstrap.statute.yaml
-  risk: R1
-  revision: null
-  reviewDue: null
-  acceptance: false
-  approvals: []
-  coverageEntries: 3
-  missing:
-  - revision
-  - reviewDue
-  - owner 批准证据
-  - acceptance
-  transitionUntil: '2027-06-30'
-  status: package-only
-- law: release.channels
-  title: 发布渠道律
-  file: statutes/release-channels.statute.yaml
-  risk: R3
-  revision: null
-  reviewDue: null
-  acceptance: false
-  approvals: []
-  coverageEntries: 6
-  missing:
-  - revision
-  - reviewDue
-  - owner 批准证据
-  - acceptance
-  transitionUntil: '2027-06-30'
-  status: package-only
-- law: release.gates
-  title: 门可信律
-  file: statutes/gates.statute.yaml
-  risk: R1
-  revision: null
-  reviewDue: null
-  acceptance: false
-  approvals: []
-  coverageEntries: 4
-  missing:
-  - revision
-  - reviewDue
-  - owner 批准证据
-  - acceptance
-  transitionUntil: '2027-06-30'
-  status: package-only
-- law: release.open-source
-  title: 开源就绪律
-  file: statutes/open-source.statute.yaml
-  risk: R3
-  revision: null
-  reviewDue: null
-  acceptance: false
-  approvals: []
-  coverageEntries: 18
-  missing:
-  - revision
-  - reviewDue
-  - owner 批准证据
-  - acceptance
-  transitionUntil: '2027-06-30'
-  status: package-only
+  status: closed

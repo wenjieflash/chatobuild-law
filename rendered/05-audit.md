@@ -3,7 +3,7 @@
 ## lawIdentity
 
 ```json
-{"law":"0.3.0","rules":"75068e90845f","gates":"0122d4af71a0","governance":"07748472a879","ruleCount":206,"executorCount":27}
+{"law":"0.3.0","rules":"75068e90845f","gates":"0122d4af71a0","governance":"db43efb532e8","ruleCount":206,"executorCount":27}
 ```
 
 ## statute-grid
@@ -37,7 +37,8 @@ PASS  STATUTE-GRID  全部法条网格通过
 退出码：0
 
 ```
-  same-reviewer
+ DELEGATION-SELFTEST  author-self-review
+PASS  DELEGATION-SELFTEST  same-reviewer
 PASS  DELEGATION-SELFTEST  ai-approver
 PASS  DELEGATION-SELFTEST  ai-suffix
 PASS  DELEGATION-SELFTEST  open-critical
@@ -94,33 +95,33 @@ law 0.3.0 · rules 75068e90845f (206 条) · gates 0122d4af71a0 (27 个执行器
 覆盖率（适用格）= 22/22 = 100%
 PASS  GRID  49/49 格齐全、三态合法、pending 未超基线
 阶段视图与源一致（1 个）。
-PASS  V1  指纹已变但已标注「未发布」（rules 5556654b3891→75068e90845f · gates d1629bdacf07→0122d4af71a0 · governance 97876628db63→07748472a879）
-PASS  V2  v0.15.2 有外部复核记录
-PASS  V6  v0.15.2 有 tag
-PASS  V7  清单与当前版本一致（0.15.2）
+PASS  V1  指纹已变但已标注「未发布」（governance 9914e92a10e4→db43efb532e8）
+PASS  V2  v0.16.0 有外部复核记录
+PASS  V6  v0.16.0 有 tag
+PASS  V7  清单与当前版本一致（0.16.0）
 PASS  BOOT-1  本块未为自身定义例外（扫描 224 个文件）
 law 0.3.0 · rules 75068e90845f (206 条) · gates 0122d4af71a0 (27 个执行器)
-PASS  CH0 发布单元与平台解耦（未发布→N/A）      v0.15.2 · tarball 7bc633209dce… · 64 文件
+PASS  CH0 发布单元与平台解耦（未发布→N/A）      v0.16.0 · tarball 6031a75ab3aa… · 230 文件
 PASS  CH1 渠道可达 + 安装指令平台无关         https://github.com/wenjieflash/chatobuild-law.git · 1 个分支可达（匿名 HTTPS）
-PASS  CH2 跨渠道同源一致（无法本地比对时必须显式声明）  单渠道：github-wenjieflash 声明哈希与清单一致（7bc633209dce…）
+PASS  CH2 跨渠道同源一致（无法本地比对时必须显式声明）  单渠道：github-wenjieflash 声明哈希与清单一致（6031a75ab3aa…）
 PASS  CH3 渠道数量上限与责任人              1 个渠道
 PASS  CH4 未验证渠道显式，已验证渠道有证据        未验证 1 项
-PASS  CH5 提供 sha256 清单供外部独立校验     64 个文件有 sha256
+PASS  CH5 提供 sha256 清单供外部独立校验     230 个文件有 sha256
 
 发布渠道就绪：6/6
 注意：本门只产证据，不产批准（OS0）。
 law 0.3.0 · rules 75068e90845f (206 条) · gates 0122d4af71a0 (27 个执行器)
-PASS  OS1 有公开契约与版本号            0.15.2 · 契约 32 份 · MIT
+PASS  OS1 有公开契约与版本号            0.16.0 · 契约 32 份 · MIT
 PASS  OS2 环境矩阵已声明且未验证项非空（A2）   已验证 1 · 未验证 4
 PASS  OS3 自检命令可复现（A3）          node scripts/check-block.mjs && node scripts/check-decomposition.mjs && node scripts/check-law-files.mjs && node scripts/check-ai-authority.mjs && node scripts/check-law-fingerprint.mjs && node scripts/check-generation-law.mjs && node scripts/check-law-coverage.mjs && node scripts/check-delegation.mjs && node scripts/check-delegation.mjs --self-test && node scripts/check-gates.mjs --tamper-test && node scripts/check-statute-grid.mjs --self-test && node scripts/check-pending-coverage.mjs
 PASS  OS4 README 5 分钟跑通（A4）    8 行
-PASS  OS5 兼容承诺与变更记录（A5）        v0.15.2 · 未承诺兼容
+PASS  OS5 兼容承诺与变更记录（A5）        v0.16.0 · 未承诺兼容
 PASS  OS6 不伤害使用者（A6）           发售物 197 个 · 无密钥 · 无本机路径 · 权限最小
 PASS  OS7 依赖有界且全公开（A7）         零依赖
 PASS  OS9 契约声明的每一项都在实现中存在（A1）  12 项契约全部存在
 PASS  OS10 契约数量不超预算（A1）        12/12 · 无余量
 PASS  OS11 未验证项必须展示给读者（A2）     展示 4 项未验证环境
-PASS  OS12 环境矩阵未过期（A2）         2026-12-13 · 3/180 天
+PASS  OS12 环境矩阵未过期（A2）         2026-12-13 · 4/180 天
 PASS  OS13 README 命令与实现一致（A4）  6 条命令均可解析
 PASS  OS14 废弃状态显式且指向继任者（A5）    显式声明无废弃版本
 PASS  OS15 可干净卸载/回滚（A6）        卸载段有命令 · 无残留状态文件
@@ -137,7 +138,7 @@ PASS  OS17 声明 ⊆ 授权（A3）         未声明任何权限能力 · 授�
     "law": "0.3.0",
     "rules": "75068e90845f",
     "gates": "0122d4af71a0",
-    "governance": "07748472a879",
+    "governance": "db43efb532e8",
     "ruleCount": 206,
     "executorCount": 27
   },
@@ -145,7 +146,7 @@ PASS  OS17 声明 ⊆ 授权（A3）         未声明任何权限能力 · 授�
     "law": "0.3.0",
     "rules": "75068e90845f",
     "gates": "0122d4af71a0",
-    "governance": "07748472a879",
+    "governance": "db43efb532e8",
     "ruleCount": 206,
     "executorCount": 27
   }
