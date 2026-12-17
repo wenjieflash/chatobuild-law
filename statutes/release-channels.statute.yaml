@@ -4,7 +4,7 @@ id: release.channels
 title: 发布渠道律
 status: accepted
 status_note: "owner（所有者）wenjie 于 2026-12-16 批准接受（legacy 过渡收口）"
-revision: 1
+revision: 2
 reviewDue: "2027-06-30"
 owner: wenjie
 acceptance:
@@ -48,6 +48,17 @@ derivation: >-
 principle: >-
   平台只是镜像。发布单元必须与平台解耦，否则每加一个渠道就多养一套流程（A7）。
   反对的不是多平台，而是"多套发布流程"。
+
+amendments:
+  - revision: 2
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 补记 owner 批准 status_note 的修订记录
+    affected: [status_note]
+    migration: 无规则语义变更
+    effectiveAt: "2026-12-16"
+    counterexample: status_note 变更无 revision 记录
+    impact: legacy 内容 minor 清理
 
 rules:
   - id: CH0

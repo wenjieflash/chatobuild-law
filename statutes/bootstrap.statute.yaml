@@ -4,7 +4,7 @@ id: release.bootstrap
 title: 自举条款
 status: accepted
 status_note: "owner（所有者）wenjie 于 2026-12-16 批准接受（legacy 过渡收口）"
-revision: 1
+revision: 2
 reviewDue: "2027-06-30"
 owner: wenjie
 acceptance:
@@ -45,6 +45,17 @@ derivation: >-
   本块既是规范的持有者，又是规范的第一个使用者（固定点）。
   若允许自定例外，则「用自己的标准判定自己」退化为「我宣布我符合」，
   整条自举链失去意义（A3 不自签）。
+amendments:
+  - revision: 2
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 补记 owner 批准 status_note 的修订记录
+    affected: [status_note]
+    migration: 无规则语义变更
+    effectiveAt: "2026-12-16"
+    counterexample: status_note 变更无 revision 记录
+    impact: legacy 内容 minor 清理
+
 rules:
   - id: BOOT-1
     statement: 本块不得为自身定义任何 OS/CH/BOOT 规则的例外。

@@ -1,5 +1,5 @@
 apiVersion: chatobuild-law/v1
-kind: StatuteProposal
+kind: Statute
 id: L2-01
 title: 主体与授权法
 layer: L2
@@ -41,7 +41,7 @@ acceptance:
       evidence: [governance/reviews/REV-2026-12-16-legacy-verifier.md]
 proposer: lead（AI 执行者）
 dependsOn: [P1, P2, P3, P4, P6, P7]
-revision: 4
+revision: 5
 note: >-
   第一版用「枚举失效方式」写成，被判定为枚举而非演绎，作废重写。
   本版走网格：7 个构成要素 × 7 个违反性提问 = 49 格，每格必须处置。
@@ -73,6 +73,17 @@ derivation:
     - { item: 违约责任, reason: 属 L2-06 责任与救济法 }
     - { item: 解释权归属, reason: 属 L2-04 程序法 / 宪法 P5 }
   falsifiable: 只要能举出一个真实的授权失效，不属于这 7 要素中的任何一项，则要素划分不完备，全部网格作废
+
+amendments:
+  - revision: 5
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: kind 由 StatuteProposal 改为 Statute；修正“对內”错字
+    affected: [kind, S12]
+    migration: 无规则语义变更
+    effectiveAt: "2026-12-16"
+    counterexample: 已接受法仍标 StatuteProposal
+    impact: legacy 内容 minor 清理
 
 clauses:
   - id: S1
@@ -145,7 +156,7 @@ clauses:
     coversCells: [E5/Q1, E5/Q4, E5/Q5, E5/Q7, E6/Q4]
   - id: S12
     name: 效力与范围
-    statement: "授权须同时写明：管哪些事务、在什么条件下、对內还是对外。对外效力的决定适用 P2/P4（不得自签、不得由 AI 批准）。"
+    statement: "授权须同时写明：管哪些事务、在什么条件下、对内还是对外。对外效力的决定适用 P2/P4（不得自签、不得由 AI 批准）。"
     coversCells: [E4/Q1, E4/Q2, E4/Q3, E4/Q5, E6/Q1]
 
   - id: S13

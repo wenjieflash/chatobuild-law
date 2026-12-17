@@ -4,7 +4,7 @@ id: release.open-source
 title: 开源就绪律
 status: accepted
 status_note: "owner（所有者）wenjie 于 2026-12-16 批准接受（legacy 过渡收口）"
-revision: 1
+revision: 2
 reviewDue: "2027-06-30"
 owner: wenjie
 acceptance:
@@ -48,6 +48,17 @@ derivation: >-
 position: >-
   本律只定义「就绪」；不定义「该不该开源」（那是分解律与自举顺序的事），
   也不产出「批准」（批准只能由人给出，见 OS0）。
+
+amendments:
+  - revision: 2
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 补记 owner 批准 status_note 的修订记录
+    affected: [status_note]
+    migration: 无规则语义变更
+    effectiveAt: "2026-12-16"
+    counterexample: status_note 变更无 revision 记录
+    impact: legacy 内容 minor 清理
 
 rules:
   - id: OS0

@@ -4,7 +4,7 @@ id: release.gates
 title: 门可信律
 status: accepted
 status_note: "owner（所有者）wenjie 于 2026-12-16 批准接受（legacy 过渡收口）"
-revision: 1
+revision: 2
 reviewDue: "2027-06-30"
 owner: wenjie
 acceptance:
@@ -45,6 +45,17 @@ derivation: >-
   若判定器不可信，则所有「通过」都退化为作者自述（A3 的原始违反）。
   而判定器的可信不来自它写得好，来自两件事：它的判定可被独立复算，
   以及它的每一次变更都不可静默。
+
+amendments:
+  - revision: 2
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 补记 owner 批准 status_note 的修订记录
+    affected: [status_note]
+    migration: 无规则语义变更
+    effectiveAt: "2026-12-16"
+    counterexample: status_note 变更无 revision 记录
+    impact: legacy 内容 minor 清理
 
 rules:
   - id: GATE-LOCK

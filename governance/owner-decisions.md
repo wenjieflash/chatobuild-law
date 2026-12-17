@@ -54,3 +54,10 @@
 ### 2026-12-16 legacy R1 维持理由
 
 - release.bootstrap / release.gates 维持 R1：它们是治理信任根（不得自开例外、门可信），按 mandate 的常规项 R1 处理；owner 已明示接受。
+
+
+### 2026-12-16 legacy 内容 minor 清理轮（owner 授权）
+
+- owner 要求“另开一轮改文本→升 revision→独立复核→重写 acceptance”。
+- 范围：L2-01/04/05/10、L3-01、release.*；保留 L2-06/07 pending 格。
+- 授权按新 revision 重写 acceptance；R3 的 release.open-source/channels 继续明示接受。

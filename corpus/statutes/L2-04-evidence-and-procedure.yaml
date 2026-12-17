@@ -45,7 +45,7 @@ g1Approval:
   decision: 按 owner 指示继续 W8–W10、G2 审阅；批准第一批现有法条文本
   evidence: "converge/law-architecture-first-batch/evidence/G1-approval.md"
 derivesFrom: [A3, A4, C1, P2, P6]
-revision: 5
+revision: 6
 note: >-
   补齐结构完备性：7 要素 × 7 提问 = 49 格。
   由 AI 依所有者授权代拟，已随 L2-02 countersign。
@@ -74,6 +74,15 @@ derivation:
   falsifiable: "只要能举出一个真实的判定情形，不落在这 7 要素任何一项上，则轴不完备"
 
 amendments:
+  - revision: 6
+    decidedBy: lead（AI 执行者，草案）
+    at: "2026-12-16"
+    reason: 规则顺序整理为 JD1–JD8，不改变条款语义
+    affected: [JD7, JD8]
+    migration: 无规则语义变更
+    effectiveAt: "2026-12-16"
+    counterexample: 规则编号顺序缺项/错位
+    impact: legacy 内容 minor 清理
   - revision: 5
     decidedBy: lead（AI 执行者，草案）
     at: "2026-12-16"
@@ -143,6 +152,17 @@ rules:
     consequence: >-
       拒绝复核或沿用过期判决的结论无效；须重判并留痕。
     coversCells: [E5/Q6, E6/Q1, E6/Q2, E6/Q3, E6/Q4, E6/Q5, E6/Q6, E6/Q7]
+  - id: JD7
+    name: 记录
+    statement: >-
+      判定须留可归属记录（判定者、依据版本与 law/rules/gates 三指纹、证据、方法指纹、结论、时间、过期状态）；
+      记录首次写入后只追加、不擦除；过期判定保留但标 expired；记录通则见 L2-07。
+    testable: >-
+      记录字段齐全且可复算；旧判定可读且标 expired；
+      缺少指纹/过期标记或擦除记录即 FAIL。
+    consequence: >-
+      记录不合规的判定不得作为当前结论；须补记录或重判。
+    coversCells: [E1/Q2, E1/Q5, E2/Q2, E5/Q2, E7/Q1, E7/Q2, E7/Q3, E7/Q4, E7/Q5]
   - id: JD8
     name: 判据覆盖自检
     statement: >-
@@ -163,17 +183,6 @@ rules:
       结论：独立性不是某个位置的性质，而是链条的性质；单一判据无法自证其所在链。
       故把 JD8 拆成三环，各环分别立判据。
     coversCellsNote: 与 JD4 共同覆盖「方法可验」
-  - id: JD7
-    name: 记录
-    statement: >-
-      判定须留可归属记录（判定者、依据版本与 law/rules/gates 三指纹、证据、方法指纹、结论、时间、过期状态）；
-      记录首次写入后只追加、不擦除；过期判定保留但标 expired；记录通则见 L2-07。
-    testable: >-
-      记录字段齐全且可复算；旧判定可读且标 expired；
-      缺少指纹/过期标记或擦除记录即 FAIL。
-    consequence: >-
-      记录不合规的判定不得作为当前结论；须补记录或重判。
-    coversCells: [E1/Q2, E1/Q5, E2/Q2, E5/Q2, E7/Q1, E7/Q2, E7/Q3, E7/Q4, E7/Q5]
 
 grid:
   size: 49
