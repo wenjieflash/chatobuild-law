@@ -1,6 +1,6 @@
 # Chatobuild Law · 渲染文档包
 
-生成日期：2026-12-17；当前 lawIdentity：`{"law":"0.3.0","rules":"75068e90845f","gates":"0122d4af71a0","governance":"db43efb532e8","ruleCount":206,"executorCount":27}`。
+生成日期：2026-12-17；当前 lawIdentity：`{"law":"0.3.0","rules":"84801d4a822c","gates":"0122d4af71a0","governance":"5c6b69eb46d4","ruleCount":206,"executorCount":27}`。
 
 - [01 宪法](01-constitution.md)
 - [02 立法法 L1-02（rev10，accepted）](02-legislation-law.md)
@@ -13,22 +13,22 @@
 
 | id | 标题 | 状态 | revision | 规则数 | 文档 |
 |---|---|---|---|---|---|
-| L2-01 | 主体与授权法 | accepted | 4 | 0 | [L2-01](statutes/L2-01.md) |
+| L2-01 | 主体与授权法 | accepted | 5 | 0 | [L2-01](statutes/L2-01.md) |
 | L2-02 | 契约法 | accepted | 2 | 8 | [L2-02](statutes/L2-02.md) |
 | L2-03 | 交付法 | accepted | 2 | 7 | [L2-03](statutes/L2-03.md) |
-| L2-04 | 证据与程序法 | accepted | 5 | 8 | [L2-04](statutes/L2-04.md) |
-| L2-05 | 版本与退役法 | accepted | 4 | 9 | [L2-05](statutes/L2-05.md) |
+| L2-04 | 证据与程序法 | accepted | 6 | 8 | [L2-04](statutes/L2-04.md) |
+| L2-05 | 版本与退役法 | accepted | 6 | 9 | [L2-05](statutes/L2-05.md) |
 | L2-06 | 责任与救济法 | accepted | 2 | 7 | [L2-06](statutes/L2-06.md) |
 | L2-07 | 记录与留痕法 | accepted | 2 | 8 | [L2-07](statutes/L2-07.md) |
 | L2-08 | 块与组织法 | accepted | 1 | 15 | [L2-08](statutes/L2-08.md) |
 | L2-09 | 数据、租户与保密法 | accepted | 8 | 13 | [L2-09](statutes/L2-09.md) |
-| L2-10 | AI 行为与授权法 | accepted | 2 | 8 | [L2-10](statutes/L2-10.md) |
+| L2-10 | AI 行为与授权法 | accepted | 3 | 8 | [L2-10](statutes/L2-10.md) |
 
 ## 一般性法律（L3）
 
 | id | 标题 | 状态 | revision | 规则数 | 文档 |
 |---|---|---|---|---|---|
-| L3-01 | 生成与产物法 | accepted | 2 | 8 | [L3-01](statutes/L3-01.md) |
+| L3-01 | 生成与产物法 | accepted | 3 | 8 | [L3-01](statutes/L3-01.md) |
 | L3-02 | 判定与证据补充法 | accepted | 7 | 3 | [L3-02](statutes/L3-02.md) |
 | L3-03 | 变更、事故与恢复法 | accepted | 11 | 9 | [L3-03](statutes/L3-03.md) |
 | L3-04 | 环境、发布与回读法 | accepted | 8 | 7 | [L3-04](statutes/L3-04.md) |

@@ -1,13 +1,13 @@
 version: 1
 kind: LegacyTransitionLedger
 status: closed
-note: transition closed 2026-12-16; all 14 acceptances present
+note: transition closed; 14 acceptances present; content-clean round 2026-12-17
 laws:
 - law: release.bootstrap
   title: 自举条款
   file: statutes/bootstrap.statute.yaml
   risk: R1
-  revision: 1
+  revision: 2
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
@@ -20,7 +20,7 @@ laws:
   title: 门可信律
   file: statutes/gates.statute.yaml
   risk: R1
-  revision: 1
+  revision: 2
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
@@ -33,11 +33,11 @@ laws:
   title: 开源就绪律
   file: statutes/open-source.statute.yaml
   risk: R3
-  revision: 1
+  revision: 2
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
-  - '`governance/decision-cards/DEC-2026-12-16-release.open-source-R3.md`'
+  - '`governance/decision-cards/DEC-2026-12-16-release.open-source-R3-CLEAN.md`'
   coverageEntries: 18
   missing: []
   transitionUntil: '2027-06-30'
@@ -46,11 +46,11 @@ laws:
   title: 发布渠道律
   file: statutes/release-channels.statute.yaml
   risk: R3
-  revision: 1
+  revision: 2
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
-  - '`governance/decision-cards/DEC-2026-12-16-release.channels-R3.md`'
+  - '`governance/decision-cards/DEC-2026-12-16-release.channels-R3-CLEAN.md`'
   coverageEntries: 6
   missing: []
   transitionUntil: '2027-06-30'
@@ -59,11 +59,11 @@ laws:
   title: 主体与授权法
   file: corpus/statutes/L2-01-subjects-and-authority.yaml
   risk: R2
-  revision: 4
+  revision: 5
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
-  - '`governance/decision-cards/DEC-2026-12-16-L2-01-R2.md`'
+  - '`governance/decision-cards/DEC-2026-12-16-L2-01-R2-CLEAN.md`'
   coverageEntries: 16
   missing: []
   transitionUntil: '2027-06-30'
@@ -76,7 +76,7 @@ laws:
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
-  - '`governance/decision-cards/DEC-2026-12-16-L2-02-R2.md`'
+  - '`governance/decision-cards/DEC-2026-12-16-L2-02-R2-CLEAN.md`'
   coverageEntries: 8
   missing: []
   transitionUntil: '2027-06-30'
@@ -89,7 +89,7 @@ laws:
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
-  - '`governance/decision-cards/DEC-2026-12-16-L2-03-R2.md`'
+  - '`governance/decision-cards/DEC-2026-12-16-L2-03-R2-CLEAN.md`'
   coverageEntries: 7
   missing: []
   transitionUntil: '2027-06-30'
@@ -98,11 +98,11 @@ laws:
   title: 证据与程序法
   file: corpus/statutes/L2-04-evidence-and-procedure.yaml
   risk: R2
-  revision: 5
+  revision: 6
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
-  - '`governance/decision-cards/DEC-2026-12-16-L2-04-R2.md`'
+  - '`governance/decision-cards/DEC-2026-12-16-L2-04-R2-CLEAN.md`'
   coverageEntries: 8
   missing: []
   transitionUntil: '2027-06-30'
@@ -111,11 +111,11 @@ laws:
   title: 版本与退役法
   file: corpus/statutes/L2-05-versioning-and-retirement.yaml
   risk: R2
-  revision: 4
+  revision: 6
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
-  - '`governance/decision-cards/DEC-2026-12-16-L2-05-R2.md`'
+  - '`governance/decision-cards/DEC-2026-12-16-L2-05-R2-CLEAN.md`'
   coverageEntries: 9
   missing: []
   transitionUntil: '2027-06-30'
@@ -128,7 +128,7 @@ laws:
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
-  - '`governance/decision-cards/DEC-2026-12-16-L2-06-R2.md`'
+  - '`governance/decision-cards/DEC-2026-12-16-L2-06-R2-CLEAN.md`'
   coverageEntries: 7
   missing: []
   transitionUntil: '2027-06-30'
@@ -141,7 +141,7 @@ laws:
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
-  - '`governance/decision-cards/DEC-2026-12-16-L2-07-R2.md`'
+  - '`governance/decision-cards/DEC-2026-12-16-L2-07-R2-CLEAN.md`'
   coverageEntries: 8
   missing: []
   transitionUntil: '2027-06-30'
@@ -154,7 +154,7 @@ laws:
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
-  - '`governance/decision-cards/DEC-2026-12-16-L2-08-R2.md`'
+  - '`governance/decision-cards/DEC-2026-12-16-L2-08-R2-CLEAN.md`'
   coverageEntries: 15
   missing: []
   transitionUntil: '2027-06-30'
@@ -163,11 +163,11 @@ laws:
   title: AI 行为与授权法
   file: corpus/statutes/L2-10-ai-authority.yaml
   risk: R2
-  revision: 2
+  revision: 3
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
-  - '`governance/decision-cards/DEC-2026-12-16-L2-10-R2.md`'
+  - '`governance/decision-cards/DEC-2026-12-16-L2-10-R2-CLEAN.md`'
   coverageEntries: 8
   missing: []
   transitionUntil: '2027-06-30'
@@ -176,11 +176,11 @@ laws:
   title: 生成与产物法
   file: corpus/statutes/L3-01-generation-and-artifacts.yaml
   risk: R2
-  revision: 2
+  revision: 3
   reviewDue: '2027-06-30'
   acceptance: true
   approvals:
-  - '`governance/decision-cards/DEC-2026-12-16-L3-01-R2.md`'
+  - '`governance/decision-cards/DEC-2026-12-16-L3-01-R2-CLEAN.md`'
   coverageEntries: 8
   missing: []
   transitionUntil: '2027-06-30'

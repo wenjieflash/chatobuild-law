@@ -934,3 +934,12 @@ $ diff <第一份 0.15.2> <第二份 0.15.2> → 逐字节相同
 - 复核依据：L1-02/W1 red-team PASS + verifier PASS；legacy 14 red-team PASS + verifier conditional（条件随 acceptance/证据刷新关闭）。
 - 已知 minor accepted-risk：L2-06 E1/Q5、L2-07 E1/Q7 两个 pending 网格；R1 风险理由；部分历史文案/修订记录；legacy 复核为 conditional。
 - 未 npm publish；本记录不构成 owner 之外的批准。
+
+
+## v0.17.0 复核（2026-12-17）
+
+- 对象：law 0.17.0；9 部 legacy 内容清理 revision；23 份 acceptance。
+- 复核：legacy-content-red2 PASS；legacy-content-ver2 conditional-GO，条件随新审阅记录/acceptance 落盘关闭。
+- 已核：L2-01 rev5、L2-04 rev6、L2-05 rev6、L2-10 rev3、L3-01 rev3、release.* rev2；L2-08 等未改；L2-06/07 pending 保留。
+- 检查：law audit PASS；23 acceptances；coverage 206/206；pending 0。
+- 未发布 npm；本记录不构成 owner 之外的批准。

@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.17.0] - 2026-12-17
+
+### 变更
+
+- legacy 内容 minor 清理：L2-01 kind/错字、L2-04 规则顺序、L2-05 外部引用、L2-10/L3-01 草案残留、release.* revision/amendment。
+- 9 部受影响法重新独立复核并重写 acceptance（rev 5/6/6/3/3/2）。
+- L2-06/07 pending 格保留（accepted-risk）。
+- 23 份 acceptance；206 条规则 accepted；pending 0。
+
+
 ## [0.16.0] - 2026-12-16
 
 ### 新增 / 变更

@@ -10,33 +10,33 @@ owner: wenjie
 acceptance:
   basis: OM-2026-12-15-LAW-GOV-01
   approvedBy: "wenjie（所有者）"
-  acceptedAt: "2026-12-16"
+  acceptedAt: "2026-12-17"
   risk: R1
   author: lead
-  lawRevision: 1
-  contentFingerprint: sha256:9a2547befec7c006fc437abf60f03052ff3a382c0b4fb7fc246565f558270a32
+  lawRevision: 2
+  contentFingerprint: sha256:79dc7565ab8a6e7ced977d0be1b54c2e3347fcd627fc8c3b85d703509cc1cac6
   ownerExplicit: true
   unresolvedCritical: 0
-  evidence: [governance/reviews/REV-2026-12-16-legacy-red-team.md, governance/reviews/REV-2026-12-16-legacy-verifier.md, governance/owner-decisions.md, evidence/legacy/G1-approval.md]
+  evidence: [governance/reviews/REV-2026-12-17-legacy-content-red-team.md, governance/reviews/REV-2026-12-17-legacy-content-verifier.md, governance/owner-decisions.md, evidence/legacy/G1-approval.md]
   reviews:
     - id: RV-LEGACY-RED
       role: red-team
-      reviewer: legacy-14-red2
+      reviewer: legacy-content-red2
       author: lead
       independent: true
-      reviewedRevision: 1
+      reviewedRevision: 2
       findings: []
       conclusion: pass
-      evidence: [governance/reviews/REV-2026-12-16-legacy-red-team.md]
+      evidence: [governance/reviews/REV-2026-12-17-legacy-content-red-team.md]
     - id: RV-LEGACY-VER
       role: verifier
-      reviewer: legacy-14-ver2
+      reviewer: legacy-content-ver2
       author: lead
       independent: true
-      reviewedRevision: 1
+      reviewedRevision: 2
       findings: []
       conclusion: conditional
-      evidence: [governance/reviews/REV-2026-12-16-legacy-verifier.md]
+      evidence: [governance/reviews/REV-2026-12-17-legacy-content-verifier.md]
 covers: [A3]
 purpose: >-
   回答「这个判定器凭什么可信」。OS 律管的是「块够不够格」，本律管的是

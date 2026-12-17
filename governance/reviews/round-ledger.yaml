@@ -18,3 +18,4 @@ rounds:
   - { id: LAW-FREEZE-RED, date: "2026-12-16", target: "L1-02 rev10; W1 current", reviewers: [law-freeze-red], verdicts: { red-team: pass }, record: REV-2026-12-16-law-freeze-red-team.md }
   - { id: LAW-FREEZE-VER, date: "2026-12-16", target: "L1-02 rev10; W1 current", reviewers: [law-freeze-ver], verdicts: { verifier: pass }, record: REV-2026-12-16-law-freeze-verifier.md }
   - { id: LEGACY-14, date: "2026-12-16", target: "14 legacy current revisions", reviewers: [legacy-14-red2, legacy-14-ver2], verdicts: { red-team: pass, verifier: conditional }, record: REV-2026-12-16-legacy-red-team.md / REV-2026-12-16-legacy-verifier.md }
+  - { id: LEGACY-CONTENT, date: "2026-12-17", target: "9 legacy content-clean revisions", reviewers: [legacy-content-red2, legacy-content-ver2], verdicts: { red-team: pass, verifier: conditional }, record: REV-2026-12-17-legacy-content-red-team.md / REV-2026-12-17-legacy-content-verifier.md }

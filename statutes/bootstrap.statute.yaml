@@ -10,33 +10,33 @@ owner: wenjie
 acceptance:
   basis: OM-2026-12-15-LAW-GOV-01
   approvedBy: "wenjie（所有者）"
-  acceptedAt: "2026-12-16"
+  acceptedAt: "2026-12-17"
   risk: R1
   author: lead
-  lawRevision: 1
-  contentFingerprint: sha256:82dd5a35f4e1f9d8926ac31c97f24023719aab96aa54d5715df544263bc712fd
+  lawRevision: 2
+  contentFingerprint: sha256:6c36ed3e8c5f71ebc82b497434c6ff08852b8d6947e3b7ff78a57994ed034f06
   ownerExplicit: true
   unresolvedCritical: 0
-  evidence: [governance/reviews/REV-2026-12-16-legacy-red-team.md, governance/reviews/REV-2026-12-16-legacy-verifier.md, governance/owner-decisions.md, evidence/legacy/G1-approval.md]
+  evidence: [governance/reviews/REV-2026-12-17-legacy-content-red-team.md, governance/reviews/REV-2026-12-17-legacy-content-verifier.md, governance/owner-decisions.md, evidence/legacy/G1-approval.md]
   reviews:
     - id: RV-LEGACY-RED
       role: red-team
-      reviewer: legacy-14-red2
+      reviewer: legacy-content-red2
       author: lead
       independent: true
-      reviewedRevision: 1
+      reviewedRevision: 2
       findings: []
       conclusion: pass
-      evidence: [governance/reviews/REV-2026-12-16-legacy-red-team.md]
+      evidence: [governance/reviews/REV-2026-12-17-legacy-content-red-team.md]
     - id: RV-LEGACY-VER
       role: verifier
-      reviewer: legacy-14-ver2
+      reviewer: legacy-content-ver2
       author: lead
       independent: true
-      reviewedRevision: 1
+      reviewedRevision: 2
       findings: []
       conclusion: conditional
-      evidence: [governance/reviews/REV-2026-12-16-legacy-verifier.md]
+      evidence: [governance/reviews/REV-2026-12-17-legacy-content-verifier.md]
 covers: [A3, A6]
 purpose: >-
   规范最容易做的作弊，是给自己开例外。本律让「不得自开例外」成为可判定的事，

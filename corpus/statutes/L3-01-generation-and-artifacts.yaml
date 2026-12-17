@@ -10,34 +10,34 @@ owner: wenjie
 acceptance:
   basis: OM-2026-12-15-LAW-GOV-01
   approvedBy: "wenjie（所有者）"
-  acceptedAt: "2026-12-16"
+  acceptedAt: "2026-12-17"
   risk: R2
   author: lead
-  lawRevision: 2
-  contentFingerprint: sha256:4d191a160dda85da7ec569f203eba6b0699f7e4476f06c8d75214b8bfad0dc0c
-  decisionCard: governance/decision-cards/DEC-2026-12-16-L3-01-R2.md
+  lawRevision: 3
+  contentFingerprint: sha256:7d95db64458d2501f3cc2adc33406b8acc9128e8ae36a9245513640d3789fd5f
+  decisionCard: governance/decision-cards/DEC-2026-12-16-L3-01-R2-CLEAN.md
   ownerExplicit: true
   unresolvedCritical: 0
-  evidence: [governance/reviews/REV-2026-12-16-legacy-red-team.md, governance/reviews/REV-2026-12-16-legacy-verifier.md, governance/owner-decisions.md, evidence/legacy/G1-approval.md]
+  evidence: [governance/reviews/REV-2026-12-17-legacy-content-red-team.md, governance/reviews/REV-2026-12-17-legacy-content-verifier.md, governance/owner-decisions.md, evidence/legacy/G1-approval.md]
   reviews:
     - id: RV-LEGACY-RED
       role: red-team
-      reviewer: legacy-14-red2
+      reviewer: legacy-content-red2
       author: lead
       independent: true
-      reviewedRevision: 2
+      reviewedRevision: 3
       findings: []
       conclusion: pass
-      evidence: [governance/reviews/REV-2026-12-16-legacy-red-team.md]
+      evidence: [governance/reviews/REV-2026-12-17-legacy-content-red-team.md]
     - id: RV-LEGACY-VER
       role: verifier
-      reviewer: legacy-14-ver2
+      reviewer: legacy-content-ver2
       author: lead
       independent: true
-      reviewedRevision: 2
+      reviewedRevision: 3
       findings: []
       conclusion: conditional
-      evidence: [governance/reviews/REV-2026-12-16-legacy-verifier.md]
+      evidence: [governance/reviews/REV-2026-12-17-legacy-content-verifier.md]
 g1Approval:
   decidedBy: wenjie（所有者）
   at: "2026-12-15"

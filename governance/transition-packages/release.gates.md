@@ -1,14 +1,12 @@
 # legacy 过渡补齐包：release.gates · 门可信律
 
 - 法文件：`statutes/gates.statute.yaml`
-- 过渡状态：**已关闭（2026-12-16）**
+- 过渡状态：**已关闭（2026-12-16；内容清理轮 2026-12-17）**
 - 风险等级：`R1`
-- 当前 revision：`1`
+- 当前 revision：`2`
 - 当前 reviewDue：`2027-06-30`
-- 当前 acceptance：已存在（2026-12-16）
+- 当前 acceptance：已存在（最新 2026-12-17）
 - 决策卡：R1，无需 acceptance 决策卡
 - law-coverage 条目：4
-- 缺失项：无（过渡期补齐完成）
-- 复核：`governance/reviews/REV-2026-12-16-legacy-red-team.md` / `REV-2026-12-16-legacy-verifier.md`
-
-本包仅记录过渡关闭后的状态；acceptance 记录见法文件，review 记录见 `governance/reviews/`。
+- 缺失项：无
+- 复核：`governance/reviews/REV-2026-12-17-legacy-content-red-team.md` / `REV-2026-12-17-legacy-content-verifier.md`（未改法）；`REV-2026-12-16-legacy-*`（未改法）
