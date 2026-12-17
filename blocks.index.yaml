@@ -109,10 +109,9 @@ blocks:
     path: "~/Projects/chatobuild-intent"
     status: exists
     note: >-
-      目录已在 ~/Projects/chatobuild-intent；index.js 注册 intent 技能，提供 IntentFrameRef 供 Design/Converge 消费。
-      未通过 Law 完整块判定：PROJECT.yaml 为 chatobuild/project/v1 kind: Project，
-      缺 id/maturity/standalone 等块清单字段；distribution.skillManifest 指向 skills/intent/SKILL.md 而非 skills/chatobuild-intent/skill.yaml；
-      node scripts/check-block.mjs ../chatobuild-intent 当前 B1/B2/B3/B4/B7/B8 FAIL（见 KI-007）。
+      目录已在 ~/Projects/chatobuild-intent；已通过 Law check-block（PROJECT.yaml + skills/chatobuild-intent/skill.yaml）。
+      index.js 注册 intent 技能，提供 IntentFrameRef 供 Design/Converge 消费；
+      skills/chatobuild-intent/skill.yaml 是块级分发身份元数据，实际 DSH 技能由 index.js 注册。
       pm-glossary / pm-brand-domain / ui-text-i18n / pm-package 仍未按块清单登记归属（见 KI-004）。
   - id: chatobuild-design
     driver: "domain:design"        # D3 领域实例；设计语义/能力编排域
@@ -129,12 +128,11 @@ blocks:
     path: "~/Projects/chatobuild-design"
     status: exists
     note: >-
-      目录已在 ~/Projects/chatobuild-design；拥有 DesignBundle、DesignCoverageSpec 与能力注册表
-      （system-capability-registry.yaml / capabilities.yaml），消费 intentFrameRef；
+      目录已在 ~/Projects/chatobuild-design；已通过 Law check-block（PROJECT.yaml + skills/chatobuild-design/skill.yaml）。
+      拥有 DesignBundle、DesignCoverageSpec 与能力注册表（system-capability-registry.yaml / capabilities.yaml），消费 intentFrameRef；
       不拥有 Program/WorkUnit/verdict，不产批准。
-      index.js 注册 6 个技能：chatobuild / design / chatobuild-prd / chatobuild-prototype / chatobuild-landingpage / chatobuild-assurance。
-      未通过 Law 块判定：缺 PROJECT.yaml 与 skills/chatobuild-design/skill.yaml，
-      node scripts/check-block.mjs ../chatobuild-design 在前置检查 FAIL（见 KI-006）。
+      index.js 注册 6 个技能：chatobuild / design / chatobuild-prd / chatobuild-prototype / chatobuild-landingpage / chatobuild-assurance；
+      skills/chatobuild-design/skill.yaml 是块级分发身份元数据，不是额外用户入口。
 
 skills:
   # ── chatobuild-intent：index.js 已注册 intent 技能；以下意图类技能尚未按块清单登记归属 ──
@@ -175,5 +173,3 @@ knownIssues:
   - { id: KI-001, rule: D2, summary: "pm-tidy 与 map 争同一驱动（inventory），应合并", owner: wenjie, due: "2027-01-31" }
   - { id: KI-002, rule: D4, summary: "pm-demand / pm-workflow 是编排，按 D4 不是块，应在配置层", owner: wenjie, due: "2027-01-31" }
   - { id: KI-003, rule: A5, summary: "pm-landingpage-original-4.0.0 已被取代但未退役", owner: wenjie, due: "2027-01-31" }
-  - { id: KI-006, rule: BO6, summary: "chatobuild-design 缺 PROJECT.yaml 与 skills/chatobuild-design/skill.yaml，check-block 前置 FAIL，尚未成为合格块", owner: wenjie, due: "2027-01-31" }
-  - { id: KI-007, rule: BO6, summary: "chatobuild-intent 块清单不完整（kind: Project 缺 id/maturity/standalone；skillManifest 非 skills/<id>/skill.yaml），check-block 6 项 FAIL", owner: wenjie, due: "2027-01-31" }
