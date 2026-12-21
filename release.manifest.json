@@ -981,7 +981,7 @@
       "url": "git@github.com:wenjieflash/chatobuild-law.git",
       "tag": "v0.18.0",
       "tarballSha256": "cbe5251af212679e6e2029a91478fec988b4cad271ba32647f27c2e3bed5bc85",
-      "verified": false
+      "verified": true
     }
   ],
   "crossChannelCompare": "local-done",
