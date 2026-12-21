@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.18.0] - 2026-12-21
+
+### 新增
+
+- 专用 `law identity` CLI：`node cli.js law-identity [--root <law-root>]`，输出 `LawIdentity` JSON。
+- package `bin` 暴露 `chatobuild-law`。
+
+### 变更
+
+- package / PROJECT / skill distribution version：0.18.0。
+- 重新生成 v0.18.0 release manifest。
+
 ## [0.17.0] - 2026-12-17
 
 ### 变更

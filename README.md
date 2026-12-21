@@ -28,6 +28,9 @@ vibe coding 的宪法，做成一个可安装的块：**7 条必要条件 + 1 �
 ```bash
 git clone <this-repo> && cd chatobuild-law
 npm run check      # 本地门禁：清单/分解/法文件/覆盖/授权/门锁（以实际输出为准）
+
+# 专用只读契约：输出 law identity（不判定、不批准）
+node cli.js law-identity [--root <law-root>]
 ```
 
 不需要安装任何依赖（零外部依赖，Node ≥ 22）。
