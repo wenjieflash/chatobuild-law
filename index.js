@@ -29,7 +29,15 @@ function parseSkill(raw, skillPath) {
   const description = field("description");
   if (!skillName) throw new Error(`${PROVIDER}: ${skillPath} missing name`);
   if (!description) throw new Error(`${PROVIDER}: ${skillPath} missing description`);
-  return { name: skillName, description, content: raw.slice(match[0].length).trim() };
+  return {
+    name: skillName,
+    description,
+    invocation: {
+      modelInvocable: field("disable-model-invocation") !== "true",
+      userInvocable: field("user-invocable") !== "false",
+    },
+    content: raw.slice(match[0].length).trim(),
+  };
 }
 
 export function apply(ctx) {
