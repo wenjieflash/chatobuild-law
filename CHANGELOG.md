@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.18.1] - 2026-12-22
+
+### 修复
+
+- DSH 插件 `list()` / `get()` 保留 `invocation` 元数据，避免加载后破坏全局对话。
+- npm 包 `files` 纳入 `cordis.patch.yml`，保证 DSH plugin 安装可读到 overlay。
+- 重新生成 v0.18.1 release manifest。
+
 ## [0.18.0] - 2026-12-21
 
 ### 新增
